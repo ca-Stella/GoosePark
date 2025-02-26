@@ -5,7 +5,7 @@
 | Dhruv Keshwala           |          |
 | Dipti Kumar              |          |
 | Eric Moore               |          |
-| Erica Chow               |          |
+| Erica Chow               | 30205221 |
 | Firas Zaggar             |          |
 | Fred Dilger              |          |
 | Haley Bedford            |          |
