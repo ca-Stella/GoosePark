@@ -27,6 +27,34 @@ Group P- 19
   - Submit to public Dropbox
 
 
+
+
+## Project Iteration 2 Deliverables/Checklist
+- [ ] Letter directed to the reviewed teams
+  - General critique of design (strengths and weaknesses)
+  - Diagram corrections/changes (annotate/edit original diagrams for errors)
+  - Feature requests (two changes/improvements to functionality the original team will need to implement)
+  - Constructive feedback (suggestions for readability, consistency, design patterns)
+- [ ] Planning document review to the reviewed teams
+  - Identification of timing issues, missed milestones, unrealistic deadlines
+  - Highlight risks impacting completion (dependencies between tasks, resource allocation issues)
+  - Suggestions for improving timeline/reordering tasks to mitigate risks
+- [ ] Annotated documentation with feedback
+  - Annotated versions of design documents with inline feedback (comments, suggested edits)
+    - orrections to diagrams
+    - suggestions to improve structure or flow
+    - highlight missing components/sections that need more detail
+- [ ] Feature proposal document
+  - Description of two requested feature changes that need to include high-level description of features, expected impacts on the systems
+  - Suggestions for implementation/design
+- [ ] Grade letter proposal
+  - Letter grade for the reviewed team (forms their preliminary grade of P1)
+  - Must be justified (commenting on design/documentation, planning/timeline, originality/functionality)
+  - Separate D2L dropbox
+- [ ] Grade adjustment table 
+  - For our team members based on contract created
+  - Separate D2L dropbox
+    - Accountability system (page 9)
     
 
 ## Getting started
