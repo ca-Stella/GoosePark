@@ -16,7 +16,7 @@
 | Maria Valdes             |                 |
 | Mekyah Stephenson        |                 |
 | Mohammad Hashmi          |                 |
-| Nathan Weiss             |                 |
+| Nathan Weiss             | 30221741        |
 | Nick Holt                |                 |
 | Nicolas Amaya Rojas      |                 |
 | Sean de Koning           |                 |
