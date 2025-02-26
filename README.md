@@ -1,6 +1,33 @@
-# seng300-project
+# seng300-w25-project
+Group P- 19
+## Project Iteration 1 Deliverables/Checklist
+- [ ] Add ALL TAs and instructors as Developers
+- [ ] `gitlab_link.txt` 
+  - Submit to private Dropbox
+- [ ] Planning documents (use throughout project)
+  - List of milestones
+  - Task completion dates
+  - etc.
+  - Do not include personal/group info
+  - Submit to public Dropbox
+- [ ] `class_diagram.png` or `class_diagram.svg`
+  - Most important, vital, complex parts 
+  - Feel free to abstract what isn't essential
+  - Do not include personal/group info
+  - Submit to public Dropbox
+- [ ] `use_case_descriptions.pdf`
+  - Use case diagram
+  - Use cases
+  - Most important interactions
+  - Do not include personal/group info
+  - Submit to public Dropbox
+- [ ] Other diagrams/documentation
+  - Whatever would help third party understand development strategy and be able to critique it
+  - Do not include personal/group info
+  - Submit to public Dropbox
 
 
+    
 
 ## Getting started
 
