@@ -7,7 +7,7 @@
 **Scenario**:
 1. Player selects a game to view the data of
 2. System queries server to get said data
-3. System sorts da**ta
+3. System sorts data
 4. System displays said data to player
 
 **Post conditions**: the player can look at the leaderboard data\
