@@ -1,5 +1,4 @@
-<ins>**Use case: View leaderboard** 
-
+<ins>**Use case: View leaderboard**</ins>\
 **Iteration**: 1 \
 **Primary Actor**: player \
 **Goal in context**: display the leaderboard of the selected game to the player.\
@@ -8,7 +7,7 @@
 **Scenario**:
 1. Player selects a game to view the data of
 2. System queries server to get said data
-3. System sorts data
+3. System sorts da**ta
 4. System displays said data to player
 
 **Post conditions**: the player can look at the leaderboard data\
@@ -21,4 +20,4 @@
 **Channel to actor**: player’s computer\
 **Secondary actors**: server\
 **Channel to secondary actors**: player’s wifi network\
-**Open issues**: I guess on how and when the play would select the game.\
+**Open issues**: I guess on how and when the play would select the game.\**
