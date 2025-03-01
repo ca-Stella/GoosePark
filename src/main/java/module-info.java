@@ -1,9 +1,9 @@
-module rw.app.demo1 {
+module project.app.example {
 	requires javafx.controls;
 	requires javafx.fxml;
 
 	requires com.almasb.fxgl.all;
 
-	opens rw.app.demo1 to javafx.fxml;
-	exports rw.app.demo1;
+	opens project.app.example to javafx.fxml;
+	exports project.app.example;
 }

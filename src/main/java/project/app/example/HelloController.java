@@ -1,4 +1,4 @@
-package rw.app.demo1;
+package project.app.example;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
