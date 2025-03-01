@@ -21,3 +21,24 @@
 **Secondary actors**: server\
 **Channel to secondary actors**: player’s wifi network\
 **Open issues**: I guess on how and when the play would select the game.
+
+<ins>**Use case: Start Matchmaking**</ins>\
+**Iteration**: 1 \
+**Primary Actor**: player \
+**Goal in context**: enters player into the matchmaking queue for there secreted game.\
+**Preconditions**: the player is in the matchmaking gui\
+**Trigger**: the player presses the start matchmaking button \
+**Scenario**:
+1. Player selects a game to they want to enter matchmaking for
+2. Player presses the start matchmaking button
+3. Player is added to the matchmaking queue for their selected game
+
+**Post conditions**: the player is in the matchmaking queue for their selected game\
+**Exceptions**: none
+**Priority**: high, matchmaking can’t function without this ability.\
+**When available**: when player is on main menu or in the matchmaking gui\
+**Frequency of use**: frequently, whenever a player wants to play an online game using match making\
+**Channel to actor**: player’s computer\
+**Secondary actors**: none\
+**Channel to secondary actors**: N/A\
+**Open issues**: I guess on how and when the play would select the game.
