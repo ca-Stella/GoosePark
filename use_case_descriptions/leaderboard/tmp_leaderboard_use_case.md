@@ -19,8 +19,8 @@
 **Frequency of use**: rarely\
 **Channel to actor**: player’s computer\
 **Secondary actors**: server\
-**Channel to secondary actors**: player’s wifi network\
-**Open issues**: I guess on how and when the play would select the game.
+**Channel to secondary actors**: player’s Wi-Fi network\
+**Open issues**: I guess on how and when the player would select the game.
 
 <ins>**Use case: Start Matchmaking**</ins>\
 **Iteration**: 1 \
@@ -41,4 +41,4 @@
 **Channel to actor**: player’s computer\
 **Secondary actors**: none\
 **Channel to secondary actors**: N/A\
-**Open issues**: I guess on how and when the play would select the game.
+**Open issues**: I guess on how and when the player would select the game.
