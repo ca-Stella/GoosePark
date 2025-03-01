@@ -20,4 +20,4 @@
 **Channel to actor**: player’s computer\
 **Secondary actors**: server\
 **Channel to secondary actors**: player’s wifi network\
-**Open issues**: I guess on how and when the play would select the game.\**
+**Open issues**: I guess on how and when the play would select the game.
