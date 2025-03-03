@@ -93,24 +93,116 @@
 **Channel to secondary actors**: Player’s Wi-Fi network\
 **Open issues**: I am guessing on how the system is supposed to work.
 
-<ins>**Use case: Update Player Ranking**</ins>\
-**Iteration**: 1 \
-**Primary Actor**: Server\
-**Goal in context**: After a game is completed update that database with these results.\
-**Preconditions**: A game has been completed.\
-**Trigger**:  A game has been completed.\
+**Use case**: Update Player Ranking
+
+**Iteration**: #1, last modification: March 3, 2025 by Yahya Asmara
+
+**Primary Actor**:
+Player
+
+**Goal in context**:
+To update a player's ranking in the leaderboard based on game results
+
+**Preconditions**:
+1. Player must have completed a game
+2. Player must have a valid account in the system
+
+**Trigger**:
+Game Played event
+
 **Scenario**:
-1. A game has been completed
-2. Server takes results for that game and updates the database to include it.
+1. System receives notification that a game has been completed
+2. System retrieves the game results and player information
+3. System calculates new ranking based on game outcome
+4. System updates the player's ranking in the database
+5. System refreshes the leaderboard with the updated ranking
+6. Player is notified of their new ranking
 
-**Post conditions**: Database is updated.\
+**Post conditions**:
+1. Player's ranking is updated in the database
+2. Leaderboard reflects the player's new ranking
+3. Player can view their updated position on the leaderboard
+
 **Exceptions**:
-1.Match data is corrupted in some way, ignore that game.
+1. GAME_DATA_INVALID - If game data cannot be verified, ranking is not updated and an error is logged
+2. DATABASE_UNAVAILABLE - System retries update operation and notifies admin if persistent
+3. RANKING_CALCULATION_ERROR - System maintains previous ranking and logs error
 
-**Priority**: High, leaderboard can’t build a database without this feature.\
-**When available**: Whenever a game compleats.\
-**Frequency of use**:Frequently, after every game.\
-**Channel to actor**: idk\
-**Secondary actors**: None\
-**Channel to secondary actors**: N/A\
-**Open issues**: I am guessing on how the system is supposed to work.
+**Priority**: High. Player rankings are essential for competitive gameplay and player engagement.
+
+**When available**:
+Release 1.0
+
+**Frequency of use**:
+High - occurs after every completed game
+
+**Channel to actor**:
+Game user interface, notification system
+
+**Secondary actors**:
+Server
+
+**Channel to secondary actors**:
+Database connection, API calls
+
+**Open issues**:
+1. Define specific ranking algorithm parameters
+2. Determine if special events should have different ranking weights
+3. Consider ranking decay for inactive players
+
+**Use case**: Make Query
+
+**Iteration**: #1, last modification: March 3, 2025 by Yahya Asmara
+
+**Primary Actor**:
+Player
+
+**Goal in context**:
+To retrieve specific data from the server database for matchmaking and game-related information
+
+**Preconditions**:
+1. Player must be authenticated in the system
+2. Server must be operational
+
+**Trigger**:
+Player initiates matchmaking or requests specific game information
+
+**Scenario**:
+1. Player initiates a data query through the matchmaking interface
+2. System validates the player's request
+3. System formulates a database query
+4. System sends the query to the server
+5. Server processes the query and retrieves requested data
+6. Server returns the data to the system
+7. System presents the requested information to the player
+
+**Post conditions**:
+1. Player receives the requested data
+2. System uses the data for matchmaking or display purposes
+
+**Exceptions**:
+1. SERVER_UNAVAILABLE - System notifies player of connection issues and suggests retry
+2. INVALID_QUERY - System logs error and informs player of the issue
+3. TIMEOUT - System aborts query after threshold and recommends player retry
+
+**Priority**: Essential. This functionality is critical for matchmaking and providing players with necessary game information.
+
+**When available**:
+Release 1.0
+
+**Frequency of use**:
+Very high - occurs during matchmaking and when players access leaderboards or game statistics
+
+**Channel to actor**:
+Game user interface
+
+**Secondary actors**:
+Server
+
+**Channel to secondary actors**:
+Database connection, API calls
+
+**Open issues**:
+1. Determine query timeout thresholds
+2. Implement caching strategy for frequently requested data
+3. Establish query rate limiting to prevent server overload
