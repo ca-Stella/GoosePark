@@ -1,48 +1,51 @@
-- Use Case: Player Log Out
-- Iteration: 1, last modification: March 2 by Youssef
-- Primary Actor: Player
-- Goal in Context: Allow registered users to securely log out of their accounts.
+Use Case: Player Log Out
 
-- Preconditions:
-    - The player must be logged into their account.
-    - The platform must be online.
+Iteration: 1, last modification: March 2 by Youssef
 
-- Trigger:
-    - The player selects the "Log Out" option on the platform.
+Primary Actor: Player
 
-- Scenario:
-    - The player navigates to the log-out option.
-    - The player selects the log-out option.
-    - The system validates the log-out request.
-    - The system ends the player's session.
-    - The player is redirected to the login or home page.
+Goal in Context: Enable registered users to securely log out of their accounts.
 
-- Postconditions:
-    - The player is successfully logged out.
-    - The player's session is terminated.
-    - Any sensitive session data is cleared.
+Preconditions:
+- The player must be logged into their account.
+- The platform must be operational.
 
-- Exceptions:
-    - The server is down.
-    - There is a network error.
+Trigger:  
+The player selects the "Log Out" option on the platform.
 
-- Priority:
-    - High. Ensures account security.
+Scenario:
+1. The player accesses the log-out option.
+2. The player selects the log-out option.
+3. The system validates the log-out request.
+4. The system processes the log-out request.
+5. The system terminates the player's session.
+6. The player is redirected to the login or home page.
 
-- When available:
-    - Always.
+Postconditions:
+- The player is successfully logged out.
+- The session is fully terminated.
+- Any sensitive session data is cleared.
 
-- Frequency of use:
-    - Frequently.
+Exceptions:
+- The server is down.
+- A network error occurs.
 
-- Channel to actor:
-    - Through the user interface.
+Priority:  
+- High. Ensures account security.
 
-- Secondary actors: None
+When available:  
+Always.
 
-- Channel to secondary actors: NA
+Frequency of use:  
+- Frequently.
 
-- Open Issues:
-    - Should users be notified of log-outs from other devices?
-    - Should automatic log-out be implemented after inactivity?
+Channel to actor:  
+- Through the user interface.
 
+Secondary actors: None
+
+Channel to secondary actors: N/A
+
+Open Issues:
+- Should users receive notifications when logged out from another device?
+- Should automatic log-out be enforced after a period of inactivity?
