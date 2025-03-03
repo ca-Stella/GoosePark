@@ -92,3 +92,26 @@
 **Secondary actors**: Server\
 **Channel to secondary actors**: Player’s Wi-Fi network\
 **Open issues**: I am guessing on how the system is supposed to work.
+
+<ins>**Use case: Update Player Ranking**</ins>\
+**Iteration**: 1 \
+**Primary Actor**: server\
+**Goal in context**: AAfter a game is completed update that database with these results.\
+**Preconditions**: A game has been completed.\
+**Trigger**:  A game has been completed.\
+**Scenario**:
+1. A game has been completed
+2. Server takes results for that game and updates the database to include it.
+
+**Post conditions**: Database is updated.\
+**Exceptions**:
+1.Match data is corrupted in some way, ignore that game.
+
+**Priority**: High, leaderboard can’t build a database without this feature.\
+**When available**: Whenever a game compleats.\
+**Frequency of use**:Frequently, after every game.\
+**Primary Actor**: Server\
+**Channel to actor**: idk\
+**Secondary actors**: None\
+**Channel to secondary actors**: N/A\
+**Open issues**: I am guessing on how the system is supposed to work.
