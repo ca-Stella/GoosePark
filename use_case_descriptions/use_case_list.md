@@ -10,6 +10,7 @@
 - interpret package
 - send response to client
 - update user data
+- end game
 
 ## Leaderboard & Matchmaking
 - find a match
@@ -32,8 +33,10 @@
 
 ## Game Logic
 - play game
+    - play connect 4
+    - play tic-tac-toe
+    - play chess
 - play turn
 - update board
 - forfeit game
 - get help
-- end game
