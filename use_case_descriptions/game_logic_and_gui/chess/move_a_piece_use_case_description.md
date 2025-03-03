@@ -45,4 +45,3 @@
 
 **Open issues**:
 1. Handling edge cases like en passant or castling.
-2. Synchronization delays in online multiplayer mode.  
