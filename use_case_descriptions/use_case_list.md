@@ -33,10 +33,10 @@
 
 ## Game Logic
 - play game
-    - play connect 4
+    - play connect 4 (Claimed: Nico)
     - play tic-tac-toe
     - play chess
-- play turn
-- update board
+- play turn (Claimed: sudan)
+- update board (Claimed: Haley)
 - forfeit game
 - get help
