@@ -36,7 +36,7 @@
     - play connect 4 (Claimed: Nico)
     - play tic-tac-toe
     - play chess
-- play turn (Claimed: sudan)
+- play turn
 - update board (Claimed: Haley)
 - forfeit game
 - get help
