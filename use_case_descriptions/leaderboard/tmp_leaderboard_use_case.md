@@ -18,6 +18,7 @@
 **Priority**: Low to medium, primary goal of the system can still function without.\
 **When available**: When player is on main menu or in the leaderboard gui.\
 **Frequency of use**: Rarely\
+**Primary Actor**: Player \
 **Channel to actor**: Player’s computer\
 **Secondary actors**: Server\
 **Channel to secondary actors**: Player’s Wi-Fi network\
@@ -39,6 +40,7 @@
 **Priority**: High, matchmaking can’t function without this ability.\
 **When available**: When player is on main menu or in the matchmaking gui.\
 **Frequency of use**: Frequently, whenever a player wants to play an online game using match making.\
+**Primary Actor**: Player \
 **Channel to actor**: Player’s computer\
 **Secondary actors**: None\
 **Channel to secondary actors**: N/A\
@@ -63,6 +65,7 @@
 **Priority**: High, matchmaking can’t function without this ability.\
 **When available**: When player is in the queue for a given game.\
 **Frequency of use**: Frequently, whenever a player wants to play an online game using match making.\
+**Primary Actor**: Player \
 **Channel to actor**: Player’s computer\
 **Secondary actors**: Server\
 **Channel to secondary actors**: Player’s Wi-Fi network\
@@ -88,6 +91,7 @@
 **Priority**: medium, while not necessary for matchmaking to function this is a fairly notable quality of life feature.\
 **When available**: When player is in the queue for a given game.\
 **Frequency of use**:somewhat rarely.\
+**Primary Actor**: Player \
 **Channel to actor**: Player’s computer\
 **Secondary actors**: Server\
 **Channel to secondary actors**: Player’s Wi-Fi network\
