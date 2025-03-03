@@ -56,7 +56,7 @@
 3. If a match is found, notify both players and start the match.
 4. Else broaden matchmaking criteria.
 
-**Post conditions**: A new match is started\
+**Post conditions**: A new match is started.\
 **Exceptions**:
 1. There are no other people playing the selected game, after an amount of time kick the player form the queue and give error msg.
 
@@ -67,3 +67,28 @@
 **Secondary actors**: Server\
 **Channel to secondary actors**: Player’s Wi-Fi network\
 **Open issues**: I guessed on how and when the player would select the game.
+
+<ins>**Use case: Leave Queue**</ins>\
+**Iteration**: 1 \
+**Primary Actor**: Player \
+**Goal in context**: Remove player from queue with and returns player to main menu.\
+**Preconditions**: The player is in the matchmaking queue for a given game.\
+**Trigger**:  The player presses the leave queue button.\
+**Scenario**:
+1. Player is in the queue.
+2. The player presses the leave queue button.
+3. System tells the server that the player wants to leave the queue.
+4. Player is removed from the queue.
+5. Player is returned to the main menu.
+
+**Post conditions**: Player is returned to main menu.\
+**Exceptions**:
+1. A match is found by the server, before the player is notified but after the leave queue request has been made, force the player into the newly found match.
+
+**Priority**: medium, while not necessary for matchmaking to function this is a fairly notable quality of life feature.\
+**When available**: When player is in the queue for a given game.\
+**Frequency of use**:somewhat rarely.\
+**Channel to actor**: Player’s computer\
+**Secondary actors**: Server\
+**Channel to secondary actors**: Player’s Wi-Fi network\
+**Open issues**: I am guessing on how the system is supposed to work.
