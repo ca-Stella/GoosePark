@@ -7,6 +7,7 @@
 - join the queue
 - send chat message
 - interpret package
+- end game
 
 ## Leaderboard & Matchmaking
 - find a match
@@ -26,6 +27,10 @@
 
 ## Game Logic
 - play turn
+- play game
+    - play connect 4
+    - play tic-tac-toe
+    - play chess
 - update board (only includes the players move and who's turn)
 - forfeit game
 - get help
