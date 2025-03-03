@@ -95,8 +95,8 @@
 
 <ins>**Use case: Update Player Ranking**</ins>\
 **Iteration**: 1 \
-**Primary Actor**: server\
-**Goal in context**: AAfter a game is completed update that database with these results.\
+**Primary Actor**: Server\
+**Goal in context**: After a game is completed update that database with these results.\
 **Preconditions**: A game has been completed.\
 **Trigger**:  A game has been completed.\
 **Scenario**:
@@ -110,7 +110,6 @@
 **Priority**: High, leaderboard can’t build a database without this feature.\
 **When available**: Whenever a game compleats.\
 **Frequency of use**:Frequently, after every game.\
-**Primary Actor**: Server\
 **Channel to actor**: idk\
 **Secondary actors**: None\
 **Channel to secondary actors**: N/A\
