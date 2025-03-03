@@ -23,7 +23,7 @@ Player decides to make that move. Done by player's click on the grid.
 A piece will be placed in the GUI and the grid in the code.
 
 **Exceptions**:
-1. *notYourTurnException* - A message will be displayed, informing the player that it is not their turn.
+1. *NOT_YOUR_TURN* - A message will be displayed, informing the player that it is not their turn.
 No changes to the board will be made.
 
 **Priority**: (**Essential**). This is the only way for players to place a piece.
@@ -39,4 +39,5 @@ Without this use case, the game can not be played.
 
 **Channel to secondary actors**: None
 
-**Open issues**: None
+**Open issues**: 
+1. If we decide to add power-ups to the game, this use case might not be the only way to play pieces on board.
