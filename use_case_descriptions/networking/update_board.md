@@ -1,51 +1,46 @@
 **Use case**: Updating the board for a game
 
-**Iteration**:  01, last modification: March 3rd 2025 by *Adekorede Odebode*
+**Iteration**:  02, last modification: March 3rd 2025 by Nathan Weiss
 
-**Primary Actor**: *A player*
+**Primary Actor**: The client.
 
-**Goal in context**:*The goal is to make sure that the players move updates on their screen and the opponents screen*
+**Goal in context**: The goal is to make sure that the players move updates on their screen and the opponents screen.
 
 **Preconditions**:
-(1) The player must have an account and must be logged in
-(2) The player must be in an ongoing game 
-
+1. The player must have an account and must be logged in.
+2. The player must be in an ongoing game.
+3. The player has just made a move on their client and the opponent must be synchronized.
 
 **Trigger**:
-*The use case is triggered when a player makes a move on the board*
+The use case is triggered when a player makes a move on the board.
 
 **Scenario**:
-1- The player logs into their account
-2- The player navigates to the game they want to play
-3- The player makes there first move
-4- The server updates the position of the player of the board
-5- The server also waits for 
+1. The client sends the new state of the board to the server.
+2. The server sends the opponent the updated state of the board.
 
-**Post conditions**: Each of the player's moves are updated throughout the game
+**Post conditions**: Both players have their boards synchronized, reflecting the move made.
 
 **Exceptions**:
-1- If the player's internet disconnects the game server won't be able to update their move immediately
-2- If the server is down moves will not be updated
+1. If the player's internet disconnects the game server won't be able to update their move immediately.
+2. If the server is down moves will not be updated.
 
-**Priority**: **Essential**
-This is essential because players must be able to see that the move that they have made has been updated and their opponent can see the updated moves
+**Priority**: **Essential** - This is essential because players must be able to see that the move that they have made has been updated and their opponent can see the updated moves.
 
 **When available**:
-Available as soon as a new game starts
+Available as soon as a new game starts.
 
 **Frequency of use**:
-This use case occurs with every move made by a player in an ongoing game
+This use case occurs with every move made by a player in an ongoing game.
 
 **Channel to actor**:
-*Through the game system graphical user interface (GUI)*
+Through the game system graphical user interface (GUI).
 
 **Secondary actors**:
-Opponent Player : Receives updates about the players moves
-Server : Sends updated game status
+Server: Sends updated game state.
+Opponent's client: Receives updates about the players moves.
 
-**Channel to secondary actors**:
-The server will serve has a liase between the player and their opponent
+**Channel to secondary actors**: The network connection allows messages to be sent from the moving player to the server and then to their opponent.
 
 **Open issues**:
-1- What should happen if the player disconnect mid-move
-2- What happens if both players move simultaneously 
+1. What should happen if the player disconnect mid-move?
+2. What happens if both players move simultaneously?
