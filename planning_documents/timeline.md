@@ -1,18 +1,19 @@
-# List of Milestones
-- [ ] March 7 - Iteration 1 submission
-- [ ] March 21 - Iteration 2 submission
-- [ ] April 11 - Iteration 3 & demo video submission
+# List of Milestones & Deadlines (programming)
+## Authentication & Profile
 
-# Deadlines / Task Completion Dates
-### Iteration 1
-- [ ] March 4 - Use case diagrams and use case descriptions
-- [ ] March 6 - Class diagrams
-- [ ] March 7 - Planning documents
-
-### Iteration 2
+## Game Logic & GUI 
+- [ ] March _ - Complete first draft of GameLogic's for games
+- [ ] March/April? _ - Finalize GameLogic's for games
+- [ ] April _ - Begin GUI on the games
 
 
-### Iteration 3
+
+## Leaderboard & Matchmaking
+
+
+
+## Networking
+
 
 
 
