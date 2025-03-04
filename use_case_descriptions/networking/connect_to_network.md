@@ -22,7 +22,6 @@ The user initiates a network connection manually or the device automatically att
 
 **Post conditions**:
 1. Success: The device is connected to the network
-2. Failure: The connection attempt fails, and the user is provided with troubleshooting steps.
 
 **Exceptions**:
 1. Network Unavailable – If the selected network is out of range or turned off, the user is notified.
