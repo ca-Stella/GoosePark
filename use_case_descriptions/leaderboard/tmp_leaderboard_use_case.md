@@ -1,6 +1,6 @@
 <ins>**Use case: View leaderboard**</ins>
 
-**Iteration**: 1, last modification: March 2 by *Hayden*
+**Iteration**: 1, last modification: March 4 by *Hayden*
 
 **Primary Actor**: Player
 
@@ -38,7 +38,7 @@
 
 <ins>**Use case: Start Matchmaking**</ins>
 
-**Iteration**: 1, last modification: March 2 by *Hayden*
+**Iteration**: 1, last modification: March 4 by *Hayden*
 
 **Primary Actor**: Player 
 
@@ -70,9 +70,10 @@
 
 **Open issues**: I guessed on how and when the player would select the game.
 
+
 <ins>**Use case: Find Match**</ins>
 
-**Iteration**: 1, last modification: March 2 by *Hayden*
+**Iteration**: 1, last modification: March 4 by *Hayden*
 
 **Primary Actor**: Player 
 
@@ -109,7 +110,7 @@
 
 <ins>**Use case: Leave Queue**</ins>
 
-**Iteration**: 1, last modification: March 2 by *Hayden*
+**Iteration**: 1, last modification: March 4 by *Hayden*
 **Primary Actor**: Player 
 
 **Goal in context**: Remove player from queue with and returns player to main menu.
@@ -259,7 +260,7 @@ Database connection, API calls
 3. Establish query rate limiting to prevent server overload
 
 <ins>**Use case: Challenge Player**</ins>\
-**Iteration**: 1 , last modification: March 3 by *Hayden*\
+**Iteration**: 1 , last modification: March 4 by *Hayden*\
 **Primary Actor**: Player\
 **Goal in context**: To allow a Player to challenge, a specific other player to play a game.\
 **Preconditions**: Player is on main menu or matchmaking gui.\
@@ -286,7 +287,7 @@ Database connection, API calls
 **Open issues**: none
 
 <ins>**Use case: Accept Challenge**</ins>\
-**Iteration**: 1 , last modification: March 3 by *Hayden*\
+**Iteration**: 1 , last modification: March 4 by *Hayden*\
 **Primary Actor**: Player\
 **Goal in context**: To allow a Player to accept a challenge given to them by another player.\
 **Preconditions**: Player is not in a game.\
