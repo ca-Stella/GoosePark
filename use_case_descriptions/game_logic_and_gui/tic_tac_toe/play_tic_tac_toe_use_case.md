@@ -2,7 +2,7 @@
 
 *NOTE: This is an abstract use case description for the game Tic-Tac-Toe. Hence, this description is more comprehensive than a simple use case.*
 
-**Iteration**: 1, last modification: March 2 by Stella H.
+**Iteration**: 1, last modification: March 3 by Stella H.
 
 **Primary Actor**:
 Player.
@@ -42,7 +42,7 @@ When the player has completed a game of tic-tac-toe, the system takes player to 
 **Essential**. Tic-tac-toe is one of three main games that the system has for players to play.
 
 **When available**: 
-When the player has logged in to the system and has entered the *Select Game* screen. 
+Final version will be available at the end of the project.   
 
 **Frequency of use**: 
 Frequent. The game is played whenever a player clicks on play game for tic-tac-toe. 
@@ -52,7 +52,7 @@ Player makes choices and moves using a mouse and/or a keyboard. Graphics from th
 
 **Secondary actors**: Server.
 
-**Channel to secondary actors**: !!!!!!!!! NOT SURE. ASK KNATHAN?? !!!!!!!!!
+**Channel to secondary actors**: Network.
 
 **Open issues**:
 1. How should the system process game wins and losses in terms of player statistics?
