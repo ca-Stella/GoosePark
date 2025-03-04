@@ -271,7 +271,7 @@ Database connection, API calls
 4. Player submits Challenge to server
 5. Servery notifies the recipient of the challenge, and gives them the option to accept it.
 
-**Post conditions**:Challenge is issued.\
+**Post conditions**: Challenge is issued.\
 **Exceptions**:
 1. Entered Name is of a player that doesn't exist or is offline, give error msg to play issuing the challenge.
 2. Entered Name is of a player who is currently in a game currently, give error msg to play issuing the challenge.
@@ -284,3 +284,24 @@ Database connection, API calls
 **Secondary actors**: Server\
 **Channel to secondary actors**: Player’s Wi-Fi network\
 **Open issues**: none
+
+<ins>**Use case: Accept Challenge**</ins>\
+**Iteration**: 1 , last modification: March 3 by *Hayden*\
+**Primary Actor**: Player\
+**Goal in context**: To allow a Player to accept a challenge given to them by another player.\
+**Preconditions**: Player is not in a game.\
+**Trigger**:  Player Receives a challenge from another player.\
+**Scenario**:
+1. Server informs Player of the challenge
+2. Player either accepts, declines, or lets the challenge time out.
+3. If the player accepts the challenge a new game is started, else they are returned to the main menu
+
+**Post conditions**: New game is started, or player is sent back to main menu.\
+**Exceptions**: None
+**Priority**: Medium high, well is use case is critical to the challenges, the feature of challenging other players isn’t as necessary to the overall software program, as the matchmaking queue, instead being more a bonus feature.\
+**When available**: When a challenge is received by another player..\
+**Frequency of use**: Somewhat Frequently, whenever a player makes a valid challenge.\
+**Primary Actor**: Player\
+**Channel to actor**: Player’s computer\
+**Secondary actors**: Server\
+**Channel to secondary a
