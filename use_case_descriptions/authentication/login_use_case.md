@@ -44,7 +44,18 @@ Frequency of use: Frequently.
 
 Channel to actor: Through the user interface.
 
-Channel to secondary actors:
+Secondary actors: 
+
+- Authentication Server
+- User Database
+- Session Management System
+- Logging/Monitoring System
+
+Channel to secondary actors: 
+
+- API requests. 
+- Database query. 
+- Session management service.
 
 Open Issues:
 
