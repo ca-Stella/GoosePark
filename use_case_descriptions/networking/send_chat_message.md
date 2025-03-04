@@ -1,12 +1,11 @@
 **Use case**: Send Chat Message
 
 **Iteration**: # 1, last modification: March 1 by Dipti
-- description is still a work in progress
 
 **Primary Actor**: Player
 
 
-**Goal in context**: Enable  the player to send a chat message to another player.
+**Goal in context**: Enable the player to send a chat message to another player.
 
 
 **Preconditions**: 
