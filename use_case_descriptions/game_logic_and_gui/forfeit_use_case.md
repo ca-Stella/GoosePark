@@ -1,6 +1,6 @@
 **Use case**: Forfeit Game
 
-**Iteration**: # 1, last modification: February 29 by Sean de Koning
+**Iteration**: # 2, last modification: March 3 by Sean de Koning
 
 **Primary Actor**:
 Player
@@ -31,7 +31,7 @@ The match ends. System updates Player's rating and takes Player back to the home
 The Forfeit use case is not necessary for the system to function. Without this function, matches would be played out normally and the system would experience no issues. It is simply a function to improve the quality of the games.
 
 **When available**:
-Whenever a player is in a match.
+The 2nd iteration of the project. It will be very easy to implement.
 
 **Frequency of use**:
 Very infrequent. At most once a match.
