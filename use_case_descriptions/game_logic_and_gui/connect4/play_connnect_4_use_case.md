@@ -52,7 +52,7 @@ Player makes choices and moves using a mouse and/or a keyboard. Graphics from th
 
 **Secondary actors**: Server.
 
-**Channel to secondary actors**: !!!!!!!!! NOT SURE. ASK KNATHAN?? !!!!!!!!!
+**Channel to secondary actors**:
 
 **Open issues**:
 1. Determine if animations are viable with javafx.
