@@ -1,6 +1,6 @@
 **Use case**: Join queue
 
-**Iteration**: 01, last modification: February 28 by Adekorede Odebode.
+**Iteration**: 02, last modification: March 3 by Nathan Weiss.
 
 **Primary Actor**: A player who wants to join the queue for an ongoing game after it is done.
 
