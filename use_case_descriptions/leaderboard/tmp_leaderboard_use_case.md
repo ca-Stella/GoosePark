@@ -274,6 +274,7 @@ Database connection, API calls
 **Post conditions**:Challenge is issued.\
 **Exceptions**:
 1. Entered Name is of a player that doesn't exist or is offline, give error msg to play issuing the challenge.
+2. Entered Name is of a player who is currently in a game currently, give error msg to play issuing the challenge.
 
 **Priority**: Medium high, well is use case is critical to the challenges, the feature of challenging other players isn’t as necessary to the overall software program, as the matchmaking queue, instead being more a bonus feature.\
 **When available**: When on main menu of math making gui.\
