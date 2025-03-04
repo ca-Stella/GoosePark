@@ -28,7 +28,6 @@ The user initiates the friend request manually by searching for the recipient or
 
 **Exceptions**:
 1. Request Already Sent – If a friend request has already been sent, the system prevents duplicate requests and informs the sender.
-2. Recipient Account Inactive – If the recipient's account is deactivated, the system notifies the sender that the request cannot be sent.
 
 **Priority**: Essential – Important for social engagement within the platform.
 
@@ -43,7 +42,7 @@ Graphical User Interface (GUI) – Through user profile pages, search results, o
 
 **Secondary actors**:
 - Recipient (Friend Request Receiver) – Can accept, reject, or ignore the request.
-- System Notification Service – Handles request notifications for both sender and recipient.
+- Server – Handles request notifications for both sender and recipient.
 
 **Channel to secondary actors**:
 - In-app notifications
