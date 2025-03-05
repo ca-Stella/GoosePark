@@ -2,13 +2,14 @@ package chess;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+import javafx.scene.layout.GridPane;
 
 public class HelloController {
 	@FXML
-	private Label welcomeText;
-
+	GridPane grid;
+	private ChessBoard chessBoard;
 	@FXML
-	protected void onHelloButtonClick() {
-		welcomeText.setText("Welcome to JavaFX Application!");
+	private void initialize() {
+		chessBoard = new ChessBoard(grid);
 	}
 }
