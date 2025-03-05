@@ -40,7 +40,6 @@ Exceptions:
 - The user enters invalid/incorrect credentials.
 - The user exceeds the 5 consecutive failed login attempts. 
 - The server is down.
-- There is a network issue from the user's end.
 - Session timeout. 
 
 Priority: High. Essential for user access.

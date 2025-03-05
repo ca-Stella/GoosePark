@@ -42,6 +42,7 @@ Exceptions:
 - The user enters invalid input in either of the fields. 
 - The database update fails. 
 - The user's session expires during the modification.
+- The server is down.
 
 Priority: High. Updating profile information is essential for user engagement and personalization. 
 

@@ -2,18 +2,20 @@ Use Case: Reset Password
 
 Iteration: 1, last modification: March 4 by Firas
 
-Primary Actor: User
+Primary Actor: 
+
+User (A registered player).
 
 Goal in Context: 
 
-Allow a registered user to reset their password. 
+Allow a registered (and verified) user to reset their password. 
 
 Preconditions: 
 
-- The user must have a registered account.
-- The platform must be online. 
+- The user must be registered and have a verified account.
 - The player must have access to their registered email (if resetting from the login screen).
 - The player must be logged in (if resetting from profile settings).
+- The server must be online. 
 
 Trigger: 
 
@@ -31,7 +33,7 @@ Scenario 1 (Resetting password via login page):
 - The user accesses the link and follows the instructions to reset their password. 
 - If the password is valid, the system updates the user's password in the database. 
 - The user gets a confirmation email that their password was reset. 
-- The player can now login using their new password.
+- The player can now log in using their new password.
 
 Scenario 2 (Resetting password via profile settings):
 
@@ -41,40 +43,38 @@ Scenario 2 (Resetting password via profile settings):
 - The system validates both passwords. 
 - If valid, the system updates the user's password in the database. 
 - The user gets a confirmation email that their password was reset. 
-- The player can now login using their new password.
+- The player can now log in using their new password.
 
 Postconditions:
 
-- The user's password is updated. 
-- The user can now use the new password to login.
+- The user's password is updated in the database. 
+- The user can now use the new password to log in.
 
 Exceptions: 
 
-- Email entered by the user is invalid.
+- The user enters the incorrect email.
 - The user attempts to reset their password after the reset link has expired.
-- New password entered by the user is weak.
-- User enters incorrect current password when resetting via profile settings.
-- Server is down. 
+- The user's new password is invalid.
+- The user enters the incorrect "current password" when resetting via profile settings.
+- The server is down. 
 
-Priority: High. Ability to reset is critical for account security and user experience. 
+Priority: High. The ability to reset the password is critical for account security and user experience. 
 
 When available: Always.
 
-Frequency of use: Frequently. 
+Frequency of use: Moderate. 
 
-Channel to actor: Through the user interface. 
+Channel to actor: User Interface. 
 
 Secondary Actors: 
 
 - Authentication server. 
-- User database. 
-- Email Service. 
+- Database system. 
 
 Channel to Secondary Actors: 
 
-- API requests. 
-- Database queries. 
-- Email API calls.
+- Authentication Server: API requests.
+- Database System: Authentication Server queries the database for credential verification.. 
 
 Open Issues: 
 
