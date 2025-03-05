@@ -1,8 +1,8 @@
 <ins>**Use case: View leaderboard**</ins>\
-**Iteration**: 1, last modification: March 4 by *Hayden*\
+**Iteration**: 1, last modification: March 4 by *Linus*\
 **Primary Actor**: Player\
 **Goal in context**: display the leaderboard of the selected game to the player.\
-**Preconditions**: The player is in the leaderboard gui.\
+**Preconditions**: The player is in the main gui and selects the leaderboard button.\
 **Trigger**: The player selects a game to view.\
 **Scenario**:
 1. Player selects a game to view the data of.
@@ -13,19 +13,21 @@
 
 **Post conditions**: The player can look at the leaderboard data.\
 **Exceptions**:
-1. There is no leaderboard data, display an error msg.
+1. EMPTY_DATA- There is no leaderboard data, display an error msg.
 
 **Priority**: Low to medium, primary goal of the system can still function without.\
 **When available**: When player is on main menu or in the leaderboard gui.\
 **Frequency of use**: Rarely\
-**Channel to actor**: Player’s computer\
-**Secondary actors**: Server\
-**Channel to secondary actors**: Player’s Wi-Fi network\
-**Open issues**: None
+**Channel to actor**: Player’s computer through the user interface\
+**Secondary actors**: Server Database\
+**Channel to secondary actors**: Database query from server to access game profiles\
+**Open issues**:
+1. How much information on players should be shown?
+2. Who is eligible to be shown?
 
 
 <ins>**Use case: Start Matchmaking**</ins>\
-**Iteration**: 1, last modification: March 4 by *Hayden*\
+**Iteration**: 1, last modification: March 4 by *Linus*\
 **Primary Actor**: Player\
 **Goal in context**: Enters player into the matchmaking queue for there secreted game.\
 **Preconditions**: The player is in the matchmaking gui.\
@@ -36,18 +38,19 @@
 3. Player is added to the matchmaking queue for their selected game.
 
 **Post conditions**: The player is in the matchmaking queue for their selected game.\
-**Exceptions**: None
+**Exceptions**: None\
 **Priority**: High, matchmaking can’t function without this ability.\
 **When available**: When player is on main menu or in the matchmaking gui.\
 **Frequency of use**: Frequently, whenever a player wants to play an online game using match making.\
-**Channel to actor**: Player’s computer\
-**Secondary actors**: None\
-**Channel to secondary actors**: N/A\
-**Open issues**: I guessed on how and when the player would select the game.
+**Channel to actor**: Through the user interface\
+**Secondary actors**: Server\
+**Channel to secondary actors**: Request from client to server\
+**Open issues**:
+1. Should there be a cache to allow for faster connections with the queue?
 
 
 <ins>**Use case: Find Match**</ins>\
-**Iteration**: 1, last modification: March 4 by *Hayden*\
+**Iteration**: 1, last modification: March 4 by *Linus*\
 **Primary Actor**: Player\
 **Goal in context**: Find an opponent for the Player to play against and start the match between them.\
 **Preconditions**: The player is in the matchmaking queue for a given game.\
@@ -60,14 +63,14 @@
 
 **Post conditions**: A new match is started.\
 **Exceptions**:
-1. There are no other people playing the selected game, after an amount of time kick the player form the queue and give error msg.
+1. TIME_OUT- There are no other people playing the selected game, after an amount of time kick the player form the queue and give error msg.
 
 **Priority**: High, matchmaking can’t function without this ability.\
 **When available**: When player is in the queue for a given game.\
 **Frequency of use**: Frequently, whenever a player wants to play an online game using match making.\
-**Channel to actor**: Player’s computer\
+**Channel to actor**: Find match user interface\
 **Secondary actors**: Server\
-**Channel to secondary actors**: Player’s Wi-Fi network\
+**Channel to secondary actors**: Request from client to server\
 **Open issues**: None
 
 
@@ -86,19 +89,19 @@
 
 **Post conditions**: Player is returned to main menu.\
 **Exceptions**:
-1. A match is found by the server, before the player is notified but after the leave queue request has been made, force the player into the newly found match.
+1. LEAVE_CONFLICT- A match is found by the server, before the player is notified but after the leave queue request has been made, force the player into the newly found match.
 
 **Priority**: medium, while not necessary for matchmaking to function this is a fairly notable quality of life feature.\
 **When available**: When player is in the queue for a given game.\
 **Frequency of use**:somewhat rarely.\
-**Channel to actor**: Player’s computer\
+**Channel to actor**: Find Match user interface\
 **Secondary actors**: Server\
-**Channel to secondary actors**: Player’s Wi-Fi network\
+**Channel to secondary actors**: Request to queue on server from client\
 **Open issues**: None
 
 **Use case**: Update Player Ranking
 
-**Iteration**: #1, last modification: March 3, 2025 by Yahya Asmara
+**Iteration**: 1, last modification: March 3, 2025 by Yahya Asmara
 
 **Primary Actor**:
 Player
@@ -133,8 +136,7 @@ Game Played event
 
 **Priority**: High. Player rankings are essential for competitive gameplay and player engagement.
 
-**When available**:
-Release 1.0
+**When available**: Always
 
 **Frequency of use**:
 High - occurs after every completed game
@@ -190,8 +192,7 @@ Player initiates matchmaking or requests specific game information
 
 **Priority**: Essential. This functionality is critical for matchmaking and providing players with necessary game information.
 
-**When available**:
-Release 1.0
+**When available**: Always
 
 **Frequency of use**:
 Very high - occurs during matchmaking and when players access leaderboards or game statistics
@@ -211,7 +212,7 @@ Database connection, API calls
 3. Establish query rate limiting to prevent server overload
 
 <ins>**Use case: Challenge Player**</ins>\
-**Iteration**: 1 , last modification: March 4 by *Hayden*\
+**Iteration**: 1 , last modification: March 4 by *Linus*\
 **Primary Actor**: Player\
 **Goal in context**: To allow a Player to challenge, a specific other player to play a game.\
 **Preconditions**: Player is on main menu or matchmaking gui.\
@@ -232,10 +233,11 @@ Database connection, API calls
 **When available**: When on main menu of math making gui.\
 **Frequency of use**: Somewhat Frequently, whenever a player wants to play against a specific other player.\
 **Primary Actor**: Player\
-**Channel to actor**: Player’s computer\
+**Channel to actor**: Find Match user interface\
 **Secondary actors**: Server\
-**Channel to secondary actors**: Player’s Wi-Fi network\
-**Open issues**: None
+**Channel to secondary actors**: Database connection, request from client to server to other player\
+**Open issues**:
+1. Number of challenges that can be issued.
 
 <ins>**Use case: Accept Challenge**</ins>\
 **Iteration**: 1 , last modification: March 4 by *Hayden*\
@@ -254,8 +256,9 @@ Database connection, API calls
 **When available**: When a challenge is received by another player..\
 **Frequency of use**: Somewhat Frequently, whenever a player makes a valid challenge.\
 **Primary Actor**: Player\
-**Channel to actor**: Player’s computer\
+**Channel to actor**: Find match user interface\
 **Secondary actors**: Server\
-**Channel to secondary actors**: Player’s Wi-Fi network\
-**Open issues**: None
+**Channel to secondary actors**: Database connection, request from server to client to server\
+**Open issues**:
+1. Deadline to accept challenge.
 
