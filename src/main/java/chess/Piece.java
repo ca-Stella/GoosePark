@@ -13,6 +13,9 @@ public abstract class Piece {
         this.y = y;
     }
 
+    public abstract int[] ShowValidMoves(ChessBoard board);
+
+
     public int getX() {
         return x;
     }
