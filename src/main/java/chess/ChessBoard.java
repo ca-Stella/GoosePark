@@ -1,6 +1,7 @@
 package chess;
 
 import javafx.fxml.FXML;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
 
 import java.util.ArrayList;
@@ -23,6 +24,9 @@ public class ChessBoard {
                 board.get(i).add(tile);
                 grid.add(tile, j, i);
 
+                tile.addEventHandler(MouseEvent.MOUSE_CLICKED, event -> {
+                    System.out.println("Tile clicked: " + tile.getXtile() + " " + tile.getYtile());
+                });
             }
         }
     }
