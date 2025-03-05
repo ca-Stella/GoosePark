@@ -1,5 +1,6 @@
 package chess;
 
+import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 
 public class Tile extends Rectangle {
@@ -21,7 +22,8 @@ public class Tile extends Rectangle {
     }
 
     public Tile(boolean light, int x, int y) {
+        setFill(light ? Color.web(LIGHT_TLE) : Color.web(DARK_TILE));
 
-    }
-
+        }
 }
+
