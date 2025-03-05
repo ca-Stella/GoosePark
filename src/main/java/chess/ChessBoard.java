@@ -9,7 +9,6 @@ import java.util.ArrayList;
 public class ChessBoard {
     private GridPane grid;
     private static final int BOARD_SIZE = 8;
-    private static final int TILE_SIZE = 50;
     private ArrayList<ArrayList<Tile>> board = new ArrayList<>();
     public ChessBoard(GridPane grid) {
         this.grid = grid;
