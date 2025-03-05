@@ -29,4 +29,10 @@ public class ChessBoard {
             }
         }
     }
+    private void movePiece(){
+
+    }
+    private void gamblePawn(Piece piece){
+        
+    }
 }
