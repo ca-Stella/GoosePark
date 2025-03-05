@@ -4,6 +4,7 @@ module project.app.example {
 
 	requires com.almasb.fxgl.all;
 
-	opens project.app.example to javafx.fxml;
-	exports project.app.example;
+
+	exports chess;
+	opens chess to javafx.fxml;
 }

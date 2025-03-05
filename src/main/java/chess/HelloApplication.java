@@ -1,4 +1,4 @@
-package project.app.example;
+package chess;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;

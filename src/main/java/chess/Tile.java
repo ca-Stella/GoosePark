@@ -3,7 +3,7 @@ package chess;
 import javafx.scene.shape.Rectangle;
 
 public class Tile extends Rectangle {
-    private String LIGHT_TILE = "#feb";
+    private String LIGHT_TLE = "#feb";
     private String DARK_TILE = "#582";
 
     private Piece piece;

@@ -1,4 +1,4 @@
-package project.app.example;
+package chess;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
