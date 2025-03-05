@@ -2,6 +2,10 @@ Use Case: Modify Profile Information
 
 Iteration: 1, last modification: March 5 by Firas
 
+Primary Actor: 
+
+User (A registered player).
+
 Goal in context: 
 
 Allow a registered user to update their profile information. 

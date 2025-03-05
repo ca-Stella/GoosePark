@@ -1,40 +1,47 @@
 Use Case: Player Log in
 
-Iteration: 1, last modification: March 2 by Firas
+Iteration: 1, last modification: March 5 by Firas
 
-Primary Actor: Player
+Primary Actor: 
 
-Goal in Context: Allow registered users to log into and access their player accounts.
+User (a registered player)
+
+Goal in Context: 
+
+Allow a registered user to log into the platform. 
 
 Preconditions:
 
 - The player must have a registered and verified account.
-- The platform must be online.
+- The server must be online.
 
-Trigger: The player selects the "Log in" option on the platform.
+Trigger: 
+
+The user selects the "Log in" option from the user interface. 
 
 Scenario:
 
-- The player navigates to the login page.
-- The player is prompted to enter their email/user and password.
-- The player enters and submits their credentials.
-- The system validates the entered credentials.
-- If the credentials are correct, the system grants the player access to their account and the player is redirected to the main dashboard.
-- The system records the login.
-- If the entered credentials are incorrect, the player is prompted to enter them again.
+- The user navigates to the login page.
+- The user enters their login credentials and submits the form.
+- The system validates the user's input. 
+- If the user's credentials are valid, the system grants the user access and starts a session.
+- If the user's credentials are invalid, the user is prompted to re-enter their login details. The user is reprompted up to 5 times before login is denied.
+- Upon successful authentication, the user is redirected to the main dashboard of the game. 
+- The system records the login attempt(s).
 
 Postconditions:
 
-- The player is logged in.
-- The player's session is started.
+- The user is logged in.
+- The user's session is started.
+- The user's login attempt(s) is recorded.
 
 Exceptions:
 
-- The player's email/username are invalid.
-- The player's password is incorrect.
-- Multiple failed attempts.
+- The user enters invalid/incorrect credentials.
+- The user exceeds the 5 consecutive failed login attempts. 
 - The server is down.
-- There is a network error.
+- There is a network issue from the user's end.
+- Session timeout. 
 
 Priority: High. Essential for user access.
 
@@ -42,22 +49,20 @@ When available: Always.
 
 Frequency of use: Frequently.
 
-Channel to actor: Through the user interface.
+Channel to actor: User interface.
 
 Secondary actors: 
 
 - Authentication Server
-- User Database
-- Session Management System
-- Logging/Monitoring System
+- Database System
 
 Channel to secondary actors: 
 
-- API requests. 
-- Database query. 
-- Session management service.
+- Authentication Server: API requests. 
+- Database System: Authentication Server queries the database for credential verification.. 
 
 Open Issues:
 
 - Should multi-factor authentication be implemented ?
 - Should users be notified of failed/successful login attempts.
+- How should the platform handle brute-force attack prevention beyond account lockout?
