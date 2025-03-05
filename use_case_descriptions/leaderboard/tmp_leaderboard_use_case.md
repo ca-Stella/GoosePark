@@ -1,5 +1,5 @@
 <ins>**Use case: View leaderboard**</ins>\
-**Iteration**: 1\
+**Iteration**: 1, last modification: March 4 by *Hayden*\
 **Primary Actor**: Player\
 **Goal in context**: display the leaderboard of the selected game to the player.\
 **Preconditions**: The player is in the leaderboard gui.\
@@ -21,11 +21,12 @@
 **Channel to actor**: Player’s computer\
 **Secondary actors**: Server\
 **Channel to secondary actors**: Player’s Wi-Fi network\
-**Open issues**: I guess on how and when the player would select the game.
+**Open issues**: None
+
 
 <ins>**Use case: Start Matchmaking**</ins>\
-**Iteration**: 1 \
-**Primary Actor**: Player \
+**Iteration**: 1, last modification: March 4 by *Hayden*\
+**Primary Actor**: Player\
 **Goal in context**: Enters player into the matchmaking queue for there secreted game.\
 **Preconditions**: The player is in the matchmaking gui.\
 **Trigger**: The player presses the start matchmaking button.\
@@ -44,9 +45,10 @@
 **Channel to secondary actors**: N/A\
 **Open issues**: I guessed on how and when the player would select the game.
 
+
 <ins>**Use case: Find Match**</ins>\
-**Iteration**: 1 \
-**Primary Actor**: Player \
+**Iteration**: 1, last modification: March 4 by *Hayden*\
+**Primary Actor**: Player\
 **Goal in context**: Find an opponent for the Player to play against and start the match between them.\
 **Preconditions**: The player is in the matchmaking queue for a given game.\
 **Trigger**:  The player is in the matchmaking queue for a given game.\
@@ -66,11 +68,12 @@
 **Channel to actor**: Player’s computer\
 **Secondary actors**: Server\
 **Channel to secondary actors**: Player’s Wi-Fi network\
-**Open issues**: I guessed on how and when the player would select the game.
+**Open issues**: None
+
 
 <ins>**Use case: Leave Queue**</ins>\
-**Iteration**: 1 \
-**Primary Actor**: Player \
+**Iteration**: 1, last modification: March 4 by *Hayden*\
+**Primary Actor**: Player\
 **Goal in context**: Remove player from queue with and returns player to main menu.\
 **Preconditions**: The player is in the matchmaking queue for a given game.\
 **Trigger**:  The player presses the leave queue button.\
@@ -91,7 +94,7 @@
 **Channel to actor**: Player’s computer\
 **Secondary actors**: Server\
 **Channel to secondary actors**: Player’s Wi-Fi network\
-**Open issues**: I am guessing on how the system is supposed to work.
+**Open issues**: None
 
 **Use case**: Update Player Ranking
 
@@ -206,3 +209,53 @@ Database connection, API calls
 1. Determine query timeout thresholds
 2. Implement caching strategy for frequently requested data
 3. Establish query rate limiting to prevent server overload
+
+<ins>**Use case: Challenge Player**</ins>\
+**Iteration**: 1 , last modification: March 4 by *Hayden*\
+**Primary Actor**: Player\
+**Goal in context**: To allow a Player to challenge, a specific other player to play a game.\
+**Preconditions**: Player is on main menu or matchmaking gui.\
+**Trigger**:  Player presses the challenge player button.\
+**Scenario**:
+1. Player presses the challenge player button.
+2. Player enters the Name of the Player they wish to challenge.
+3. Player selects the game and settings they wish to challenge the other player to.
+4. Player submits Challenge to server
+5. Servery notifies the recipient of the challenge, and gives them the option to accept it.
+
+**Post conditions**: Challenge is issued.\
+**Exceptions**:
+1. Entered Name is of a player that doesn't exist or is offline, give error msg to play issuing the challenge.
+2. Entered Name is of a player who is currently in a game currently, give error msg to play issuing the challenge.
+
+**Priority**: Medium high, well is use case is critical to the challenges, the feature of challenging other players isn’t as necessary to the overall software program, as the matchmaking queue, instead being more a bonus feature.\
+**When available**: When on main menu of math making gui.\
+**Frequency of use**: Somewhat Frequently, whenever a player wants to play against a specific other player.\
+**Primary Actor**: Player\
+**Channel to actor**: Player’s computer\
+**Secondary actors**: Server\
+**Channel to secondary actors**: Player’s Wi-Fi network\
+**Open issues**: None
+
+<ins>**Use case: Accept Challenge**</ins>\
+**Iteration**: 1 , last modification: March 4 by *Hayden*\
+**Primary Actor**: Player\
+**Goal in context**: To allow a Player to accept a challenge given to them by another player.\
+**Preconditions**: Player is not in a game.\
+**Trigger**:  Player Receives a challenge from another player.\
+**Scenario**:
+1. Server informs Player of the challenge
+2. Player either accepts, declines, or lets the challenge time out.
+3. If the player accepts the challenge a new game is started, else they are returned to the main menu
+
+**Post conditions**: New game is started, or player is sent back to main menu.\
+**Exceptions**: None
+**Priority**: Medium high, well is use case is critical to the challenges, the feature of challenging other players isn’t as necessary to the overall software program, as the matchmaking queue, instead being more a bonus feature.\
+**When available**: When a challenge is received by another player..\
+**Frequency of use**: Somewhat Frequently, whenever a player makes a valid challenge.\
+**Primary Actor**: Player\
+**Channel to actor**: Player’s computer\
+**Secondary actors**: Server\
+**Channel to secondary actors**: Player’s Wi-Fi network\
+**Open issues**: None
+
