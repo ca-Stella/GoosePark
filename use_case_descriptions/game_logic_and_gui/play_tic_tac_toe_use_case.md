@@ -42,7 +42,7 @@ When the player has completed a game of tic-tac-toe, the system takes player to 
 **Essential**. Tic-tac-toe is one of three main games that the system has for players to play.
 
 **When available**: 
-Final version will be available at the end of the project.   
+Basic functionality will be completed at the end of first iteration. Final version will be available at the end of the project.   
 
 **Frequency of use**: 
 Frequent. The game is played whenever a player clicks on play game for tic-tac-toe. 
