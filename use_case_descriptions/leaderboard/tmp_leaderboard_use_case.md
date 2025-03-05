@@ -21,7 +21,7 @@
 **Channel to actor**: Player’s computer\
 **Secondary actors**: Server\
 **Channel to secondary actors**: Player’s Wi-Fi network\
-**Open issues**: I guess on how and when the player would select the game.\
+**Open issues**: None
 
 
 <ins>**Use case: Start Matchmaking**</ins>\
@@ -68,7 +68,7 @@
 **Channel to actor**: Player’s computer\
 **Secondary actors**: Server\
 **Channel to secondary actors**: Player’s Wi-Fi network\
-**Open issues**: I guessed on how and when the player would select the game.\
+**Open issues**: None
 
 
 <ins>**Use case: Leave Queue**</ins>\
@@ -94,7 +94,7 @@
 **Channel to actor**: Player’s computer\
 **Secondary actors**: Server\
 **Channel to secondary actors**: Player’s Wi-Fi network\
-**Open issues**: I am guessing on how the system is supposed to work.
+**Open issues**: None
 
 **Use case**: Update Player Ranking
 
@@ -235,7 +235,7 @@ Database connection, API calls
 **Channel to actor**: Player’s computer\
 **Secondary actors**: Server\
 **Channel to secondary actors**: Player’s Wi-Fi network\
-**Open issues**: none
+**Open issues**: None
 
 <ins>**Use case: Accept Challenge**</ins>\
 **Iteration**: 1 , last modification: March 4 by *Hayden*\
@@ -256,4 +256,6 @@ Database connection, API calls
 **Primary Actor**: Player\
 **Channel to actor**: Player’s computer\
 **Secondary actors**: Server\
-**Channel to secondary a
+**Channel to secondary actors**: Player’s Wi-Fi network\
+**Open issues**: None
+
