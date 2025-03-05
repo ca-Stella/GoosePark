@@ -22,9 +22,13 @@ confused with other variables or methods.
 Template files should have `_template` included in the file name for clarity.
 
 ### File Placement
-Backend classes belong in /data
-gui related classes belong in /app
-server related classes belong in /net
+Backend classes belong in `/data`
+gui related classes belong in `/app`
+server related classes belong in `/net`
+
+The `/test` directory will should be a direct copy of the file structure in `/src`. This means that every test will will
+have the same file path as the one that they are test with the exception that the root folder will be `/test`.
+Additionally, test file must be prefixed with `Test` to provide clarity as to which one contains the tests.
 
 All files should be placed in existing directories unless it aids in the clarity of the overall project structure.
 Such that directories groups closely related files together in one place.
@@ -104,6 +108,68 @@ or classes that are not trivial upon reading. Ideally the code should speak for 
 Inline comments should use the `// ...` formatting, for example:\
 `code here // comment goes here`
 
+## Development Process
+### Test Driven Development
+For any given feature of a the code, whether it's a single method or specific sequences of actions, before the code is
+developed, a test should be created that goes through what you want the method to achieve, how it achieves that goal is
+up to you as the developer.
+
+This workflow will ensure that our code is built with solid foundations, meaning that once a unit test passes then the
+goal of that method has been achieved. Once the methods have passed their unit tests, in order to ensure that there is
+regression in the code, before pushing any commits, you must first run all of the tests that relate to
+the part of the code that you have changed.
+
+### Documentation First
+When creating new methods or classes, the first step after creating stubs should be to document them. If a method name
+does not immediately make it clear what will be achieved, then it requires documentation. These JavaDoc comments do not
+need to explain how the inner logic of the method works, rather it should clearly communicate to others what they should
+expect to happen when a certain method is called or what the main functionality that a class provides.
+
+This workflow should allow any developer to read the comment above a stub and know which the intended goal of that
+method is and achieve it. Ideally the documentation will go hand in hand with writing the tests, as they both
+describe the desired end goal of a given method.
+
+### Test Cohesion and Readability
+When writing tests, try to consider what it will look like to another developer, you want the tests to be specific
+enough that they know what issue is occurring when a test has failed, however you still need it to be easily readable so
+that reading the test name makes sense. There will be some judgement that needs to be made, but as a guide line try to
+avoid the following scenarios:
+1. **Overly Specific** - Consider seeing the test `testEvaluateStringOpenBrackTwoPlusOneCloseBracketTimesThree()`. Not
+   only horrifically long but it's also very unreadable, while it does test one thing and one thing only, it's really
+   losing out on clarity and code readability.
+2. **Insufficiently Specific** - Consider seeing the test `testCalculator()`. If this test were to begin failing after
+   your changes, you aren't able to know what the actual issue is, how should you know what part of the calculator is no
+   longer working let alone know what the test itself is even testing.
+
+### Example
+Let say you wanted to make a calculator program that could take an expression and evaluate it: `(3+4)*6/2=21`. To
+accomplish this you want a method called `float evaluateString(String expression)` that does what you think it does.
+Before attempting to create the logic within this method, you would instead create a test that will pass when your
+method is functioning correctly.
+```Java
+// this is what the stub would look like
+public float evaluateString(String expression) {
+	return 0.0;
+}
+
+// these tests would be in the appropriate testCalculator file
+@Test
+public void testEvaluateStringAddition() {
+	assertEquals(3, evaluateString("2+1"));
+	assertEquals(15, evaluateString("5+(10)"));
+	assertEquals(15, evaluateString("(7+8)"));
+	assertThrows(IllegalArgumentException.class, evaluateString("7+"));
+	assertEquals(IllegalArgumentException.class, evaluateString("2++2"));
+	assertEquals(IllegalArgumentException.class, evaluateString("()+2"));
+}
+
+// ...
+
+@Test
+public void testEvaluateStringParenthesesAndOrdering() {
+	// ...
+}
+```
 
 ## References
 This document is based off of the ideas found in the *Oracle Code Conventions* document,
