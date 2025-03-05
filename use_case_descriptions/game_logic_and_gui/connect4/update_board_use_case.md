@@ -29,13 +29,13 @@ The board reflects the most recent move accurately.
 Game state is consistent for both players.
 
 **Exceptions**:
-1. Invalid Move - If move was invalid, the update is rejected, and the game prompts the player for another move.  
+1. Invalid Move - If move was invalid the game prompts the player for another move.  
 
 **Priority**:
 Essential. Need this function in order for the game to be played. Will not function properly without updating the board.
 
 **When available**:
-During every game when a move is made.
+First Iteration.
 
 **Frequency of use**:
 Everytime a player makes a move. 
