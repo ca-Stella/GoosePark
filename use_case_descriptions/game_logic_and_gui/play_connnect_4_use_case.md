@@ -2,7 +2,7 @@
 
 *NOTE: This is an abstract use case description for the game Connect 4. Hence, this description is more comprehensive than a simple use case.*
 
-**Iteration**: 1, last modification: 4 by Nicolas A.
+**Iteration**: 1
 
 **Primary Actor**:
 Player.

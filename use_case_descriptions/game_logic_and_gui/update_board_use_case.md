@@ -1,6 +1,6 @@
 **Use case**: Update Board
 
-**Iteration**: # 1, last modification: March 5 by Haley Bedford
+**Iteration**: # 1
 
 **Primary Actor**:
 Server.

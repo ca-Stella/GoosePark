@@ -1,6 +1,6 @@
 **Use case**: Play Turn
 
-**Iteration**: # 1, last modification: March 4 by Nicolas A.
+**Iteration**: # 1
 
 **Primary Actor**:
 Player

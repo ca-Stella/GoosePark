@@ -4,7 +4,7 @@
 than a simple use case.*
 
 **Iteration**: 
-1, last modification: March 5 by Sudan P.
+1
 
 **Primary Actor**: 
 Player

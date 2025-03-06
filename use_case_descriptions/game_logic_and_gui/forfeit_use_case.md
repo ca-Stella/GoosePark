@@ -1,6 +1,6 @@
 **Use case**: Forfeit Game
 
-**Iteration**: # 2, last modification: March 3 by Sean de Koning
+**Iteration**: # 2
 
 **Primary Actor**:
 Player

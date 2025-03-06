@@ -2,7 +2,7 @@
 
 *NOTE: This is an abstract use case description for the game Tic-Tac-Toe. Hence, this description is more comprehensive than a simple use case.*
 
-**Iteration**: 1, last modification: March 3 by Stella H.
+**Iteration**: 1
 
 **Primary Actor**:
 Player.
