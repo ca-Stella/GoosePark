@@ -46,7 +46,8 @@
 **Secondary actors**: Server\
 **Channel to secondary actors**: Request from client to server\
 **Open issues**:
-1. Should there be a cache to allow for faster connections with the queue?
+1. Is there a timer for the gueue?
+2. How do we arrange the queue for best matches?
 
 
 <ins>**Use case: Find Match**</ins>\
