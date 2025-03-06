@@ -1,11 +1,11 @@
 package networking;
 
-public static class Server {
+public final class Server {
 
-    Object queue;
-    Object clients;
-    Object ongoingGames;
-    String IP_ADDRESS;
+    private static Object queue;
+    private static Object clients;
+    private static Object ongoingGames;
+    private static String IP_ADDRESS;
 
 
     public int handleRequest(Package request) {
