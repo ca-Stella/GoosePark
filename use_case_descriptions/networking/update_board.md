@@ -1,6 +1,6 @@
 **Use case**: Updating the board for a game
 
-**Iteration**:  02, last modification: March 3rd 2025 by Nathan Weiss
+**Iteration**:  03, last modification: March 5th 2025 by Adekorede Odebode
 
 **Primary Actor**: The client.
 
@@ -9,20 +9,23 @@
 **Preconditions**:
 1. The player must have an account and must be logged in.
 2. The player must be in an ongoing game.
-3. The player has just made a move on their client and the opponent must be synchronized.
+3. The player makes a valid move. 
+4. The client move and the opponent must be synchronized.
 
 **Trigger**:
-The use case is triggered when a player makes a move on the board.
+The use case is triggered when a player makes a valid move on the board.
 
 **Scenario**:
-1. The client sends the new state of the board to the server.
+1. The client(player who made the move) sends the new state of the board to the server.
 2. The server sends the opponent the updated state of the board.
+3. if the game is ongoing,the next player is prompted to make their move.
 
 **Post conditions**: Both players have their boards synchronized, reflecting the move made.
 
 **Exceptions**:
 1. If the player's internet disconnects the game server won't be able to update their move immediately.
 2. If the server is down moves will not be updated.
+3. If the player makes an invalid move
 
 **Priority**: **Essential** - This is essential because players must be able to see that the move that they have made has been updated and their opponent can see the updated moves.
 
