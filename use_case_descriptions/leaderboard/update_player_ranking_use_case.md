@@ -1,6 +1,6 @@
 **Use case**: Update Player Ranking
 
-**Iteration**: 1, last modification: March 3, 2025 by Yahya Asmara
+**Iteration**: 1
 
 **Primary Actor**:
 Player

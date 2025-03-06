@@ -1,5 +1,5 @@
 <ins>**Use case: View leaderboard**</ins>\
-**Iteration**: 1, last modification: March 4 by *Linus*\
+**Iteration**: 1\
 **Primary Actor**: Player\
 **Goal in context**: display the leaderboard of the selected game to the player.\
 **Preconditions**: The player is in the main gui and selects the leaderboard button.\
@@ -27,7 +27,7 @@
 
 
 <ins>**Use case: Start Matchmaking**</ins>\
-**Iteration**: 1, last modification: March 4 by *Linus*\
+**Iteration**: 1\
 **Primary Actor**: Player\
 **Goal in context**: Enters player into the matchmaking queue for there secreted game.\
 **Preconditions**: The player is in the matchmaking gui.\
@@ -51,7 +51,7 @@
 
 
 <ins>**Use case: Find Match**</ins>\
-**Iteration**: 1, last modification: March 4 by *Linus*\
+**Iteration**: 1\
 **Primary Actor**: Player\
 **Goal in context**: Find an opponent for the Player to play against and start the match between them.\
 **Preconditions**: The player is in the matchmaking queue for a given game.\
@@ -76,7 +76,7 @@
 
 
 <ins>**Use case: Leave Queue**</ins>\
-**Iteration**: 1, last modification: March 4 by *Hayden*\
+**Iteration**: 1\
 **Primary Actor**: Player\
 **Goal in context**: Remove player from queue with and returns player to main menu.\
 **Preconditions**: The player is in the matchmaking queue for a given game.\
@@ -102,7 +102,7 @@
 
 **Use case**: Update Player Ranking
 
-**Iteration**: 1, last modification: March 3, 2025 by Yahya Asmara
+**Iteration**: 1
 
 **Primary Actor**:
 Player
@@ -158,7 +158,7 @@ Database connection, API calls
 
 **Use case**: Make Query
 
-**Iteration**: #1, last modification: March 3, 2025 by Yahya Asmara
+**Iteration**: #1
 
 **Primary Actor**:
 Player
@@ -213,7 +213,7 @@ Database connection, API calls
 3. Establish query rate limiting to prevent server overload
 
 <ins>**Use case: Challenge Player**</ins>\
-**Iteration**: 1 , last modification: March 4 by *Linus*\
+**Iteration**: 1\
 **Primary Actor**: Player\
 **Goal in context**: To allow a Player to challenge, a specific other player to play a game.\
 **Preconditions**: Player is on main menu or matchmaking gui.\
@@ -241,7 +241,7 @@ Database connection, API calls
 1. Number of challenges that can be issued.
 
 <ins>**Use case: Accept Challenge**</ins>\
-**Iteration**: 1 , last modification: March 4 by *Hayden*\
+**Iteration**: 1\
 **Primary Actor**: Player\
 **Goal in context**: To allow a Player to accept a challenge given to them by another player.\
 **Preconditions**: Player is not in a game.\
