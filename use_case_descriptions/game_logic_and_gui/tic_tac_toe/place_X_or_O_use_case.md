@@ -23,21 +23,23 @@ Player decides to make that move. Done by player's click on the grid.
 A piece will be placed in the GUI and the grid in the code.
 
 **Exceptions**:
-1. *NOT_YOUR_TURN* - A message will be displayed, informing the player that it is not their turn.
+1. *INVALID_TURN* - Player may try to place their piece when it is not their turn. A message will be displayed, informing the player that it is not their turn.
 No changes to the board will be made.
+2. *INVALID_MOVE* - If the player tries to place their piece on the tile that is already occupied, the system will alert the player to make a different move.
 
-**Priority**: (**Essential**). This is the only way for players to place a piece.
+**Priority**: **Essential**. This is the only way for players to place a piece.
 Without this use case, the game can not be played.
 
-**When available**: When the player starts the game or the opponent ends their turn.
+**When available**: First iteration
 
 **Frequency of use**: Very High
 
-**Channel to actor**: With the GUI of the game.
+**Channel to actor**: With the GUI of the game. Player can place their piece using their mouse and clicking on the tile they would like to select. 
 
 **Secondary actors**: None
 
 **Channel to secondary actors**: None
 
 **Open issues**: 
-1. If we decide to add power-ups to the game, this use case might not be the only way to play pieces on board.
+1. Should there be other ways for inputting player's moves? Should keyboard input be supported? 
+2. Should there be a time limit for players to make their move? 

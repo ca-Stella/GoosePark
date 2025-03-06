@@ -6,27 +6,27 @@
 Player
 
 **Goal in context**:
-Allow the player to take an action in the game.
+Allow the player to take an action in the game during their turn.
 
 **Preconditions**:
-1. It is the player's turn.
+Player is in a game, and it is the player's turn.
 
 **Trigger**:
-Player clicked on a game button. 
+Player is in a game and either:
 1. The player was randomly selected to have the initial turn in the match.
-2. the players turn just started.
+2. The player's opponent's turn ended without meeting the end condition, and the player's turn just started.
 
 **Scenario**:
-1. It is the player's turn.
-2. The player chooses to take an action in its turn (action: is based on the selected game).
-3. Check for win condition.
-4. End player's turn.
+1. Player is alerted that it is their turn via text on screen. 
+2. Player chooses to take an action (action: is based on the selected game).
+3. System validates and processes the player's move and checks whether any of the game end conditions (win, loss, or draw) have been met.
+4. Player's turn ends. 
 
 **Post conditions**:
-Action is processed and the board is updated.
+Action is processed and the board is updated. 
 
 **Exceptions**:
-None
+1. INVALID_ACTION - If the player's move is invalid (e.g., moving a piece to an occupied space), then the system will alert the player to make a valid move.
 
 **Priority**: High. This feature allows the interaction between the player and the game, without it the games are
 unplayable.

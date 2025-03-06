@@ -1,6 +1,6 @@
 **Use case**: Forfeit Game
 
-**Iteration**: # 2
+**Iteration**: # 1
 
 **Primary Actor**:
 Player
@@ -12,19 +12,20 @@ Player surrenders the match, ending the game immediately as if they had played o
 Player is currently in a match.
 
 **Trigger**:
-Player selects the "Forfeit" button, indicated by a GUI button on the right side of the application. Player is then asked "Are You Sure" and Player selects "Yes".
+Player decides that they want to end the match immediately and lose. Player clicks on the *Forfeit* button.
 
 **Scenario**:
-1. Player is in a match.
-2. Player decides that they want to end the match immediately and lose.
-3. Player selects "Forfeit", and confirms.
-4. Player loses the match.
+1. Player selects the "Forfeit" button, indicated by a GUI button on the right side of the application. 
+2. System confirms the player's decision with a prompt asking, "Are you sure?". 
+3. Player presses "Yes" to confirm their choice. 
+4. System sends the resulting game information (loss for the player who forfeited; win for the opponent) to the server.
+5. Player is alerted about the result of the game and the game ends. 
 
 **Post conditions**:
-The match ends. System updates Player's rating and takes Player back to the home screen.
+The match ends. System updates player's rating and game data, and takes them back to the home screen.
 
 **Exceptions**:
-1. *Player changes their mind* - When Player initially selects the "Forfeit" button, they are prompted to confirm their decision.
+1. *NO_CONFIRMATION* - When Player initially selects the "Forfeit" button, they are prompted to confirm their decision. If they select "No," they simply return to their game.
 
 **Priority**: 
 **Low**. 
@@ -40,10 +41,10 @@ Very infrequent. At most once a match.
 A GUI button on the screen. The player clicks it once using their mouse. The system shows a warning, visually asking if the player is sure via pop-up. The player user their mouse to select the "Yes" button.
 
 **Secondary actors**:
-None
+Server.
 
 **Channel to secondary actors**:
-None
+Network.
 
 **Open issues**:
 1. How should the forfeit system be changed if we decide to allow players to increase their bets in game? Can the player forfeit in response to a raise?
