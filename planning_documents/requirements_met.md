@@ -13,17 +13,11 @@
 *"...a central hub for digital board games, with an emphasis on matchmaking, player profiles, and community-building features"*
 
 ## From the Project Breakdown
-
 Focus on: 
 - [ ] Multiplayer gameplay
 - [ ] User accounts
 - [ ] Ranking systems
 
-### IDK Please move these to where they should be!!!
-- [ ] Design and demonstrate how online interface would be integrated (stubs and drivers)
-- [ ] Database interface with stubs/drivers
-- [ ] Integrate separate systems into one cohesive unit 
-- [ ] Design how and where the database will connect within our system
 - [ ] Creative thinking
   - [ ] How would the matchmaking system work under heavy load?
   - [ ] How can GUI remain responsive even when multiple games are running simultaneously?
@@ -38,6 +32,7 @@ Focus on:
 - [ ] Display games played, player stats, win/loss records
 - [ ] View other players' profiles (ranks, current status, recent matches)
 - [ ] Stub functions to simulate how system will connect to external service - user authentication database
+- [ ] Database interface with stubs/drivers
 
 ### Leaderboard and Matchmaking
 - [ ] Skill-based matchmaking (paired with appropriate opponents)
@@ -48,6 +43,7 @@ Focus on:
 - [ ] System for tracking scores, win/loss statistics, ranking systems
 
 ### Networking 
+- [ ] Design and demonstrate how online interface would be integrated (stubs and drivers)
 - [ ] Create stubs where the server communication logic will reside
 - [ ] Stubs/drivers for online hosting logic
 - [ ] Stub functions to simulate how system will connect to external service - cloud hosting or server infrastructure
@@ -58,14 +54,13 @@ Focus on:
 
 ### Game logic
 - [ ] 3 out of: **chess**, go, **tic-tac-toe**, **connect four**, checkers
-- [ ] ...
 
-
-
-### GUI
+### GUI & Integration
 - [ ] Select and join games from available library
 - [ ] **View and challenge other players by searching their profile**
 - [ ] Communicate during gameplay using basic in-game chat
 - [ ] Allow user to interact with game boards (move pieces, display game stats, chat)
+- [ ] Integrate separate systems into one cohesive unit 
+- [ ] Design how and where the database will connect within our system
 
 
