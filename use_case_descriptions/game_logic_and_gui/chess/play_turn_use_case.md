@@ -1,6 +1,6 @@
 **Use case**: Gamble a Pawn
 
-**Iteration**: #1, last modification: March 2 by *Tysen Meroniuk*
+**Iteration**: #1, last modification: March 2
 
 **Primary Actor**:  
 Player

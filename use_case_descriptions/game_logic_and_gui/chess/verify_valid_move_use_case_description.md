@@ -1,6 +1,6 @@
 **Use case**: Verify Valid Move
 
-**Iteration**: #1, last modification: March 2nd by Eric Moore
+**Iteration**: #1, last modification: March 2nd
 
 **Primary Actor**: Player
 
