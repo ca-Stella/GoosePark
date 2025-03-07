@@ -14,6 +14,8 @@ public class ChessBoard {
         this.grid = grid;
         initializeBoard();
     }
+    private boolean moveEnabled = false;
+    private Piece selectedPiece;
     @FXML
     private void initializeBoard() {
         for (int i = 0; i < BOARD_SIZE; i++) {
@@ -25,7 +27,17 @@ public class ChessBoard {
 
                 tile.addEventHandler(MouseEvent.MOUSE_CLICKED, event -> {
                     System.out.println("Tile clicked: " + tile.getXtile() + " " + tile.getYtile());
-                    System.out.println("Piece clicekd: " + tile.getPiece().getType());
+                    if(tile.getPiece()!=null){
+                        System.out.println("Piece clicked: " + tile.getPiece().getType());
+                        selectedPiece = tile.getPiece();
+                    }
+                    if (moveEnabled) {
+                        movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
+                        moveEnabled = false;
+                    }
+                    else{
+                        moveEnabled = true;
+                    }
                 });
             }
         }
@@ -56,8 +68,16 @@ public class ChessBoard {
         board.get(7).get(7).setPiece(new Rook(true, 7, 7));
 
     }
-    private void movePiece(){
-
+    private void movePiece(int targetx, int targety, Piece piece){
+        board.get(targetx).get(targety).setPiece(piece);
+        System.out.println("Piece successfully moved " + board.get(targetx).get(targety).getPiece().getType());
+        //remove old piece
+        board.get(piece.getX()).get(piece.getY()).setPiece(null);
+        //set new piece location
+        piece.setX(targetx);
+        piece.setY(targety);
+        //check new piece location using board.get(targetx).get(targety).getPiece()
+        System.out.println("Piece is now in " + board.get(targetx).get(targety).getXtile() + " " + board.get(targetx).get(targety).getYtile());
     }
     private void gamblePawn(Piece piece){
         

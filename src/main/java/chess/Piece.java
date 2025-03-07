@@ -40,5 +40,6 @@ public abstract class Piece {
         return white;
     }
     public void move(int targetX, int targetY) {
+
     }
 }
