@@ -1,40 +1,44 @@
-**Use case**: Play turn
+**Use case**: Play Turn
 
-**Iteration**: # 1, last modification: February 29 by *NAME*
+**Iteration**: # 1
 
 **Primary Actor**:
 Player
 
 **Goal in context**:
-The player takes an action on their turn that result in a change of the game state.
+Allow the player to take an action in the game during their turn.
 
 **Preconditions**:
-It must be the player's turn.
+Player is in a game, and it is the player's turn.
 
 **Trigger**:
-This is dependent on the action that the player is taking.
+Player is in a game and either:
+1. The player was randomly selected to have the initial turn in the match.
+2. The player's opponent's turn ended without meeting the end condition, and the player's turn just started.
 
 **Scenario**:
-1. It is the player's turn.
-2. The player's plays their turn.
-3. The board game is checked for a win condition.
-4. The player's turn is ended.
+1. Player is alerted that it is their turn via text on screen. 
+2. Player chooses to take an action (action: is based on the selected game).
+3. System validates and processes the player's move and checks whether any of the game end conditions (win, loss, or draw) have been met.
+4. Player's turn ends. 
 
 **Post conditions**:
+Action is processed and the board is updated. 
 
 **Exceptions**:
-None.
+1. INVALID_ACTION - If the player's move is invalid (e.g., moving a piece to an occupied space), then the system will alert the player to make a valid move.
 
-**Priority**: Essential. A player must be able to take an action to advance the game.
+**Priority**: High. This feature allows the interaction between the player and the game, without it the games are
+unplayable.
 
 **When available**:
 First Iteration
 
 **Frequency of use**:
-Very frequent. This happens every turn.
+Every turn of every match, in any game.
 
 **Channel to actor**:
-Dependant on the action, but likely the mouse or keyboard.
+Mouse or keyboard to interact with game until a change has been made to a game board.
 
 **Secondary actors**:
 None.
@@ -43,6 +47,5 @@ None.
 None.
 
 **Open issues**:
-1. How do we know when it's time for the player to play their turn?
-2. Can the player take multiple actions? If so how will that be handles vs when a player can only take one action.
+1. if no action is taking is taken by the player, does he forfeit?
 

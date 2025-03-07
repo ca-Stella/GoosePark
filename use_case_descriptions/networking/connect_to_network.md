@@ -3,10 +3,10 @@
 **Iteration**: # 1, last modification: March 1 by Katie
 
 **Primary Actor**:
-Player who wants to establish a connection to a network.
+Player who wants to establish a connection from client to server.
 
 **Goal in context**:
-Successfully connect a device to the network to access network resources
+Successfully connect a device to the network to access network resources and establish communication with the server.
 
 **Preconditions**:
 - The device must be powered on
@@ -16,14 +16,12 @@ Successfully connect a device to the network to access network resources
 The user initiates a network connection manually or the device automatically attempts to connect to a known network.
 
 **Scenario**:
-1. *first step of the use case* not sure when/what requires the network to be connected
-2. The device attempts to establish a connection.
-3. If the connection is successful, the user is notified, and network access is granted.
-4. If the connection fails, an error message is displayed, and troubleshooting options may be suggested.
+1. The device attempts to establish a connection.
+2. If the connection is successful, the user is notified, and network access is granted.
+3. If the connection fails, an error message is displayed, and troubleshooting options may be suggested.
 
 **Post conditions**:
 1. Success: The device is connected to the network
-2. Failure: The connection attempt fails, and the user is provided with troubleshooting steps.
 
 **Exceptions**:
 1. Network Unavailable – If the selected network is out of range or turned off, the user is notified.
@@ -35,14 +33,17 @@ The user initiates a network connection manually or the device automatically att
 Anytime the device is operational and within range of a network.
 
 **Frequency of use**:
-Regularly used, especially when switching networks or connecting a new device.
+Regularly used to connect players to the server network.
 
 **Channel to actor**:
-Graphical User Interface (GUI) through network settings
+- Automatically upon device operation or through the Graphical User Interface (GUI) through network settings.
 
 **Secondary actors**:
+- System Network Manager – Handles network configuration and troubleshooting options.
+- Server – Receives and processes client connection requests.
 
 **Channel to secondary actors**:
+- Support documentation or online help resources.
 
 **Open issues**:
 1. Providing better error diagnostics to help users troubleshoot network failures.
