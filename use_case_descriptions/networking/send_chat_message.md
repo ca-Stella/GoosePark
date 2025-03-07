@@ -40,7 +40,6 @@
 
 **Open issues**:
 1. How long does the game store messages for?
-2. --
 
 
 
