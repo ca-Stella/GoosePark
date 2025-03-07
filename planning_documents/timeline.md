@@ -27,6 +27,7 @@
 - [ ] March 30 - Add any additional features or needed stubs to complete final iteration
 - [ ] April 03 - Complete all unit tests
 - [ ] April 07 - Finalize Code
+- 
 ## Game Logic & GUI
 - [ ] March 10 - Finish Stubs for all methods and classes
   - [ ] Create stubs for Chess
@@ -53,8 +54,25 @@
 
 
 ## Leaderboard & Matchmaking
-
-
+- [ ] March 10 - Finish Stubs for all methods and classes
+  - [ ] Create stubs for Leaderboard Classes
+  - [ ] Create stubs for Matchmaking Classes
+  - [ ] Create stubs for Queuing/Sorting Classes
+- [ ] March 15 - Finish all unit Tests
+  - [ ] Create tests for Leaderboard Classes
+  - [ ] Create tests for Matchmaking Classes
+  - [ ] Create tests for Queuing/Sorting Classes
+- [ ] March 25 - Finish Necessary functions - first iteration code
+  - [ ] Finish basic functions for Leaderboard/LeaderboardManager
+  - [ ] Finish basic functions for Match/MatchManager
+  - [ ] Finish basic functions for QueueManager
+- [ ] March 30 - Finish Additional Features - second iteration code
+  - [ ] Finish optional functionality for Leaderboard/LeaderboardManager
+  - [ ] Finish optional functionality for Match/MatchManager
+  - [ ] Finish optional functionality for QueueManager
+- [ ] April 02 - Internal user Testing
+- [ ] April 03 - Fix the code after Testing
+- [ ] April 07 - Finalize Code
 
 ## Networking
 - [ ] March 10 - Finish Stubs for all methods and classes
