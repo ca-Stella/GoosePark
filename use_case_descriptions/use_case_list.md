@@ -40,3 +40,4 @@
 - update board (Completed)
 - forfeit game (Completed)
 - get help (Claimed: Nico)
+- end game (Claimed: Nico)
