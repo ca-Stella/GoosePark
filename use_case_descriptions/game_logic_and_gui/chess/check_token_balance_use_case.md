@@ -1,6 +1,6 @@
 **Use case**: Check Token Balance
 
-**Iteration**: #1, last modification: March 2 by *Tysen Meroniuk*
+**Iteration**: #1, last modification: March 2
 
 **Primary Actor**:  
 System

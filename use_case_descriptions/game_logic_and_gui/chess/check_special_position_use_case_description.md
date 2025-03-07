@@ -1,6 +1,6 @@
 **Use case**: Check Special Position
 
-**Iteration**: #1, last modification: March 2nd by Eric Moore
+**Iteration**: #1, last modification: March
 
 **Primary Actor**: Player
 
