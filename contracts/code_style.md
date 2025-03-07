@@ -58,9 +58,23 @@ the commit is in the commit body which must be seperated from the header by a bl
 Lines in the body of the commit message should not be longer than 70 characters.
 
 ### Branch Naming
-Branches should be named according to the feature of the code that they are focused on. Going from broad subjects to
-specific topics. For example:\
-`dev -> game_logic -> chess -> add_capture_functionality`
+To avoid overly long branch names, each team will use a short prefix in their branches.
+
+| Team                                    | Prefix |
+|-----------------------------------------|--------|
+| **G**ame **L**ogic and **G**UI          | `glg`  |
+| **Net**working                          | `net`  |
+| **A**u**th**entication and Profiles     | `ath`  |
+| **L**ea**d**er**b**oard and Matchmaking | `ldb`  |
+
+Development branch should be prefixed with `dev`. To allow for smooth integration please create a separate branch for
+stubs, tests, and then the code implementation, in the following sequence.\
+`dev -> dev_ldb -> dev_ldb_stubs -> dev_ldb_tests -> dev_ldb_[FEATURE]`\
+where `dev_ldb` is based off of `dev_ldb` etc.
+If you cannot complete an entire test or feature within a single commit, it is best practice to create your own local
+branch and only push once the test/feature is finished entirely. Use a `-` to separate the main branch name from the
+sub-branch name. For example, if a test relating to leaderboard sorting was too large to finish in a single commit, a
+branch would be made named `dev_ldb_tests-sort_by_elo` or something similar.
 
 ## Code Conventions
 ### Ordering
