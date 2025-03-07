@@ -25,9 +25,36 @@ public class ChessBoard {
 
                 tile.addEventHandler(MouseEvent.MOUSE_CLICKED, event -> {
                     System.out.println("Tile clicked: " + tile.getXtile() + " " + tile.getYtile());
+                    System.out.println("Piece clicekd: " + tile.getPiece().getType());
                 });
             }
         }
+    }
+
+    void initializePieces(){
+        board.get(0).get(0).setPiece(new Rook(false, 0, 0));
+        board.get(0).get(1).setPiece(new Knight(false, 0, 1));
+        board.get(0).get(2).setPiece(new Bishop(false, 0, 2));
+        board.get(0).get(3).setPiece(new Queen(false, 0, 3));
+        board.get(0).get(4).setPiece(new King(false, 0, 4));
+        board.get(0).get(5).setPiece(new Bishop(false, 0, 5));
+        board.get(0).get(6).setPiece(new Knight(false, 0, 6));
+        board.get(0).get(7).setPiece(new Rook(false, 0, 7));
+        for (int i = 0; i < BOARD_SIZE; i++) {
+            board.get(1).get(i).setPiece(new Pawn(false, 1, i));
+        }
+        for (int i = 0; i < BOARD_SIZE; i++) {
+            board.get(6).get(i).setPiece(new Pawn(true, 6, i));
+        }
+        board.get(7).get(0).setPiece(new Rook(true, 7, 0));
+        board.get(7).get(1).setPiece(new Knight(true, 7, 1));
+        board.get(7).get(2).setPiece(new Bishop(true, 7, 2));
+        board.get(7).get(3).setPiece(new Queen(true, 7, 3));
+        board.get(7).get(4).setPiece(new King(true, 7, 4));
+        board.get(7).get(5).setPiece(new Bishop(true, 7, 5));
+        board.get(7).get(6).setPiece(new Knight(true, 7, 6));
+        board.get(7).get(7).setPiece(new Rook(true, 7, 7));
+
     }
     private void movePiece(){
 

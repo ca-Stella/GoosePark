@@ -11,5 +11,7 @@ public class HelloController {
 	@FXML
 	private void initialize() {
 		chessBoard = new ChessBoard(grid);
+		chessBoard.initializePieces();
 	}
+
 }
