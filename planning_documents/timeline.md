@@ -11,7 +11,22 @@
 - [ ] April 07 - Finalize Code
 
 ## Authentication & Profile
-
+- [ ] March 14 - Finish fundamental classes
+  - [ ] Finish User Class
+  - [ ] Finish UpdateUser Class
+  - [ ] Finish UserData Class
+- [ ] March 17 - Finish test cases for completed classes
+  - [ ] Create User Class tests
+  - [ ] Create UpdateUser Class tests
+  - [ ] Create UserData Class tests
+- [ ] March 25 - Finish all remaining classes for iteration one
+  - [ ] Create LoginUser Class
+  - [ ] Create RegisterUser Class
+  - [ ] Create ManageFreindsList Class
+  - [ ] Create ResetPassword Class
+- [ ] March 30 - Add any additional features or needed stubs to complete final iteration
+- [ ] April 03 - Complete all unit tests
+- [ ] April 07 - Finalize Code
 ## Game Logic & GUI
 - [ ] March 10 - Finish Stubs for all methods and classes
   - [ ] Create stubs for Chess
