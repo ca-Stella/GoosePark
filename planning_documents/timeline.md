@@ -57,9 +57,23 @@
 
 
 ## Networking
-
-
-
-
-
+- [ ] March 10 - Finish Stubs for all methods and classes
+  - [ ] Create stubs for Server
+  - [ ] Create stubs for Client
+  - [ ] Create stubs for Packet
+  - [ ] Create stubs for Database
+- [ ] March 15 - Finish all unit tests
+  - [ ] Finish tests for Server
+  - [ ] Finish tests for Client
+  - [ ] Finish tests for Packet
+  - [ ] Finish tests for Database
+- [ ] March 25 - Finish Necessary functions - first iteration code
+  - [ ] Finish basic functionality for Server
+  - [ ] Finish basic functionality for Client
+  - [ ] Finish basic functionality for Packet
+  - [ ] Finish basic functionality for Database
+- [ ] March 30 - Finish Additional Features suggested by other group
+- [ ] April 02 - Internal user Testing
+- [ ] April 03 - Fix the code after Testing
+- [ ] April 07 - Finalize Code
 
