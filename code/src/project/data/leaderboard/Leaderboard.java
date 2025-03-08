@@ -28,8 +28,13 @@ public class Leaderboard {
     /**
      * Returns a string representation of the leaderboard
      */
-    private toString(){
+    public toString(){
     }
 
+    /**
+     * Updates this leaderboard to represent new data
+     */
+    public update(){
+    }
 
 }
