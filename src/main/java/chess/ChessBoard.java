@@ -9,7 +9,7 @@ import java.util.ArrayList;
 public class ChessBoard {
     private GridPane grid;
     private static final int BOARD_SIZE = 8;
-    private ArrayList<ArrayList<Tile>> board = new ArrayList<>();
+    private ArrayList<ArrayList<ChessTile>> board = new ArrayList<>();
     public ChessBoard(GridPane grid) {
         this.grid = grid;
         initializeBoard();
@@ -21,7 +21,7 @@ public class ChessBoard {
         for (int i = 0; i < BOARD_SIZE; i++) {
             board.add(new ArrayList<>());
             for (int j = 0; j < BOARD_SIZE; j++) {
-                Tile tile = new Tile(((i + j) % 2 == 0), i, j);
+                ChessTile tile = new ChessTile(((i + j) % 2 == 0), i, j);
                 board.get(i).add(tile);
                 grid.add(tile, j, i);
 

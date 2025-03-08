@@ -3,7 +3,7 @@ package chess;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 
-public class Tile extends Rectangle {
+public class ChessTile extends Rectangle {
     private String LIGHT_TLE = "#feb";
     private String DARK_TILE = "#582";
 
@@ -34,7 +34,7 @@ public class Tile extends Rectangle {
         this.piece = piece;
     }
 
-    public Tile(boolean light, int x, int y) {
+    public ChessTile(boolean light, int x, int y) {
         setWidth(50);
         setHeight(50);
         setFill(light ? Color.web(LIGHT_TLE) : Color.web(DARK_TILE));
