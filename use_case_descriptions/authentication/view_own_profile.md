@@ -1,5 +1,6 @@
-Use Case: View Own Profile  
-Iteration: #1, last modification: March 3 by Youssef
+Use Case: View Own Profile 
+
+Iteration: 1
 
 Primary Actor: User
 

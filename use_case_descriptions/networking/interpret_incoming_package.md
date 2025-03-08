@@ -1,6 +1,6 @@
 **Use case**: Interpret Incoming Package
 
-**Iteration**: # 2, last modification: March 4 by Erica
+**Iteration**: 2
 
 **Primary Actor**: Client
 

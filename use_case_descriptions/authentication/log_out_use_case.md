@@ -1,6 +1,6 @@
 Use Case: Player Log Out
 
-Iteration: 1, last modification: March 2 by Youssef
+Iteration: 1
 
 Primary Actor: Player
 

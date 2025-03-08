@@ -1,6 +1,6 @@
 **Use case**: Offer Stalemate
 
-**Iteration**: #1, last modification: March 2
+**Iteration**: 1
 
 **Primary Actor**:
 Player

@@ -1,6 +1,6 @@
 **Use case**: Connect to network
 
-**Iteration**: # 1, last modification: March 1 by Katie
+**Iteration**: 1
 
 **Primary Actor**:
 Player who wants to establish a connection from client to server.

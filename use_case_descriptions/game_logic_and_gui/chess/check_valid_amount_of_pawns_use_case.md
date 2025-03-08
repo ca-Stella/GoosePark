@@ -1,6 +1,6 @@
 **Use case**: Check Valid Amount of Pawns
 
-**Iteration**: #1, last modification: March 2
+**Iteration**: 1
 
 **Primary Actor**:  
 System

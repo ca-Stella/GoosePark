@@ -1,7 +1,6 @@
 **Use case**: End Game
 
-**Iteration**:
-1
+**Iteration**: 1
 
 **Primary Actor**:
 Server.

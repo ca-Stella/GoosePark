@@ -1,6 +1,6 @@
 **Use case**: Send Chat Message
 
-**Iteration**: # 2, last modification: March 3 by Nathan
+**Iteration**: 2
 
 **Primary Actor**: Player
 

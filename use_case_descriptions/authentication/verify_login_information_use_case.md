@@ -1,6 +1,6 @@
 Use Case: Verify Login Information
 
-Iteration: 1, last modification: March 5 by Firas
+Iteration: 1
 
 Primary Actor: 
 

@@ -1,6 +1,6 @@
 Use Case: View Other Profiles  
 
-Iteration: 1, last modification: March 7 by Youssef  
+Iteration: 1 
 
 Primary Actor: Player  
 

@@ -1,6 +1,6 @@
 **Use case**: End Turn
 
-**Iteration**: #1, last modification: March
+**Iteration**: 1
 
 **Primary Actor**: Player
 

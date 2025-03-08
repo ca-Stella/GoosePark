@@ -1,6 +1,6 @@
 **Use case**: Send response to client
 
-**Iteration**: #1, last modification: March 7 by Erica
+**Iteration**: 1
 
 **Primary Actor**: Server
 

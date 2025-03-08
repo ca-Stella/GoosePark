@@ -1,5 +1,5 @@
 <ins>**Use case: View leaderboard**</ins>\
-**Iteration**: 1\
+**Iteration**: 1
 **Primary Actor**: Player\
 **Goal in context**: display the leaderboard of the selected game to the player.\
 **Preconditions**: The player is in the main gui and selects the leaderboard button.\

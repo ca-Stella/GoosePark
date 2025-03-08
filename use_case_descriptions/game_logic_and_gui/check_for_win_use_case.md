@@ -1,6 +1,6 @@
 **Use case**: Name of use case
 
-**Iteration**: # 1
+**Iteration**: 1
 
 **Primary Actor**:
 Player

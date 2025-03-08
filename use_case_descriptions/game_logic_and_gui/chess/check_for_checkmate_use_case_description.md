@@ -1,6 +1,6 @@
 **Use case**: Check for Checkmate
 
-**Iteration**: #1, last modification: March 2nd
+**Iteration**: 1
 
 **Primary Actor**: Player
 

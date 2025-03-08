@@ -1,6 +1,6 @@
 Use Case: View Stats
 
-Iteration: 1, last modification: March 6 by Youssef
+Iteration: 1
 
 Primary Actor: Player
 - Goal in Context: Allow a player to view their game statistics.

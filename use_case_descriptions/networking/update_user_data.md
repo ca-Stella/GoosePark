@@ -1,6 +1,6 @@
 **Use Case**: Update User Data
 
-**Iteration**: # 2, last modification: March 7 by Dipti
+**Iteration**: 2
 
 **Primary actor**: Server
 

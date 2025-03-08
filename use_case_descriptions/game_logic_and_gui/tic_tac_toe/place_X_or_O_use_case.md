@@ -1,6 +1,6 @@
 **Use case**: Place X or O
 
-**Iteration**: 1 [*VERSION NUMBER*], last modification: March 2 by *Dhruv*
+**Iteration**: 1 
 
 **Primary Actor**:
 Player

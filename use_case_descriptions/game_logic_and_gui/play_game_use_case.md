@@ -1,7 +1,6 @@
 **Use case**: Play Game
 
-**Iteration**:
-1
+**Iteration**: 1
 
 **Primary Actor**:
 Player

@@ -3,8 +3,7 @@
 *NOTE: This is an abstract use case description for the game Chess. Hence, this description is more comprehensive 
 than a simple use case.*
 
-**Iteration**: 
-1
+**Iteration**: 1
 
 **Primary Actor**: 
 Player

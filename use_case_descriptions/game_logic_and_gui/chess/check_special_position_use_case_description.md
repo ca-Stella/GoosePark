@@ -1,6 +1,6 @@
 **Use case**: Check Special Position
 
-**Iteration**: #1, last modification: March
+**Iteration**: 1
 
 **Primary Actor**: Player
 

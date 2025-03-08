@@ -1,6 +1,6 @@
 **Use case**: Updating the board for a game
 
-**Iteration**:  03, last modification: March 5th 2025 by Adekorede Odebode
+**Iteration**:  3
 
 **Primary Actor**: The client.
 

@@ -1,6 +1,6 @@
 **Use case**: Change Gravity
 
-**Iteration**: # 1, last modification: March 6 by Sudan Parke
+**Iteration**: 1
 
 **Primary Actor**:
 Player.

@@ -1,6 +1,6 @@
 **Use case**: Send friend request
 
-**Iteration**: # 1, last modification: March 3 by Katie
+**Iteration**: 1
 
 **Primary Actor**:
 Player who wants to send a friend request to another player.

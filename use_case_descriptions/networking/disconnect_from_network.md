@@ -1,6 +1,6 @@
 **Use case**: Disconnect from network
 
-**Iteration**: 02, last modification: March 07, 2025, by Nathan Weiss.
+**Iteration**: 1
 
 **Primary Actor**:
 The client.

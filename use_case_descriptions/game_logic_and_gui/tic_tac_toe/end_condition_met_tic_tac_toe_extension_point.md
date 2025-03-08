@@ -1,6 +1,6 @@
 **Extension point**: End condition met - Tic-tac-toe
 
-**Iteration**: 1, last modification: March 4 by Stella H.
+**Iteration**: 1
 
 **End condition specification**:
 Player has met either the win condition, the loss condition, or the tie condition:

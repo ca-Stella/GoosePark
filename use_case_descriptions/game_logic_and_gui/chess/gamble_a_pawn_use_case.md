@@ -1,6 +1,6 @@
 **Use case**: Gamble a Pawn
 
-**Iteration**: #1, last modification: March 2
+**Iteration**: 1
 
 **Primary Actor**:  
 Player
