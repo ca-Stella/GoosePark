@@ -25,4 +25,11 @@ public class Leaderboard {
     private sort(){
     }
 
+    /**
+     * Returns a string representation of the leaderboard
+     */
+    private toString(){
+    }
+
+
 }
