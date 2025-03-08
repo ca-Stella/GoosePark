@@ -18,4 +18,11 @@ public class Leaderboard {
         this.name = name;
         this.client = client;
     }
+
+    /**
+     * Returns a string representation of how the leaderboard is being sorted
+     */
+    private sort(){
+    }
+
 }
