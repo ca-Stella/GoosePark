@@ -5,3 +5,7 @@
  *
  * @author Hayden Dusyk
  */
+
+public class Leaderboard {
+
+}
