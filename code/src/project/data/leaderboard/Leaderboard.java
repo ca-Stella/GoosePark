@@ -7,6 +7,13 @@
  */
 
 public class Leaderboard {
+
+    /**
+     * Constructer for createing a new leaderboard.
+     *
+     * @param name the name of the leaderboard
+     * @param client the obj that will talk to the server
+     */
     public Leaderboard(String name, Client client) {
         this.name = name;
         this.client = client;
