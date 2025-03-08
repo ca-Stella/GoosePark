@@ -1,4 +1,4 @@
-**Use case**: View Controls
+**Use case**: Get Help
 
 **Iteration**: 1
 
