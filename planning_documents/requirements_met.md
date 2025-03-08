@@ -2,12 +2,11 @@
 <!-- TOC -->
 * [Requirements (to be) met](#requirements-to-be-met)
   * [From the Project Breakdown](#from-the-project-breakdown)
-    * [IDK Please move these to where they should be!!!](#idk-please-move-these-to-where-they-should-be)
     * [Authentication and Profile](#authentication-and-profile)
     * [Leaderboard and Matchmaking](#leaderboard-and-matchmaking)
     * [Networking](#networking-)
     * [Game logic](#game-logic)
-    * [GUI](#gui)
+    * [GUI & Integration](#gui--integration)
 <!-- TOC -->
 
 *"...a central hub for digital board games, with an emphasis on matchmaking, player profiles, and community-building features"*

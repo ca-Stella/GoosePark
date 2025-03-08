@@ -17,14 +17,14 @@
 - challenge another player
 - accept challenge
 - update player ranking
-- query database
+- make a query
 - view leaderboard
 
 ## Authentication & Profile
 - register Profile
-- login
+- log in
 - verify login information
-- sign out
+- log out
 - reset password
 - modify profile information
 - view profile
