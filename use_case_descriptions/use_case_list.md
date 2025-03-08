@@ -32,12 +32,12 @@
 - view other profiles
 
 ## Game Logic
-- play game (Claimed: Sudan)
-    - play connect 4 (Completed)
-    - play tic-tac-toe (Completed)
-    - play chess (Completed)
-- play turn (Completed)
-- update board (Completed)
-- forfeit game (Completed)
-- get help (Claimed: Nico)
-- end game (Claimed: Nico)
+- play game
+    - play connect 4
+    - play tic-tac-toe
+    - play chess
+- play turn
+- update board
+- forfeit game
+- get help
+- end game
