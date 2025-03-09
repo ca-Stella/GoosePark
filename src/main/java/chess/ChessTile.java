@@ -43,7 +43,7 @@ public class ChessTile extends StackPane {
         if(piece!=null) {
             setPieceType(piece.getType().toString());
         }else {
-            getChildren().remove(pieceText);
+            setPieceType("");
         }
         this.piece = piece;
     }

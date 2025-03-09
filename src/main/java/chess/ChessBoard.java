@@ -16,6 +16,11 @@ public class ChessBoard {
     }
     private boolean moveEnabled = false;
     private Piece selectedPiece;
+
+    public ArrayList<ArrayList<ChessTile>> getBoard() {
+        return board;
+    }
+
     @FXML
     private void initializeBoard() {
         for (int i = 0; i < BOARD_SIZE; i++) {
@@ -73,9 +78,9 @@ public class ChessBoard {
         board.get(targetx).get(targety).setPieceType(piece.getType().toString());
         System.out.println("Piece successfully moved " + board.get(targetx).get(targety).getPiece().getType());
         //remove old piece
-        if(board.get(piece.getX()).get(piece.getY()).getPiece()!=null) {
-            board.get(piece.getX()).get(piece.getY()).setPiece(null);
-        }
+
+        board.get(piece.getX()).get(piece.getY()).setPiece(null);
+
         //set new piece location
         piece.setX(targetx);
         piece.setY(targety);

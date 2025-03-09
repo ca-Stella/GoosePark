@@ -39,7 +39,5 @@ public abstract class Piece {
     public boolean isWhite() {
         return white;
     }
-    public void move(int targetX, int targetY) {
-    }
 
 }

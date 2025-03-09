@@ -14,7 +14,15 @@ public class ChessGameLogic {
         return false;
     }
     public boolean isValidMove(int x, int y, Piece piece, ChessBoard board){
-        return false;
+        boolean valid;
+        if(board.getBoard().get(x).get(y).getPiece() != null && board.getBoard().get(x).get(y).getPiece().isWhite() != piece.isWhite()){
+            valid = true;
+        }
+        else{
+            valid = false;
+        }
+
+        return valid;
     }
     public boolean checkForCapture(int x, int y, Piece piece, ChessBoard board){
         return false;
