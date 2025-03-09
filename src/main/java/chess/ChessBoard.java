@@ -70,9 +70,12 @@ public class ChessBoard {
     }
     private void movePiece(int targetx, int targety, Piece piece){
         board.get(targetx).get(targety).setPiece(piece);
+        board.get(targetx).get(targety).setPieceType(piece.getType().toString());
         System.out.println("Piece successfully moved " + board.get(targetx).get(targety).getPiece().getType());
         //remove old piece
-        board.get(piece.getX()).get(piece.getY()).setPiece(null);
+        if(board.get(piece.getX()).get(piece.getY()).getPiece()!=null) {
+            board.get(piece.getX()).get(piece.getY()).setPiece(null);
+        }
         //set new piece location
         piece.setX(targetx);
         piece.setY(targety);
