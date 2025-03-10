@@ -8,25 +8,25 @@
 <!-- TOC -->
 
 ## Submission deadlines
-- [ ] **March 7 - Iteration 1 submission**
-  - [ ] March 4 - Use case diagrams and use case descriptions
-  - [ ] March 6 - Class diagrams
-  - [ ] March 7 - Planning documents
-  - [ ] March 7 - Add ALL TAs and instructor as Developers
-  - [ ] March 7 - Submit files
+- [X] **March 7 - Iteration 1 submission**
+  - [X] March 4 - Use case diagrams and use case descriptions
+  - [X] March 6 - Class diagrams
+  - [X] March 7 - Planning documents
+  - [X] March 7 - Add ALL TAs and instructor as Developers
+  - [X] March 7 - Submit files
 - [ ] **March 21 - Iteration 2 submission**
-  - [ ] March 7 - Draft and sign accountability contract
-  - [ ] March _ - Complete first draft of letter to the reviewed team
-    - [ ] March _ - Complete general critique of design
-    - [ ] March _ - Complete diagram corrections/changes
-    - [ ] March _ - Complete feature requests
-    - [ ] March _ - Complete constructive feedback
-  - [ ] March _ - Complete first draft of planning document review
-    - [ ] March _ - Complete identification of timing issues
-    - [ ] March _ - Complete highlighting risks that can impact completion
-    - [ ] March _ - Complete improvements to timeline/reordering tasks
-  - [ ] March _ - Complete annotations to documents
-  - [ ] March _ - Complete feature proposal document
+  - [X] March 7 - Draft and sign accountability contract
+  - [ ] March 20 - Complete letter to the reviewed team
+    - [ ] March 18 - Complete general critique of design
+    - [ ] March 17 - Complete diagram corrections/changes
+    - [ ] March 16 - Complete feature requests
+    - [ ] March 17 - Complete constructive feedback
+  - [ ] March 15 - Complete planning document review
+    - [ ] March 14 - Complete identification of timing issues
+    - [ ] March 14 - Complete highlighting risks that can impact completion
+    - [ ] March 14 - Complete improvements to timeline/reordering tasks
+  - [ ] March 15 - Complete annotations to documents
+  - [ ] March 15 - Complete feature proposal document
   - [ ] March 20 - Complete Grade letter proposal
   - [ ] March 21 - Complete grade adjustment table (evaluation)
   - [ ] March 21 - Submit files
@@ -42,20 +42,20 @@
   
 
 ## Iteration 1
-- [ ] Team document - `team.md`: list UCID and names.
+- [X] Team document - `team.md`: list UCID and names.
   - Add to repo, submit to Private Dropbox.
-- [ ] Gitlab repo - `gitlab_link.txt`: link to repo + Add ALL TAs and instructor.
+- [X] Gitlab repo - `gitlab_link.txt`: link to repo + Add ALL TAs and instructor.
   - Submit to Private Dropbox.
-- [ ] Planning documents - `TBD`: planning for the programming part of project. Keep updating throughout project.
+- [X] Planning documents - `TBD`: planning for the programming part of project. Keep updating throughout project.
   - Do not include personal/group info.
   - Submit to Public Dropbox.
-- [ ] Structure Diagram - `class_diagram.png`: most important/vital/complex parts. Abstract what isn't essential.
+- [X] Structure Diagram - `class_diagram.png`: most important/vital/complex parts. Abstract what isn't essential.
   - Do not include personal/group info.
   - Submit to Public Dropbox.
-- [ ] Use Case Descriptions/Diagram - `use_case_descriptions.pdf`: a diagram + use cases of most important interactions.
+- [X] Use Case Descriptions/Diagram - `use_case_descriptions.pdf`: a diagram + use cases of most important interactions.
     - Do not include personal/group info.
     - Submit to Public Dropbox.
-- [ ] Other diagrams/documentation - `TBD`: any other diagrams/documentation to help understand development strategy and for critique.
+- [X] Other diagrams/documentation - `TBD`: any other diagrams/documentation to help understand development strategy and for critique.
   - Do not include personal/group info
   - Submit to Public Dropbox
 
