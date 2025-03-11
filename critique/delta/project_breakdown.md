@@ -1,0 +1,81 @@
+Fill in the `[ ]` with a number of deduction marks for each file.
+
+## Authentication and Profile
+- `[ ]` class_diagram_11.png - Account and authentication
+- `[ ]` class_diagram_12.png - Account and authentication and game stats
+- `[ ]` sequence_diagram_06.png - Authentication and profile
+- `[ ]` sequence_diagram_07.png - More profile and ranking stuff
+- `[ ]` use_case_diagram_13.png - Updating profile ranking+statistics
+- `[ ]` use_case_diagram_14.png - Edit profile info
+- `[ ]` use_case_diagram_15.png - User registration
+- `[ ]` use_case_diagram_16.png - User login
+
+## Networking
+- `[ ]` class_diagram_09.png - Game networking
+- `[ ]` class_diagram_10.svg - Game networking but different :)
+- `[ ]` sequence_diagram_04.svg - Game server connection
+- `[ ]` sequence_diagram_05.svg - Multiplayer synchronization
+- `[ ]` use_case_diagram_03.svg - Server monitoring system
+- `[ ]` use_case_diagram_04.png - Multiplayer networking
+- `[ ]` use_case_diagram_05.png - Establish connection
+- `[ ]` use_case_diagram_06.svg - Server disconnection
+- `[ ]` use_case_diagram_07.png - Loss of connection and reconnection
+- `[ ]` use_case_diagram_08.png - Multiplayer synchronization
+- `[ ]` use_case_diagram_09.png - Disconnect from game
+- `[ ]` use_case_diagram_10.png - Game hosting on server
+- `[ ]` use_case_diagram_11.png - Client-server communication
+- `[ ]` use_case_diagram_12.png - Friends
+- `[ ]` use_case_description_networking.pdf
+
+## Game Logic and GUI
+- `[ ]` game_design_document.md
+- `[ ]` class_diagram_01.png - Chess
+- `[ ]` class_diagram_02.png - TicTacToe or abstract game???
+- `[ ]` class_diagram_03.png - ConnectFour
+- `[ ]` class_diagram_04.png - ConnectFour GUI
+- `[ ]` class_diagram_05.png - Chess GUI
+- `[ ]` class_diagram_06.png - TicTacToeGUI
+- `[ ]` class_diagram_07.png - Login/Registration GUI
+- `[ ]` class_diagram_08.png - Homepage GUI
+- `[ ]` sequence_diagram_01.png - Connect Four
+- `[ ]` sequence_diagram_02.png - Make move
+- `[ ]` sequence_diagram_03.png - TicTacToe
+- `[ ]` use_case_diagram_02.png - TicTacToe
+- `[ ]` use_case_description_chess.pdf
+- `[ ]` use_case_description_tictactoe.pdf
+- `[ ]` use_case_description_connect_four.pdf
+- `[ ]` ui_mockup_01.png
+- `[ ]` ui_mockup_02.png
+- `[ ]` ui_mockup_03.png
+- `[ ]` ui_mockup_04.png
+- `[ ]` ui_mockup_05.png
+
+## Leaderboard and Matchmaking
+- `[ ]` class_diagram_13.png - Matchmaking
+- `[ ]` class_diagram_14.png - Leaderboard
+- `[ ]` sequence_diagram_08.png - Leaderboard
+- `[ ]` use_case_diagram_17.png - View leaderboard
+- `[ ]` use_case_diagram_18.png - View game statistics
+- `[ ]` use_case_description_leaderboard.pdf
+
+## All
+- `[ ]` use_case_diagram_01.png - Everything kinda
+- `[ ]` project_planning.pdf
+- `[ ]` project_timeline.pdf
+- `[ ]` user_flow_diagram.png
+
+## Required deliverables
+- `[ ]` Planning documents (use throughout project)
+    - `[ ]` List of milestones
+    - `[ ]` Task completion dates
+    - `[ ]` Do not include personal/group info
+- `[ ]` `class_diagram.png` or `class_diagram.svg`
+    - `[ ]` Most important, vital, complex parts
+    - `[ ]` Feel free to abstract what isn't essential
+    - `[ ]` Do not include personal/group info
+- `[ ]` `use_case_descriptions.pdf`
+    - `[ ]` Use case diagram
+    - `[ ]` Use cases
+    - `[ ]` Most important interactions
+      - `[ ]` Do not include personal/group info
+- `[ ]` Other diagrams/documentation
