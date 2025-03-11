@@ -7,12 +7,10 @@
 
 ## Calculations
 The final grade for each section will be determined as follows:\
-`[SUM_OF_FILE_SCORES]/[#_OF_FILES] * [SECTION_WEIGHT]`\
+`[SUM_OF_FILE_SCORES]/10 * 1/[#_OF_FILES] * [SECTION_WEIGHT]`\
 which will all be summed for the final overall letter grade.
-This is essentially calculating the number of deductions per file.
-This deduction rate is then put on a score out of 10,
-where if you have 10 deductions per file you have failed miserably,
-whereas if there were only 1 deduction per file, that would be a 90% grade on the work.
+This is determining the average score for each file as a fraction over 10,
+then multiplying this by the section weight to determine the total percentage for that part of the project.
 
 ## Marking System
 Each file will get a score out of `10`, those points are broken down as follows:
