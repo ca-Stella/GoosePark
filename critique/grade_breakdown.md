@@ -6,15 +6,6 @@
 **20** - Other diagrams/documentation
 
 ## Calculations
-
-we want 40 to be bare minimum with 9-10 mistakes per file.
-we want 50 to be bare minimum with 7-8 mistakes per file.
-we want 60 to be bare minimum with 5-6 mistakes per file.
-we want 70 to be bare minimum with 3-4 mistakes per file.
-we want 80 to be bare minimum with 1-2 mistakes per file.\
-we want 90 to be requirements with very few mistakes with helpful extra diagrams.\
-
-
 The final grade for each section will be determined as follows:\
 `[SUM_OF_FILE_SCORES]/[#_OF_FILES] * [SECTION_WEIGHT]`\
 which will all be summed for the final overall letter grade.
