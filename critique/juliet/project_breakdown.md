@@ -18,7 +18,7 @@ Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdow
 - `[ ]` chess_use_case_diagram.png
 - `[ ]` Chess_User_Story.pdf
 - `[ ]` class_diagram_01.png (chess)
-- `[ ]` class_diagram_02.png (connect4)
+- `[ ]` class_diagram_02.png (connect4) - Haley
 - `[ ]` class_diagram_03.png (gatcha system) - Fred
 - `[ ]` class_diagram_07.png (tictactoe)
 - `[ ]` Connect4_Stubs.pdf (connect4)
@@ -31,7 +31,7 @@ Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdow
 - `[ ]` TicTacToe_Stubs.pdf
 - `[ ]` tictactoe_use_case_diagram.png
 - `[ ]` tictactoe_user_story.pdf
-- `[ ]` UI_Mockups.pdf
+- `[ ]` UI_Mockups.pdf 
 - `[ ]` user_story_GUI.md (timmy and arthur personas) - Fred
 
 ## Leaderboard and Matchmaking
@@ -42,11 +42,11 @@ Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdow
 ## All
 - `[ ]` all_use_case_diagrams.png
 - `[ ]` class_diagram_04.png (general)
-- `[ ]` meetingAgenda.md
+- `[ ]` meetingAgenda.md - Haley
 - `[ ]` meetingLogs.pdf
 - `[ ]` milestones.md
 - `[ ]` scrumTemplate.md
-- `[ ]` timeline.md
+- `[ ]` timeline.md 
 - `[ ]` use_case_descriptions.pdf
 - `[ ]` UseCasePlanning.md
 - `[ ]` User Stories.pdf (only bob and joe for some reason)
