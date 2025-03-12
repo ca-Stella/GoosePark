@@ -14,8 +14,8 @@ Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdow
 - `[ ]` class_diagram_09.png - Game networking
 - `[ ]` class_diagram_10.svg - Game networking but different :)
 - `[ ]` sequence_diagram_04.svg - Game server connection
-- `[6]` sequence_diagram_05.svg - Multiplayer synchronization
-- `[5]` use_case_diagram_03.svg - Server monitoring system
+- `[6]` sequence_diagram_05.svg - Multiplayer synchronization - OTHER
+- `[5]` use_case_diagram_03.svg - Server monitoring system - U.C.DIAGRAM
 - `[ ]` use_case_diagram_04.png - Multiplayer networking
 - `[ ]` use_case_diagram_05.png - Establish connection
 - `[ ]` use_case_diagram_06.svg - Server disconnection
@@ -25,25 +25,25 @@ Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdow
 - `[ ]` use_case_diagram_10.png - Game hosting on server
 - `[ ]` use_case_diagram_11.png - Client-server communication
 - `[ ]` use_case_diagram_12.png - Friends
-- `[10]` use_case_description_networking.pdf
+- `[10]` use_case_description_networking.pdf - U.C.DESCRIPTION
 
 ## Game Logic and GUI
 - `[ ]` game_design_document.md 
-- `[6]` class_diagram_01.png - Chess
+- `[6]` class_diagram_01.png - Chess - C.S.DIAGRAM
 - `[ ]` class_diagram_02.png - TicTacToe or abstract game??? - Sean
 - `[ ]` class_diagram_03.png - ConnectFour - Haley
 - `[ ]` class_diagram_04.png - ConnectFour GUI  - Nico
 - `[ ]` class_diagram_05.png - Chess GUI
 - `[ ]` class_diagram_06.png - TicTacToeGUI - Sean
 - `[ ]` class_diagram_07.png - Login/Registration GUI - Haley
-- `[ ]` class_diagram_08.png - Homepage GUI - Fred
-- `[ ]` sequence_diagram_01.png - Connect Four - Fred
+- `[10]` class_diagram_08.png - Homepage GUI - C.S.DIAGRAM - Fred
+- `[7]` sequence_diagram_01.png - Connect Four - OTHER - Fred
 - `[ ]` sequence_diagram_02.png - Make move - Haley
 - `[ ]` sequence_diagram_03.png - TicTacToe - Stella
 - `[ ]` use_case_diagram_02.png - TicTacToe - Sean
 - `[ ]` use_case_description_chess.pdf
 - `[ ]` use_case_description_tictactoe.pdf - Sean
-- `[ ]` use_case_description_connect_four.pdf - Fred
+- `[9]` use_case_description_connect_four.pdf - U.C.DESCRIPTION - Fred
 - `[ ]` ui_mockup_01.png - Haley
 - `[ ]` ui_mockup_02.png - Haley
 - `[ ]` ui_mockup_03.png - Haley
@@ -69,14 +69,11 @@ Each of these files should receive an `X` if completed.
 - `[ ]` Planning documents (use throughout project)
     - `[ ]` List of milestones
     - `[ ]` Task completion dates
-    - `[ ]` Do not include personal/group info
 - `[ ]` `class_diagram.png` or `class_diagram.svg`
     - `[ ]` Most important, vital, complex parts
     - `[ ]` Feel free to abstract what isn't essential
-    - `[ ]` Do not include personal/group info
 - `[ ]` `use_case_descriptions.pdf`
     - `[ ]` Use case diagram
     - `[ ]` Use cases
     - `[ ]` Most important interactions
-      - `[ ]` Do not include personal/group info
 - `[ ]` Other diagrams/documentation
