@@ -7,7 +7,7 @@
 
 ## Calculations
 The final grade for each section will be determined as follows:\
-`[SUM_OF_FILE_SCORES]/10 * 1/[#_OF_FILES] * [SECTION_WEIGHT]`\
+`[SUM_OF_FILE_SCORES]/[#_OF_FILES] * 1/10 * [SECTION_WEIGHT]`\
 which will all be summed for the final overall letter grade.
 This is determining the average score for each file as a fraction over 10,
 then multiplying this by the section weight to determine the total percentage for that part of the project.

@@ -14,8 +14,8 @@ Fill in the `[ ]` with a number of deduction marks for each file.
 - `[ ]` class_diagram_09.png - Game networking
 - `[ ]` class_diagram_10.svg - Game networking but different :)
 - `[ ]` sequence_diagram_04.svg - Game server connection
-- `[ ]` sequence_diagram_05.svg - Multiplayer synchronization
-- `[ ]` use_case_diagram_03.svg - Server monitoring system
+- `[6]` sequence_diagram_05.svg - Multiplayer synchronization
+- `[5]` use_case_diagram_03.svg - Server monitoring system
 - `[ ]` use_case_diagram_04.png - Multiplayer networking
 - `[ ]` use_case_diagram_05.png - Establish connection
 - `[ ]` use_case_diagram_06.svg - Server disconnection
@@ -25,11 +25,11 @@ Fill in the `[ ]` with a number of deduction marks for each file.
 - `[ ]` use_case_diagram_10.png - Game hosting on server
 - `[ ]` use_case_diagram_11.png - Client-server communication
 - `[ ]` use_case_diagram_12.png - Friends
-- `[ ]` use_case_description_networking.pdf
+- `[10]` use_case_description_networking.pdf
 
 ## Game Logic and GUI
 - `[ ]` game_design_document.md
-- `[ ]` class_diagram_01.png - Chess
+- `[6]` class_diagram_01.png - Chess
 - `[ ]` class_diagram_02.png - TicTacToe or abstract game???
 - `[ ]` class_diagram_03.png - ConnectFour
 - `[ ]` class_diagram_04.png - ConnectFour GUI
