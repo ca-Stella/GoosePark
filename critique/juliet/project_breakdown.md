@@ -19,7 +19,7 @@ Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdow
 - `[ ]` Chess_User_Story.pdf
 - `[ ]` class_diagram_01.png (chess)
 - `[ ]` class_diagram_02.png (connect4)
-- `[ ]` class_diagram_03.png (gatcha system)
+- `[ ]` class_diagram_03.png (gatcha system) - Fred
 - `[ ]` class_diagram_07.png (tictactoe)
 - `[ ]` Connect4_Stubs.pdf (connect4)
 - `[ ]` Connect4_use_case_diagram.png
@@ -27,12 +27,12 @@ Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdow
 - `[ ]` Gatcha_User_Story.pdf
 - `[ ]` GatchaUseCaseDiagram.pdf
 - `[ ]` GUI_use_case_diagram.pdf
-- `[ ]` Leave_Game_Use_Case_Diagram.png
+- `[ ]` Leave_Game_Use_Case_Diagram.png - Fred
 - `[ ]` TicTacToe_Stubs.pdf
 - `[ ]` tictactoe_use_case_diagram.png
 - `[ ]` tictactoe_user_story.pdf
 - `[ ]` UI_Mockups.pdf
-- `[ ]` user_story_GUI.md (timmy and arthur personas)
+- `[ ]` user_story_GUI.md (timmy and arthur personas) - Fred
 
 ## Leaderboard and Matchmaking
 - `[ ]` class_diagram_05.png (leaderboard and matchmaking)
@@ -51,7 +51,7 @@ Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdow
 - `[ ]` UseCasePlanning.md
 - `[ ]` User Stories.pdf (only bob and joe for some reason)
 - `[ ]` user_stories.pdf (all of the personas)
-- `[ ]` userStoriesDistribution.md
+- `[ ]` userStoriesDistribution.md - Fred
 
 ## Required deliverables
 Each of these files should receive an `X` if completed.
