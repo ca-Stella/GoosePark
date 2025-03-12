@@ -15,9 +15,9 @@ Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdow
 
 ## Game Logic and GUI
 - `[ ]` Chess_Stubs.pdf
-- `[ ]` chess_use_case_diagram.png
+- `[ ]` chess_use_case_diagram.png - Dhruv
 - `[ ]` Chess_User_Story.pdf
-- `[ ]` class_diagram_01.png (chess)
+- `[ ]` class_diagram_01.png (chess) - Dhruv
 - `[ ]` class_diagram_02.png (connect4) - Haley
 - `[8]` class_diagram_03.png (gatcha system) - C.S.DIAGRAM - Fred
 - `[ ]` class_diagram_07.png (tictactoe)
@@ -40,8 +40,8 @@ Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdow
 - `[ ]` LBM_Use_Case_Diagram.pdf
 
 ## All
-- `[ ]` all_use_case_diagrams.png
-- `[ ]` class_diagram_04.png (general)
+- `[ ]` all_use_case_diagrams.png - Dhruv
+- `[ ]` class_diagram_04.png (general) - Dhruv
 - `[ ]` meetingAgenda.md - Haley
 - `[ ]` meetingLogs.pdf - Stella
 - `[ ]` milestones.md - Stella

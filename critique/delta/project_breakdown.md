@@ -29,7 +29,7 @@ Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdow
 
 ## Game Logic and GUI
 - `[ ]` game_design_document.md 
-- `[6]` class_diagram_01.png - Chess - C.S.DIAGRAM
+- `[6]` class_diagram_01.png - Chess - C.S.DIAGRAM 
 - `[ ]` class_diagram_02.png - TicTacToe or abstract game??? - Sean
 - `[ ]` class_diagram_03.png - ConnectFour - Haley
 - `[ ]` class_diagram_04.png - ConnectFour GUI  - Nico
@@ -41,7 +41,7 @@ Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdow
 - `[ ]` sequence_diagram_02.png - Make move - Haley
 - `[ ]` sequence_diagram_03.png - TicTacToe - Stella
 - `[ ]` use_case_diagram_02.png - TicTacToe - Sean
-- `[ ]` use_case_description_chess.pdf
+- `[ ]` use_case_description_chess.pdf - Dhruv
 - `[ ]` use_case_description_tictactoe.pdf - Sean
 - `[9]` use_case_description_connect_four.pdf - U.C.DESCRIPTION - Fred
 - `[ ]` ui_mockup_01.png - Haley
