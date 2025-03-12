@@ -28,8 +28,8 @@ Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdow
 - `[ ]` GatchaUseCaseDiagram.pdf
 - `[ ]` GUI_use_case_diagram.pdf
 - `[ ]` Leave_Game_Use_Case_Diagram.png - Fred
-- `[ ]` TicTacToe_Stubs.pdf
-- `[ ]` tictactoe_use_case_diagram.png
+- `[ ]` TicTacToe_Stubs.pdf - Sean
+- `[ ]` tictactoe_use_case_diagram.png - Sean
 - `[ ]` tictactoe_user_story.pdf - Stella
 - `[ ]` UI_Mockups.pdf - Stella
 - `[ ]` user_story_GUI.md (timmy and arthur personas) - Fred
@@ -50,7 +50,7 @@ Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdow
 - `[ ]` use_case_descriptions.pdf
 - `[ ]` UseCasePlanning.md - Stella
 - `[ ]` User Stories.pdf (only bob and joe for some reason)
-- `[ ]` user_stories.pdf (all of the personas)
+- `[ ]` user_stories.pdf (all of the personas) - Sean
 - `[ ]` userStoriesDistribution.md - Fred
 
 ## Required deliverables
