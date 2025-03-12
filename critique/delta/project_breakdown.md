@@ -1,4 +1,4 @@
-Fill in the `[ ]` with a number of deduction marks for each file.
+Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdown.md for the grading rubric.
 
 ## Authentication and Profile
 - `[ ]` class_diagram_11.png - Account and authentication
@@ -65,6 +65,7 @@ Fill in the `[ ]` with a number of deduction marks for each file.
 - `[ ]` user_flow_diagram.png
 
 ## Required deliverables
+Each of these files should receive an `X` if completed.
 - `[ ]` Planning documents (use throughout project)
     - `[ ]` List of milestones
     - `[ ]` Task completion dates

@@ -1,4 +1,4 @@
-Fill in the `[ ]` with a number of deduction marks for each file.
+Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdown.md for the grading rubric.
 
 ## Authenication and Profile
 - `[ ]` AHP-StructureDiagramPlanning.pdf
@@ -54,6 +54,7 @@ Fill in the `[ ]` with a number of deduction marks for each file.
 - `[ ]` userStoriesDistribution.md
 
 ## Required deliverables
+Each of these files should receive an `X` if completed.
 - `[ ]` Planning documents (use throughout project)
     - `[ ]` List of milestones
     - `[ ]` Task completion dates
