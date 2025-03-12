@@ -5,6 +5,9 @@ import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
+import project.app.IController;
+import project.data.profile.User;
+import project.net.Server;
 
 import java.io.IOException;
 
@@ -16,7 +19,7 @@ import java.io.IOException;
  *
  * @author Fred Dilger
  */
-public abstract class AbstractGameController {
+public abstract class AbstractGameController implements IController {
 	private static final String BASE_WINDOW_FXML_PATH = "base-window-view.fxml";
 
 	@FXML public Pane gamePane;
@@ -31,7 +34,10 @@ public abstract class AbstractGameController {
 	private final User opponent;
 	private final Server server;
 
-	public AbstractGameController(String gameFXMLPath) {
+	public AbstractGameController(User player, User opponent, Server server, String gameFXMLPath) {
+		this.player = player;
+		this.opponent = opponent;
+		this.server = server;
 		this.gameFXMLPath = gameFXMLPath;
 	}
 
