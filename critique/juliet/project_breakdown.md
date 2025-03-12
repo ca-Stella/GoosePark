@@ -30,8 +30,8 @@ Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdow
 - `[ ]` Leave_Game_Use_Case_Diagram.png - Fred
 - `[ ]` TicTacToe_Stubs.pdf
 - `[ ]` tictactoe_use_case_diagram.png
-- `[ ]` tictactoe_user_story.pdf
-- `[ ]` UI_Mockups.pdf 
+- `[ ]` tictactoe_user_story.pdf - Stella
+- `[ ]` UI_Mockups.pdf - Stella
 - `[ ]` user_story_GUI.md (timmy and arthur personas) - Fred
 
 ## Leaderboard and Matchmaking
@@ -43,12 +43,12 @@ Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdow
 - `[ ]` all_use_case_diagrams.png
 - `[ ]` class_diagram_04.png (general)
 - `[ ]` meetingAgenda.md - Haley
-- `[ ]` meetingLogs.pdf
-- `[ ]` milestones.md
+- `[ ]` meetingLogs.pdf - Stella
+- `[ ]` milestones.md - Stella
 - `[ ]` scrumTemplate.md
-- `[ ]` timeline.md 
+- `[ ]` timeline.md - Stella
 - `[ ]` use_case_descriptions.pdf
-- `[ ]` UseCasePlanning.md
+- `[ ]` UseCasePlanning.md - Stella
 - `[ ]` User Stories.pdf (only bob and joe for some reason)
 - `[ ]` user_stories.pdf (all of the personas)
 - `[ ]` userStoriesDistribution.md - Fred
