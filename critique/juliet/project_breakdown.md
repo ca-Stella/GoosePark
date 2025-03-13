@@ -43,12 +43,12 @@ Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdow
 - `[ ]` all_use_case_diagrams.png - Dhruv
 - `[ ]` class_diagram_04.png (general) - Dhruv
 - `[ ]` meetingAgenda.md - Haley
-- `[ ]` meetingLogs.pdf - Stella
+- `[10]` meetingLogs.pdf - Stella
 - `[3]` milestones.md - Stella
 - `[3]` scrumTemplate.md - Stella
 - `[3]` timeline.md - Stella
 - `[ ]` use_case_descriptions.pdf
-- `[ ]` UseCasePlanning.md - Stella
+- `[10]` UseCasePlanning.md - Stella
 - `[ ]` User Stories.pdf (only bob and joe for some reason)
 - `[ ]` user_stories.pdf (all of the personas) - Sean
 - `[10]` userStoriesDistribution.md - PLANNING - Fred
