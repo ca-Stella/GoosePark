@@ -30,8 +30,8 @@ Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdow
 - `[9]` Leave_Game_Use_Case_Diagram.png - U.C.DIAGRAM - Fred
 - `[ ]` TicTacToe_Stubs.pdf - Sean
 - `[ ]` tictactoe_use_case_diagram.png - Sean
-- `[ ]` tictactoe_user_story.pdf - Stella
-- `[ ]` UI_Mockups.pdf - Stella
+- `[8]` tictactoe_user_story.pdf - Stella
+- `[10]` UI_Mockups.pdf - Stella
 - `[6]` user_story_GUI.md (timmy and arthur personas) - OTHER - Fred
 
 ## Leaderboard and Matchmaking
