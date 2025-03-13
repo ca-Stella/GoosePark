@@ -11,18 +11,18 @@ Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdow
 - `[ ]` use_case_diagram_16.png - User login
 
 ## Networking
-- `[ ]` class_diagram_09.png - Game networking
-- `[ ]` class_diagram_10.svg - Game networking but different :)
+- `[ ]` class_diagram_09.png - Game networking - Nathan
+- `[ ]` class_diagram_10.svg - Game networking but different :) - Nathan
 - `[ ]` sequence_diagram_04.svg - Game server connection
 - `[6]` sequence_diagram_05.svg - Multiplayer synchronization - OTHER
 - `[5]` use_case_diagram_03.svg - Server monitoring system - U.C.DIAGRAM
 - `[ ]` use_case_diagram_04.png - Multiplayer networking
 - `[ ]` use_case_diagram_05.png - Establish connection
-- `[ ]` use_case_diagram_06.svg - Server disconnection
+- `[ ]` use_case_diagram_06.svg - Server disconnection - Nathan
 - `[ ]` use_case_diagram_07.png - Loss of connection and reconnection
-- `[ ]` use_case_diagram_08.png - Multiplayer synchronization
+- `[ ]` use_case_diagram_08.png - Multiplayer synchronization - Nathan
 - `[ ]` use_case_diagram_09.png - Disconnect from game
-- `[ ]` use_case_diagram_10.png - Game hosting on server
+- `[ ]` use_case_diagram_10.png - Game hosting on server - Nathan
 - `[ ]` use_case_diagram_11.png - Client-server communication
 - `[ ]` use_case_diagram_12.png - Friends
 - `[10]` use_case_description_networking.pdf - U.C.DESCRIPTION
