@@ -60,9 +60,9 @@ Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdow
 
 ## All
 - `[ ]` use_case_diagram_01.png - Everything kinda - Stella
-- `[ ]` project_planning.pdf 
-- `[ ]` project_timeline.pdf
-- `[ ]` user_flow_diagram.png
+- `[ ]` project_planning.pdf - Maria
+- `[ ]` project_timeline.pdf - Maria
+- `[ ]` user_flow_diagram.png - Maria
 
 ## Required deliverables
 Each of these files should receive an `X` if completed.

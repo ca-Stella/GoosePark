@@ -14,7 +14,7 @@ Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdow
 - `[ ]` user_story_networking_1.md
 
 ## Game Logic and GUI
-- `[ ]` Chess_Stubs.pdf
+- `[ ]` Chess_Stubs.pdf - Maria
 - `[ ]` chess_use_case_diagram.png - Dhruv
 - `[ ]` Chess_User_Story.pdf - Sudan
 - `[ ]` class_diagram_01.png (chess) - Dhruv
@@ -23,7 +23,7 @@ Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdow
 - `[ ]` class_diagram_07.png (tictactoe) - Sudan
 - `[ ]` Connect4_Stubs.pdf (connect4) - Nico
 - `[ ]` Connect4_use_case_diagram.png - Nico
-- `[ ]` Gatcha_Stubs.pdf
+- `[ ]` Gatcha_Stubs.pdf - Maria
 - `[ ]` Gatcha_User_Story.pdf - Nico
 - `[ ]` GatchaUseCaseDiagram.pdf
 - `[ ]` GUI_use_case_diagram.pdf - Sudan
