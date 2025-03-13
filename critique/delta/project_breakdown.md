@@ -59,7 +59,7 @@ Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdow
 - `[ ]` use_case_description_leaderboard.pdf
 
 ## All
-- `[ ]` use_case_diagram_01.png - Everything kinda - Stella
+- `[7]` use_case_diagram_01.png - Everything kinda - Stella
 - `[ ]` project_planning.pdf - Maria
 - `[ ]` project_timeline.pdf - Maria
 - `[ ]` user_flow_diagram.png - Maria
