@@ -51,11 +51,11 @@ Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdow
 - `[ ]` ui_mockup_05.png - Haley
 
 ## Leaderboard and Matchmaking
-- `[ ]` class_diagram_13.png - Matchmaking - Mekyah
-- `[ ]` class_diagram_14.png - Leaderboard - Mekyah
+- `[9]` class_diagram_13.png - Matchmaking - Mekyah
+- `[9]` class_diagram_14.png - Leaderboard - Mekyah
 - `[ ]` sequence_diagram_08.png - Leaderboard
-- `[ ]` use_case_diagram_17.png - View leaderboard - Mekyah
-- `[ ]` use_case_diagram_18.png - View game statistics - Mekyah
+- `[6]` use_case_diagram_17.png - View leaderboard - Mekyah
+- `[10]` use_case_diagram_18.png - View game statistics - Mekyah
 - `[ ]` use_case_description_leaderboard.pdf
 
 ## All
