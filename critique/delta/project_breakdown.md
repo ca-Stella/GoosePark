@@ -28,12 +28,12 @@ Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdow
 - `[10]` use_case_description_networking.pdf - U.C.DESCRIPTION
 
 ## Game Logic and GUI
-- `[ ]` game_design_document.md 
-- `[6]` class_diagram_01.png - Chess - C.S.DIAGRAM 
+- `[ ]` game_design_document.md - Sudan
+- `[6]` class_diagram_01.png - Chess - C.S.DIAGRAM - Sudan
 - `[ ]` class_diagram_02.png - TicTacToe or abstract game??? - Sean
 - `[ ]` class_diagram_03.png - ConnectFour - Haley
 - `[ ]` class_diagram_04.png - ConnectFour GUI  - Nico
-- `[ ]` class_diagram_05.png - Chess GUI
+- `[ ]` class_diagram_05.png - Chess GUI - Sudan
 - `[ ]` class_diagram_06.png - TicTacToeGUI - Sean
 - `[ ]` class_diagram_07.png - Login/Registration GUI - Haley
 - `[10]` class_diagram_08.png - Homepage GUI - C.S.DIAGRAM - Fred
@@ -51,18 +51,18 @@ Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdow
 - `[ ]` ui_mockup_05.png - Haley
 
 ## Leaderboard and Matchmaking
-- `[ ]` class_diagram_13.png - Matchmaking
-- `[ ]` class_diagram_14.png - Leaderboard
+- `[ ]` class_diagram_13.png - Matchmaking - Mekyah
+- `[ ]` class_diagram_14.png - Leaderboard - Mekyah
 - `[ ]` sequence_diagram_08.png - Leaderboard
-- `[ ]` use_case_diagram_17.png - View leaderboard
-- `[ ]` use_case_diagram_18.png - View game statistics
+- `[ ]` use_case_diagram_17.png - View leaderboard - Mekyah
+- `[ ]` use_case_diagram_18.png - View game statistics - Mekyah
 - `[ ]` use_case_description_leaderboard.pdf
 
 ## All
 - `[ ]` use_case_diagram_01.png - Everything kinda - Stella
-- `[ ]` project_planning.pdf 
-- `[ ]` project_timeline.pdf
-- `[ ]` user_flow_diagram.png
+- `[ ]` project_planning.pdf - Maria
+- `[ ]` project_timeline.pdf - Maria
+- `[ ]` user_flow_diagram.png - Maria
 
 ## Required deliverables
 Each of these files should receive an `X` if completed.

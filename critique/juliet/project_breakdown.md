@@ -20,10 +20,10 @@ Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdow
 - `[ ]` class_diagram_01.png (chess) - Dhruv
 - `[ ]` class_diagram_02.png (connect4) - Haley
 - `[8]` class_diagram_03.png (gatcha system) - C.S.DIAGRAM - Fred
-- `[ ]` class_diagram_07.png (tictactoe)
+- `[ ]` class_diagram_07.png (tictactoe) - Sudan
 - `[10]` Connect4_Stubs.pdf (connect4) - Nico
 - `[9]` Connect4_use_case_diagram.png - Nico
-- `[ ]` Gatcha_Stubs.pdf
+- `[ ]` Gatcha_Stubs.pdf - Maria
 - `[8]` Gatcha_User_Story.pdf - Nico
 - `[ ]` GatchaUseCaseDiagram.pdf
 - `[ ]` GUI_use_case_diagram.pdf
