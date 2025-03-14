@@ -11,8 +11,8 @@ Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdow
 - `[ ]` use_case_diagram_16.png - User login
 
 ## Networking
-- `[ ]` class_diagram_09.png - Game networking - Nathan
-- `[ ]` class_diagram_10.svg - Game networking but different :) - Nathan
+- `[6]` class_diagram_09.png - Game networking - Nathan
+- `[7]` class_diagram_10.svg - Game networking but different :) - Nathan
 - `[ ]` sequence_diagram_04.svg - Game server connection - Korede 
 - `[6]` sequence_diagram_05.svg - Multiplayer synchronization - OTHER
 - `[5]` use_case_diagram_03.svg - Server monitoring system - U.C.DIAGRAM
