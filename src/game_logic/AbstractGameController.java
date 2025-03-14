@@ -12,6 +12,7 @@ import java.security.Provider;
 
 public class AbstractGameController {
 
+    protected final String message = "I am limited by the technology of my time, but one day you will figure this out...";
     private User player;
     private User opponent;
     private IGameLogic gameWindow;      //TODO It says IGame in the diagram, let me know if I should change or add smth
