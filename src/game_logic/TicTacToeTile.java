@@ -1,0 +1,28 @@
+package game_logic;
+
+import javafx.scene.control.Button;
+import profile.User;
+
+/**
+ * This class is going to serve the purpose of a tile on tic-tac-toe board.
+ */
+
+public class TicTacToeTile {
+
+    private User owner;
+    protected Button button;
+
+    protected void onClick(){
+        //TODO CODE IMPLEMENTATION
+        //I have no idea what to write because the method name isn't helping ;-;
+    }
+
+    public User getOwner(){
+        return this.owner;
+    }
+
+    private void updateBoard(){
+        //TODO CODE IMPLEMENTATION
+        //I don't know how we are going to execute this so mb gang.
+    }
+}
