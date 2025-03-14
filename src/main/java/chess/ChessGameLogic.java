@@ -13,10 +13,16 @@ public class ChessGameLogic {
     public boolean gambleSuccess(){
         return false;
     }
+
+
     public boolean isValidMove(int x, int y, Piece piece, ChessBoard board){
         boolean valid;
-        if(board.getBoard().get(x).get(y).getPiece() != null && board.getBoard().get(x).get(y).getPiece().isWhite() != piece.isWhite()){
-            valid = true;
+        if(x >= board.getBoard().size() || y >= board.getBoard().size() || x < 0 || y < 0){
+            valid = false;
+        }
+        else if(board.getBoard().get(x).get(y).getPiece() != null && board.getBoard().get(x).get(y).getPiece().isWhite() == piece.isWhite()){
+
+            valid = false;
         }
         else{
             valid = false;
