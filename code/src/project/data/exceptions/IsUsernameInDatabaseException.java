@@ -1,0 +1,12 @@
+package project.data.exceptions;
+
+/**
+ * IsUsernameInDatabaseException
+ *
+ * Throws a custom exception when the user's username is already taken during account registration or does not exist during account login
+ *
+ * @author
+ */
+
+public class IsUsernameInDatabaseException {
+}

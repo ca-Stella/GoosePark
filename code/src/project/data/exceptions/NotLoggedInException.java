@@ -1,0 +1,12 @@
+package project.data.exceptions;
+
+/**
+ * NotLoggedInException
+ *
+ * Throws a custom exception when the user attempts an action while not logged in
+ *
+ * @author
+ */
+
+public class NotLoggedInException {
+}
