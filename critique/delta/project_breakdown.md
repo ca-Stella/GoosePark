@@ -1,28 +1,28 @@
 Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdown.md for the grading rubric.
 
 ## Authentication and Profile
-- `[ ]` class_diagram_11.png - Account and authentication
-- `[ ]` class_diagram_12.png - Account and authentication and game stats
-- `[ ]` sequence_diagram_06.png - Authentication and profile
-- `[ ]` sequence_diagram_07.png - More profile and ranking stuff
-- `[ ]` use_case_diagram_13.png - Updating profile ranking+statistics
-- `[ ]` use_case_diagram_14.png - Edit profile info
-- `[ ]` use_case_diagram_15.png - User registration
-- `[ ]` use_case_diagram_16.png - User login
+- `[6]` class_diagram_11.png - Account and authentication - Nick
+- `[8]` class_diagram_12.png - Account and authentication and game stats - Nick
+- `[ ]` sequence_diagram_06.png - Authentication and profile - Youssef
+- `[ ]` sequence_diagram_07.png - More profile and ranking stuff - Youssef
+- `[ ]` use_case_diagram_13.png - Updating profile ranking+statistics - Firas
+- `[ ]` use_case_diagram_14.png - Edit profile info - Firas
+- `[ ]` use_case_diagram_15.png - User registration - Firas
+- `[ ]` use_case_diagram_16.png - User login - Firas
 
 ## Networking
-- `[ ]` class_diagram_09.png - Game networking - Nathan
-- `[ ]` class_diagram_10.svg - Game networking but different :) - Nathan
+- `[6]` class_diagram_09.png - Game networking - Nathan
+- `[7]` class_diagram_10.svg - Game networking but different :) - Nathan
 - `[ ]` sequence_diagram_04.svg - Game server connection - Korede 
 - `[6]` sequence_diagram_05.svg - Multiplayer synchronization - OTHER
 - `[5]` use_case_diagram_03.svg - Server monitoring system - U.C.DIAGRAM
 - `[ ]` use_case_diagram_04.png - Multiplayer networking - Korede 
 - `[ ]` use_case_diagram_05.png - Establish connection
-- `[ ]` use_case_diagram_06.svg - Server disconnection - Nathan
+- `[7]` use_case_diagram_06.svg - Server disconnection - Nathan
 - `[ ]` use_case_diagram_07.png - Loss of connection and reconnection
-- `[ ]` use_case_diagram_08.png - Multiplayer synchronization - Nathan
+- `[8]` use_case_diagram_08.png - Multiplayer synchronization - Nathan
 - `[ ]` use_case_diagram_09.png - Disconnect from game
-- `[ ]` use_case_diagram_10.png - Game hosting on server - Nathan
+- `[8]` use_case_diagram_10.png - Game hosting on server - Nathan
 - `[ ]` use_case_diagram_11.png - Client-server communication
 - `[ ]` use_case_diagram_12.png - Friends
 - `[10]` use_case_description_networking.pdf - U.C.DESCRIPTION
@@ -61,7 +61,7 @@ Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdow
 ## All
 - `[7]` use_case_diagram_01.png - Everything kinda - Stella
 - `[ ]` project_planning.pdf - Maria
-- `[ ]` project_timeline.pdf - Maria
+- `[9]` project_timeline.pdf - Stella
 - `[ ]` user_flow_diagram.png - Maria
 
 ## Required deliverables
