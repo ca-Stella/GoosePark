@@ -12,5 +12,17 @@ public final class Server {
         return 1;
     }
 
+    private boolean addUserToDB(User user) {
+        return false;
+    }
+
+    private User readUserFromDB(User user) {
+        return new User;
+    }
+
+    private User parseUserInfo(User user) {
+        return new User;
+    }
+
 
 }
