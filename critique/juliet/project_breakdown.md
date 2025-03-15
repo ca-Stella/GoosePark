@@ -40,7 +40,7 @@ Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdow
 - `[ ]` LBM_Use_Case_Diagram.pdf
 
 ## All
-- `[ ]` all_use_case_diagrams.png - Dhruv
+- `[8]` all_use_case_diagrams.png - Stella
 - `[ ]` class_diagram_04.png (general) - Dhruv
 - `[ ]` meetingAgenda.md - Haley
 - `[10]` meetingLogs.pdf - Stella
