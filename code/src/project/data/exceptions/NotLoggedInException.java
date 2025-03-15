@@ -8,5 +8,5 @@ package project.data.exceptions;
  * @author
  */
 
-public class NotLoggedInException {
+public class NotLoggedInException extends Throwable {
 }
