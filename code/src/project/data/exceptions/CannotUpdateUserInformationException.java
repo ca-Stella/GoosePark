@@ -8,5 +8,5 @@ package project.data.exceptions;
  * @author
  */
 
-public class CannotUpdateUserInformationException {
+public class CannotUpdateUserInformationException extends Throwable {
 }
