@@ -3,7 +3,7 @@ package project.data;
 /**
  * UpdateUserClass
  *
- * Class that updates user class after games and profile setting changes
+ * Handles requests to update information about a user
  *
  * @author
  */

@@ -1,9 +1,9 @@
 package project.data;
 
 /**
- * UpdateUserClass
+ * User
  *
- * Class that holds all information associated with a user profile, and allows retrieval of this information
+ * Contains all attributes of a user
  *
  * @author
  */
