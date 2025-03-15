@@ -1,5 +1,7 @@
 package chess;
 
+import java.util.ArrayList;
+
 public class Rook extends Piece{
 
     public Rook (boolean white, int x, int y) {
@@ -8,7 +10,7 @@ public class Rook extends Piece{
 
 
     @Override
-    public int[] ShowValidMoves(ChessBoard board, Piece piece) {
-        return new int[0];
+    public ArrayList<ChessTile> showValidMoves(ChessBoard board, Piece piece) {
+        return null;
     }
 }

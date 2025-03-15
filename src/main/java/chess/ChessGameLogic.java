@@ -1,5 +1,7 @@
 package chess;
 
+import java.util.ArrayList;
+
 public class ChessGameLogic {
     public boolean checkForCheck(){
         return false;

@@ -4,6 +4,7 @@ import javafx.fxml.FXML;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
 
+import java.lang.reflect.Array;
 import java.util.ArrayList;
 
 public class ChessBoard {
@@ -16,6 +17,8 @@ public class ChessBoard {
     }
     private boolean moveEnabled = false;
     private Piece selectedPiece;
+    private boolean whiteTurn = true;
+    private ArrayList<ChessTile> validMoves = new ArrayList<>();
 
     public ArrayList<ArrayList<ChessTile>> getBoard() {
         return board;
@@ -32,16 +35,15 @@ public class ChessBoard {
 
                 tile.addEventHandler(MouseEvent.MOUSE_CLICKED, event -> {
                     System.out.println("Tile clicked: " + tile.getXtile() + " " + tile.getYtile());
-                    if(tile.getPiece()!=null){
-                        System.out.println("Piece clicked: " + tile.getPiece().getType());
-                        selectedPiece = tile.getPiece();
-                    }
-                    if (moveEnabled) {
-                        movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
-                        moveEnabled = false;
-                    }
-                    else{
-                        moveEnabled = true;
+                    if (tile.getPiece() != null) {
+                        if (tile.getPiece().isWhite() == whiteTurn) {
+                            selectedPiece = tile.getPiece();
+                            validMoves = selectedPiece.showValidMoves(this, selectedPiece);
+                            System.out.println("Valid moves: ");
+                            for (ChessTile validMove : validMoves) {
+                                System.out.println(validMove.getXtile() + " " + validMove.getYtile());
+                            }
+                        }
                     }
                 });
             }
@@ -89,5 +91,9 @@ public class ChessBoard {
     }
     private void gamblePawn(Piece piece){
         
+    }
+
+    public void setBoard(ArrayList<ArrayList<ChessTile>> board) {
+        this.board = board;
     }
 }

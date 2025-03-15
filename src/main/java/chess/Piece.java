@@ -1,19 +1,23 @@
 package chess;
 
+import java.util.ArrayList;
+
 public abstract class Piece {
     private final PieceType type;
     private final boolean white;
     private int x;
     private int y;
+    private boolean hasMoved;
 
     public Piece(PieceType type, boolean white, int x, int y) {
         this.type = type;
         this.white = white;
         this.x = x;
         this.y = y;
+        this.hasMoved = false;
     }
 
-    public abstract int[] ShowValidMoves(ChessBoard board, Piece piece);
+    public abstract ArrayList<ChessTile> showValidMoves(ChessBoard board, Piece piece);
 
 
     public int getX() {
@@ -38,6 +42,10 @@ public abstract class Piece {
 
     public boolean isWhite() {
         return white;
+    }
+
+    public boolean hasMoved() {
+        return hasMoved;
     }
 
 }
