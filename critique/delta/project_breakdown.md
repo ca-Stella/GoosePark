@@ -2,7 +2,7 @@ Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdow
 
 ## Authentication and Profile
 - `[6]` class_diagram_11.png - Account and authentication - Nick
-- `[ ]` class_diagram_12.png - Account and authentication and game stats - Nick
+- `[8]` class_diagram_12.png - Account and authentication and game stats - Nick
 - `[ ]` sequence_diagram_06.png - Authentication and profile
 - `[ ]` sequence_diagram_07.png - More profile and ranking stuff
 - `[ ]` use_case_diagram_13.png - Updating profile ranking+statistics
