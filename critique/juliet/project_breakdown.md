@@ -8,10 +8,10 @@ Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdow
 
 ## Networking
 - `[ ]` class_diagram_06.png (networking) - Nathan
-- `[ ]` Database_Backend_Stubs.pdf -Korede
+- `[8]` Database_Backend_Stubs.pdf -Korede
 - `[ ]` NET_and_AHP_Use_Case_Diagram.png - Nathan
-- `[ ]` user_stories_networking_2.pdf - Korede 
-- `[ ]` user_story_networking_1.md -Korede 
+- `[6]` user_stories_networking_2.pdf - Korede 
+- `[6]` user_story_neworking_1.md - Korede
 
 ## Game Logic and GUI
 - `[ ]` Chess_Stubs.pdf
