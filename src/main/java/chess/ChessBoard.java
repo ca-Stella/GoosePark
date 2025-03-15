@@ -34,16 +34,27 @@ public class ChessBoard {
                 grid.add(tile, j, i);
 
                 tile.addEventHandler(MouseEvent.MOUSE_CLICKED, event -> {
-                    System.out.println("Tile clicked: " + tile.getXtile() + " " + tile.getYtile());
-                    if (tile.getPiece() != null) {
-                        if (tile.getPiece().isWhite() == whiteTurn) {
-                            selectedPiece = tile.getPiece();
-                            validMoves = selectedPiece.showValidMoves(this, selectedPiece);
-                            System.out.println("Valid moves: ");
-                            for (ChessTile validMove : validMoves) {
-                                System.out.println(validMove.getXtile() + " " + validMove.getYtile());
+                    if (!moveEnabled) {
+                        System.out.println("Tile clicked: " + tile.getXtile() + " " + tile.getYtile());
+                        if (tile.getPiece() != null) {
+                            if (tile.getPiece().isWhite() == whiteTurn) {
+                                selectedPiece = tile.getPiece();
+                                validMoves = selectedPiece.showValidMoves(this, selectedPiece);
+                                moveEnabled = true;
+                                System.out.println("Valid moves: ");
+                                for (ChessTile validMove : validMoves) {
+                                    System.out.println(validMove.getXtile() + " " + validMove.getYtile());
+                                }
                             }
                         }
+                    } else{
+                        for(ChessTile validMove : validMoves) {
+                            if (tile.getXtile() == validMove.getXtile() && tile.getYtile() == validMove.getYtile()) {
+                                movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
+                                moveEnabled = false;
+                            }
+                        }
+                        
                     }
                 });
             }
@@ -86,6 +97,7 @@ public class ChessBoard {
         //set new piece location
         piece.setX(targetx);
         piece.setY(targety);
+        piece.setHasMoved(true);
         //check new piece location using board.get(targetx).get(targety).getPiece()
         System.out.println("Piece is now in " + board.get(targetx).get(targety).getXtile() + " " + board.get(targetx).get(targety).getYtile());
     }
