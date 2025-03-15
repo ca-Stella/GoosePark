@@ -8,7 +8,7 @@ public class Rook extends Piece{
 
 
     @Override
-    public int[] ShowValidMoves(ChessBoard board) {
+    public int[] ShowValidMoves(ChessBoard board, Piece piece) {
         return new int[0];
     }
 }

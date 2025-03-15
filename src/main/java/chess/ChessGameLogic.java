@@ -31,6 +31,6 @@ public class ChessGameLogic {
         return valid;
     }
     public boolean checkForCapture(int x, int y, Piece piece, ChessBoard board){
-        return false;
+        return board.getBoard().get(x).get(y).getPiece().isWhite() != piece.isWhite();
     }
 }

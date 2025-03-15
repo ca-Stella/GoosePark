@@ -13,7 +13,7 @@ public abstract class Piece {
         this.y = y;
     }
 
-    public abstract int[] ShowValidMoves(ChessBoard board);
+    public abstract int[] ShowValidMoves(ChessBoard board, Piece piece);
 
 
     public int getX() {
