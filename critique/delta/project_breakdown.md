@@ -5,10 +5,10 @@ Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdow
 - `[8]` class_diagram_12.png - Account and authentication and game stats - Nick
 - `[ ]` sequence_diagram_06.png - Authentication and profile - Youssef
 - `[ ]` sequence_diagram_07.png - More profile and ranking stuff - Youssef
-- `[ ]` use_case_diagram_13.png - Updating profile ranking+statistics - Firas
-- `[ ]` use_case_diagram_14.png - Edit profile info - Firas
-- `[ ]` use_case_diagram_15.png - User registration - Firas
-- `[ ]` use_case_diagram_16.png - User login - Firas
+- `[7]` use_case_diagram_13.png - Updating profile ranking+statistics - Firas
+- `[8]` use_case_diagram_14.png - Edit profile info - Firas
+- `[9]` use_case_diagram_15.png - User registration - Firas
+- `[6]` use_case_diagram_16.png - User login - Firas
 
 ## Networking
 - `[6]` class_diagram_09.png - Game networking - Nathan
