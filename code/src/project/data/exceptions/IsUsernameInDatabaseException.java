@@ -8,5 +8,5 @@ package project.data.exceptions;
  * @author
  */
 
-public class IsUsernameInDatabaseException {
+public class IsUsernameInDatabaseException extends Throwable {
 }

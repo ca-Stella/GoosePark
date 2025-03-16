@@ -8,5 +8,5 @@ package project.data.exceptions;
  * @author
  */
 
-public class PasswordDoesNotMatchException {
+public class PasswordDoesNotMatchException extends Throwable {
 }

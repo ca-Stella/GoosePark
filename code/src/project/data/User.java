@@ -12,6 +12,8 @@ import java.util.ArrayList;
 
 public class User {
     //--ATTRIBUTES FOR USER--
+    private int numberOfLoginAttempts = 0;
+    private boolean accountLocked = false;
     private String user;
     private String email;
     private String password;
@@ -23,7 +25,7 @@ public class User {
     //---END OF ATTRIBUTES---
 
     /**
-     * Creates an instance of User
+     * Creates an instance of User. Should not be used to instantiate a user directly
      *
      * @param  user Username
      * @param  email Email
@@ -32,7 +34,7 @@ public class User {
      * @param  gameHistory Game history
      * @author Person1
      */
-    public User(String user, String email, String pass, int elo, GameData gameHistory){
+    protected User(String user, String email, String pass, int elo, GameData gameHistory){
         //code
     }
 
@@ -46,6 +48,26 @@ public class User {
     }
 
     //--------CLASS SETTERS-------
+    /**
+     * Changes the user's account locked status. Should not be used to update username directly
+     *
+     * @param  isLocked True if account is locked, false otherwise
+     * @author Person1
+     */
+    protected void setAccountLockedStatus(boolean isLocked){
+        //code
+    }
+
+    /**
+     * Changes the user's number of login attempts. Should not be used to update username directly
+     *
+     * @param  newNumber New number for login attempts
+     * @author Person1
+     */
+    protected void setNumberOfLoginAttempts(int newNumber){
+        //code
+    }
+
     /**
      * Changes the user's username. Should not be used to update username directly
      *
@@ -87,9 +109,9 @@ public class User {
     }
 
     /**
-     * Changes the user's game history. Should not be used to update it directly
+     * Add data to a user's game history. Should not be used to update it directly
      *
-     * @param  data New game history data to replace the old one
+     * @param  data New game history data to add onto existing data
      * @author Person1
      */
     protected void setGameHistory(GameData data){
@@ -148,6 +170,26 @@ public class User {
     //----END OF CLASS SETTERS----
 
     //--------CLASS GETTERS-------
+    /**
+     * Returns user's number of login attempts
+     *
+     * @return Number of login attempts
+     * @author Person1
+     */
+    public int getNumberOfLoginAttempts(){
+        return -1;
+    }
+
+    /**
+     * Returns the user's account locked status
+     *
+     * @return True if account is locked, false otherwise
+     * @author Person1
+     */
+    public boolean getAccountLockedStatus(){
+        return false;
+    }
+
     /**
      * Returns the user's friends list
      *

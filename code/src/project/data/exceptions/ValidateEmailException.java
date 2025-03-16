@@ -8,5 +8,5 @@ package project.data.exceptions;
  * @author
  */
 
-public class ValidateEmailException {
+public class ValidateEmailException extends Throwable {
 }

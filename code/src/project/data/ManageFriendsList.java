@@ -21,13 +21,6 @@ public class ManageFriendsList {
     }
 
     /**
-     * DEV NOTE: COPIED FROM CLASS STRUCTURE DIAGRAM BUT IS LIKELY AN INCORRECT IMPLEMENTATION
-     */
-    public void getFriendsList(User player){
-        //code
-    }
-
-    /**
      * Reject a player's friend request
      *
      * @param  player Player that rejects another player's friend request
