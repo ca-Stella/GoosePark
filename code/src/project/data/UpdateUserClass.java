@@ -22,7 +22,7 @@ public class UpdateUserClass {
      * @author Person1
      */
     public void changeUsername(User player, String newUsername) throws CannotUpdateUserInformationException, NotLoggedInException {
-        //code
+        //check for valid username (make sure username conforms to req, idk what thatll be though)
     }
 
     /**
@@ -35,7 +35,7 @@ public class UpdateUserClass {
      * @author Person1
      */
     public void changeEmail(User player, String newEmail) throws CannotUpdateUserInformationException, NotLoggedInException {
-        //code
+        //check for valid email
     }
 
     /**
@@ -48,7 +48,7 @@ public class UpdateUserClass {
      * @author Person1
      */
     public void changePassword(User player, String newPassword) throws CannotUpdateUserInformationException, NotLoggedInException {
-        //code
+        //check for valid data (password must meet specific reqs, idk what they are at this time)
     }
 
     /**
@@ -61,19 +61,19 @@ public class UpdateUserClass {
      * @author Person1
      */
     public void changeElo(User player, int newElo) throws CannotUpdateUserInformationException, NotLoggedInException {
-        //code
+        //check for valid data (newElo >= 0 or whatever the min elo is)
     }
 
     /**
      * Change a player's game history
      *
      * @param  player Player whose username will be changed
-     * @param  data New game history for player
+     * @param  data Data to add onto existing game history
      * @throws CannotUpdateUserInformationException If updating is unsuccessful
      * @throws NotLoggedInException If player is not logged in but attempts to change their information
      * @author Person1
      */
     public void changeGameHistory(User player, GameData data) throws CannotUpdateUserInformationException, NotLoggedInException {
-        //code
+        //double check for valid data (not null GameData for ex)
     }
 }

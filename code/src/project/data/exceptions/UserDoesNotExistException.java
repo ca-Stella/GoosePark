@@ -8,5 +8,5 @@ package project.data.exceptions;
  * @author
  */
 
-public class UserDoesNotExistException {
+public class UserDoesNotExistException extends Throwable {
 }
