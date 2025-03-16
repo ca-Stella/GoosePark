@@ -1,8 +1,8 @@
-package project.data;
+package project.data.authentication;
 
-import project.data.exceptions.AccountLockedException;
-import project.data.exceptions.PasswordDoesNotMatchException;
-import project.data.exceptions.ValidateEmailException;
+import project.data.authentication.exceptions.AccountLockedException;
+import project.data.authentication.exceptions.PasswordDoesNotMatchException;
+import project.data.authentication.exceptions.ValidateEmailException;
 
 /**
  * LogInUserSession

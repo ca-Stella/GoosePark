@@ -1,7 +1,7 @@
-package project.data;
+package project.data.authentication;
 
-import project.data.exceptions.CannotUpdateUserInformationException;
-import project.data.exceptions.NotLoggedInException;
+import project.data.authentication.exceptions.CannotUpdateUserInformationException;
+import project.data.authentication.exceptions.NotLoggedInException;
 
 /**
  * UpdateUserClass

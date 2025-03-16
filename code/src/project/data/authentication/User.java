@@ -1,4 +1,4 @@
-package project.data;
+package project.data.authentication;
 
 import java.util.ArrayList;
 

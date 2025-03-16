@@ -1,4 +1,4 @@
-package project.data.exceptions;
+package project.data.authentication.exceptions;
 
 /**
  * UserDoesNotExistException
