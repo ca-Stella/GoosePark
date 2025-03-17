@@ -1,7 +1,7 @@
 Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdown.md for the grading rubric.
 
 ## Authenication and Profile
-- `[ ]` AHP-StructureDiagramPlanning.pdf (Nick)
+- `[4]` AHP-StructureDiagramPlanning.pdf (Nick)
 - `[ ]` NET_and_AHP_Use_Case_Diagram.png
 - `[ ]` User Stories (login cases) (Nick)
 - `[ ]` Millenial User Story.docx (jordyn) (Part of User Stories (Nick))
