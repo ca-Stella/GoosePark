@@ -13,6 +13,11 @@ public class TicTacToeTile {
     private User owner;
     protected Button button;
 
+    public TicTacToeTile() {
+        this.button = new Button(" ");
+        this.owner = null;
+    }
+
     protected void onClick(){
         //TODO CODE IMPLEMENTATION
         //I have no idea what to write because the method name isn't helping ;-;
