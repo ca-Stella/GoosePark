@@ -41,7 +41,7 @@ Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdow
 - `[9]` sequence_diagram_02.png - Make move - Haley
 - `[9]` sequence_diagram_03.png - TicTacToe - Stella
 - `[ ]` use_case_diagram_02.png - TicTacToe - Sean
-- `[ ]` use_case_description_chess.pdf - Dhruv
+- `[6]` use_case_description_chess.pdf - Dhruv
 - `[ ]` use_case_description_tictactoe.pdf - Sean
 - `[9]` use_case_description_connect_four.pdf - U.C.DESCRIPTION - Fred
 - `[10]` ui_mockup_01.png - Haley
