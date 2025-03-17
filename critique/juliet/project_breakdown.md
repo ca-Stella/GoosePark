@@ -3,8 +3,6 @@ Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdow
 ## Authenication and Profile
 - `[4]` AHP-StructureDiagramPlanning.pdf (Nick)
 - `[ ]` NET_and_AHP_Use_Case_Diagram.png
-- `[ ]` User Stories (login cases) (Nick)
-- `[ ]` Millenial User Story.docx (jordyn) (Part of User Stories (Nick))
 
 ## Networking
 - `[9]` class_diagram_06.png (networking) - Nathan
