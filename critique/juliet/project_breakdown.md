@@ -14,7 +14,7 @@ Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdow
 - `[6]` user_story_neworking_1.md - Korede
 
 ## Game Logic and GUI
-- `[ ]` Chess_Stubs.pdf
+- `[8]` Chess_Stubs.pdf - Yahya
 - `[ ]` chess_use_case_diagram.png - Dhruv
 - `[8]` Chess_User_Story.pdf - Hayden
 - `[ ]` class_diagram_01.png (chess) - Dhruv
