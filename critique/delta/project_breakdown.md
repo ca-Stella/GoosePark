@@ -56,7 +56,7 @@ Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdow
 - `[ ]` sequence_diagram_08.png - Leaderboard - Yahya
 - `[6]` use_case_diagram_17.png - View leaderboard - Mekyah
 - `[10]` use_case_diagram_18.png - View game statistics - Mekyah
-- `[ ]` use_case_description_leaderboard.pdf - Yahya
+- `[6]` use_case_description_leaderboard.pdf - Yahya
 
 ## All
 - `[7]` use_case_diagram_01.png - Everything kinda - Stella
