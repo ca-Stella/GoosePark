@@ -14,9 +14,9 @@ Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdow
 - `[6]` user_story_neworking_1.md - Korede
 
 ## Game Logic and GUI
-- `[ ]` Chess_Stubs.pdf
+- `[8]` Chess_Stubs.pdf - Yahya
 - `[ ]` chess_use_case_diagram.png - Dhruv
-- `[ ]` Chess_User_Story.pdf
+- `[8]` Chess_User_Story.pdf - Hayden
 - `[ ]` class_diagram_01.png (chess) - Dhruv
 - `[ ]` class_diagram_02.png (connect4) - Haley
 - `[8]` class_diagram_03.png (gatcha system) - C.S.DIAGRAM - Fred
@@ -35,9 +35,9 @@ Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdow
 - `[6]` user_story_GUI.md (timmy and arthur personas) - OTHER - Fred
 
 ## Leaderboard and Matchmaking
-- `[ ]` class_diagram_05.png (leaderboard and matchmaking)
-- `[ ]` LBM - StructPlanning.pdf
-- `[ ]` LBM_Use_Case_Diagram.pdf
+- `[8]` class_diagram_05.png (leaderboard and matchmaking) - Linus
+- `[6]` LBM - StructPlanning.pdf - Linus
+- `[9]` LBM_Use_Case_Diagram.pdf - Linus
 
 ## All
 - `[8]` all_use_case_diagrams.png - Stella
@@ -49,7 +49,7 @@ Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdow
 - `[3]` timeline.md - Stella
 - `[ ]` use_case_descriptions.pdf
 - `[10]` UseCasePlanning.md - Stella
-- `[ ]` User Stories.pdf (only bob and joe for some reason)
+- `[7]` User Stories.pdf (only bob and joe for some reason) - Hayden
 - `[ ]` user_stories.pdf (all of the personas) - Sean
 - `[10]` userStoriesDistribution.md - PLANNING - Fred
 
