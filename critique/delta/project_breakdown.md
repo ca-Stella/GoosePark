@@ -28,12 +28,12 @@ Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdow
 - `[10]` use_case_description_networking.pdf - U.C.DESCRIPTION
 
 ## Game Logic and GUI
-- `[ ]` game_design_document.md - Sudan
+- `[8]` game_design_document.md - Sudan
 - `[6]` class_diagram_01.png - Chess - C.S.DIAGRAM - Sudan
 - `[6]` class_diagram_02.png - TicTacToe or abstract game??? - Sean
 - `[8]` class_diagram_03.png - ConnectFour - Haley
 - `[6]` class_diagram_04.png - ConnectFour GUI  - Nico
-- `[ ]` class_diagram_05.png - Chess GUI - Sudan
+- `[8]` class_diagram_05.png - Chess GUI - Sudan
 - `[6]` class_diagram_06.png - TicTacToeGUI - Sean
 - `[7]` class_diagram_07.png - Login/Registration GUI - Haley
 - `[10]` class_diagram_08.png - Homepage GUI - C.S.DIAGRAM - Fred
