@@ -1,4 +1,4 @@
-package project.data.authentication;
+package project.data.profile;
 
 /**
  * ManageFriendsList
