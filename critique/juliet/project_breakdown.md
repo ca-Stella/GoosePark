@@ -35,9 +35,9 @@ Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdow
 - `[6]` user_story_GUI.md (timmy and arthur personas) - OTHER - Fred
 
 ## Leaderboard and Matchmaking
-- `[ ]` class_diagram_05.png (leaderboard and matchmaking)
-- `[ ]` LBM - StructPlanning.pdf
-- `[ ]` LBM_Use_Case_Diagram.pdf
+- `[8]` class_diagram_05.png (leaderboard and matchmaking) - Linus
+- `[6]` LBM - StructPlanning.pdf - Linus
+- `[9]` LBM_Use_Case_Diagram.pdf - Linus
 
 ## All
 - `[8]` all_use_case_diagrams.png - Stella
