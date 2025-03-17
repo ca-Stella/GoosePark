@@ -49,7 +49,7 @@ Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdow
 - `[3]` timeline.md - Stella
 - `[ ]` use_case_descriptions.pdf
 - `[10]` UseCasePlanning.md - Stella
-- `[ ]` User Stories.pdf (only bob and joe for some reason)
+- `[7]` User Stories.pdf (only bob and joe for some reason) - Hayden
 - `[ ]` user_stories.pdf (all of the personas) - Sean
 - `[10]` userStoriesDistribution.md - PLANNING - Fred
 
