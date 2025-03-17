@@ -31,24 +31,24 @@ Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdow
 - `[ ]` game_design_document.md - Sudan
 - `[6]` class_diagram_01.png - Chess - C.S.DIAGRAM - Sudan
 - `[ ]` class_diagram_02.png - TicTacToe or abstract game??? - Sean
-- `[ ]` class_diagram_03.png - ConnectFour - Haley
+- `[8]` class_diagram_03.png - ConnectFour - Haley
 - `[6]` class_diagram_04.png - ConnectFour GUI  - Nico
 - `[ ]` class_diagram_05.png - Chess GUI - Sudan
 - `[ ]` class_diagram_06.png - TicTacToeGUI - Sean
-- `[ ]` class_diagram_07.png - Login/Registration GUI - Haley
+- `[7]` class_diagram_07.png - Login/Registration GUI - Haley
 - `[10]` class_diagram_08.png - Homepage GUI - C.S.DIAGRAM - Fred
 - `[7]` sequence_diagram_01.png - Connect Four - OTHER - Fred
-- `[ ]` sequence_diagram_02.png - Make move - Haley
+- `[9]` sequence_diagram_02.png - Make move - Haley
 - `[9]` sequence_diagram_03.png - TicTacToe - Stella
 - `[ ]` use_case_diagram_02.png - TicTacToe - Sean
 - `[ ]` use_case_description_chess.pdf - Dhruv
 - `[ ]` use_case_description_tictactoe.pdf - Sean
 - `[9]` use_case_description_connect_four.pdf - U.C.DESCRIPTION - Fred
-- `[ ]` ui_mockup_01.png - Haley
-- `[ ]` ui_mockup_02.png - Haley
-- `[ ]` ui_mockup_03.png - Haley
-- `[ ]` ui_mockup_04.png - Haley
-- `[ ]` ui_mockup_05.png - Haley
+- `[10]` ui_mockup_01.png - Haley
+- `[10]` ui_mockup_02.png - Haley
+- `[10]` ui_mockup_03.png - Haley
+- `[10]` ui_mockup_04.png - Haley
+- `[10]` ui_mockup_05.png - Haley
 
 ## Leaderboard and Matchmaking
 - `[9]` class_diagram_13.png - Matchmaking - Mekyah

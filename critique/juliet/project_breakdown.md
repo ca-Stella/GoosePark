@@ -18,7 +18,7 @@ Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdow
 - `[ ]` chess_use_case_diagram.png - Dhruv
 - `[8]` Chess_User_Story.pdf - Hayden
 - `[ ]` class_diagram_01.png (chess) - Dhruv
-- `[ ]` class_diagram_02.png (connect4) - Haley
+- `[8]` class_diagram_02.png (connect4) - Haley
 - `[8]` class_diagram_03.png (gatcha system) - C.S.DIAGRAM - Fred
 - `[ ]` class_diagram_07.png (tictactoe) - Sudan
 - `[10]` Connect4_Stubs.pdf (connect4) - Nico
@@ -42,7 +42,7 @@ Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdow
 ## All
 - `[8]` all_use_case_diagrams.png - Stella
 - `[ ]` class_diagram_04.png (general) - Dhruv
-- `[ ]` meetingAgenda.md - Haley
+- `[10]` meetingAgenda.md - Haley
 - `[10]` meetingLogs.pdf - Stella
 - `[3]` milestones.md - Stella
 - `[3]` scrumTemplate.md - Stella
