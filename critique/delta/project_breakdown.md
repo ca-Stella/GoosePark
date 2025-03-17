@@ -21,10 +21,10 @@ Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdow
 - `[7]` use_case_diagram_06.svg - Server disconnection - Nathan
 - `[9]` use_case_diagram_07.png - Loss of connection and reconnection - Dipti
 - `[8]` use_case_diagram_08.png - Multiplayer synchronization - Nathan
-- `[6]` use_case_diagram_09.png - Disconnect from game - Dipti
+- `[9]` use_case_diagram_09.png - Disconnect from game - Dipti
 - `[8]` use_case_diagram_10.png - Game hosting on server - Nathan
 - `[7]` use_case_diagram_11.png - Client-server communication - Dipti
-- `[9]` use_case_diagram_12.png - Friends - Dipti
+- `[6]` use_case_diagram_12.png - Friends - Dipti
 - `[10]` use_case_description_networking.pdf - U.C.DESCRIPTION
 
 ## Game Logic and GUI
