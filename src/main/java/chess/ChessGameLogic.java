@@ -27,7 +27,7 @@ public class ChessGameLogic {
             valid = false;
         }
         else{
-            valid = false;
+            valid = true;
         }
 
         return valid;
