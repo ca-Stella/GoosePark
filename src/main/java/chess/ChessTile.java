@@ -48,6 +48,13 @@ public class ChessTile extends StackPane {
         this.piece = piece;
     }
 
+    public void setAvailableText(){
+        pieceText.setText("X");
+    }
+    public void setClearText(){
+        pieceText.setText("");
+    }
+
     public ChessTile(boolean light, int x, int y) {
         Rectangle r = new Rectangle();
         r.setWidth(50);

@@ -39,10 +39,18 @@ public class ChessBoard {
                         if (tile.getPiece() != null) {
                             if (tile.getPiece().isWhite() == whiteTurn) {
                                 selectedPiece = tile.getPiece();
+                                if(validMoves.size() > 0){
+                                    for(ChessTile validMove : validMoves){
+                                        if(!validMove.hasPiece()) {
+                                            validMove.setClearText();
+                                        }
+                                    }
+                                }
                                 validMoves = selectedPiece.showValidMoves(this, selectedPiece);
                                 moveEnabled = true;
                                 System.out.println("Valid moves: ");
                                 for (ChessTile validMove : validMoves) {
+                                    validMove.setAvailableText();
                                     System.out.println(validMove.getXtile() + " " + validMove.getYtile());
                                 }
                             }
@@ -51,6 +59,13 @@ public class ChessBoard {
                         for(ChessTile validMove : validMoves) {
                             if (tile.getXtile() == validMove.getXtile() && tile.getYtile() == validMove.getYtile()) {
                                 movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
+                                if(validMoves.size() > 0){
+                                    for(ChessTile validMove1 : validMoves){
+                                        if(!validMove1.hasPiece()) {
+                                            validMove1.setClearText();
+                                        }
+                                    }
+                                }
                                 moveEnabled = false;
                             }
                         }
