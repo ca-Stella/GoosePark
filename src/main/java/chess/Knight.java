@@ -25,12 +25,10 @@ public class Knight extends Piece {
             int targetX = move[0];
             int targetY = move[1];
             if (chessGameLogic.isValidMove(targetX, targetY, piece, board) && board.getBoard().get(targetX).get(targetY).getPiece() == null) {
-                System.out.println("added!");
                 validMoves.add(board.getBoard().get(targetX).get(targetY));
             }
             else if (chessGameLogic.isValidMove(targetX, targetY, piece, board) && board.getBoard().get(targetX).get(targetY).getPiece() != null) {
                 if (chessGameLogic.checkForCapture(targetX, targetY, piece, board)){
-                    System.out.println("found!");
                     validMoves.add(board.getBoard().get(targetX).get(targetY));
                 }
             }
@@ -48,7 +46,6 @@ public class Knight extends Piece {
             int newX = x + offset[0];
             int newY = y + offset[1];
             moves.add(new int[] { newX, newY });
-            System.out.println(newX + " " + newY);
         }
 
         return moves;
