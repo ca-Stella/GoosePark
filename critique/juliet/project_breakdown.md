@@ -23,7 +23,7 @@ Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdow
 - `[8]` OTH - Gatcha_Stubs.pdf - OTHER - Fred
 - `[8]` OTH - Gatcha_User_Story.pdf - Nico
 - `[5]` UDI - GatchaUseCaseDiagram.pdf - Sean
-- `[ ]` UDI - GUI_use_case_diagram.pdf - Stella
+- `[9]` UDI - GUI_use_case_diagram.pdf - Stella
 - `[9]` UDI - Leave_Game_Use_Case_Diagram.png - Fred
 - `[7]` OTH - TicTacToe_Stubs.pdf - Sean
 - `[8]` OTH - tictactoe_use_case_diagram.png - Sean
@@ -39,7 +39,7 @@ Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdow
 ## All
 - `[8]` UDI - all_use_case_diagrams.png - Stella
 - `[4]` CDI - class_diagram_04.png (general) - Dhruv
-- `[ ]` OTH - meetingAgenda.md - Haley
+- `[10]` OTH - meetingAgenda.md - Haley
 - `[10]` OTH - meetingLogs.pdf - Stella
 - `[3]` PLN - milestones.md - Stella
 - `[3]` OTH - scrumTemplate.md - Stella
