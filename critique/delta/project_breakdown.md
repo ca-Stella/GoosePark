@@ -40,7 +40,7 @@ Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdow
 - `[7]` OTH - sequence_diagram_01.png - Connect Four - OTHER - Fred
 - `[9]` OTH - sequence_diagram_02.png - Make move - Haley
 - `[9]` OTH - sequence_diagram_03.png - TicTacToe - Stella
-- `[ ]` UDI - use_case_diagram_02.png - TicTacToe - Sean
+- `[6]` UDI - use_case_diagram_02.png - TicTacToe - Sean
 - `[6]` UDE - use_case_description_chess.pdf - Dhruv
 - `[4]` UDE - use_case_description_tictactoe.pdf - Sean
 - `[9]` UDE - use_case_description_connect_four.pdf - U.C.DESCRIPTION - Fred
