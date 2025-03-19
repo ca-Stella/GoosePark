@@ -13,10 +13,10 @@ Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdow
 ## Networking
 - `[6]` CDI - class_diagram_09.png - Game networking - Nathan
 - `[7]` CDI - class_diagram_10.svg - Game networking but different :) - Nathan
-- `[ ]` OTH - sequence_diagram_04.svg - Game server connection - Korede 
+- `[7]` OTH - sequence_diagram_04.svg - Game server connection - Korede 
 - `[6]` OTH - sequence_diagram_05.svg - Multiplayer synchronization - OTHER
 - `[5]` UDI - use_case_diagram_03.svg - Server monitoring system - U.C.DIAGRAM
-- `[ ]` UDI - use_case_diagram_04.png - Multiplayer networking - Korede 
+- `[7]` UDI - use_case_diagram_04.png - Multiplayer networking - Korede 
 - `[8]` UDI - use_case_diagram_05.png - Establish connection - Dipti
 - `[7]` UDI - use_case_diagram_06.svg - Server disconnection - Nathan
 - `[9]` UDI - use_case_diagram_07.png - Loss of connection and reconnection - Dipti
