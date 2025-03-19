@@ -130,6 +130,10 @@ public class ChessBoard {
         piece.setHasMoved(true);
         //check new piece location using board.get(targetx).get(targety).getPiece()
         System.out.println("Piece is now in " + board.get(targetx).get(targety).getXtile() + " " + board.get(targetx).get(targety).getYtile());
+
+        //call flip board for second player
+        whiteTurn = !whiteTurn;
+        flipBoard();
     }
     private void gamblePawn(Piece piece){
         
@@ -137,5 +141,29 @@ public class ChessBoard {
 
     public void setBoard(ArrayList<ArrayList<ChessTile>> board) {
         this.board = board;
+    }
+
+    private void flipBoard(){
+        //rotate the board so that we see the game from the perspective of the other player
+        for (int i = 0; i < BOARD_SIZE / 2; i++) {
+            for (int j = 0; j < BOARD_SIZE; j++) {
+                ChessTile tile1 = board.get(i).get(j);
+                ChessTile tile2 = board.get(BOARD_SIZE - 1 - i).get(BOARD_SIZE - 1 - j);
+
+                // Swap the pieces
+                Piece tempPiece = tile1.getPiece();
+                tile1.setPiece(tile2.getPiece());
+                tile2.setPiece(tempPiece);
+
+                if (tile1.getPiece() != null) {
+                    tile1.getPiece().setX(i);
+                    tile1.getPiece().setY(j);
+                }
+                if (tile2.getPiece() != null) {
+                    tile2.getPiece().setX(BOARD_SIZE - 1 - i);
+                    tile2.getPiece().setY(BOARD_SIZE - 1 - j);
+                }
+            }
+        }
     }
 }
