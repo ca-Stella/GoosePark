@@ -35,13 +35,13 @@ public class ChessBoard {
                 grid.add(tile, j, i);
 
                 tile.addEventHandler(MouseEvent.MOUSE_CLICKED, event -> {
-                    if (!moveEnabled) {
+                    if (!moveEnabled || (tile.getPiece() != null && tile.getPiece().isWhite() == whiteTurn)) {
                         System.out.println("Tile clicked: " + tile.getXtile() + " " + tile.getYtile());
                         if (tile.getPiece() != null) {
                             if (tile.getPiece().isWhite() == whiteTurn) {
                                 selectedPiece = tile.getPiece();
                                 tile.resetOutlineColor(Color.BLACK);
-                                if(validMoves.size() > 0){
+                                if(!validMoves.isEmpty()){
                                     for(ChessTile validMove : validMoves){
                                         if(!validMove.hasPiece()) {
                                             validMove.setPiece(null);

@@ -40,6 +40,9 @@ public class ChessTile extends StackPane {
     }
 
     public Piece getPiece() {
+        if (piece == null) {
+            return null;
+        }
         return piece;
     }
     public void setValidMoveColor(Color color) {
