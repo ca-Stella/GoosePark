@@ -1,4 +1,4 @@
-package project.data.profile;
+package project.data.authentication;
 
 import java.util.ArrayList;
 
@@ -30,12 +30,11 @@ public class User {
      * @param  user Username
      * @param  email Email
      * @param  pass Password
-     * @param  elo Elo
-     * @param  gameHistory Game history
      * @author Person1
      */
-    protected User(String user, String email, String pass, int elo, GameData gameHistory){
-        //code
+    protected User(String user, String email, String pass){
+        //initialize default value for elo
+        //initialize array list gameHistory
     }
 
     /**

@@ -8,5 +8,9 @@ package project.data.authentication.exceptions;
  * @author
  */
 
-public class UserDoesNotExistException extends Throwable {
+public class UserDoesNotExistException extends RuntimeException {
+    public UserDoesNotExistException(String message) {
+        super(message);
+    }
+
 }

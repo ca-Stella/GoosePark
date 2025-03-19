@@ -1,4 +1,4 @@
-package project.data.profile;
+package project.data.authentication;
 
 /**
  * GameData
