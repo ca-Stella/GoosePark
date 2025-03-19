@@ -1,4 +1,4 @@
-package project.data.profile;
+package project.data.authentication;
 
 import project.data.authentication.exceptions.CannotUpdateUserInformationException;
 import project.data.authentication.exceptions.NotLoggedInException;
@@ -21,7 +21,7 @@ public class UpdateUserClass {
      * @throws NotLoggedInException If player is not logged in but attempts to change their information
      * @author Person1
      */
-    public void changeUsername(User player, String newUsername) throws CannotUpdateUserInformationException, NotLoggedInException {
+    static public void changeUsername(User player, String newUsername) throws CannotUpdateUserInformationException, NotLoggedInException {
         //check for valid username (make sure username conforms to req, idk what thatll be though)
     }
 
@@ -34,7 +34,7 @@ public class UpdateUserClass {
      * @throws NotLoggedInException If player is not logged in but attempts to change their information
      * @author Person1
      */
-    public void changeEmail(User player, String newEmail) throws CannotUpdateUserInformationException, NotLoggedInException {
+    static public void changeEmail(User player, String newEmail) throws CannotUpdateUserInformationException, NotLoggedInException {
         //check for valid email
     }
 
@@ -47,7 +47,7 @@ public class UpdateUserClass {
      * @throws NotLoggedInException If player is not logged in but attempts to change their information
      * @author Person1
      */
-    public void changePassword(User player, String newPassword) throws CannotUpdateUserInformationException, NotLoggedInException {
+    static public void changePassword(User player, String newPassword) throws CannotUpdateUserInformationException, NotLoggedInException {
         //check for valid data (password must meet specific reqs, idk what they are at this time)
     }
 
@@ -60,7 +60,7 @@ public class UpdateUserClass {
      * @throws NotLoggedInException If player is not logged in but attempts to change their information
      * @author Person1
      */
-    public void changeElo(User player, int newElo) throws CannotUpdateUserInformationException, NotLoggedInException {
+    static public void changeElo(User player, int newElo) throws CannotUpdateUserInformationException, NotLoggedInException {
         //check for valid data (newElo >= 0 or whatever the min elo is)
     }
 
@@ -73,7 +73,7 @@ public class UpdateUserClass {
      * @throws NotLoggedInException If player is not logged in but attempts to change their information
      * @author Person1
      */
-    public void changeGameHistory(User player, GameData data) throws CannotUpdateUserInformationException, NotLoggedInException {
+    static public void changeGameHistory(User player, GameData data) throws CannotUpdateUserInformationException, NotLoggedInException {
         //double check for valid data (not null GameData for ex)
     }
 }

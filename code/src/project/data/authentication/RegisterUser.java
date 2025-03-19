@@ -1,7 +1,6 @@
 package project.data.authentication;
 
 import project.data.authentication.exceptions.*;
-import project.data.profile.User;
 
 /**
  * RegisterUser
@@ -21,8 +20,8 @@ public class RegisterUser {
      * @return An instance of User based on given information
      * @author Person1
      */
-    public User registerAccount(String username, String email, String password){
-        return null;
+    static public User registerAccount(String username, String email, String password){
+        return new User(username, email, password);
     }
 
     /**
