@@ -3,7 +3,6 @@ package project.data.authentication;
 import project.data.authentication.exceptions.AccountLockedException;
 import project.data.authentication.exceptions.PasswordDoesNotMatchException;
 import project.data.authentication.exceptions.ValidateEmailException;
-import project.data.profile.User;
 
 /**
  * LogInUserSession

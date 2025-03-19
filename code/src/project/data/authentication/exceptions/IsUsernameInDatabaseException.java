@@ -8,5 +8,9 @@ package project.data.authentication.exceptions;
  * @author
  */
 
-public class IsUsernameInDatabaseException extends Throwable {
+public class IsUsernameInDatabaseException extends RuntimeException {
+    public IsUsernameInDatabaseException(String message) {
+        super(message);
+    }
+
 }

@@ -8,5 +8,9 @@ package project.data.authentication.exceptions;
  * @author
  */
 
-public class IsEmailTakenException extends Throwable {
+public class IsEmailTakenException extends RuntimeException {
+    public IsEmailTakenException(String message) {
+        super(message);
+    }
+
 }

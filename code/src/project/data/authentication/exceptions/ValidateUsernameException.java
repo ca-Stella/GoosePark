@@ -8,5 +8,9 @@ package project.data.authentication.exceptions;
  * @author
  */
 
-public class ValidateUsernameException extends Throwable {
+public class ValidateUsernameException extends RuntimeException {
+    public ValidateUsernameException(String message) {
+        super(message);
+    }
+
 }

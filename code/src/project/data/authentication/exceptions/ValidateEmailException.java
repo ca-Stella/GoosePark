@@ -8,5 +8,9 @@ package project.data.authentication.exceptions;
  * @author
  */
 
-public class ValidateEmailException extends Throwable {
+public class ValidateEmailException extends RuntimeException {
+    public ValidateEmailException(String message) {
+        super(message);
+    }
+
 }
