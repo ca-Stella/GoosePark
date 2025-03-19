@@ -1,7 +1,7 @@
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-class TestQueueManager {
+class QueueManagerTest {
 
     private final queueManager = new QueueManager();
 
