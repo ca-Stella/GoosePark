@@ -8,6 +8,9 @@ import javafx.scene.text.Text;
 public class ChessTile extends StackPane {
     private String LIGHT_TLE = "#feb";
     private String DARK_TILE = "#582";
+    private Rectangle tile;
+    private Boolean light;
+    private Rectangle overlay;
 
     // piece type marker
 
@@ -38,6 +41,22 @@ public class ChessTile extends StackPane {
     public Piece getPiece() {
         return piece;
     }
+    public void setValidMoveColor(Color color) {
+        if (overlay == null) {
+            overlay = new Rectangle(tile.getWidth(), tile.getHeight());
+            overlay.setFill(Color.color(1, 1, 0, 0.36)); // 30% opaque yellow
+            getChildren().add(overlay);
+        }
+
+
+
+    }
+    public void resetOutlineColor(Color color) {
+       if (overlay != null) {
+           getChildren().remove(overlay);
+           overlay = null;
+       }
+    }
 
     public void setPiece(Piece piece) {
         if(piece!=null) {
@@ -56,11 +75,11 @@ public class ChessTile extends StackPane {
     }
 
     public ChessTile(boolean light, int x, int y) {
-        Rectangle r = new Rectangle();
-        r.setWidth(50);
-        r.setHeight(50);
-        r.setFill(light ? Color.web(LIGHT_TLE) : Color.web(DARK_TILE));
-        getChildren().add(r);
+        tile = new Rectangle();
+        tile.setWidth(50);
+        tile.setHeight(50);
+        tile.setFill(light ? Color.web(LIGHT_TLE) : Color.web(DARK_TILE));
+        getChildren().add(tile);
 
         pieceText = new Text("");
         pieceText.setX(10);
@@ -69,6 +88,7 @@ public class ChessTile extends StackPane {
 
         this.x = x;
         this.y = y;
+        this.light = light;
         }
 }
 

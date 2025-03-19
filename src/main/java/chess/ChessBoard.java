@@ -3,6 +3,7 @@ package chess;
 import javafx.fxml.FXML;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
+import javafx.scene.paint.Color;
 
 import java.lang.reflect.Array;
 import java.util.ArrayList;
@@ -39,10 +40,12 @@ public class ChessBoard {
                         if (tile.getPiece() != null) {
                             if (tile.getPiece().isWhite() == whiteTurn) {
                                 selectedPiece = tile.getPiece();
+                                tile.resetOutlineColor(Color.BLACK);
                                 if(validMoves.size() > 0){
                                     for(ChessTile validMove : validMoves){
                                         if(!validMove.hasPiece()) {
                                             validMove.setClearText();
+                                            validMove.resetOutlineColor(Color.BLACK);
                                         }
                                     }
                                 }
@@ -50,7 +53,8 @@ public class ChessBoard {
                                 moveEnabled = true;
                                 System.out.println("Valid moves: ");
                                 for (ChessTile validMove : validMoves) {
-                                    validMove.setAvailableText();
+//                                    validMove.setAvailableText();
+                                    validMove.setValidMoveColor(Color.GREEN);
                                     System.out.println(validMove.getXtile() + " " + validMove.getYtile());
                                 }
                             }
@@ -59,11 +63,12 @@ public class ChessBoard {
                         for(ChessTile validMove : validMoves) {
                             if (tile.getXtile() == validMove.getXtile() && tile.getYtile() == validMove.getYtile()) {
                                 movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
+                                tile.resetOutlineColor(Color.BLACK);
                                 if(validMoves.size() > 0){
                                     for(ChessTile validMove1 : validMoves){
-                                        if(!validMove1.hasPiece()) {
-                                            validMove1.setClearText();
-                                        }
+//                                      validMove1.setClearText();
+                                        validMove1.resetOutlineColor(Color.BLACK);
+
                                     }
                                 }
                                 moveEnabled = false;
