@@ -23,7 +23,7 @@ public class TestUpdateUserClass {
         User newUser = RegisterUser.registerAccount("bob", "bobsemail@gmail.com", "b0b");
 
         try{
-            UpdateUserClass.changeUsername(newUser, "BOB_THE_BEST_PLAYER");
+            UserInformationManager.changeUsername(newUser, "BOB_THE_BEST_PLAYER");
             assert false;//Intentionally will cause the test to fail (method is expected to throw an exception)
         } catch (NotLoggedInException e){
             assert true;//Intentionally will cause the test to pass
@@ -42,7 +42,7 @@ public class TestUpdateUserClass {
         User newUser = RegisterUser.registerAccount("bob", "bobsemail@gmail.com", "b0b");
 
         try{
-            UpdateUserClass.changeUsername(newUser, "BOB_THE_BEST_PLAYER");
+            UserInformationManager.changeUsername(newUser, "BOB_THE_BEST_PLAYER");
             assertEquals("BOB_THE_BEST_PLAYER", newUser.getUsername());
         } catch (Throwable e) {//Catches general exceptions
             assert false;//Intentionally will cause the test to fail (not expected to throw an exception)
@@ -59,7 +59,7 @@ public class TestUpdateUserClass {
         User newUser = RegisterUser.registerAccount("bob", "bobsemail@gmail.com", "b0b");
 
         try{
-            UpdateUserClass.changeUsername(newUser, INSERT_USERNAME_FORMAT_THATLL_FAIL);
+            UserInformationManager.changeUsername(newUser, INSERT_USERNAME_FORMAT_THATLL_FAIL);
             assert false;//Intentionally will cause the test to fail (method is expected to throw an exception)
         } catch (CannotUpdateUserInformationException e){
             assert true;//Intentionally will cause the test to pass
@@ -78,7 +78,7 @@ public class TestUpdateUserClass {
         User newUser = RegisterUser.registerAccount("bob", "bobsemail@gmail.com", "b0b");
 
         try{
-            UpdateUserClass.changeEmail(newUser, "comments@whitehouse.gov");
+            UserInformationManager.changeEmail(newUser, "comments@whitehouse.gov");
             assert false;//Intentionally will cause the test to fail (method is expected to throw an exception)
         } catch (NotLoggedInException e){
             assert true;//Intentionally will cause the test to pass
@@ -97,7 +97,7 @@ public class TestUpdateUserClass {
         User newUser = RegisterUser.registerAccount("bob", "bobsemail@gmail.com", "b0b");
 
         try{
-            UpdateUserClass.changeEmail(newUser, "comments@whitehouse.gov");
+            UserInformationManager.changeEmail(newUser, "comments@whitehouse.gov");
             assertEquals("comments@whitehouse.gov", newUser.getEmail());
         } catch (Throwable e) {//Catches general exceptions
             assert false;//Intentionally will cause the test to fail (not expected to throw an exception)
@@ -114,7 +114,7 @@ public class TestUpdateUserClass {
         User newUser = RegisterUser.registerAccount("bob", "bobsemail@gmail.com", "b0b");
 
         try{
-            UpdateUserClass.changeEmail(newUser, INSERT_EMAIL_FORMAT_THATLL_FAIL);
+            UserInformationManager.changeEmail(newUser, INSERT_EMAIL_FORMAT_THATLL_FAIL);
             assert false;//Intentionally will cause the test to fail (method is expected to throw an exception)
         } catch (CannotUpdateUserInformationException e){
             assert true;//Intentionally will cause the test to pass
@@ -133,7 +133,7 @@ public class TestUpdateUserClass {
         User newUser = RegisterUser.registerAccount("bob", "bobsemail@gmail.com", "b0b");
 
         try{
-            UpdateUserClass.changePassword(newUser, "qwertyboi");
+            UserInformationManager.changePassword(newUser, "qwertyboi");
             assert false;//Intentionally will cause the test to fail (method is expected to throw an exception)
         } catch (NotLoggedInException e){
             assert true;//Intentionally will cause the test to pass
@@ -152,7 +152,7 @@ public class TestUpdateUserClass {
         User newUser = RegisterUser.registerAccount("bob", "bobsemail@gmail.com", "b0b");
 
         try{
-            UpdateUserClass.changePassword(newUser, "qwertyboi");
+            UserInformationManager.changePassword(newUser, "qwertyboi");
             assertEquals("qwertyboi", newUser.getPassword());
         } catch (Throwable e) {//Catches general exceptions
             assert false;//Intentionally will cause the test to fail (not expected to throw an exception)
@@ -169,7 +169,7 @@ public class TestUpdateUserClass {
         User newUser = RegisterUser.registerAccount("bob", "bobsemail@gmail.com", "b0b");
 
         try{
-            UpdateUserClass.changePassword(newUser, INSERT_PASSWORD_FORMAT_THATLL_FAIL);
+            UserInformationManager.changePassword(newUser, INSERT_PASSWORD_FORMAT_THATLL_FAIL);
             assert false;//Intentionally will cause the test to fail (method is expected to throw an exception)
         } catch (CannotUpdateUserInformationException e){
             assert true;//Intentionally will cause the test to pass
@@ -188,7 +188,7 @@ public class TestUpdateUserClass {
         User newUser = RegisterUser.registerAccount("bob", "bobsemail@gmail.com", "b0b");
 
         try{
-            UpdateUserClass.changeElo(newUser, 100);
+            UserInformationManager.changeElo(newUser, 100);
             assert false;//Intentionally will cause the test to fail (method is expected to throw an exception)
         } catch (NotLoggedInException e){
             assert true;//Intentionally will cause the test to pass
@@ -207,7 +207,7 @@ public class TestUpdateUserClass {
         User newUser = RegisterUser.registerAccount("bob", "bobsemail@gmail.com", "b0b");
 
         try{
-            UpdateUserClass.changeElo(newUser, 999999999);
+            UserInformationManager.changeElo(newUser, 999999999);
             assertEquals(999999999, newUser.getElo());
         } catch (Throwable e) {//Catches general exceptions
             assert false;//Intentionally will cause the test to fail (not expected to throw an exception)
@@ -224,7 +224,7 @@ public class TestUpdateUserClass {
         User newUser = RegisterUser.registerAccount("bob", "bobsemail@gmail.com", "b0b");
 
         try{
-            UpdateUserClass.changeElo(newUser, INSERT_ELO_FORMAT_THATLL_FAIL);
+            UserInformationManager.changeElo(newUser, INSERT_ELO_FORMAT_THATLL_FAIL);
             assert false;//Intentionally will cause the test to fail (method is expected to throw an exception)
         } catch (CannotUpdateUserInformationException e){
             assert true;//Intentionally will cause the test to pass
@@ -246,7 +246,7 @@ public class TestUpdateUserClass {
         GameData properData = new GameData(GameData.GameResult.DEFEAT, INSERT_CORRECT_GAME_ID, INSERT_PROPER_ELO, "BILLY-BOBBY-JOE");
 
         try{
-            UpdateUserClass.changeGameHistory(newUser, properData);
+            UserInformationManager.changeGameHistory(newUser, properData);
             assert false;//Intentionally will cause the test to fail (method is expected to throw an exception)
         } catch (NotLoggedInException e){
             assert true;//Intentionally will cause the test to pass
@@ -268,7 +268,7 @@ public class TestUpdateUserClass {
         GameData properData = new GameData(GameData.GameResult.DEFEAT, INSERT_CORRECT_GAME_ID, INSERT_PROPER_ELO, "BILLY-BOBBY-JOE");
 
         try{
-            UpdateUserClass.changeGameHistory(newUser, properData);
+            UserInformationManager.changeGameHistory(newUser, properData);
             assertEquals(properData, newUser.getGameHistory().getLast());
         } catch (Throwable e) {//Catches general exceptions
             assert false;//Intentionally will cause the test to fail (not expected to throw an exception)
@@ -285,7 +285,7 @@ public class TestUpdateUserClass {
         User newUser = RegisterUser.registerAccount("bob", "bobsemail@gmail.com", "b0b");
 
         try{
-            UpdateUserClass.changeGameHistory(newUser, INSERT_SOMETHING_INVALID);
+            UserInformationManager.changeGameHistory(newUser, INSERT_SOMETHING_INVALID);
             assert false;//Intentionally will cause the test to fail (method is expected to throw an exception)
         } catch (CannotUpdateUserInformationException e){
             assert true;//Intentionally will cause the test to pass

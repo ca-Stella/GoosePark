@@ -4,14 +4,14 @@ import project.data.authentication.exceptions.CannotUpdateUserInformationExcepti
 import project.data.authentication.exceptions.NotLoggedInException;
 
 /**
- * UpdateUserClass
+ * UserInformationManager
  *
  * Handles requests to update information about a user
  *
  * @author
  */
 
-public class UpdateUserClass {
+public class UserInformationManager {
     /**
      * Change a player's username
      *

@@ -8,5 +8,9 @@ package project.data.authentication.exceptions;
  * @author
  */
 
-public class CannotUpdateUserInformationException extends Throwable {
+public class CannotUpdateUserInformationException extends RuntimeException {
+    public CannotUpdateUserInformationException(String message) {
+        super(message);
+    }
+
 }

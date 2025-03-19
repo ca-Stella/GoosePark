@@ -8,5 +8,8 @@ package project.data.authentication.exceptions;
  * @author
  */
 
-public class AccountLockedException extends Throwable {
+public class AccountLockedException extends RuntimeException {
+    public AccountLockedException(String message) {
+        super(message);
+    }
 }

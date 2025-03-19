@@ -1,14 +1,14 @@
 package project.data.authentication;
 
 /**
- * ManageFriendsList
+ * FriendsListManager
  *
  * Handles requests relating to a user's friends
  *
  * @author
  */
 
-public class ManageFriendsList {
+public class FriendsListManager {
     /**
      * Send a friend request to a player
      *
@@ -16,7 +16,7 @@ public class ManageFriendsList {
      * @param  playerToAdd Player that sends the request
      * @author Person1
      */
-    public void sendFriendRequest(User player, User playerToAdd){
+    static public void sendFriendRequest(User player, User playerToAdd){
         //code
     }
 
@@ -27,7 +27,7 @@ public class ManageFriendsList {
      * @param  playerToReject Player whose friend request is rejected
      * @author Person1
      */
-    public void rejectFriendRequest(User player, User playerToReject){
+    static public void rejectFriendRequest(User player, User playerToReject){
         //code
     }
 
@@ -38,7 +38,7 @@ public class ManageFriendsList {
      * @param  playerToAccept Player whose friend request is accepted
      * @author Person1
      */
-    public void acceptFriendRequest(User player, User playerToAccept){
+    static public void acceptFriendRequest(User player, User playerToAccept){
         //code
     }
 
@@ -49,7 +49,7 @@ public class ManageFriendsList {
      * @param  playerToDelete Player that will be deleted from another player's friends list
      * @author Person1
      */
-    public void deleteFriend(User player, User playerToDelete){
+    static public void deleteFriend(User player, User playerToDelete){
         //code
     }
 }

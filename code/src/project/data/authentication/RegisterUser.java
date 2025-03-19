@@ -31,7 +31,7 @@ public class RegisterUser {
      * @throws IsUsernameInDatabaseException Throws when the username is already in the database
      * @author Person1
      */
-    private void isUsernameInDatabase(String username) throws IsUsernameInDatabaseException {
+    static private void isUsernameInDatabase(String username) throws IsUsernameInDatabaseException {
         //code
     }
 
@@ -42,7 +42,7 @@ public class RegisterUser {
      * @throws IsEmailTakenException Throws when the email is already in the database
      * @author Person1
      */
-    private void isEmailTaken(String email) throws IsEmailTakenException {
+    static private void isEmailTaken(String email) throws IsEmailTakenException {
         //code
     }
 
@@ -53,7 +53,7 @@ public class RegisterUser {
      * @throws ValidatePasswordException Throws when the password does not meet formatting requirements
      * @author Person1
      */
-    private void validatePassword(String password) throws ValidatePasswordException {
+    static private void validatePassword(String password) throws ValidatePasswordException {
         //code
     }
 
@@ -64,7 +64,7 @@ public class RegisterUser {
      * @throws ValidateUsernameException Throws when the username does not meet formatting requirements
      * @author Person1
      */
-    private void validateUsername(String username) throws ValidateUsernameException {
+    static private void validateUsername(String username) throws ValidateUsernameException {
         //code
     }
 
@@ -75,7 +75,7 @@ public class RegisterUser {
      * @throws ValidateEmailException Throws when the email does not exist
      * @author Person1
      */
-    private void validateEmail(String email) throws ValidateEmailException {
+    static private void validateEmail(String email) throws ValidateEmailException {
         //code
     }
 }

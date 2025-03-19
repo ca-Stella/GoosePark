@@ -8,5 +8,9 @@ package project.data.authentication.exceptions;
  * @author
  */
 
-public class PasswordDoesNotMatchException extends Throwable {
+public class PasswordDoesNotMatchException extends RuntimeException {
+    public PasswordDoesNotMatchException(String message) {
+        super(message);
+    }
+
 }

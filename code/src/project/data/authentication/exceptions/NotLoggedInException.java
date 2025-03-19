@@ -8,5 +8,9 @@ package project.data.authentication.exceptions;
  * @author
  */
 
-public class NotLoggedInException extends Throwable {
+public class NotLoggedInException extends RuntimeException {
+    public NotLoggedInException(String message) {
+        super(message);
+    }
+
 }
