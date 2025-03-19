@@ -44,7 +44,7 @@ Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdow
 - `[3]` PLN - milestones.md - Stella
 - `[3]` OTH - scrumTemplate.md - Stella
 - `[3]` PLN - timeline.md - Stella
-- `[ ]` UDE - use_case_descriptions.pdf
+- `[8]` UDE - use_case_descriptions.pdf
 - `[10]` PLN - UseCasePlanning.md - Stella
 - `[7]` OTH - User Stories.pdf (only bob and joe for some reason) - Hayden
 - `[9]` OTH - user_stories.pdf (all of the personas) - Sean
