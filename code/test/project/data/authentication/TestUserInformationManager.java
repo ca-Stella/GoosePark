@@ -7,14 +7,14 @@ import project.data.authentication.exceptions.NotLoggedInException;
 import static org.junit.Assert.*;
 
 /**
- * Contains tests designed to check if methods in UpdateUserClass perform as expected
+ * Contains tests designed to check if methods in UserInformationManager perform as expected
  *
  * @author Jason Duong
  */
 
-public class TestUpdateUserClass {
+public class TestUserInformationManager {
     /**
-     * Tests if UpdateUserClass.changeUsername() correctly throws a NotLoggedInException
+     * Tests if UserInformationManager.changeUsername() correctly throws a NotLoggedInException
      *
      * @author Jason Duong
      */
@@ -27,13 +27,13 @@ public class TestUpdateUserClass {
             assert false;//Intentionally will cause the test to fail (method is expected to throw an exception)
         } catch (NotLoggedInException e){
             assert true;//Intentionally will cause the test to pass
-        } catch (Throwable e) {//Catches general exceptions
+        } catch (RuntimeException e) {//Catches general exceptions
             assert false;//Intentionally will cause the test to fail (not expected to throw any other exceptions)
         }
     }
 
     /**
-     * Tests if UpdateUserClass.changeUsername() correctly changes the username
+     * Tests if UserInformationManager.changeUsername() correctly changes the username
      *
      * @author Jason Duong
      */
@@ -44,13 +44,13 @@ public class TestUpdateUserClass {
         try{
             UserInformationManager.changeUsername(newUser, "BOB_THE_BEST_PLAYER");
             assertEquals("BOB_THE_BEST_PLAYER", newUser.getUsername());
-        } catch (Throwable e) {//Catches general exceptions
+        } catch (RuntimeException e) {//Catches general exceptions
             assert false;//Intentionally will cause the test to fail (not expected to throw an exception)
         }
     }
 
     /**
-     * Tests if UpdateUserClass.changeUsername() correctly throws a CannotUpdateUserInformationException
+     * Tests if UserInformationManager.changeUsername() correctly throws a CannotUpdateUserInformationException
      *
      * @author Jason Duong
      */
@@ -63,13 +63,13 @@ public class TestUpdateUserClass {
             assert false;//Intentionally will cause the test to fail (method is expected to throw an exception)
         } catch (CannotUpdateUserInformationException e){
             assert true;//Intentionally will cause the test to pass
-        } catch (Throwable e) {//Catches general exceptions
+        } catch (RuntimeException e) {//Catches general exceptions
             assert false;//Intentionally will cause the test to fail (not expected to throw any other exceptions)
         }
     }
 
     /**
-     * Tests if UpdateUserClass.changeEmail() correctly throws a NotLoggedInException
+     * Tests if UserInformationManager.changeEmail() correctly throws a NotLoggedInException
      *
      * @author Jason Duong
      */
@@ -82,13 +82,13 @@ public class TestUpdateUserClass {
             assert false;//Intentionally will cause the test to fail (method is expected to throw an exception)
         } catch (NotLoggedInException e){
             assert true;//Intentionally will cause the test to pass
-        } catch (Throwable e) {//Catches general exceptions
+        } catch (RuntimeException e) {//Catches general exceptions
             assert false;//Intentionally will cause the test to fail (not expected to throw any other exceptions)
         }
     }
 
     /**
-     * Tests if UpdateUserClass.changeEmail() correctly changes the email
+     * Tests if UserInformationManager.changeEmail() correctly changes the email
      *
      * @author Jason Duong
      */
@@ -99,13 +99,13 @@ public class TestUpdateUserClass {
         try{
             UserInformationManager.changeEmail(newUser, "comments@whitehouse.gov");
             assertEquals("comments@whitehouse.gov", newUser.getEmail());
-        } catch (Throwable e) {//Catches general exceptions
+        } catch (RuntimeException e) {//Catches general exceptions
             assert false;//Intentionally will cause the test to fail (not expected to throw an exception)
         }
     }
 
     /**
-     * Tests if UpdateUserClass.changeEmail() correctly throws a CannotUpdateUserInformationException
+     * Tests if UserInformationManager.changeEmail() correctly throws a CannotUpdateUserInformationException
      *
      * @author Jason Duong
      */
@@ -118,13 +118,13 @@ public class TestUpdateUserClass {
             assert false;//Intentionally will cause the test to fail (method is expected to throw an exception)
         } catch (CannotUpdateUserInformationException e){
             assert true;//Intentionally will cause the test to pass
-        } catch (Throwable e) {//Catches general exceptions
+        } catch (RuntimeException e) {//Catches general exceptions
             assert false;//Intentionally will cause the test to fail (not expected to throw any other exceptions)
         }
     }
 
     /**
-     * Tests if UpdateUserClass.changePassword() correctly throws a NotLoggedInException
+     * Tests if UserInformationManager.changePassword() correctly throws a NotLoggedInException
      *
      * @author Jason Duong
      */
@@ -137,13 +137,13 @@ public class TestUpdateUserClass {
             assert false;//Intentionally will cause the test to fail (method is expected to throw an exception)
         } catch (NotLoggedInException e){
             assert true;//Intentionally will cause the test to pass
-        } catch (Throwable e) {//Catches general exceptions
+        } catch (RuntimeException e) {//Catches general exceptions
             assert false;//Intentionally will cause the test to fail (not expected to throw any other exceptions)
         }
     }
 
     /**
-     * Tests if UpdateUserClass.changePassword() correctly changes the password
+     * Tests if UserInformationManager.changePassword() correctly changes the password
      *
      * @author Jason Duong
      */
@@ -154,13 +154,13 @@ public class TestUpdateUserClass {
         try{
             UserInformationManager.changePassword(newUser, "qwertyboi");
             assertEquals("qwertyboi", newUser.getPassword());
-        } catch (Throwable e) {//Catches general exceptions
+        } catch (RuntimeException e) {//Catches general exceptions
             assert false;//Intentionally will cause the test to fail (not expected to throw an exception)
         }
     }
 
     /**
-     * Tests if UpdateUserClass.changePassword() correctly throws a CannotUpdateUserInformationException
+     * Tests if UserInformationManager.changePassword() correctly throws a CannotUpdateUserInformationException
      *
      * @author Jason Duong
      */
@@ -173,13 +173,13 @@ public class TestUpdateUserClass {
             assert false;//Intentionally will cause the test to fail (method is expected to throw an exception)
         } catch (CannotUpdateUserInformationException e){
             assert true;//Intentionally will cause the test to pass
-        } catch (Throwable e) {//Catches general exceptions
+        } catch (RuntimeException e) {//Catches general exceptions
             assert false;//Intentionally will cause the test to fail (not expected to throw any other exceptions)
         }
     }
 
     /**
-     * Tests if UpdateUserClass.changeElo() correctly throws a NotLoggedInException
+     * Tests if UserInformationManager.changeElo() correctly throws a NotLoggedInException
      *
      * @author Jason Duong
      */
@@ -192,13 +192,13 @@ public class TestUpdateUserClass {
             assert false;//Intentionally will cause the test to fail (method is expected to throw an exception)
         } catch (NotLoggedInException e){
             assert true;//Intentionally will cause the test to pass
-        } catch (Throwable e) {//Catches general exceptions
+        } catch (RuntimeException e) {//Catches general exceptions
             assert false;//Intentionally will cause the test to fail (not expected to throw any other exceptions)
         }
     }
 
     /**
-     * Tests if UpdateUserClass.changeElo() correctly changes the elo
+     * Tests if UserInformationManager.changeElo() correctly changes the elo
      *
      * @author Jason Duong
      */
@@ -209,13 +209,13 @@ public class TestUpdateUserClass {
         try{
             UserInformationManager.changeElo(newUser, 999999999);
             assertEquals(999999999, newUser.getElo());
-        } catch (Throwable e) {//Catches general exceptions
+        } catch (RuntimeException e) {//Catches general exceptions
             assert false;//Intentionally will cause the test to fail (not expected to throw an exception)
         }
     }
 
     /**
-     * Tests if UpdateUserClass.changeElo() correctly throws a CannotUpdateUserInformationException
+     * Tests if UserInformationManager.changeElo() correctly throws a CannotUpdateUserInformationException
      *
      * @author Jason Duong
      */
@@ -228,13 +228,13 @@ public class TestUpdateUserClass {
             assert false;//Intentionally will cause the test to fail (method is expected to throw an exception)
         } catch (CannotUpdateUserInformationException e){
             assert true;//Intentionally will cause the test to pass
-        } catch (Throwable e) {//Catches general exceptions
+        } catch (RuntimeException e) {//Catches general exceptions
             assert false;//Intentionally will cause the test to fail (not expected to throw any other exceptions)
         }
     }
 
     /**
-     * Tests if UpdateUserClass.changeGameHistory() correctly throws a NotLoggedInException
+     * Tests if UserInformationManager.changeGameHistory() correctly throws a NotLoggedInException
      *
      * @author Jason Duong
      */
@@ -250,13 +250,13 @@ public class TestUpdateUserClass {
             assert false;//Intentionally will cause the test to fail (method is expected to throw an exception)
         } catch (NotLoggedInException e){
             assert true;//Intentionally will cause the test to pass
-        } catch (Throwable e) {//Catches general exceptions
+        } catch (RuntimeException e) {//Catches general exceptions
             assert false;//Intentionally will cause the test to fail (not expected to throw any other exceptions)
         }
     }
 
     /**
-     * Tests if UpdateUserClass.changeGameHistory() correctly changes the elo
+     * Tests if UserInformationManager.changeGameHistory() correctly changes the elo
      *
      * @author Jason Duong
      */
@@ -270,13 +270,13 @@ public class TestUpdateUserClass {
         try{
             UserInformationManager.changeGameHistory(newUser, properData);
             assertEquals(properData, newUser.getGameHistory().getLast());
-        } catch (Throwable e) {//Catches general exceptions
+        } catch (RuntimeException e) {//Catches general exceptions
             assert false;//Intentionally will cause the test to fail (not expected to throw an exception)
         }
     }
 
     /**
-     * Tests if UpdateUserClass.changeGameHistory() correctly throws a CannotUpdateUserInformationException
+     * Tests if UserInformationManager.changeGameHistory() correctly throws a CannotUpdateUserInformationException
      *
      * @author Jason Duong
      */
@@ -289,7 +289,7 @@ public class TestUpdateUserClass {
             assert false;//Intentionally will cause the test to fail (method is expected to throw an exception)
         } catch (CannotUpdateUserInformationException e){
             assert true;//Intentionally will cause the test to pass
-        } catch (Throwable e) {//Catches general exceptions
+        } catch (RuntimeException e) {//Catches general exceptions
             assert false;//Intentionally will cause the test to fail (not expected to throw any other exceptions)
         }
     }

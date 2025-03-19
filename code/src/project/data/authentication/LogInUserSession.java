@@ -40,7 +40,7 @@ public class LogInUserSession {
         //If user.getAccountLockedStatus() == true then throw AccountLockedException
         //call isEmailInDatabase() -> if exception is caught then return null
         //Find the User object associated with email in database
-        //call checkIfPasswordMatches() -> if exception is caught then
+        //call checkIfPasswordMatches() -> if exception is caught then:
         // if user.getNumberOfLoginAttempts() >= MAX_NUMBER_OF_LOGIN_ATTEMPTS then
         //      user.setAccountLockedStatus() = true;
         // user.setNumberOfLoginAttempts(user.getNumberOfLoginAttempts()++)
