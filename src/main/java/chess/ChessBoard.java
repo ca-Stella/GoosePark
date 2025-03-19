@@ -106,16 +106,27 @@ public class ChessBoard {
         board.get(7).get(7).setPiece(new Rook(true, 7, 7));
 
     }
+    private boolean isCastleMove = false;
     private void movePiece(int targetx, int targety, Piece piece){
+
         //check if the move is the king castling
         if(piece.getType() == PieceType.KING && Math.abs(piece.getY() - targety) == 2){
             System.out.printf("King castling to %d %d\n", targetx, targety);
-            if(targety == 6){
-                movePiece(7, 5, board.get(7).get(7).getPiece());
+            if (whiteTurn) {
+                this.isCastleMove = true;
+                if (targety == 6) {
+                    movePiece(7, 5, board.get(7).get(7).getPiece());
+                } else if (targety == 2) {
+                    movePiece(7, 3, board.get(7).get(0).getPiece());
+                }
+            }else{
+                if (targety == 1){
+                    movePiece(7,2, board.get(7).get(0).getPiece());
+                }else if (targety == 5){
+                    movePiece(7,4, board.get(7).get(7).getPiece());
+                }
             }
-            else if(targety == 2){
-                movePiece(7,3 , board.get(7).get(0).getPiece());
-            }
+            isCastleMove = false;
         }
         board.get(targetx).get(targety).setPiece(piece);
 //        board.get(targetx).get(targety).setPieceType(piece.getType().toString());
@@ -132,8 +143,10 @@ public class ChessBoard {
         System.out.println("Piece is now in " + board.get(targetx).get(targety).getXtile() + " " + board.get(targetx).get(targety).getYtile());
 
         //call flip board for second player
-        whiteTurn = !whiteTurn;
-        flipBoard();
+        if(!isCastleMove){
+            flipBoard();
+            whiteTurn =! whiteTurn;
+        }
     }
     private void gamblePawn(Piece piece){
         
@@ -163,6 +176,8 @@ public class ChessBoard {
                     tile2.getPiece().setX(BOARD_SIZE - 1 - i);
                     tile2.getPiece().setY(BOARD_SIZE - 1 - j);
                 }
+
+
             }
         }
     }
