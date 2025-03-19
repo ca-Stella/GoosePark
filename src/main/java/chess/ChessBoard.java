@@ -44,7 +44,7 @@ public class ChessBoard {
                                 if(validMoves.size() > 0){
                                     for(ChessTile validMove : validMoves){
                                         if(!validMove.hasPiece()) {
-                                            validMove.setClearText();
+                                            validMove.setPiece(null);
                                             validMove.resetOutlineColor(Color.BLACK);
                                         }
                                     }
@@ -108,7 +108,7 @@ public class ChessBoard {
     }
     private void movePiece(int targetx, int targety, Piece piece){
         board.get(targetx).get(targety).setPiece(piece);
-        board.get(targetx).get(targety).setPieceType(piece.getType().toString());
+//        board.get(targetx).get(targety).setPieceType(piece.getType().toString());
         System.out.println("Piece successfully moved " + board.get(targetx).get(targety).getPiece().getType());
         //remove old piece
 

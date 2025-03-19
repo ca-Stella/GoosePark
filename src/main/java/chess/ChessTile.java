@@ -3,6 +3,7 @@ package chess;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
+import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 
 public class ChessTile extends StackPane {
@@ -59,20 +60,32 @@ public class ChessTile extends StackPane {
     }
 
     public void setPiece(Piece piece) {
+        this.piece = piece;
         if(piece!=null) {
-            setPieceType(piece.getType().toString());
+            String glyph = getUnicodeGlyph(piece.getType(), piece.isWhite(), piece);
+            setPieceGlyph(glyph);
+//            setPieceType(piece.getType().toString());
         }else {
-            setPieceType("");
+            setPieceGlyph("");
         }
         this.piece = piece;
     }
 
-    public void setAvailableText(){
-        pieceText.setText("X");
+    private String getUnicodeGlyph(PieceType type, boolean white, Piece piece) {
+            switch (type) {
+                case KING:   return piece.isWhite() ? "\u2654" : "\u265A"; // ♔ or ♚
+                case QUEEN:  return piece.isWhite() ? "\u2655" : "\u265B"; // ♕ or ♛
+                case ROOK:   return piece.isWhite() ? "\u2656" : "\u265C"; // ♖ or ♜
+                case BISHOP: return piece.isWhite() ? "\u2657" : "\u265D"; // ♗ or ♝
+                case KNIGHT: return piece.isWhite() ? "\u2658" : "\u265E"; // ♘ or ♞
+                case PAWN:   return piece.isWhite() ? "\u2659" : "\u265F"; // ♙ or ♟
+                default:     return "";
+            }
     }
-    public void setClearText(){
-        pieceText.setText("");
+    public void setPieceGlyph(String glyph) {
+        pieceText.setText(glyph);
     }
+
 
     public ChessTile(boolean light, int x, int y) {
         tile = new Rectangle();
@@ -82,6 +95,7 @@ public class ChessTile extends StackPane {
         getChildren().add(tile);
 
         pieceText = new Text("");
+        pieceText.setFont(new Font("Arial Unicode MS", 36));
         pieceText.setX(10);
         pieceText.setY(10);
         getChildren().add(pieceText);
