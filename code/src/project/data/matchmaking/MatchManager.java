@@ -29,4 +29,15 @@ public class MatchManager {
     Match[] getMatches() throws MatchNotException {
         return matches;
     }
+
+    /**
+     * @author Hayden Dusyk
+     * add a new match to the matches array
+     * @param newMatch, the new Match that was started
+     */
+    void newMatchStarted(Match newMatch){
+        if (newMatch != null) {
+            matches.add(newMatch);
+        } else throw new NullPointerException("Match cannot be null");
+    }
 }
