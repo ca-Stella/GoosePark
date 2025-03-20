@@ -23,9 +23,10 @@ public class MatchManager {
     }
 
     void queueUser(User user) throws QueueOverflowException {
+        queue.joinQueue(user)
     }
 
-    Match[] getMatches(User player) throws MatchNotException {
-
+    Match[] getMatches() throws MatchNotException {
+        return matches;
     }
 }
