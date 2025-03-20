@@ -10,7 +10,6 @@ public class ChessTile extends StackPane {
     private String LIGHT_TLE = "#feb";
     private String DARK_TILE = "#582";
     private Rectangle tile;
-    private Boolean light;
     private Rectangle overlay;
 
     // piece type marker
@@ -45,17 +44,17 @@ public class ChessTile extends StackPane {
         }
         return piece;
     }
-    public void setValidMoveColor(Color color) {
+    public void setValidMoveOverlay() {
         if (overlay == null) {
             overlay = new Rectangle(tile.getWidth(), tile.getHeight());
-            overlay.setFill(Color.color(1, 1, 0, 0.36)); // 30% opaque yellow
+            overlay.setFill(Color.color(1, 1, 0, 0.36)); // 36% opaque yellow
             getChildren().add(overlay);
         }
 
 
 
     }
-    public void resetOutlineColor(Color color) {
+    public void resetOverlayTile() {
        if (overlay != null) {
            getChildren().remove(overlay);
            overlay = null;
@@ -105,7 +104,6 @@ public class ChessTile extends StackPane {
 
         this.x = x;
         this.y = y;
-        this.light = light;
         }
 }
 
