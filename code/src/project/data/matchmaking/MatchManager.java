@@ -40,4 +40,17 @@ public class MatchManager {
             matches.add(newMatch);
         } else throw new NullPointerException("Match cannot be null");
     }
+
+    /**
+     * @author Hayden Dusyk
+     * removes an ended match from the matches array
+     * @param endedMatch, the match that just ended.
+     */
+    void removeEndedMatch(Match endedMatch){
+        if (endedMatch != null) {
+            // there should probly be an additinal check here, to make sure the endedMatch has actully ended and
+            // throws an error is the Match is still in progress however there are no methods for me to check this atm
+            matches.remove(endedMatch)
+        } else throw new NullPointerException("Match cannot be null");
+    }
 }
