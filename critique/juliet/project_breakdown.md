@@ -14,7 +14,7 @@ Fill in the `[ ]` with a mark out of `10` for that file, refer to grade_breakdow
 - `[8]` OTH - Chess_Stubs.pdf - Yahya
 - `[7]` UDI - chess_use_case_diagram.png - Dhruv
 - `[8]` OTH - Chess_User_Story.pdf - Hayden
-- `[ ]` CDI - class_diagram_01.png (chess) - Dhruv
+- `[5]` CDI - class_diagram_01.png (chess) - Dhruv
 - `[8]` CDI - class_diagram_02.png (connect4) - Haley
 - `[8]` CDI - class_diagram_03.png (gatcha system) - Fred
 - `[6]` CDI - class_diagram_07.png (tictactoe) - Sudan
