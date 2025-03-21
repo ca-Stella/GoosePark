@@ -9,7 +9,7 @@ package project.data.matchmaking;
 import java.util.ArrayList;
 
 public class MatchManager {
-    const int PLAYERS = 2;
+    final int PLAYERS = 2;
     ArrayList<Match> matches = new ArrayList<Match>();
 
     public MatchManager() {
