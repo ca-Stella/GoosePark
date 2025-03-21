@@ -5,7 +5,7 @@
  *
  * @author Mekyah Stephenson
  */
-import java.util.ArrayList
+import java.util.ArrayList;
 
 public class MatchManager {
     const int PLAYERS = 2;
@@ -49,9 +49,9 @@ public class MatchManager {
      */
     void removeEndedMatch(Match endedMatch){
         if (endedMatch != null) {
-            // there should probly be an additinal check here, to make sure the endedMatch has actully ended and
+            // there should probably be an additional check here, to make sure the endedMatch has actually ended and
             // throws an error is the Match is still in progress however there are no methods for me to check this atm
-            matches.remove(endedMatch)
+            matches.remove(endedMatch);
         } else throw new NullPointerException("Match cannot be null");
     }
 }
