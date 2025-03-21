@@ -5,7 +5,6 @@
  *
  * @author Mekyah Stephenson
  */
-
 import java.util.ArrayList
 
 public class MatchManager {
@@ -32,6 +31,18 @@ public class MatchManager {
         if (newMatch != null) {
             matches.add(newMatch);
         } else throw new NullPointerException("Match cannot be null");
+    }
+
+    /**
+     * @author Hayden Dusyk
+     * Creates a new Match of the given type, between the given players
+     * @param gameType the type of games that the new match will be
+     * @param Player1 one of the player in the new match
+     * @param Player2 one of the player in the new match
+     * @return the gameID of the newly created match
+     */
+    String createMatch(String gameType, User Player1, User Player2){
+        return "";
     }
 
     /**
