@@ -12,16 +12,41 @@ public final class Server {
         return 1;
     }
 
+    /**
+     * This method adds a new user to the database. Autheniaction's methods first have to make a user then
+     * call this method for it to be added to the database. It takes in the new user that was created as
+     * a parameter. Returns a boolean value, false if adding the user was unsuccessful.
+     *
+     * @param user The new user created by the authenication team's code
+     * @return Boolean value that signifies whether adding the user was successful
+     * */
     private boolean addUserToDB(User user) {
         return false;
     }
 
+    /**
+     * Looks up user in the database. Takes in a User object as param, it really only needs the username attribute
+     * when the method is called. The method then makes a request to the DB using the username and then the DB returns
+     * the rest of the attributes that the user should have. With the information from the DB the user object is editted
+     * and returned.
+     *
+     * @param user The user object to be edited, must have the username attribute
+     * @return The user object with new information from the DB
+     * */
     private User readUserFromDB(User user) {
-        return new User;
+        return user;
     }
 
-    private User parseUserInfo(User user) {
-        return new User;
+    /**
+     * Looks up user in the database. Takes in a User object as param, the user to be editted on the DB. The method then
+     * updates the user information on the DB. The method then returns a boolean value indicating whether the update
+     * was successful, false if unsuccessful.
+     *
+     * @param user The user object with new information that needs to be updated on the DB
+     * @return Boolean value indicating whether the update was successful, false if unsuccessful.
+     * */
+    private boolean updateUserInfoDB(User user) {
+        return false;
     }
 
 
