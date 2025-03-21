@@ -12,7 +12,6 @@ public class MatchManager {
     const int PLAYERS = 2;
     String gameID;
     ArrayList<Match> matches = new ArrayList<Match>();
-    QueueManager queue = new QueueManager();
 
     public MatchManager(String gameID) {
         this.gameID = gameID;
