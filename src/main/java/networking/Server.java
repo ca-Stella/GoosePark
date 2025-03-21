@@ -8,7 +8,7 @@ public final class Server {
     private static String IP_ADDRESS;
 
 
-    public int handleRequest(Package request) {
+    public int handleRequest(Packet request, RequestType type) {
         return 1;
     }
 
