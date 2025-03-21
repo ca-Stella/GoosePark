@@ -10,11 +10,9 @@ import java.util.ArrayList
 
 public class MatchManager {
     const int PLAYERS = 2;
-    String gameID;
     ArrayList<Match> matches = new ArrayList<Match>();
 
-    public MatchManager(String gameID) {
-        this.gameID = gameID;
+    public MatchManager() {
     }
 
     String getGameID() {
