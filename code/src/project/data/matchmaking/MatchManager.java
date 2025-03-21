@@ -14,9 +14,6 @@ public class MatchManager {
     public MatchManager() {
     }
 
-    String getGameID() {
-        return gameID;
-    }
 
     Match[] getMatches() throws MatchNotException {
         return matches;
