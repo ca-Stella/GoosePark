@@ -5,6 +5,7 @@
  *
  * @author Mekyah Stephenson
  */
+package project.data.matchmaking;
 import java.util.ArrayList;
 
 public class MatchManager {
