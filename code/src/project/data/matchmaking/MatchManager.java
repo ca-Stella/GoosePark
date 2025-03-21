@@ -16,7 +16,7 @@ public class MatchManager {
     }
 
 
-    Match[] getMatches() throws MatchNotException {
+    ArrayList<Match> getMatches() throws MatchNotException {
         return matches;
     }
 
