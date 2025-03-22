@@ -19,13 +19,13 @@ import java.io.IOException;
  * @author Fred Dilger
  */
 public abstract class AbstractGameController extends AbstractController {
-	@FXML public Pane gamePane;
-	@FXML public Button playerProfileButton;
-	@FXML public Button opponentProfileButton;
-	@FXML public Button forfeitButton;
-	@FXML public Button sendMessageButton;
+	@FXML private Pane gamePane;
+	@FXML private Button playerProfileButton;
+	@FXML private Button opponentProfileButton;
+	@FXML private Button forfeitButton;
+	@FXML private Button sendMessageButton;
 
-	@FXML public TextField messageTextField;
+	@FXML private TextField messageTextField;
 	private final String gameFXMLPath;
 	private final User player;
 	private final User opponent;

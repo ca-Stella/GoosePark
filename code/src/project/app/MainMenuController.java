@@ -18,10 +18,10 @@ import java.io.IOException;
  */
 public class MainMenuController extends AbstractController {
 	private static final String FXML_PATH = "main-menu-view.fxml";
-	@FXML public Button playGameButton;
-	@FXML public Button logOutButton;
-	@FXML public Button profileButton;
-	@FXML public Button viewLeaderboardButton;
+	@FXML private Button playGameButton;
+	@FXML private Button logOutButton;
+	@FXML private Button profileButton;
+	@FXML private Button viewLeaderboardButton;
 	private final User user;
 	private final Server server;
 
@@ -35,7 +35,7 @@ public class MainMenuController extends AbstractController {
 	 * Send the user to the game menu window
 	 */
 	@FXML
-	public void onPlayGame() {
+	private void onPlayGame() {
 
 	}
 
@@ -43,7 +43,7 @@ public class MainMenuController extends AbstractController {
 	 * Return the user to the log in window
 	 */
 	@FXML
-	public void onLogOut() {
+	private void onLogOut() {
 
 	}
 
@@ -51,7 +51,7 @@ public class MainMenuController extends AbstractController {
 	 * Send the user to their profile window
 	 */
 	@FXML
-	public void onViewProfile() {
+	private void onViewProfile() {
 
 	}
 
@@ -59,7 +59,7 @@ public class MainMenuController extends AbstractController {
 	 * Send the user to the leaderboard window
 	 */
 	@FXML
-	public void onViewLeaderboard() {
+	private void onViewLeaderboard() {
 
 	}
 }

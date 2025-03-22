@@ -17,13 +17,13 @@ import project.net.Server;
  */
 public class GameSelectMenuController extends AbstractController {
 	private static final String FXML_PATH = "game-menu-view.fxml";
-	@FXML protected Button logoutButton;
-	@FXML protected Button challengePlayerButton;
-	@FXML protected Button joinQueueButton;
-	@FXML protected Button ticTacToeButton;
-	@FXML protected Button chessButton;
-	@FXML protected Button connect4Button;
-	@FXML protected Label usernameLabel;
+	@FXML private Button logoutButton;
+	@FXML private Button challengePlayerButton;
+	@FXML private Button joinQueueButton;
+	@FXML private Button ticTacToeButton;
+	@FXML private Button chessButton;
+	@FXML private Button connect4Button;
+	@FXML private Label usernameLabel;
 
 	private String selectedGame; // this should probably be an enum
 	private final Server server;

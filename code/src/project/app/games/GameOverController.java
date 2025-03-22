@@ -16,10 +16,10 @@ import project.net.Server;
  * @author Fred Dilger
  */
 public class GameOverController extends AbstractController {
-	@FXML public Button continueButton;
-	@FXML public Button payerProfileButton;
-	@FXML public Button opponentProfileButton;
-	@FXML public Button addFriendButton;
+	@FXML private Button continueButton;
+	@FXML private Button payerProfileButton;
+	@FXML private Button opponentProfileButton;
+	@FXML private Button addFriendButton;
 	private final GameData gameData;
 	private final User player;
 	private final User opponent;
@@ -44,13 +44,13 @@ public class GameOverController extends AbstractController {
 	 * Disable the add friend button if the friend has already been added.
 	 */
 	@FXML
-	public void initialize() {}
+	private void initialize() {}
 
 	/**
 	 * Return the player to the game select menu (maybe the main menu)
 	 */
 	@FXML
-	public void onContinue() {
+	private void onContinue() {
 
 	}
 
@@ -64,14 +64,14 @@ public class GameOverController extends AbstractController {
 	}
 
 	@FXML
-	public void onViewPayerProfile() { viewProfile(player); }
+	private void onViewPayerProfile() { viewProfile(player); }
 
 	@FXML
-	public void onViewOpponentProfile() { viewProfile(opponent); }
+	private void onViewOpponentProfile() { viewProfile(opponent); }
 
 	/**
 	 * Send a friend request to your opponent through the server
 	 */
 	@FXML
-	public void onAddFriend() {}
+	private void onAddFriend() {}
 }

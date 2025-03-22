@@ -14,8 +14,8 @@ import java.util.ArrayList;
  * @author Fred Dilger
  */
 public class ChatController extends AbstractController {
-	@FXML public TextArea chatTextArea;
-	@FXML public TextField messageTextField;
+	@FXML private TextArea chatTextArea;
+	@FXML private TextField messageTextField;
 	private final ArrayList<String> chatHistory = new ArrayList<>();
 
 	public ChatController() {
