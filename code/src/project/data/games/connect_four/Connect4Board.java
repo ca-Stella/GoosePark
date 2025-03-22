@@ -18,7 +18,7 @@ public class Connect4Board extends AbstractBoard {
         //TODO: Drop the chip in the specified column at the bottom-most open point
     }
 
-    private boolean isColumnFull(int col){
+    boolean isColumnFull(int col){
         return false;
         //TODO: Check if chosen column is full
     }
