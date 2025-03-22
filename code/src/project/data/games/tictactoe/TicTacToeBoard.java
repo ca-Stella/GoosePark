@@ -3,6 +3,7 @@ package project.data.games.tictactoe;
 import com.almasb.fxgl.core.collection.grid.Grid;
 import javafx.scene.layout.GridPane;
 import project.data.games.AbstractBoard;
+import project.data.games.Position;
 
 import java.util.ArrayList;
 
