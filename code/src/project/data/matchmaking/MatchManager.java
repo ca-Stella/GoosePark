@@ -6,10 +6,13 @@
  * @author Mekyah Stephenson
  */
 package project.data.matchmaking;
+import project.data.profile.User;
+
 import java.util.ArrayList;
 
 public class MatchManager {
     final int PLAYERS = 2;
+    int gameNum = 0; // this filed is a temporary implementation to simulate the behavior of unique game ID's
     ArrayList<Match> matches = new ArrayList<Match>();
 
     public MatchManager() {
@@ -35,12 +38,27 @@ public class MatchManager {
      * @author Hayden Dusyk
      * Creates a new Match of the given type, between the given players
      * @param gameType the type of games that the new match will be
-     * @param Player1 one of the player in the new match
-     * @param Player2 one of the player in the new match
+     * @param player1 one of the player in the new match
+     * @param player2 one of the player in the new match
      * @return the gameID of the newly created match
      */
-    String createMatch(String gameType, User Player1, User Player2){
-        return "";
+    String createMatch(String gameType, User player1, User player2){
+        if ((gameType != null) && (player1 != null) && (player2 != null)) {
+
+            // this serves to simulate the creation of the gameID, as the final program will have to make a call to the
+            // server to get the game number that will be combined with the gameType in the same way to make the gameID
+            String gameID = gameType + String.valueOf(gameNum);
+
+            ArrayList<User> players = new ArrayList<User>();
+            players.add(player1);
+            players.add(player2);
+            newMatchStarted(new Match(gameID, players));//this error is bc Match.java dose not have the User class properly imported
+
+            // this line simulates the incrimination of the game number.
+            gameNum ++;
+
+            return gameID;
+        } else throw new NullPointerException("parameters cannot be null");
     }
 
     /**
