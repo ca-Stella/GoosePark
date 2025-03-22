@@ -1,10 +1,9 @@
 package project.data.authentication;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import project.data.authentication.exceptions.CannotUpdateUserInformationException;
 import project.data.authentication.exceptions.NotLoggedInException;
-
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Contains tests designed to check if methods in UserInformationManager perform as expected
