@@ -19,7 +19,7 @@ public class Match {
      * Enum representing the possible states of a match
      */
     public enum State {
-        WIN, DEFEAT, DRAW
+        COMPLETE, INCOMPLETE
     }
 
     /**
@@ -97,13 +97,15 @@ public class Match {
         return state;
     }
 
+    // scrapped functionaliy only making two players
+
     /**
      * Adds a new player to the match if possible
      *
      * @param user the user to add to the match
      * @throws MatchNotPossibleException if adding more players is not possible
      * @throws NullPointerException if user is null
-     */
+
     public void addPlayer(User user) throws MatchNotPossibleException, NullPointerException {
         if (user == null) {
             throw new NullPointerException("User cannot be null");
@@ -117,6 +119,7 @@ public class Match {
 
         players.add(user);
     }
+     */
 
     /**
      * Checks if the match is valid to be started
