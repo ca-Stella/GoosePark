@@ -1,5 +1,9 @@
 package project.data.games.tictactoe;
 
+/**
+ * This method is the main functionality of tic-tac-toe game.
+ */
+
 import project.data.games.AbstractBoard;
 import project.data.games.IGameLogic;
 
@@ -12,7 +16,7 @@ public class TicTacToeGameLogic implements IGameLogic {
      */
     @Override
     public void showInvalidMove() {
-
+        //TODO CODE IMPLEMENTATION
     }
 
     /**
@@ -23,6 +27,8 @@ public class TicTacToeGameLogic implements IGameLogic {
     @Override
     public boolean checkWin() {
         return false;
+
+        //TODO CODE IMPLEMENTATION
     }
 
     /**
@@ -33,6 +39,8 @@ public class TicTacToeGameLogic implements IGameLogic {
     @Override
     public boolean checkDraw() {
         return false;
+
+        //TODO CODE IMPLEMENTATION
     }
 
     /**
@@ -40,7 +48,7 @@ public class TicTacToeGameLogic implements IGameLogic {
      */
     @Override
     public void updateBoard() {
-
+        //TODO CODE IMPLEMENTATION
     }
 
     /**
@@ -53,6 +61,6 @@ public class TicTacToeGameLogic implements IGameLogic {
      */
     @Override
     public void receiveMove(AbstractBoard board) {
-
+        //TODO CODE IMPLEMENTATION
     }
 }

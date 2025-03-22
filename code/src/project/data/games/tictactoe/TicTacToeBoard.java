@@ -22,6 +22,10 @@ public class TicTacToeBoard extends AbstractBoard {
         this.setGrid(new GridPane());
     }
 
+    /**
+     * This method is used to check if the move made is valid or not.
+     * @return true if the move is valid, else return is false.
+     */
     protected boolean isValidMove(){
         //TODO CODE IMPLEMENTATION
         return true;
@@ -34,15 +38,31 @@ public class TicTacToeBoard extends AbstractBoard {
         //TODO CODE IMPLEMENTATION
     }
 
-    private void swapMinis(int i, int j) {
-
+    /**
+     * This method is used to swap the mini board after a move has been made and the active mini board should be changed.
+     * @param row is the row that the next mini board is at.
+     * @param col is the col that the next mini board is at.
+     */
+    private void swapMinis(int row, int col) {
+        //TODO CODE IMPLEMENTATION
     }
 
+    /**
+     * This method is used to get a random mini board after a mini board is won.
+     * @return the int of the mini board to switch to.
+     */
     private int randMini() {
         return 1;
+
+        //TODO CODE IMPLEMENTATION
     }
 
-    private void setValid(int i) {
+    /**
+     * This method is used to set the attribute validMini to a new value.
+     * @param newMini is the new int that the attribute validMini will be set to.
+     */
+    private void setValidMini(int newMini) {
+        //validMini = newMini;
     }
     //TODO SERVER STUFF
 }
