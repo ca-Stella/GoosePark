@@ -42,7 +42,7 @@ public class MatchManager {
      * @param player2 one of the player in the new match
      * @return the gameID of the newly created match
      */
-    String createMatch(String gameType, User player1, User player2){
+    String createMatch(String gameType, User player1, User player2) throws Match.GameIDExistsException {
         if ((gameType != null) && (player1 != null) && (player2 != null)) {
 
             // this serves to simulate the creation of the gameID, as the final program will have to make a call to the

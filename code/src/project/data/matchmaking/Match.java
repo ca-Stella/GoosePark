@@ -81,6 +81,24 @@ public class Match {
     }
 
     /**
+     * Gets the type of game being played based on the gameID
+     *
+     * @return the game type (chess, tictactoe, or connect4)
+     */
+    public String getGameType() {
+        if (gameID.startsWith("CHS")) {
+            return "chess";
+        } else if (gameID.startsWith("TTT")) {
+            return "tictactoe";
+        } else if (gameID.startsWith("CT4")) {
+            return "connect4";
+        } else {
+            return "unknown";
+        }
+    }
+
+
+    /**
      * Gets the list of players participating in this match
      *
      * @return an ArrayList of users participating in the match
