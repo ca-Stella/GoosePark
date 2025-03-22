@@ -1,5 +1,7 @@
 package project.data.matchmaking;
 
+import project.data.profile.User;
+
 import java.util.ArrayList;
 
 /**
@@ -19,7 +21,25 @@ public class Match {
      * Enum representing the possible states of a match
      */
     public enum State {
-        COMPLETE, INCOMPLETE
+        NOT_STARTED, IN_PROGRESS, COMPLETE
+    }
+
+    /**
+     * Exception thrown when attempting to create a match with a gameID that already exists
+     */
+    public static class GameIDExistsException extends Exception {
+        public GameIDExistsException(String message) {
+            super(message);
+        }
+    }
+
+    /**
+     * Exception thrown when attempting an invalid state transition
+     */
+    public static class InvalidStateException extends Exception {
+        public InvalidStateException(String message) {
+            super(message);
+        }
     }
 
     /**
@@ -39,12 +59,16 @@ public class Match {
             throw new NullPointerException("Players list cannot be null");
         }
 
+        if (players.size() != 2) {
+            throw new IllegalArgumentException("Match must have exactly 2 players");
+        }
+
         // Here you would check if gameID already exists in some repository
         // For example: if (GameRepository.exists(gameID)) throw new GameIDExistsException("Game ID " + gameID + " already exists");
 
         this.gameID = gameID;
         this.players = new ArrayList<>(players);
-        this.state = null; // Initial state is null until explicitly set
+        this.state = State.NOT_STARTED; // Initial state is NOT_STARTED
     }
 
     /**
@@ -66,6 +90,17 @@ public class Match {
     }
 
     /**
+     * Gets a specific player from the match
+     *
+     * @param index the index of the player (0 for player 1, 1 for player 2)
+     * @return the user at the specified index
+     * @throws IndexOutOfBoundsException if the index is invalid
+     */
+    public User getPlayer(int index) throws IndexOutOfBoundsException {
+        return players.get(index);
+    }
+
+    /**
      * Sets the state of the match
      *
      * @param state the new state
@@ -78,10 +113,16 @@ public class Match {
             throw new NullPointerException("State cannot be null");
         }
 
-        // Add validation logic if needed for state transitions
-        // For example, if a match is already in WIN state, it cannot be changed
-        if (this.state != null && this.state == State.WIN || this.state == State.DEFEAT || this.state == State.DRAW) {
-            throw new InvalidStateException("Cannot change state once match is finished");
+        // Add validation logic for state transitions
+        if (this.state != null) {
+            if (this.state == State.COMPLETE) {
+                throw new InvalidStateException("Cannot change state once match is complete");
+            }
+
+            // Additional validation for state transitions
+            if (this.state == State.NOT_STARTED && state == State.COMPLETE) {
+                throw new InvalidStateException("Match cannot go directly from NOT_STARTED to COMPLETE");
+            }
         }
 
         this.state = state;
@@ -97,39 +138,48 @@ public class Match {
         return state;
     }
 
-    // scrapped functionaliy only making two players
-
-    /**
-     * Adds a new player to the match if possible
-     *
-     * @param user the user to add to the match
-     * @throws MatchNotPossibleException if adding more players is not possible
-     * @throws NullPointerException if user is null
-
-    public void addPlayer(User user) throws MatchNotPossibleException, NullPointerException {
-        if (user == null) {
-            throw new NullPointerException("User cannot be null");
-        }
-
-        // Add game-specific logic here
-        // For example, if there's a max player count
-        if (this.state != null) {
-            throw new MatchNotPossibleException("Cannot add players to a match that has already started");
-        }
-
-        players.add(user);
-    }
-     */
-
     /**
      * Checks if the match is valid to be started
      *
      * @return true if the match can be started, false otherwise
      */
     public boolean isValid() {
-        // Add validation logic
-        // For example, need at least 2 players to start a match
-        return players.size() >= 2;
+        // Match is valid if it has exactly 2 players
+        return players.size() == 2;
+    }
+
+    /**
+     * Start the match if it's valid
+     *
+     * @return true if the match was successfully started
+     * @throws InvalidStateException if the match is already started or completed
+     */
+    public boolean startMatch() throws InvalidStateException {
+        if (this.state != State.NOT_STARTED) {
+            throw new InvalidStateException("Match has already been started or completed");
+        }
+
+        if (!isValid()) {
+            return false;
+        }
+
+        setState(State.IN_PROGRESS);
+        return true;
+    }
+
+    /**
+     * Complete the match
+     *
+     * @return true if the match was successfully completed
+     * @throws InvalidStateException if the match is not in progress
+     */
+    public boolean completeMatch() throws InvalidStateException {
+        if (this.state != State.IN_PROGRESS) {
+            throw new InvalidStateException("Match must be in progress to complete it");
+        }
+
+        setState(State.COMPLETE);
+        return true;
     }
 
     /**
@@ -141,7 +191,8 @@ public class Match {
     public String toString() {
         StringBuilder sb = new StringBuilder();
         sb.append("Match ID: ").append(gameID).append("\n");
-        sb.append("State: ").append(state == null ? "NOT_STARTED" : state).append("\n");
+        sb.append("Game Type: ").append(getGameType()).append("\n");
+        sb.append("State: ").append(state).append("\n");
         sb.append("Players: ").append(players.size()).append("\n");
 
         for (int i = 0; i < players.size(); i++) {
