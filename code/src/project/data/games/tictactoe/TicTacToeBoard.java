@@ -19,18 +19,6 @@ public class TicTacToeBoard extends AbstractBoard {
      */
     public TicTacToeBoard() {
         this.setGrid(new GridPane());
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                GridPane miniGridPane = new GridPane();
-                for (int row = 0; row < 3; row++) {
-                    for (int col = 0; col < 3; col++) {
-                        TicTacToeTile tile = new TicTacToeTile();
-                        miniGridPane.add(tile.button, col, row);
-                    }
-                }
-                this.getGrid().add(miniGridPane, j, i);
-            }
-        }
     }
 
     protected boolean isValidMove(){

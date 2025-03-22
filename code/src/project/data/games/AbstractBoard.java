@@ -16,7 +16,7 @@ public abstract class AbstractBoard {
     // but there should be more to it.
 
     public int getBOARD_SIZE() {
-        return BOARD_SIZE;
+        return 1;
     }
 
     public void setBOARD_SIZE(int BOARD_SIZE) {
