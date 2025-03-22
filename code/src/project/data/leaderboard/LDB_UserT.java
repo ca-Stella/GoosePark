@@ -22,6 +22,7 @@ public class LDB_UserT {
     public int getCHE_elo() {
         return CHE_elo;
     }
+
     public int getCT4_elo() {
         return CT4_elo;
     }
