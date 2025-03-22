@@ -1,4 +1,4 @@
-package project.app.games;
+package project.data.games;
 
 
 /**

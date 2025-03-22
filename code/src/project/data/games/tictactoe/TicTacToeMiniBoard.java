@@ -4,8 +4,7 @@ package project.data.games.tictactoe;
  * This method represents the mini boards that will be used in TicTacToeBoard to make the 3x3 grid of tic-tac-toe boards.
  */
 
-import javafx.scene.layout.GridPane;
-import project.app.games.WinState;
+import project.data.games.WinState;
 import project.data.games.AbstractBoard;
 import project.data.profile.User;
 
@@ -59,5 +58,6 @@ public class TicTacToeMiniBoard extends AbstractBoard {
     public boolean isWon() {
         return false;
     }
+    public boolean isFull() { return false; }
 
 }

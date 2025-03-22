@@ -10,11 +10,12 @@ import project.data.profile.User;
 
 public class TicTacToeTile {
 
+    protected TicTacToeMiniBoard parent;
     private User owner;
     protected Button button;
 
-    public TicTacToeTile() {
-        this.button = new Button(" ");
+    public TicTacToeTile(Button button, TicTacToeMiniBoard parent) {
+        this.parent = parent;
         this.owner = null;
     }
 
@@ -28,7 +29,7 @@ public class TicTacToeTile {
         return this.owner;
     }
 
-    private void updateBoard(){
+    private void updateBoard() {
         //TODO CODE IMPLEMENTATION
         //I don't know how we are going to execute this so mb gang.
     }
