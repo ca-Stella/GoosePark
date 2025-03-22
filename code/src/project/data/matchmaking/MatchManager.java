@@ -13,14 +13,14 @@ import java.util.ArrayList;
 public class MatchManager {
     final int PLAYERS = 2;
     int gameNum = 0; // this filed is a temporary implementation to simulate the behavior of unique game ID's
-    ArrayList<Match> matches = new ArrayList<Match>();
+    ArrayList<Match> activeMatches = new ArrayList<Match>();
 
     public MatchManager() {
     }
 
 
-    ArrayList<Match> getMatches(){
-        return matches;
+    ArrayList<Match> getActiveMatches(){
+        return activeMatches;
     }
 
     /**
@@ -28,9 +28,9 @@ public class MatchManager {
      * add a new match to the matches array
      * @param newMatch, the new Match that was started
      */
-    void newMatchStarted(Match newMatch){
+    void addMatch(Match newMatch){
         if (newMatch != null) {
-            matches.add(newMatch);
+            activeMatches.add(newMatch);
         } else throw new NullPointerException("Match cannot be null");
     }
 
@@ -52,7 +52,7 @@ public class MatchManager {
             ArrayList<User> players = new ArrayList<User>();
             players.add(player1);
             players.add(player2);
-            newMatchStarted(new Match(gameID, players));//this error is bc Match.java dose not have the User class properly imported
+            addMatch(new Match(gameID, players));//this error is bc Match.java dose not have the User class properly imported
 
             // this line simulates the incrimination of the game number.
             gameNum ++;
@@ -66,11 +66,11 @@ public class MatchManager {
      * removes an ended match from the matches array
      * @param endedMatch, the match that just ended.
      */
-    void removeEndedMatch(Match endedMatch){
+    void removeMatch(Match endedMatch){
         if (endedMatch != null) {
             // there should probably be an additional check here, to make sure the endedMatch has actually ended and
             // throws an error is the Match is still in progress however there are no methods for me to check this atm
-            matches.remove(endedMatch);
+            activeMatches.remove(endedMatch);
         } else throw new NullPointerException("Match cannot be null");
     }
 }
