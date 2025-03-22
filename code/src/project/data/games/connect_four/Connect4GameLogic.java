@@ -10,9 +10,15 @@ public class Connect4GameLogic implements IGameLogic {
     private ChipType chip;
 
 
+    public Connect4GameLogic(Connect4Board board, String rulesPath){
+
+        this.board = board;
+        this.rulesPath = rulesPath;
+    }
+
     @Override
     public void showInvalidMove() {
-
+        //TODO: enable invalid move ui in controller.
     }
 
     @Override
@@ -27,11 +33,10 @@ public class Connect4GameLogic implements IGameLogic {
 
     @Override
     public void updateBoard() {
-
     }
 
     @Override
     public void receiveMove(AbstractBoard board) {
-
+        //
     }
 }
