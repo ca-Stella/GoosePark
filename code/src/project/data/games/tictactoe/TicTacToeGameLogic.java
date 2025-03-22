@@ -6,8 +6,9 @@ package project.data.games.tictactoe;
 
 import project.data.games.AbstractBoard;
 import project.data.games.IGameLogic;
+import project.net.Observer;
 
-public class TicTacToeGameLogic implements IGameLogic {
+public class TicTacToeGameLogic implements IGameLogic, Observer {
 
     /**
      * This method sees if the move made by a player is invalid or not.
@@ -62,5 +63,10 @@ public class TicTacToeGameLogic implements IGameLogic {
     @Override
     public void receiveMove(AbstractBoard board) {
         //TODO CODE IMPLEMENTATION
+    }
+
+    //@Overide
+    public void update(String input){
+
     }
 }
