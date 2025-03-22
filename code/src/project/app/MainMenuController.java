@@ -8,6 +8,14 @@ import project.net.Server;
 
 import java.io.IOException;
 
+/**
+ * MainMenuController
+ *
+ * This class is the controller for the GUI appears after a user has logged in and allows the user to perform on of the
+ * various features of this application.
+ *
+ * @author Fred Dilger
+ */
 public class MainMenuController extends AbstractController {
 	private static final String FXML_PATH = "main-menu-view.fxml";
 	@FXML public Button playGameButton;

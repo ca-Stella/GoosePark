@@ -1,4 +1,9 @@
 package project.app.games.connect_four;
 
-public class Connect4Controller {
+import project.app.AbstractController;
+
+public class Connect4Controller extends AbstractController {
+	public Connect4Controller() {
+		super("");
+	}
 }

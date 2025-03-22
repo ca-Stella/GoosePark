@@ -24,7 +24,7 @@ public abstract class AbstractGameController extends AbstractController {
 	@FXML public Button opponentProfileButton;
 	@FXML public Button forfeitButton;
 	@FXML public Button sendMessageButton;
-	@FXML public TextField chatTextField;
+
 	@FXML public TextField messageTextField;
 	private final String gameFXMLPath;
 	private final User player;
@@ -49,7 +49,8 @@ public abstract class AbstractGameController extends AbstractController {
 
 	/**
 	 * Attempts to load the game FXML, connect the controller and attach it to the base window.
-	 * @throws IOException if there is an error loading the FXML file
+	 * As well as insert an instance of Chat into the window.
+	 * @throws IOException if there is an error loading any FXML file.
 	 */
 	@Override
 	protected void connect() throws IOException {
@@ -75,22 +76,7 @@ public abstract class AbstractGameController extends AbstractController {
 	}
 
 	/**
-	 * Sends the message that is currently in the messageTextField to the server.
-	 */
-	@FXML
-	private void onSendMessage() {
-
-	}
-
-	/**
-	 * Receive a package from the server containing the chat history and updates the chatTextField to match.
-	 */
-	private void updateChat() {
-
-	}
-
-	/**
-	 * Open the profile window for the chosen player.
+	 * Open a new profile window for the chosen player.
 	 *
 	 * @param player The selected player, this can either be yourself or your opponent
 	 */

@@ -7,7 +7,15 @@ import project.app.AbstractController;
 import project.data.profile.User;
 import project.net.Server;
 
-public class GameMenuController extends AbstractController {
+/**
+ * GameSelectMenuController
+ *
+ * This class is the controller for the GUI that appears after a player selects "play game" and allows the player to
+ * choose one of the available games and to either join queue or challenge another player for the selected game.
+ *
+ * @author Fred Dilger
+ */
+public class GameSelectMenuController extends AbstractController {
 	private static final String FXML_PATH = "game-menu-view.fxml";
 	@FXML protected Button logoutButton;
 	@FXML protected Button challengePlayerButton;
@@ -21,7 +29,7 @@ public class GameMenuController extends AbstractController {
 	private final Server server;
 	private final User player;
 
-	public GameMenuController(Server server, User player) {
+	public GameSelectMenuController(Server server, User player) {
 		super(FXML_PATH);
 		this.server = server;
 		this.player = player;

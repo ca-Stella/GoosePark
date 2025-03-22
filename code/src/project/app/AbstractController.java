@@ -1,10 +1,19 @@
 package project.app;
 
+import javafx.scene.control.Alert;
 import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.net.URL;
 
+/**
+ * AbstractController
+ *
+ * This class allows a controller to be constructed with a non-zero number of parameters, and can connect into other
+ * controllers while loading its own FXML file.
+ *
+ * @author Fred Dilger
+ */
 public abstract class AbstractController {
 	private Stage stage = null;
 	private final String RESOURCE_PATH;
@@ -30,6 +39,15 @@ public abstract class AbstractController {
 	 * @throws IOException if there is an issue loading an FXML file or connecting components.
 	 */
 	protected void connect() throws IOException {}
+
+	/**
+	 * Creates an Alert dialog notifying the player that the scene has failed to load
+	 * and providing a concise and clear reasoning for the failure.
+	 */
+	private void startFailureAlert() {
+
+	}
+
 
 	/**
 	 * @return The resource path for the FXML file of this controller.
