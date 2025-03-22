@@ -3,14 +3,11 @@ package project.app.games;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.stage.Stage;
-import project.app.IController;
+import project.app.AbstractController;
 import project.data.profile.User;
 import project.net.Server;
 
-import java.io.IOException;
-
-public class GameMenuController implements IController {
+public class GameMenuController extends AbstractController {
 	private static final String FXML_PATH = "game-menu-view.fxml";
 	@FXML protected Button logoutButton;
 	@FXML protected Button challengePlayerButton;
@@ -25,19 +22,9 @@ public class GameMenuController implements IController {
 	private final User player;
 
 	public GameMenuController(Server server, User player) {
+		super(FXML_PATH);
 		this.server = server;
 		this.player = player;
-	}
-
-	/**
-	 * Loads the resource files from FXML_PATH,
-	 * then sets the stage's scene to the game menu.
-	 *
-	 * @param stage The application stage that this window will be run on
-	 * @throws IOException if a file path does not point to a valid file or if there were issues loading the scene
-	 */
-	public void start(Stage stage) throws IOException {
-
 	}
 
 	/**
@@ -77,16 +64,16 @@ public class GameMenuController implements IController {
 
 	@FXML
 	protected void onSelectTicTacToe() {
-		selectedGame = "tictactoe";
+//		selectedGame = "tictactoe";
 	}
 
 	@FXML
 	protected void onSelectConnect4() {
-		selectedGame = "connect4";
+//		selectedGame = "connect4";
 	}
 
 	@FXML
 	protected void onSelectChess() {
-		selectedGame = "chess";
+//		selectedGame = "chess";
 	}
 }

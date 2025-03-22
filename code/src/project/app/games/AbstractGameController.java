@@ -4,8 +4,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.Pane;
-import javafx.stage.Stage;
-import project.app.IController;
+import project.app.AbstractController;
 import project.data.profile.User;
 import project.net.Server;
 
@@ -19,9 +18,7 @@ import java.io.IOException;
  *
  * @author Fred Dilger
  */
-public abstract class AbstractGameController implements IController {
-	private static final String BASE_WINDOW_FXML_PATH = "base-window-view.fxml";
-
+public abstract class AbstractGameController extends AbstractController {
 	@FXML public Pane gamePane;
 	@FXML public Button playerProfileButton;
 	@FXML public Button opponentProfileButton;
@@ -34,24 +31,28 @@ public abstract class AbstractGameController implements IController {
 	private final User opponent;
 	private final Server server;
 
+	/**
+	 * @param player the client user
+	 * @param opponent the opponent user
+	 * @param server the server?
+	 * @param gameFXMLPath the name of the FXML file for the game GUI
+	 */
 	public AbstractGameController(User player, User opponent, Server server, String gameFXMLPath) {
+		super("base-window-view.fxml");
 		this.player = player;
 		this.opponent = opponent;
 		this.server = server;
 		this.gameFXMLPath = gameFXMLPath;
+
+		// set fxml of the game to reference the game controller
 	}
 
 	/**
-	 * Loads the resource files from
-	 * BASE_WINDOW_FXML_PATH and gameFXMLPath
-	 * and inserts the gamePanel into the larger window.
-	 * It then shows the completed scene.
-	 *
-	 * @param stage The application stage that this window will be run on
-	 * @throws IOException if a file path does not point to a valid file or if there were issues loading the scene
+	 * Attempts to load the game FXML, connect the controller and attach it to the base window.
+	 * @throws IOException if there is an error loading the FXML file
 	 */
-	public void start(Stage stage) throws IOException {
-		
+	@Override
+	protected void connect() throws IOException {
 	}
 
 	/**
@@ -70,7 +71,7 @@ public abstract class AbstractGameController implements IController {
 	 * Switches the game state to the opposite players turn.
 	 */
 	private void switchTurn() {
-
+		// this should maybe be in the game logic?
 	}
 
 	/**
@@ -105,6 +106,10 @@ public abstract class AbstractGameController implements IController {
 	@FXML
 	protected void onViewOpponentProfile() {
 		viewProfile(opponent);
+	}
+
+	public User getPlayer() {
+		return player;
 	}
 
 	public User getOpponent() {
