@@ -11,8 +11,8 @@ public class TicTacToeGameLogic implements IGameLogic {
      * @return true if the move valid, else returns false.
      */
     @Override
-    public boolean showInvalidMove() {
-        return false;
+    public void showInvalidMove() {
+
     }
 
     /**

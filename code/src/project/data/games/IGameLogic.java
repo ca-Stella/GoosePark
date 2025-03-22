@@ -8,10 +8,10 @@ package project.data.games;
 public interface IGameLogic {
 
     /**
-     * This method sees if the move made by a player is invalid or not.
+     * This method shows player if the move made by a player is invalid.
      * @return true if the move valid, else returns false.
      */
-    boolean showInvalidMove();
+    void showInvalidMove();
 
     /**
      * This method checks for win for all the games.
