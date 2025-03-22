@@ -59,5 +59,6 @@ public class QueueManager {
    * Returns true if there exists some tolerance <i>t</i> such that popMatch(t) can form a match.
    */
   public boolean isMatchPossible() {
+    return matchQueue.size() >= 2;
   }
 }
