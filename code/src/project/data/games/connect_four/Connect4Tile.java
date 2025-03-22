@@ -11,11 +11,11 @@ public class Connect4Tile {
         this.chip = null;
     }
 
-    public void updateBoard(Chip chip){
+    public void updateBoard(ChipType chip){
         this.chip = chip;
     }
 
-    public Chip getChip() {
+    public ChipType getChip() {
         return chip;
     }
 
