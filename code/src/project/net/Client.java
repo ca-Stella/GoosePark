@@ -44,11 +44,11 @@ public class Client {
      * the rest of the attributes that the user should have. With the information from the DB the user object is editted
      * and returned.
      *
-     * @param user The user object to be edited, must have the username attribute
+     * @param username The username of the user to read from the DB
      * @return The user object with new information from the DB
      * */
-    public static User readUserFromDB(User user) {
-        return user;
+    public static User readUserFromDB(String username) {
+        return null;
     }
 
     /**
