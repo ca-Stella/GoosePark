@@ -3,18 +3,22 @@ package project.data.games.connect_four;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import project.net.Server;
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class Connect4GameLogicTest {
 
     private Connect4Board board;
     private Connect4GameLogic gameLogic;
 
-    @BeforeEach
-    public void checkWin(){
-        board = new Connect4Board();
+    private Server server;
 
+    @BeforeEach
+    public void setUp(){
+
+        this.board = new Connect4Board();
+        this.gameLogic = new Connect4GameLogic(board,"rules bby");
     }
     @AfterEach
     public void tearDown(){
@@ -26,43 +30,39 @@ public class Connect4GameLogicTest {
         // Simulate a horizontal win for 'X'
         board.dropPiece(0, ChipType.RED);
         board.dropPiece(1, ChipType.RED);
+        board.dropPiece(2,ChipType.RED);
         board.dropPiece(3,ChipType.RED);
-        board.dropPiece(4,ChipType.RED);
 
         assertTrue( gameLogic.checkWin(), "RED WINS");
     }
 
     @Test
     void updateBoardTest() {
-        // Simulate a horizontal win for 'X'
         board.dropPiece(0, ChipType.RED);
-        board.dropPiece(1, ChipType.RED);
-        board.dropPiece(3,ChipType.RED);
-        board.dropPiece(4,ChipType.RED);
-
-        assertTrue( gameLogic.checkWin(), "RED WINS");
+        gameLogic.updateBoard();
+        assertNotNull(gameLogic.getBoard().getTile(0, 6));
     }
 
     @Test
-    void receiveBoardTest() {
-        // Simulate a horizontal win for 'X'
+    void receiveMoveTest() {
+        //server.get???
+        //update the board to current state, nothing on board
+        gameLogic.updateBoard();
+        Connect4Board old_board = gameLogic.getBoard();
+        //change to board
         board.dropPiece(0, ChipType.RED);
-        board.dropPiece(1, ChipType.RED);
-        board.dropPiece(3,ChipType.RED);
-        board.dropPiece(4,ChipType.RED);
+        //update changes
+        gameLogic.updateBoard();
 
-        assertTrue( gameLogic.checkWin(), "RED WINS");
+        assertNotEquals( old_board,this.board);
     }
 
     @Test
     void checkDrawTest() {
-        // Simulate a horizontal win for 'X'
-        board.dropPiece(0, ChipType.RED);
-        board.dropPiece(1, ChipType.RED);
-        board.dropPiece(3,ChipType.RED);
-        board.dropPiece(4,ChipType.RED);
+    //update empty board in the server
+    gameLogic.updateBoard();
 
-        assertTrue( gameLogic.checkWin(), "RED WINS");
+        assertTrue( gameLogic.checkDraw());
     }
 
 }

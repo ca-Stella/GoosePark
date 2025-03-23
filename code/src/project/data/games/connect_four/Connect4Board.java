@@ -6,11 +6,11 @@ public class Connect4Board extends AbstractBoard {
 
     private final int ROWS = 6;
     private final int COLS = 7;
-    private Connect4Tile[][] tiles;
+    private Connect4Tile[][] board;
 
 
     public Connect4Board(){
-        tiles = new Connect4Tile[ROWS][COLS];
+        board = new Connect4Tile[ROWS][COLS];
         //TODO: do we need to initialize the tiles/board
     }
 
@@ -24,7 +24,8 @@ public class Connect4Board extends AbstractBoard {
     }
 
     private void setGravity(){
-        //TODO: idk what this does?? for changing the board orientation or making sure the piece falls to the bottom
+        //TODO:This method changes the gravity of the board ,meaning the ground of the board changes to any of the 4 edges.
+        //TODO:(we can discuss special features in a team meeting)
     }
 
     protected boolean isValidMove(){
@@ -32,5 +33,14 @@ public class Connect4Board extends AbstractBoard {
         //TODO: return true if move is allowed
     }
 
+    /***
+     *
+     * @param col board column
+     * @param row board row
+     * @return Tile
+     */
+    public Connect4Tile getTile(int row, int col){
+        return board[row][col];
+    }
 
 }
