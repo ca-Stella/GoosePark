@@ -1,4 +1,4 @@
-package chess;
+package project.data.games.chess;
 
 public class Queen extends Piece{
 

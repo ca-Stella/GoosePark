@@ -1,4 +1,4 @@
-package chess;
+package project.data.games.chess;
 
 import javafx.fxml.FXML;
 import javafx.scene.input.MouseEvent;
@@ -16,10 +16,10 @@ public class ChessBoard {
     }
     private boolean moveEnabled = false;
     private Piece selectedPiece;
-    @FXML
-    private void initializeBoard() {}
 
-    void initializePieces(){}
+    public void initializeBoard() {}
+
+    private void initializePieces(){}
 
 
     private void movePiece(int targetx, int targety, Piece piece){}

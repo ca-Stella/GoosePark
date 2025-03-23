@@ -1,16 +1,29 @@
-package chess;
+package project.app.games.chess;
 
 import javafx.fxml.FXML;
 import javafx.scene.layout.GridPane;
+import project.app.games.AbstractGameController;
+import project.data.games.chess.ChessBoard;
+import project.data.profile.User;
+import project.net.Server;
 
 public class ChessController extends AbstractGameController {
-	@FXML
-	GridPane grid;
-	private ChessBoard chessBoard;
+	@FXML private GridPane grid;
+	private ChessBoard board;
+
+	/**
+	 * @param player       the client user
+	 * @param opponent     the opponent user
+	 * @param server       the server?
+	 */
+	public ChessController(User player, User opponent, Server server) {
+		super(player, opponent, server, "chess-view.fxml");
+	}
+
 	@FXML
 	private void initialize() {
-		chessBoard = new ChessBoard(grid);
-		chessBoard.initializePieces();
+		ChessBoard chessBoard = new ChessBoard(grid);
+		chessBoard.initializeBoard();
 	}
 
 }

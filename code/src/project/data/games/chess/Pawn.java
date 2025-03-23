@@ -1,4 +1,4 @@
-package chess;
+package project.data.games.chess;
 
 public class Pawn extends Piece{
     public Pawn(boolean white, int x, int y) {
