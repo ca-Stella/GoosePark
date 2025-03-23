@@ -10,6 +10,7 @@ import project.data.games.WinState;
 import project.net.Observer;
 
 public class TicTacToeGameLogic implements IGameLogic, Observer {
+    private String rulesPath;
 
     /**
      * This method sees if the move made by a player is invalid or not.
