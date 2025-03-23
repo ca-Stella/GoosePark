@@ -105,4 +105,9 @@ public class TicTacToeGameLogic implements IGameLogic, Observer {
     public boolean sendToNet(String string) {
         return false;
     }
+
+    @Override
+    public void update(Object object) {
+
+    }
 }
