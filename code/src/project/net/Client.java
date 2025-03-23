@@ -52,6 +52,15 @@ public class Client {
     }
 
     /**
+     * Returns an ArrayList of all users in the database.
+     *
+     * @return The ArrayList with User objects, contains all users in DB
+     * */
+    public static ArrayList<User> readAllUsersFromDB() {
+        return null;
+    }
+
+    /**
      * Looks up user in the database. Takes in a User object as param, the user to be editted on the DB. The method then
      * updates the user information on the DB. The method then returns a boolean value indicating whether the update
      * was successful, false if unsuccessful.
