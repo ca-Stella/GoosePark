@@ -24,7 +24,9 @@ public class Connect4Board extends AbstractBoard {
     }
 
     private void setGravity(){
-        //TODO: idk what this does?? for changing the board orientation or making sure the piece falls to the bottom
+        //TODO:This method changes the gravity of the board ,meaning the ground of the board changes to any of the 4 edges.
+        //TODO:(we can discuss special features in a team meeting)
+/*Some nice comentys*/
     }
 
     protected boolean isValidMove(){
