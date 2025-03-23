@@ -8,8 +8,8 @@ package project.data.authentication.exceptions;
  * @author
  */
 
-public class ValidateUsernameException extends RuntimeException {
-    public ValidateUsernameException(String message) {
+public class InvalidUsernameException extends RuntimeException {
+    public InvalidUsernameException(String message) {
         super(message);
     }
 

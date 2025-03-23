@@ -8,8 +8,8 @@ package project.data.authentication.exceptions;
  * @author
  */
 
-public class ValidateEmailException extends RuntimeException {
-    public ValidateEmailException(String message) {
+public class InvalidEmailException extends RuntimeException {
+    public InvalidEmailException(String message) {
         super(message);
     }
 
