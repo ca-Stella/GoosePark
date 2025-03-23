@@ -10,8 +10,4 @@ public class Packet {
     public Packet(){
 
     }
-
-    public type method(type) {
-        return type
-    }
 }
