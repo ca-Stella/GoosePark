@@ -15,7 +15,7 @@ public final class Server {
 
     }
 
-    public int handleRequest(Packet request, RequestType type) {
+    public int handleRequest(Object request, RequestType type) {
         return 1;
     }
 
