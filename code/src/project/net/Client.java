@@ -7,8 +7,8 @@ import java.util.ArrayList;
 
 public class Client {
     private User user;
-    public String IP_ADDRESS;
-    public int port;
+    public final String IP_ADDRESS = "127.0.0.1";
+    public final int PORT = 5000;
     private Socket socket;
     private ArrayList<Observer> observerList;
 
