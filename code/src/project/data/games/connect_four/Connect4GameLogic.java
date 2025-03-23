@@ -2,6 +2,7 @@ package project.data.games.connect_four;
 
 import project.data.games.AbstractBoard;
 import project.data.games.IGameLogic;
+import project.data.games.WinState;
 
 public class Connect4GameLogic implements IGameLogic {
 
