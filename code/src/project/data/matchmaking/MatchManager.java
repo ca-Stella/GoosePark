@@ -6,7 +6,7 @@
  * @author Mekyah Stephenson
  */
 package project.data.matchmaking;
-import project.data.profile.User;
+import project.data.authentication.User;
 
 import java.util.ArrayList;
 

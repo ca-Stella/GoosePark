@@ -1,5 +1,5 @@
 package project.data.leaderboard;
-import project.data.profile.User;
+import project.data.authentication.User;
 
 import java.util.ArrayList;
 
@@ -42,6 +42,7 @@ public class LeaderboardManager {
      */
 
     public void sortAscendingOrderChess () {
+        ArrayList<Integer> eloList = new ArrayList<>();
         for (int i = 0; i < eloList.size(); i++) {
             for (int j = 0; j < eloList.size(); j++){
                 // if the elo in i + 1 is greater than the elo at i
@@ -51,6 +52,7 @@ public class LeaderboardManager {
     }
 
     public void sortDescendingOrderChess (ArrayList<User> userArrayList) {
+        ArrayList<Integer> eloList = new ArrayList<>();
         for (int i = 0; i < eloList.size(); i++) {
             for (int j = 0; j < eloList.size(); j++) {
                 // if the elo in i + 1 is less than the elo at i
@@ -60,6 +62,7 @@ public class LeaderboardManager {
     }
 
     public void sortAscendingOrderC4 (ArrayList<User> userArrayList) {
+        ArrayList<Integer> eloList = new ArrayList<>();
         for (int i = 0; i < eloList.size(); i++) {
             for (int j = 0; j < eloList.size(); j++){
                 // if the elo in i + 1 is greater than the elo at i
@@ -69,6 +72,7 @@ public class LeaderboardManager {
     }
 
     public void sortDescendingOrderC4 (ArrayList<User> userArrayList) {
+        ArrayList<Integer> eloList = new ArrayList<>();
         for (int i = 0; i < eloList.size(); i++) {
             for (int j = 0; j < eloList.size(); j++){
                 // if the elo in i + 1 is less than the elo at i
@@ -78,6 +82,7 @@ public class LeaderboardManager {
     }
 
     public void sortAscendingOrderTTT (ArrayList<User> userArrayList) {
+        ArrayList<Integer> eloList = new ArrayList<>();
         for (int i = 0; i < eloList.size(); i++) {
             for (int j = 0; j < eloList.size(); j++){
                 // if the elo in i + 1 is greater than the elo at i
@@ -87,6 +92,7 @@ public class LeaderboardManager {
     }
 
     public void sortDescendingOrderTTT (ArrayList<User> userArrayList) {
+        ArrayList<Integer> eloList = new ArrayList<>();
         for (int i = 0; i < eloList.size(); i++) {
             for (int j = 0; j < eloList.size(); j++){
                 // if the elo in i + 1 is less than the elo at i
@@ -96,8 +102,9 @@ public class LeaderboardManager {
     }
 
     public void displayLeaderboard(ArrayList<User> users) {
+        ArrayList<Integer> eloList = new ArrayList<>();
         for (int i = 0; i < users.size(); i++) {
-            System.out.println(users.get(i) + " " + eloList[i] + '\n');
+            System.out.println(users.get(i) + " " + eloList.get(i) + '\n');
             // may need to figure out how to print if this is not the format we want.
         }
     }

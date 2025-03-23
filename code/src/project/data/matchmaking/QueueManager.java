@@ -1,6 +1,6 @@
 package project.data.matchmaking;
 
-import project.data.profile.User;
+import project.data.authentication.User;
 import java.util.ArrayList;
 
 /**
@@ -31,20 +31,20 @@ public class QueueManager {
    * @return A match--if making a match is possible (given t, and the size of the queue)
    */
   public Match popMatch(float t) throws MatchNotPossibleException, Match.GameIDExistsException {
-    User p1;
-    User p2;
+    User p1 = null;
+    User p2 = null;
     for (User u : matchQueue) {
       for (User v : matchQueue) {
         // Calculate difference between elo for u, v and p1, p2
         float uvElo = Math.abs(u.getElo() - v.getElo());
         float p12Elo = Math.abs(p1.getElo() - p2.getElo());
-        if (u != v && p1 != p2 != null && uvElo < p12Elo) {
+        if (u != v && p1 != null && p2 != null && uvElo < p12Elo) {
           p1 = u;
           p2 = v;
         }
       }
     }
-    if (p1 != p2 != null && Math.abs(p1.getElo() - p2.getElo()) < t) {
+    if (p1 != null && p2 != null && Math.abs(p1.getElo() - p2.getElo()) < t) {
       ArrayList<User> players = new ArrayList<>(); // TODO store players arraylist instead of p1, p2?
                                                    // depends if we wanna make a match
       players.add(p1);
