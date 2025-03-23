@@ -6,6 +6,7 @@ package project.data.games.tictactoe;
 
 import project.data.games.AbstractBoard;
 import project.data.games.IGameLogic;
+import project.data.games.WinState;
 import project.net.Observer;
 
 public class TicTacToeGameLogic implements IGameLogic, Observer {
@@ -26,22 +27,34 @@ public class TicTacToeGameLogic implements IGameLogic, Observer {
      * @return true if the game results a win for any of the player, else returns false.
      */
     @Override
-    public boolean checkWin() {
+    public boolean checkGameEnd() {
         return false;
 
         //TODO CODE IMPLEMENTATION
     }
 
     /**
-     * This method checks for draws for tictactoe.
+     * Check the current state of the game.
      *
-     * @return true if the game results in a draw between both the players, else returns false.
+     * @return WIN/LOSS/TIE/NONE for the player based on game state.
      */
     @Override
-    public boolean checkDraw() {
-        return false;
+    public WinState getGameEndState() {
+        return null;
+    }
 
-        //TODO CODE IMPLEMENTATION
+
+    /**
+     * This method is responsible for receiving the moves of the opponent.
+     *
+     * @param input is the board after a move has been by the opponent.
+     *              This is useful as making a move doesn't necessarily mean they ended their turn
+     *              as they could use a "power-up" to manipulate the board in some way too. Just something
+     *              we might execute.
+     */
+    //@Overide
+    public void update(String input){
+
     }
 
     /**
@@ -65,8 +78,30 @@ public class TicTacToeGameLogic implements IGameLogic, Observer {
         //TODO CODE IMPLEMENTATION
     }
 
-    //@Overide
-    public void update(String input){
+    /**
+     * Create string version of the board
+     */
+    @Override
+    public String toString() {
+        return "";
+    }
 
+    /**
+     * Create board from string
+     */
+    @Override
+    public AbstractBoard toBoard() {
+        return null;
+    }
+
+    /**
+     * Send the current board (in string) to network.
+     *
+     * @param string String representation of the board
+     * @return true if successful; false otherwise
+     */
+    @Override
+    public boolean sendToNet(String string) {
+        return false;
     }
 }
