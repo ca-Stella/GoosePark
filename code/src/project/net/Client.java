@@ -1,5 +1,7 @@
 package project.net;
 
+import project.data.authentication.User;
+
 public class Client {
     private Object playerData;
     public Server server;
