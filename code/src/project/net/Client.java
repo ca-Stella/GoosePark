@@ -2,11 +2,15 @@ package project.net;
 
 import project.data.authentication.User;
 
+import java.net.Socket;
+import java.util.ArrayList;
+
 public class Client {
-    private Object playerData;
-    public Server server;
+    private User user;
     public String IP_ADDRESS;
     public int port;
+    private Socket socket;
+    private ArrayList<Observer> observerList;
 
     public Client(){
 
@@ -16,11 +20,11 @@ public class Client {
         return 1;
     }
 
-    public int sendRequestToServer(){
+    public int sendRequestToServer(Object request, RequestType type){
         return 1;
     }
 
-    public void handleResponse(){}
+    public void handleResponse(Object response, RequestType type) {}
 
     /**
      * This method adds a new user to the database. Autheniaction's methods first have to make a user then
@@ -59,4 +63,11 @@ public class Client {
         return false;
     }
 
+    public void addObserver(Observer observer) {
+
+    }
+
+    public void removeObserver(Observer observer) {
+
+    }
 }
