@@ -12,70 +12,25 @@ import project.data.authentication.exceptions.*;
 
 public class RegisterUser {
     /**
-     * Creates a new user account
+     * Attempts to create a new user account
      *
      * @param username Username for the new account
      * @param email Email for the new account
      * @param password Password for the new account
+     * @throws UsernameIsInDatabaseException Throws when the username is already in the database
+     * @throws EmailIsTakenException Throws when the email is already in the database
+     * @throws InvalidPasswordException Throws when the password does not meet formatting requirements
+     * @throws InvalidUsernameException Throws when the username does not meet formatting requirements
+     * @throws InvalidEmailException Throws when the email does not exist
      * @return An instance of User based on given information
      * @author Person1
      */
-    static public User registerAccount(String username, String email, String password){
+    static public User registerAccount(String username, String email, String password) throws UsernameIsInDatabaseException, EmailIsTakenException, InvalidPasswordException, InvalidUsernameException, InvalidEmailException{
+        //Check if the given username is already in the database. If yes then throw the UsernameIsInDatabaseException
+        //Check if the given email is already in the database. If yes then throw the EmailIsTakenException
+        //Check if the given password meets formatting requirements. If no then throw InvalidPasswordException
+        //Check if the given username meets formatting requirements. If no then throw InvalidUsernameException
+        //Check if the given email exists. If no then throw InvalidEmailException
         return new User(username, email, password);
-    }
-
-    /**
-     * Checks if the given username already exists
-     *
-     * @param  username Username for the account
-     * @throws IsUsernameInDatabaseException Throws when the username is already in the database
-     * @author Person1
-     */
-    static private void isUsernameInDatabase(String username) throws IsUsernameInDatabaseException {
-        //code
-    }
-
-    /**
-     * Checks if the given email is already being used
-     *
-     * @param  email Email for the account
-     * @throws IsEmailTakenException Throws when the email is already in the database
-     * @author Person1
-     */
-    static private void isEmailTaken(String email) throws IsEmailTakenException {
-        //code
-    }
-
-    /**
-     * Checks if the given password meets formatting specifications
-     *
-     * @param  password Password to check
-     * @throws ValidatePasswordException Throws when the password does not meet formatting requirements
-     * @author Person1
-     */
-    static private void validatePassword(String password) throws ValidatePasswordException {
-        //code
-    }
-
-    /**
-     * Checks if the given username meets formatting specifications
-     *
-     * @param  username Username to check
-     * @throws ValidateUsernameException Throws when the username does not meet formatting requirements
-     * @author Person1
-     */
-    static private void validateUsername(String username) throws ValidateUsernameException {
-        //code
-    }
-
-    /**
-     * Checks if the given email exists
-     *
-     * @param  email Email to check
-     * @throws ValidateEmailException Throws when the email does not exist
-     * @author Person1
-     */
-    static private void validateEmail(String email) throws ValidateEmailException {
-        //code
     }
 }

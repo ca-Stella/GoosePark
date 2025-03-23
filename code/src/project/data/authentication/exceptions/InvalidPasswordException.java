@@ -8,8 +8,8 @@ package project.data.authentication.exceptions;
  * @author
  */
 
-public class ValidatePasswordException extends RuntimeException {
-    public ValidatePasswordException(String message) {
+public class InvalidPasswordException extends RuntimeException {
+    public InvalidPasswordException(String message) {
         super(message);
     }
 

@@ -2,7 +2,7 @@ package project.data.authentication;
 
 import project.data.authentication.exceptions.AccountLockedException;
 import project.data.authentication.exceptions.PasswordDoesNotMatchException;
-import project.data.authentication.exceptions.ValidateEmailException;
+import project.data.authentication.exceptions.InvalidEmailException;
 
 /**
  * LogInUserSession
@@ -40,7 +40,7 @@ public class LogInUserSession {
         //If user.getAccountLockedStatus() == true then throw AccountLockedException
         //call isEmailInDatabase() -> if exception is caught then return null
         //Find the User object associated with email in database
-        //call checkIfPasswordMatches() -> if exception is caught then
+        //call checkIfPasswordMatches() -> if exception is caught then:
         // if user.getNumberOfLoginAttempts() >= MAX_NUMBER_OF_LOGIN_ATTEMPTS then
         //      user.setAccountLockedStatus() = true;
         // user.setNumberOfLoginAttempts(user.getNumberOfLoginAttempts()++)
@@ -54,10 +54,10 @@ public class LogInUserSession {
      * Checks if the given email is in the database
      *
      * @param  email Email to check
-     * @throws ValidateEmailException If email cannot be found in the database
+     * @throws InvalidEmailException If email cannot be found in the database
      * @author Person1
      */
-    private void isEmailInDatabase(String email) throws ValidateEmailException {
+    private void isEmailInDatabase(String email) throws InvalidEmailException {
         //code
     }
 
