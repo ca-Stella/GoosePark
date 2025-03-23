@@ -11,14 +11,26 @@ public class Connect4Tile {
         this.chip = null;
     }
 
+    /**
+     *  Updates the board, render for player.
+     * @param chip takes a chip color to update board with the respective chip.
+     */
     public void updateBoard(ChipType chip){
         this.chip = chip;
     }
 
+    /***
+     * Return chip in a tile.
+     * @return
+     */
     public ChipType getChip() {
         return chip;
     }
 
+    /***
+     * Check for empty tile
+     * @return
+     */
     public boolean isEmpty(){
         return chip == null;
     }

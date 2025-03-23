@@ -9,10 +9,10 @@ public class Connect4GameLogic implements IGameLogic {
     private String rulesPath;
     private ChipType chip;
 
-/*
-*   Purpose: Updates UI with visual indication of invalid move.
-*
-*/
+
+    /***
+     * Purpose: Updates UI with visual indication of invalid move.
+     */
     @Override
     public void showInvalidMove() {
     }
@@ -26,17 +26,17 @@ public class Connect4GameLogic implements IGameLogic {
     public boolean checkDraw() {
         return false;
     }
-    /*
+    /**
      *   Purpose: Updates board after a move has been made aka render
-     *
      */
+
+
     @Override
     public void updateBoard() {
     }
 
-    /*
+    /**
      *   Purpose: Updates board from an incoming board from the server.
-     *
      */
     @Override
     public void receiveMove(AbstractBoard board) {
