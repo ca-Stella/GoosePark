@@ -1,4 +1,4 @@
-package networking;
+package project.net;
 
 import java.net.Socket;
 

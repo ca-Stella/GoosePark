@@ -1,4 +1,4 @@
-package networking;
+package project.net;
 
 public enum RequestType {
     LOGIN,

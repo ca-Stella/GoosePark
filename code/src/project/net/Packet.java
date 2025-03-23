@@ -1,4 +1,4 @@
-package networking;
+package project.net;
 
 public class Packet {
     public int srcPort;

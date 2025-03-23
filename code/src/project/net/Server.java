@@ -1,4 +1,6 @@
-package networking;
+package project.net;
+
+import project.data.matchmaking.MatchManager;
 
 import java.util.ArrayList;
 import java.net.ServerSocket;

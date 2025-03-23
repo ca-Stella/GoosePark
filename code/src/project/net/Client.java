@@ -1,4 +1,4 @@
-package networking;
+package project.net;
 
 public class Client {
     private Object playerData;
