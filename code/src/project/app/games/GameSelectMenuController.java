@@ -4,7 +4,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import project.app.AbstractController;
-import project.data.profile.User;
+import project.data.authentication.User;
 import project.net.Server;
 
 /**

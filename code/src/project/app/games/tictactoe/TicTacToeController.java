@@ -1,7 +1,7 @@
 package project.app.games.tictactoe;
 
 import project.app.games.AbstractGameController;
-import project.data.profile.User;
+import project.data.authentication.User;
 import project.net.Server;
 import javafx.scene.control.Button;
 import project.data.games.tictactoe.TicTacToeGameLogic;

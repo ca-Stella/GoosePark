@@ -3,7 +3,7 @@ package project.app;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.stage.Stage;
-import project.data.profile.User;
+import project.data.authentication.User;
 import project.net.Server;
 
 import java.io.IOException;

@@ -3,8 +3,8 @@ package project.app.games.chess;
 import javafx.fxml.FXML;
 import javafx.scene.layout.GridPane;
 import project.app.games.AbstractGameController;
+import project.data.authentication.User;
 import project.data.games.chess.ChessBoard;
-import project.data.profile.User;
 import project.net.Server;
 
 public class ChessController extends AbstractGameController {

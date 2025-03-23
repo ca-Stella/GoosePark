@@ -1,7 +1,7 @@
 package project.data.games.tictactoe;
 
 import javafx.scene.control.Button;
-import project.data.profile.User;
+import project.data.authentication.User;
 
 
 /**

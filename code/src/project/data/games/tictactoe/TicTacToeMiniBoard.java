@@ -6,7 +6,7 @@ package project.data.games.tictactoe;
 
 import project.data.games.WinState;
 import project.data.games.AbstractBoard;
-import project.data.profile.User;
+import project.data.authentication.User;
 
 import java.util.ArrayList;
 

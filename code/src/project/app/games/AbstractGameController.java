@@ -5,7 +5,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.Pane;
 import project.app.AbstractController;
-import project.data.profile.User;
+import project.data.authentication.User;
 import project.net.Server;
 
 import java.io.IOException;
