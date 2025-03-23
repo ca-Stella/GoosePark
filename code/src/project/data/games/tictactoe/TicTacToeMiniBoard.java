@@ -12,7 +12,7 @@ import java.util.ArrayList;
 
 public class TicTacToeMiniBoard extends AbstractBoard {
 
-    private TicTacToeBoard parent;
+    private final TicTacToeBoard parent;
     private ArrayList<TicTacToeTile> miniboard;      //it says Array in the diagram but that don't work for this
     private boolean isFull = false;
     private WinState winstate = WinState.NONE;
@@ -52,12 +52,13 @@ public class TicTacToeMiniBoard extends AbstractBoard {
     }
 
     /**
-     * This method returns if the mini board is won or not.
-     * @return true if the mini board is won, else return true.
+     * Get status of this mini board.
+     * @return WinState
      */
-    public boolean isWon() {
-        return false;
+    public WinState getState() {
+        return WinState.NONE;
     }
+
 
     /**
      * This method is used to check if the mini board is full.

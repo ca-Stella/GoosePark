@@ -10,24 +10,24 @@ import javafx.scene.layout.GridPane;
 public abstract class AbstractBoard {
 
     protected int BOARD_SIZE;
-    private GridPane grid;
+//    private GridPane grid;
 
     //TODO is this it for AbstractBoard? I added getters and setters because the attributes are private.
     // but there should be more to it.
 
-    public int getBOARD_SIZE() {
+    public int getSize() {
         return 1;
     }
 
-    public void setBOARD_SIZE(int BOARD_SIZE) {
+    public void setSize(int BOARD_SIZE) {
         this.BOARD_SIZE = BOARD_SIZE;
     }
 
-    public GridPane getGrid() {
-        return grid;
-    }
+//    public GridPane getGrid() {
+//        return grid;
+//    }
 
-    public void setGrid(GridPane grid) {
-        this.grid = grid;
-    }
+//    public void setGrid(GridPane grid) {
+//        this.grid = grid;
+//    }
 }
