@@ -14,7 +14,7 @@ import java.util.ArrayList;
 public class Match {
     // Instance variables
     private ArrayList<User> players;
-    private String gameID;
+    private final String gameID;
     private State state;
 
     /**

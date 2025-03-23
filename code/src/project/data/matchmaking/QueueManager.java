@@ -30,7 +30,7 @@ public class QueueManager {
    * @param t The tolerance level.
    * @return A match--if making a match is possible (given t, and the size of the queue)
    */
-  public Match popMatch(float t) throws MatchNotPossibleException {
+  public Match popMatch(float t) throws MatchNotPossibleException, Match.GameIDExistsException {
     User p1;
     User p2;
     for (User u : matchQueue) {
@@ -60,5 +60,11 @@ public class QueueManager {
    */
   public boolean isMatchPossible() {
     return matchQueue.size() >= 2;
+  }
+
+  private class QueueOverflowException extends Exception {
+  }
+
+  private class MatchNotPossibleException extends Exception {
   }
 }
