@@ -3,29 +3,25 @@ package project.data.games;
 /**
  * This interface will be extended by all the games as this contains the common methods
  * that will be uniquely executed by all the games.
+ *
+ * GameLogic's must also implement Observer and have a method for update(Object object)
  */
 
 public interface IGameLogic {
-
-    /**
-     * This method shows player if the move made by a player is invalid.
-     * @return true if the move valid, else returns false.
-     */
-    void showInvalidMove();
 
     /**
      * This method checks for win for all the games.
      *
      * @return true if the game results a win for any of the player, else returns false.
      */
-    boolean checkWin();
+    boolean checkGameEnd();
 
     /**
-     * This method checks for draws for all the games.
+     * Check the current state of the game.
      *
-     * @return true if the game results in a draw between both the players, else returns false.
+     * @return WIN/LOSS/TIE/NONE for the player based on game state.
      */
-    boolean checkDraw();
+    WinState getGameEndState();
 
     /**
      * This method is used to update the player's board after a move has been made by either of the players.
@@ -40,4 +36,29 @@ public interface IGameLogic {
      *              we might execute.
      */
     void receiveMove(AbstractBoard board);
+
+
+    /**
+     * Shows player if the move made by a player is invalid.
+     */
+    void showInvalidMove();
+
+    /**
+     * Create string version of the board
+     */
+    @Override
+    String toString();
+
+    /**
+     * Create board from string
+     */
+    AbstractBoard toBoard();
+
+    /**
+     * Send the current board (in string) to network.
+     *
+     * @param string String representation of the board
+     * @return true if successful; false otherwise
+     */
+    boolean sendToNet(String string);
 }
