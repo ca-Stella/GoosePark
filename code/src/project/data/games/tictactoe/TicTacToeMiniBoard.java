@@ -58,6 +58,16 @@ public class TicTacToeMiniBoard extends AbstractBoard {
     public boolean isWon() {
         return false;
     }
-    public boolean isFull() { return false; }
 
+    /**
+     * This method is used to check if the mini board is full.
+     * @return true if the board is full, else returns false.
+     */
+    public boolean isFull() {
+        return false;
+    }
+
+    public boolean placePiece(int row, int col){
+        return true;
+    }
 }

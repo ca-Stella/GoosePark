@@ -31,6 +31,5 @@ public class TicTacToeTile {
 
     private void updateBoard() {
         //TODO CODE IMPLEMENTATION
-        //I don't know how we are going to execute this so mb gang.
     }
 }

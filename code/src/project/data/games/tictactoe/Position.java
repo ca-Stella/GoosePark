@@ -1,4 +1,8 @@
-package project.data.games;
+package project.data.games.tictactoe;
+
+/**
+ * This enum is used for all the positions in a tic-tac-toe board.
+ */
 
 public enum Position {
     TOPLEFT(0, 0), TOP(0, 1), TOPRIGHT(0, 2),
@@ -20,10 +24,18 @@ public enum Position {
         this.col = col;
     }
 
+    /**
+     * This method is used to get the row of a position.
+     * @return the row of the position.
+     */
     public int getRow() {
         return row;
     }
 
+    /**
+     * This method is used to get the column of a position.
+     * @return the column of the position.
+     */
     public int getCol() {
         return col;
     }
