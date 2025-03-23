@@ -1,11 +1,13 @@
 package networking;
 
-public final class Server {
+import java.util.ArrayList;
+import java.net.ServerSocket;
 
-    private static Object queue;
-    private static Object clients;
-    private static Object ongoingGames;
+public final class Server {
+    private static ArrayList<ClientHandler> clients;
+    private static MatchManager matchManager;
     private static String IP_ADDRESS;
+    private static ServerSocket serverSocket;
 
 
     public int handleRequest(Packet request, RequestType type) {
