@@ -1,13 +1,12 @@
 package project.data.authentication;
 
 import org.junit.jupiter.api.Test;
-import project.data.authentication.exceptions.AccountLockedException;
 import project.data.authentication.exceptions.UserDoesNotExistException;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Contains tests designed to check if methods in TestFriendsListManager perform as expected
+ * Contains tests designed to check if methods in FriendsListManager perform as expected
  *
  * @author Jason Duong
  */

@@ -1,0 +1,79 @@
+package project.data.authentication;
+
+import org.junit.jupiter.api.Test;
+import project.data.authentication.exceptions.InvalidEmailException;
+
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+/**
+ * Contains tests designed to check if methods in ResetPasswordSession perform as expected
+ *
+ * @author Jason Duong
+ */
+
+public class TestResetPasswordSession {
+    /**
+     * Tests if ResetPasswordSession.sendEmailOTP() correctly sends an OTP to the provided email
+     *
+     * @author Jason Duong
+     */
+    @Test
+    public void sendEmailOTPSuccess() {
+        User user = RegisterUser.registerAccount(INSERT_VALID_USER, INSERT_VALID_EMAIL, INSERT_VALID_PASSWORD);
+        ResetPasswordSession session = new ResetPasswordSession();
+        try{
+            session.sendEmailOTP(INSERT_VALID_EMAIL);
+            assert true;//Expected to not throw an exception
+        } catch (RuntimeException e){
+            assert false;//Not expected to catch an exception
+        }
+    }
+
+    /**
+     * Tests if ResetPasswordSession.sendEmailOTP() correctly throws an InvalidEmailException
+     *
+     * @author Jason Duong
+     */
+    @Test
+    public void sendEmailOTPInvalidEmail() {
+        ResetPasswordSession session = new ResetPasswordSession();
+        try {
+            session.sendEmailOTP("hehe@gmail.com");
+            assert false;//Expected to throw exception
+        } catch (InvalidEmailException){
+            assert true;//Expected to throw this type of exception
+        } catch (RuntimeException e){
+            assert false;//Not expected to catch any other exception
+        }
+    }
+
+    /**
+     * Tests if ResetPasswordSession.validateOTP() correctly returns true
+     *
+     * @author Jason Duong
+     */
+    @Test
+    public void validateOTPReturnsTrue() {
+        User user = RegisterUser.registerAccount(INSERT_VALID_USER, INSERT_VALID_EMAIL, INSERT_VALID_PASSWORD);
+        ResetPasswordSession session = new ResetPasswordSession();
+        try {
+            session.sendEmailOTP(INSERT_VALID_EMAIL);
+            //insert code to find what OTP code was sent (requires database or something idk)
+            assertTrue(session.validateOTP(INSERT_VALID_OTP));//validateOTP() should return true because the OTP sent is the one it's looking for
+        } catch (RuntimeException e){
+            assert false;//Not expected to catch an exception
+        }
+    }
+
+    /**
+     * Tests if ResetPasswordSession.validateOTP() correctly returns false
+     *
+     * @author Jason Duong
+     */
+    @Test
+    public void validateOTPReturnsFalse() {
+        ResetPasswordSession session = new ResetPasswordSession();
+        assertFalse(session.validateOTP("gibbyyyyy"));//Threw in some input that is NOT supposed to be a valid OTP. validate.OTP() expected to return false
+    }
+}

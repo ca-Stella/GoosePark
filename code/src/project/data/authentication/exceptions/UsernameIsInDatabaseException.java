@@ -8,8 +8,8 @@ package project.data.authentication.exceptions;
  * @author
  */
 
-public class IsUsernameInDatabaseException extends RuntimeException {
-    public IsUsernameInDatabaseException(String message) {
+public class UsernameIsInDatabaseException extends RuntimeException {
+    public UsernameIsInDatabaseException(String message) {
         super(message);
     }
 
