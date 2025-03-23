@@ -1,10 +1,9 @@
 package networking;
 
 public enum RequestType {
-    CONNECT,
-    DISCONNECT,
-    GETUSER,
-    SENDMOVE,
-    GETMOVE,
-
+    LOGIN,
+    LOGOUT,
+    SEND_MOVE,
+    JOIN_QUEUE,
+    LEAVE_QUEUE
 }
