@@ -17,68 +17,13 @@ public class ChessBoard {
     private boolean moveEnabled = false;
     private Piece selectedPiece;
     @FXML
-    private void initializeBoard() {
-        for (int i = 0; i < BOARD_SIZE; i++) {
-            board.add(new ArrayList<>());
-            for (int j = 0; j < BOARD_SIZE; j++) {
-                ChessTile tile = new ChessTile(((i + j) % 2 == 0), i, j);
-                board.get(i).add(tile);
-                grid.add(tile, j, i);
+    private void initializeBoard() {}
 
-                tile.addEventHandler(MouseEvent.MOUSE_CLICKED, event -> {
-                    System.out.println("Tile clicked: " + tile.getXtile() + " " + tile.getYtile());
-                    if(tile.getPiece()!=null){
-                        System.out.println("Piece clicked: " + tile.getPiece().getType());
-                        selectedPiece = tile.getPiece();
-                    }
-                    if (moveEnabled) {
-                        movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
-                        moveEnabled = false;
-                    }
-                    else{
-                        moveEnabled = true;
-                    }
-                });
-            }
-        }
-    }
+    void initializePieces(){}
 
-    void initializePieces(){
-        board.get(0).get(0).setPiece(new Rook(false, 0, 0));
-        board.get(0).get(1).setPiece(new Knight(false, 0, 1));
-        board.get(0).get(2).setPiece(new Bishop(false, 0, 2));
-        board.get(0).get(3).setPiece(new Queen(false, 0, 3));
-        board.get(0).get(4).setPiece(new King(false, 0, 4));
-        board.get(0).get(5).setPiece(new Bishop(false, 0, 5));
-        board.get(0).get(6).setPiece(new Knight(false, 0, 6));
-        board.get(0).get(7).setPiece(new Rook(false, 0, 7));
-        for (int i = 0; i < BOARD_SIZE; i++) {
-            board.get(1).get(i).setPiece(new Pawn(false, 1, i));
-        }
-        for (int i = 0; i < BOARD_SIZE; i++) {
-            board.get(6).get(i).setPiece(new Pawn(true, 6, i));
-        }
-        board.get(7).get(0).setPiece(new Rook(true, 7, 0));
-        board.get(7).get(1).setPiece(new Knight(true, 7, 1));
-        board.get(7).get(2).setPiece(new Bishop(true, 7, 2));
-        board.get(7).get(3).setPiece(new Queen(true, 7, 3));
-        board.get(7).get(4).setPiece(new King(true, 7, 4));
-        board.get(7).get(5).setPiece(new Bishop(true, 7, 5));
-        board.get(7).get(6).setPiece(new Knight(true, 7, 6));
-        board.get(7).get(7).setPiece(new Rook(true, 7, 7));
 
-    }
-    private void movePiece(int targetx, int targety, Piece piece){
-        board.get(targetx).get(targety).setPiece(piece);
-        System.out.println("Piece successfully moved " + board.get(targetx).get(targety).getPiece().getType());
-        //remove old piece
-        board.get(piece.getX()).get(piece.getY()).setPiece(null);
-        //set new piece location
-        piece.setX(targetx);
-        piece.setY(targety);
-        //check new piece location using board.get(targetx).get(targety).getPiece()
-        System.out.println("Piece is now in " + board.get(targetx).get(targety).getXtile() + " " + board.get(targetx).get(targety).getYtile());
-    }
+    private void movePiece(int targetx, int targety, Piece piece){}
+
     private void gamblePawn(Piece piece){
         
     }
