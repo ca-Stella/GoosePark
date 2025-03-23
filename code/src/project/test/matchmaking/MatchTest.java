@@ -1,6 +1,6 @@
-import org.junit.Before;
-import org.junit.Test;
-import static org.junit.Assert.*;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 import java.util.ArrayList;
 
 /**
@@ -12,7 +12,7 @@ public class MatchTest {
     private User player1;
     private User player2;
 
-    @Before
+    @BeforeEach
     public void setUp() {
         // Setup test data
         players = new ArrayList<>();
@@ -31,67 +31,67 @@ public class MatchTest {
         assertNull(match.getState());
     }
 
-    @Test(expected = NullPointerException.class)
-    public void testConstructorNullGameID() throws GameIDExistsException, NullPointerException {
+    @Test
+    void testConstructorNullGameID() {
         // Test with null gameID
-        new Match(null, players);
-    }
-
-    @Test(expected = NullPointerException.class)
-    public void testConstructorNullPlayers() throws GameIDExistsException, NullPointerException {
-        // Test with null players list
-        new Match("game123", null);
+        assertThrows(NullPointerException.class, () -> new Match(null, players));
     }
 
     @Test
-    public void testSetStateSuccess() throws GameIDExistsException, NullPointerException, InvalidStateException {
+    void testConstructorNullPlayers() {
+        // Test with null player list
+        assertThrows(NullPointerException.class, () -> new Match("game123", null));
+    }
+
+    @ @Test
+    void testSetStateSuccess() throws GameIDExistsException, InvalidStateException {
         // Test successfully setting state
         Match match = new Match("game123", players);
         assertEquals(Match.State.WIN, match.setState(Match.State.WIN));
     }
 
-    @Test(expected = NullPointerException.class)
-    public void testSetStateNull() throws GameIDExistsException, NullPointerException, InvalidStateException {
+    @Test
+    void testSetStateNull() {
         // Test setting null state
         Match match = new Match("game123", players);
-        match.setState(null);
+        assertThrows(NullPointerException.class, () -> match.setState(null));
     }
 
-    @Test(expected = InvalidStateException.class)
-    public void testSetStateAfterFinished() throws GameIDExistsException, NullPointerException, InvalidStateException {
+    @Test
+    void testSetStateAfterFinished() throws GameIDExistsException, InvalidStateException {
         // Test setting state after match is finished
         Match match = new Match("game123", players);
         match.setState(Match.State.WIN);
         // This should throw an exception as the match is already finished
-        match.setState(Match.State.DRAW);
+        assertThrows(InvalidStateException.class, () -> match.setState(Match.State.DRAW));
     }
 
     @Test
-    public void testAddPlayerSuccess() throws GameIDExistsException, NullPointerException, MatchNotPossibleException {
+    void testAddPlayerSuccess() throws GameIDExistsException, MatchNotPossibleException {
         // Test successfully adding a player
         Match match = new Match("game123", new ArrayList<>());
         match.addPlayer(player1);
         assertEquals(1, match.getPlayers().size());
     }
 
-    @Test(expected = NullPointerException.class)
-    public void testAddPlayerNull() throws GameIDExistsException, NullPointerException, MatchNotPossibleException {
+    @Test
+    void testAddPlayerNull() {
         // Test adding null player
         Match match = new Match("game123", new ArrayList<>());
-        match.addPlayer(null);
+        assertThrows(NullPointerException.class, () -> match.addPlayer(null));
     }
 
-    @Test(expected = MatchNotPossibleException.class)
-    public void testAddPlayerAfterStateSet() throws GameIDExistsException, NullPointerException, InvalidStateException, MatchNotPossibleException {
+    @Test
+    void testAddPlayerAfterStateSet() throws GameIDExistsException, InvalidStateException, MatchNotPossibleException {
         // Test adding player after match state is set
         Match match = new Match("game123", players);
         match.setState(Match.State.WIN);
         User newPlayer = new User();
-        match.addPlayer(newPlayer);
+        assertThrows(MatchNotPossibleException.class, () -> match.addPlayer(newPlayer));
     }
 
     @Test
-    public void testIsValid() throws GameIDExistsException, NullPointerException, MatchNotPossibleException {
+    void testIsValid() throws GameIDExistsException, MatchNotPossibleException {
         // Test match validity with no players
         Match emptyMatch = new Match("emptyGame", new ArrayList<>());
         assertFalse(emptyMatch.isValid());
@@ -107,7 +107,7 @@ public class MatchTest {
     }
 
     @Test
-    public void testToString() throws GameIDExistsException, NullPointerException, InvalidStateException {
+    void testToString() throws GameIDExistsException, InvalidStateException {
         // Test string representation
         Match match = new Match("game123", players);
         match.setState(Match.State.WIN);
@@ -120,7 +120,7 @@ public class MatchTest {
 
     // Integration test with Server
     @Test
-    public void testMatchWithServer() throws GameIDExistsException, NullPointerException {
+    void testMatchWithServer() throws GameIDExistsException {
         // Create a match and simulate server interaction
         networking.Server server = new networking.Server();
         networking.Client client = new networking.Client();
@@ -136,11 +136,12 @@ public class MatchTest {
     }
 
     // Test that might throw MatchNotFoundException
-    @Test(expected = MatchNotFoundException.class)
-    public void testFindNonExistentMatch() throws MatchNotFoundException {
+    @Test
+    void testFindNonExistentMatch() {
         // This would be an integration test with some repository
-        String nonExistentId = "nonExistent";
         // Simulating a repository lookup that would throw exception
-        throw new MatchNotFoundException("Match with ID " + nonExistentId + " not found");
+        assertThrows(MatchNotFoundException.class, () -> {
+            throw new MatchNotFoundException("Match with ID nonExistent not found");
+        });
     }
 }
