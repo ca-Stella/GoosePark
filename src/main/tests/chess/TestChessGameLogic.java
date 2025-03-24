@@ -34,13 +34,13 @@ public class TestChessGameLogic {
         // Create 8 equal columns
         for (int col = 0; col < 8; col++) {
             ColumnConstraints colConst = new ColumnConstraints();
-            colConst.setPercentWidth(100.0 / 8);
+            colConst.setPercentWidth(400.0 / 8);
             grid.getColumnConstraints().add(colConst);
         }
         // Create 8 equal rows
         for (int row = 0; row < 8; row++) {
             RowConstraints rowConst = new RowConstraints();
-            rowConst.setPercentHeight(100.0 / 8);
+            rowConst.setPercentHeight(400.0 / 8);
             grid.getRowConstraints().add(rowConst);
         }
         return grid;
