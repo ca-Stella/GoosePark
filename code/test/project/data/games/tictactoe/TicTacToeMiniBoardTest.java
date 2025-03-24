@@ -8,29 +8,38 @@ import static org.junit.jupiter.api.Assertions.*;
 class TicTacToeMiniBoardTest {
     private TicTacToeBoard board;
 
-    private TicTacToeMiniBoard miniboard0; // ETC.
+    private TicTacToeMiniBoard miniboard; // ETC.
 
     @BeforeEach
     void BeforeEach() {
         board = new TicTacToeBoard();
-        miniboard0 = board.getMini(Position.TOPLEFT); // etc.
+        miniboard = new TicTacToeMiniBoard(board); // etc.
     }
 
     @Test
     void TestTTTMiniBoardInitialization() {
-
+        assertEquals(TicTacToeBoard.class, miniboard.getParent().getClass());
     }
 
 
     @Test
     void TestTTTMiniBoardValidMove() {
+        assertTrue(miniboard.isValidMove(Position.MID));
+    }
+
+    @Test
+    void TestTTTMiniBoardValidMoveAfterFilling() {
+        assertTrue(miniboard.isValidMove(Position.TOP));
+        miniboard.placePiece(Position.TOP);
+        assertTrue(miniboard.isValidMove(Position.MID));
     }
 
 
 
     @Test
     void TestTTTMiniBoardInvalidMove() {
-
+        miniboard.placePiece(Position.TOP);
+        assertTrue(miniboard.isValidMove(Position.TOP));
     }
 
     @Test

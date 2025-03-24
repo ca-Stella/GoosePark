@@ -9,6 +9,8 @@ import project.data.games.IGameLogic;
 import project.data.games.WinState;
 import project.net.Observer;
 
+import java.util.ArrayList;
+
 public class TicTacToeGameLogic implements IGameLogic, Observer {
     private String rulesPath;
     private boolean ourTurn;

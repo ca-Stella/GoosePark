@@ -13,7 +13,7 @@ import java.util.ArrayList;
 public class TicTacToeMiniBoard extends AbstractBoard {
 
     private final TicTacToeBoard parent;
-    private ArrayList<TicTacToeTile> miniboard;      //it says Array in the diagram but that don't work for this
+    private ArrayList<ArrayList<TicTacToeTile>> miniboard;      //it says Array in the diagram but that don't work for this
     private boolean isFull = false;
     private WinState winstate = WinState.NONE;
     private User winner = null;
@@ -28,10 +28,10 @@ public class TicTacToeMiniBoard extends AbstractBoard {
     }
 
     /**
-     * This checks if the move bard on the miniboard is a valid move or not.
+     * This checks if the move on the miniboard is a valid move or not.
      * @return true if it's a valid move, else returns false
      */
-    protected boolean isValidMove(){
+    protected boolean isValidMove(Position pos){
         return true;
     }
 
@@ -68,7 +68,15 @@ public class TicTacToeMiniBoard extends AbstractBoard {
         return false;
     }
 
-    public boolean placePiece(int row, int col){
+    public void setIsFull(boolean isFull) {
+        this.isFull = isFull;
+    }
+
+    public boolean placePiece(Position pos){
         return true;
+    }
+
+    public TicTacToeBoard getParent(){
+        return this.parent;
     }
 }
