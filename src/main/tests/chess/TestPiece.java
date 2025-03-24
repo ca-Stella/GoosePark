@@ -55,6 +55,7 @@ public class TestPiece {
 
     @Test
     public void showPawnValidMoves() throws Exception {
+        // test pawn that hasn't moved with nothing blocking potential moves
         Pawn pawn = new Pawn(true, 6, 3);
         board = quickSetUp(pawn);
         ArrayList<ChessTile> validMoves = pawn.showValidMoves(board, pawn);
@@ -63,6 +64,32 @@ public class TestPiece {
         boolean canMove2spaces = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 4 && chessTile.getYtile() == 3);
         assertTrue(canMove1space);
         assertTrue(canMove2spaces);
+
+        // test pawn that has not moved with piece blocking the second space
+        Pawn pawn2 = new Pawn(false, 4, 3);
+        board = quickSetUp(pawn, pawn2);
+        validMoves = pawn.showValidMoves(board, pawn);
+        assertEquals(1, validMoves.size());
+        canMove1space = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 5 && chessTile.getYtile() == 3);
+        canMove2spaces = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 4 && chessTile.getYtile() == 3);
+        assertTrue(canMove1space);
+        assertFalse(canMove2spaces);
+
+        // test pawn that has moved, should only have 1 space
+        pawn2 = new Pawn(true, 1, 3);
+        board = quickSetUp(pawn, pawn2);
+        board.movePiece(5, 3, pawn);
+        board.movePiece(5, 3, pawn2);
+        validMoves = pawn.showValidMoves(board, pawn);
+        assertEquals(1, validMoves.size());
+        canMove1space = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 4 && chessTile.getYtile() == 3);
+        canMove2spaces = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 3 && chessTile.getYtile() == 3);
+        assertTrue(canMove1space);
+        assertFalse(canMove2spaces);
+
+
+
+
     }
     @Test
     public void showRookValidMoves() {

@@ -104,7 +104,7 @@ public class ChessBoard {
 
     }
     private boolean isCastleMove = false;
-    private void movePiece(int targetx, int targety, Piece piece){
+    protected void movePiece(int targetx, int targety, Piece piece){
 
         //check if the move is the king castling
         if(piece.getType() == PieceType.KING && Math.abs(piece.getY() - targety) == 2){
