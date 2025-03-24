@@ -9,8 +9,9 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class TestChessBoard {
 
-    @BeforeEach
-    public void setUp() throws Exception {
+    public void quickSetUp(Piece ... pieces) throws Exception {
+
+
     }
 
     @AfterEach
