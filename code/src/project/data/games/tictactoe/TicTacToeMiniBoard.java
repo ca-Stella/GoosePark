@@ -7,24 +7,22 @@ package project.data.games.tictactoe;
 import project.data.games.WinState;
 import project.data.games.AbstractBoard;
 import project.data.authentication.User;
+import project.data.games.chess.Piece;
 
 import java.util.ArrayList;
 
 public class TicTacToeMiniBoard extends AbstractBoard {
 
-    private final TicTacToeBoard parent;
     private ArrayList<ArrayList<TicTacToeTile>> miniboard;      //it says Array in the diagram but that don't work for this
     private boolean isFull = false;
     private WinState winstate = WinState.NONE;
-    private User winner = null;
+    private PieceType winner = null;
 
     /**
-     * This is the constructor for all the TicTacToeMiniBoards and the TicTacToeBoard.
-     * @param parent is the parent of the MiniBoard.
+     * This is the constructor for all the TicTacToeMiniBoards.
      */
-    public TicTacToeMiniBoard(TicTacToeBoard parent) {
-//        this.setGrid(new GridPane());
-        this.parent = parent;
+    public TicTacToeMiniBoard() {
+
     }
 
     /**
@@ -47,7 +45,7 @@ public class TicTacToeMiniBoard extends AbstractBoard {
      * This method is used to get the winner of that mini board.
      * @return the user that won the current mini board.
      */
-    public User getWinner() {
+    public PieceType getWinner() {
         return winner;
     }
 
@@ -58,8 +56,6 @@ public class TicTacToeMiniBoard extends AbstractBoard {
     public WinState getState() {
         return WinState.NONE;
     }
-
-
     /**
      * This method is used to check if the mini board is full.
      * @return true if the board is full, else returns false.
@@ -74,9 +70,5 @@ public class TicTacToeMiniBoard extends AbstractBoard {
 
     public boolean placePiece(Position pos){
         return true;
-    }
-
-    public TicTacToeBoard getParent(){
-        return this.parent;
     }
 }

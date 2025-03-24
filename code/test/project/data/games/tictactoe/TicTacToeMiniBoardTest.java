@@ -13,14 +13,13 @@ class TicTacToeMiniBoardTest {
     @BeforeEach
     void BeforeEach() {
         board = new TicTacToeBoard();
-        miniboard = new TicTacToeMiniBoard(board); // etc.
+        miniboard = board.getMini(Position.TOPLEFT); // etc.
     }
 
     @Test
     void TestTTTMiniBoardInitialization() {
-        assertEquals(TicTacToeBoard.class, miniboard.getParent().getClass());
-    }
 
+    }
 
     @Test
     void TestTTTMiniBoardValidMove() {
@@ -33,7 +32,6 @@ class TicTacToeMiniBoardTest {
         miniboard.placePiece(Position.TOP);
         assertTrue(miniboard.isValidMove(Position.MID));
     }
-
 
 
     @Test
