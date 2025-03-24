@@ -5,10 +5,14 @@ package project.data.games.tictactoe;
  */
 
 public enum Position {
-    TOPLEFT(0, 0), TOP(0, 1), TOPRIGHT(0, 2),
-    MIDLEFT(1, 0), MID(1, 1), MIDRIGHT(1, 2),
-    BOTLEFT(2, 0), BOT(2, 1), BOTRIGHT(2,2);
+    TOPLEFT(0, 0, 0), TOP(1, 0, 1), TOPRIGHT(2, 0, 2),
+    MIDLEFT(3, 1, 0), MID(4, 1, 1), MIDRIGHT(5, 1, 2),
+    BOTLEFT(6, 2, 0), BOT(7, 2, 1), BOTRIGHT(8, 2,2);
 
+    /**
+     * Index of the position, 0-8.
+     */
+    private final int ind;
     /**
      * Row index of the position
      */
@@ -19,9 +23,18 @@ public enum Position {
      */
     private final int col;
 
-    Position(int row, int col) {
+    Position(int ind, int row, int col) {
+        this.ind = ind;
         this.row = row;
         this.col = col;
+    }
+
+    /**
+     * Gets the index of a position.
+     * @return the index of the position.
+     */
+    public int getInd() {
+        return ind;
     }
 
     /**

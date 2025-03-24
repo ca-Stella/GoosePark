@@ -27,13 +27,7 @@ public class TicTacToeBoard extends AbstractBoard {
         //TODO CODE IMPLEMENTATION
         return true;
     }
-    /**
-     * Finishes turn and notifies server that the player's turn has ended.
-     * @return true if the move is valid, else it returns false
-     */
-    public void playTurn(){
-        //TODO CODE IMPLEMENTATION
-    }
+
 
     /**
      * Swaps two minis when a miniboard has been taken by a player.
@@ -46,11 +40,23 @@ public class TicTacToeBoard extends AbstractBoard {
     }
 
     /**
-     * This method is used to get a random mini board after a mini board is won to swap with.
+     * Gets a random mini board after a mini board is won to swap with.
+     * Uses getRandMiniIndex to get a value between 0-8, checks it is not the index of the board we are swapping with.
+     *
      * @return Position of the randomly selected miniboard.
      */
-    private Position randMini() {
+    public Position getRandMini(Position pos) {
         return Position.TOP;
+
+        //TODO CODE IMPLEMENTATION
+    }
+
+    /**
+     * Gets random integer in the range of 0-8.
+     * @return Random integer.
+     */
+    private int getRandMiniIndex() {
+        return 0;
 
         //TODO CODE IMPLEMENTATION
     }
@@ -60,7 +66,7 @@ public class TicTacToeBoard extends AbstractBoard {
      *
      * @param positions ArrayList of valid mini boards' positions that the player can choose from.
      */
-    private void setValidMinis(ArrayList<Position> positions) {
+    public void setValidMinis(ArrayList<Position> positions) {
 
     }
 
@@ -69,7 +75,7 @@ public class TicTacToeBoard extends AbstractBoard {
      *
      * @return ArrayList of valid mini boards' positions that the player can choose from.
      */
-    private ArrayList<Position> getValidMinis() {
+    public ArrayList<Position> getValidMinis() {
         return this.validMiniBoards;
     }
 

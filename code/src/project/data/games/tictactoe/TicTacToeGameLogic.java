@@ -11,6 +11,7 @@ import project.net.Observer;
 
 public class TicTacToeGameLogic implements IGameLogic, Observer {
     private String rulesPath;
+    private boolean ourTurn;
 
     /**
      * This method sees if the move made by a player is invalid or not.
@@ -77,6 +78,14 @@ public class TicTacToeGameLogic implements IGameLogic, Observer {
     @Override
     public void receiveMove(AbstractBoard board) {
         //TODO CODE IMPLEMENTATION
+    }
+
+
+    /**
+     * Update timer, etc. that we might add
+     */
+    public void playTurn(){
+        //TODO EDIT COMMENT when decided what we are going to do
     }
 
     /**
