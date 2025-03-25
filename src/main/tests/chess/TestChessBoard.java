@@ -43,13 +43,51 @@ public class TestChessBoard {
 
     @AfterEach
     public void tearDown() throws Exception {
+        // nothing to tear down
     }
 
     @Test
-    public void getBoard() {
+    public void testGetBoard() {
+        // test board exists
+        try {
+            ChessBoard b = quickSetUp();
+            assertNotNull(b.getBoard());
+        } catch (Exception e) {
+            fail("getBoard exist test failed");
+        }
+        //test board is 8x8
+        try {
+            ChessBoard b = quickSetUp();
+            assertEquals(8, b.getBoard().size());
+            for (int i = 0; i < 8; i++) {
+                assertEquals(8, b.getBoard().get(i).size());
+            }
+        } catch (Exception e) {
+            fail("getBoard grid size test failed");
+        }
     }
 
     @Test
-    public void initializePieces() {
+    public void testInitializePieces() {
+        // test board is empty
+        try {
+            ChessBoard b = quickSetUp();
+            for (int i = 0; i < 8; i++) {
+                for (int j = 0; j < 8; j++) {
+                    assertNull(b.getBoard().get(i).get(j).getPiece());
+                }
+            }
+        } catch (Exception e) {
+            fail("initializePieces empty board test failed");
+        }
+        // test board has pieces
+        try {
+            Piece piece = new Rook(true, 0, 0);
+            ChessBoard b = quickSetUp(piece);
+            assertNotNull(b.getBoard().get(0).get(0).getPiece());
+        } catch (Exception e) {
+            fail("initializePieces piece test failed");
+        }
+
     }
 }
