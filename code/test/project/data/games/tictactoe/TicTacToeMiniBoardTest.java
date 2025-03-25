@@ -20,27 +20,27 @@ class TicTacToeMiniBoardTest {
     }
 
     @Test
-    void TestTTTMiniBoardInitialization() {
+    void testTTTMiniBoardInitialization() {
         TicTacToeMiniBoard miniboard = new TicTacToeMiniBoard();
         assertFalse(miniboard.getIsFull());
         assertEquals(WinState.NONE, miniboard.getEndState());
     }
 
     @Test
-    void TestTTTMiniBoardIsValidMoveValid() {
+    void testTTTMiniBoardIsValidMoveValid() {
 //      ...
 //        assertTrue(miniboard.isValidMove(Position.MID));
     }
 
     @Test
-    void TestTTTMiniBoardIsValidMoveValidAfterFillingSome() {
+    void testTTTMiniBoardIsValidMoveValidAfterFillingSome() {
 //        assertTrue(miniboard.isValidMove(Position.TOP));
 //        miniboard.placePiece(Position.TOP, PieceType.X);
 //        assertTrue(miniboard.isValidMove(Position.MID));
     }
 
     @Test
-    void TestTTTMiniBoardIsValidMoveInvalidAfterFilling() {
+    void testTTTMiniBoardIsValidMoveInvalidAfterFilling() {
 //        assertTrue(miniboard.isValidMove(Position.TOP));
 //        miniboard.placePiece(Position.TOP, PieceType.X);
 //        assertTrue(miniboard.isValidMove(Position.MID));
@@ -48,97 +48,97 @@ class TicTacToeMiniBoardTest {
 
 
     @Test
-    void TestTTTMiniBoardGetEmptyPositionsAllEmpty() {
+    void testTTTMiniBoardGetEmptyPositionsAllEmpty() {
 
     }
     @Test
-    void TestTTTMiniBoardGetEmptyPositionsSomeEmpty() {
+    void testTTTMiniBoardGetEmptyPositionsSomeEmpty() {
 
     }
     @Test
-    void TestTTTMiniBoardGetEmptyPositionsNoneEmpty() {
+    void testTTTMiniBoardGetEmptyPositionsNoneEmpty() {
 
     }
 
 
 
     @Test
-    void TestTTTMiniBoardGetEndStateWon() {
+    void testTTTMiniBoardGetEndStateWon() {
 
     }
     @Test
-    void TestTTTMiniBoardGetEndStateLoss() {
+    void testTTTMiniBoardGetEndStateLoss() {
 
     }
     @Test
-    void TestTTTMiniBoardGetEndStateTie() {
+    void testTTTMiniBoardGetEndStateTie() {
 
     }    @Test
-    void TestTTTMiniBoardGetEndStateOngoing() {
+    void testTTTMiniBoardGetEndStateOngoing() {
 
     }
     @Test
-    void TestTTTMiniBoardGetWinnerNone() {
+    void testTTTMiniBoardGetWinnerNone() {
 
     }
     @Test
-    void TestTTTMiniBoardGetWinnerOne() {
-
-    }
-
-    @Test
-    void TestTTTMiniBoardSetIsFullOnEmpty() {
+    void testTTTMiniBoardGetWinnerOne() {
 
     }
 
     @Test
-    void TestTTTMiniBoardSetIsFullOnPartial() {
-
-    }
-    @Test
-    void TestTTTMiniBoardSetIsFullOnFull() {
+    void testTTTMiniBoardSetIsFullOnEmpty() {
 
     }
 
     @Test
-    void TestTTTMiniBoardGetIsFullOnEmpty() {
+    void testTTTMiniBoardSetIsFullOnPartial() {
+
+    }
+    @Test
+    void testTTTMiniBoardSetIsFullOnFull() {
 
     }
 
     @Test
-    void TestTTTMiniBoardGetIsFullOnPartial() {
-
-    }
-    @Test
-    void TestTTTMiniBoardGetIsFullOnFull() {
+    void testTTTMiniBoardGetIsFullOnEmpty() {
 
     }
 
+    @Test
+    void testTTTMiniBoardGetIsFullOnPartial() {
+
+    }
+    @Test
+    void testTTTMiniBoardGetIsFullOnFull() {
+
+    }
+
 
     @Test
-    void TestTTTMiniBoardAllEmptyIndices() {
+    void testTTTMiniBoardAllEmptyIndices() {
         // getEmptyIndices
     }
 
 
     @Test
-    void TestTTTMiniBoardSomeEmptyIndices() {
+    void testTTTMiniBoardSomeEmptyIndices() {
         // getEmptyIndices
     }
 
 
 
     @Test
-    void TestTTTMiniBoardNoEmptyIndices() {
+    void testTTTMiniBoardNoEmptyIndices() {
         // getEmptyIndices
     }
 
 
     @Test
-    void TestTTTMiniBoardPlacePieceValid() {
+    void testTTTMiniBoardPlacePieceValid() {
     }
 
     @Test
-    void TestTTTMiniBoardPlacePieceInvalidOnTakenSpace() {
+    void testTTTMiniBoardPlacePieceInvalidOnTakenSpace() {
     }
 }
