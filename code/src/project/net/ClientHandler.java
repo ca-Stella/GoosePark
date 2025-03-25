@@ -2,11 +2,26 @@ package project.net;
 
 import project.data.authentication.User;
 
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.net.Socket;
 
 public class ClientHandler implements Runnable {
     private Socket clientSocket;
-    private User user;
+    private ObjectInputStream ois;
+    private ObjectOutputStream oos;
+    private User user = null;
+
+    public ClientHandler(Socket clientSocket) {
+        this.clientSocket = clientSocket;
+        try {
+            ois = new ObjectInputStream(this.clientSocket.getInputStream());
+            oos = new ObjectOutputStream(this.clientSocket.getOutputStream());
+        } catch (IOException e) {
+            System.out.println("Error connecting client.");
+        }
+    }
 
     @Override
     public void run() {
