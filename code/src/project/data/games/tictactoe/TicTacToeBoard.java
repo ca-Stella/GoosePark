@@ -20,9 +20,13 @@ public class TicTacToeBoard extends AbstractBoard {
 
     /**
      * This method is used to check if the move made is valid or not.
+     *
+     * @param boardPos Position of miniboard within the big board
+     * @param miniPos Position of tile wihtin the miniboard
+     *
      * @return true if the move is valid, else return is false.
      */
-    protected boolean isValidMove(){
+    protected boolean isValidMove(Position boardPos, Position miniPos){
         //TODO CODE IMPLEMENTATION
         return true;
     }
@@ -34,7 +38,7 @@ public class TicTacToeBoard extends AbstractBoard {
      * @param first Position of the first miniboard.
      * @param second Position of the other miniboard.
      */
-    private void swapMinis(int[] first, int[] second) {
+    public void swapMinis(Position first, Position second) {
         //TODO CODE IMPLEMENTATION
     }
 
@@ -70,7 +74,7 @@ public class TicTacToeBoard extends AbstractBoard {
     }
 
     /**
-     * Get currently valid mini boards.
+     * Get currently valid mini boards. Checks which mini boards are valid when called.
      *
      * @return ArrayList of valid mini boards' positions that the player can choose from.
      */
@@ -80,9 +84,9 @@ public class TicTacToeBoard extends AbstractBoard {
 
 
     /**
-     * Get the mini board at a specific position within the tictactoe board.
+     * Gets the mini board at a specific position within the tic-tac-toe board.
      *
-     * @param position Position of miniboard (Within board) that we want
+     * @param position Position of miniboard (within the board) that we want
      */
     public TicTacToeMiniBoard getMini(Position position) {
         // TODO IDK if this works hehe

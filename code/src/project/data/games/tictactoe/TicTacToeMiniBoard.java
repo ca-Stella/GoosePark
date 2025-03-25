@@ -32,11 +32,20 @@ public class TicTacToeMiniBoard extends AbstractBoard {
     }
 
     /**
-     * This method is used to get all tiles that are empty on the mini board.
-     * @return the arrayList of all the tiles that are empty.
+     * Gets the Positions that are empty on the mini board.
+     * @return ArrayList of Positions.
      */
-    protected ArrayList<TicTacToeTile> getEmptyIndices() {
+    protected ArrayList<Position> getEmptyPositions() {
         return new ArrayList<>();
+    }
+
+
+    /**
+     * Get status of this mini board.
+     * @return WinState
+     */
+    public WinState getEndState() {
+        return WinState.NONE;
     }
 
     /**
@@ -48,17 +57,17 @@ public class TicTacToeMiniBoard extends AbstractBoard {
     }
 
     /**
-     * Get status of this mini board.
-     * @return WinState
-     */
-    public WinState getState() {
-        return WinState.NONE;
-    }
-    /**
-     * This method is used to check if the mini board is full.
+     * Sets the mini board to be marked as full.
      * @return true if the board is full, else returns false.
      */
-    public boolean isFull() {
+    public boolean setIsFull() {
+        return false;
+    }
+    /**
+     * Check whether the mini board is full.
+     * @return true if the board is full, else returns false.
+     */
+    public boolean getIsFull() {
         return false;
     }
 
