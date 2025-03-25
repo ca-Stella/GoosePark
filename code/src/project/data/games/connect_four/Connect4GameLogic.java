@@ -35,16 +35,6 @@ public class Connect4GameLogic implements IGameLogic {
     }
 
     /**
-     * This method checks for win for all the games.
-     *
-     * @return true if the game results a win for any of the player, else returns false.
-     */
-    @Override
-    public boolean checkGameEnd() {
-        return false;
-    }
-
-    /**
      * Check the current state of the game.
      *
      * @return WIN/LOSS/TIE/NONE for the player based on game state.
@@ -52,6 +42,14 @@ public class Connect4GameLogic implements IGameLogic {
     @Override
     public WinState getGameEndState() {
         return null;
+    }
+
+    /**
+     * This method is used to play a turn.
+     */
+    @Override
+    public void playTurn() {
+
     }
 
     /*
