@@ -2,6 +2,7 @@ package project.data.games.tictactoe;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import project.data.games.WinState;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -18,7 +19,9 @@ class TicTacToeMiniBoardTest {
 
     @Test
     void TestTTTMiniBoardInitialization() {
-
+        miniboard = new TicTacToeMiniBoard();
+        assertFalse(miniboard.isFull());
+        assertEquals(WinState.NONE, miniboard.getState());
     }
 
     @Test
