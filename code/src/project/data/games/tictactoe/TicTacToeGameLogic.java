@@ -4,6 +4,7 @@ package project.data.games.tictactoe;
  * This method is the main functionality of tic-tac-toe game.
  */
 
+import project.data.games.AbstractBoard;
 import project.data.games.IGameLogic;
 import project.data.games.WinState;
 
@@ -56,6 +57,11 @@ public class TicTacToeGameLogic implements IGameLogic {
      */
     public void playTurn(){
         //TODO EDIT COMMENT when decided what we are going to do
+    }
+
+    @Override
+    public void receiveMove(AbstractBoard board) {
+
     }
 
 

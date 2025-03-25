@@ -9,7 +9,7 @@ public class Connect4GameLogic implements IGameLogic {
     private Connect4Board board;
     private String rulesPath;
     private ChipType chip;
-
+    private WinState gameState;
 
 
     public Connect4GameLogic(Connect4Board board, String rulesPath){
@@ -47,7 +47,7 @@ public class Connect4GameLogic implements IGameLogic {
      */
     @Override
     public WinState getGameEndState() {
-        return null;
+        return this.gameState;
     }
 
     /**
@@ -58,7 +58,7 @@ public class Connect4GameLogic implements IGameLogic {
 
     }
 
-    /*
+
     /**
      *   Purpose: Updates board after a move has been made aka render
      *

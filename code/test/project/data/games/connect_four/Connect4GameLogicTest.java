@@ -3,6 +3,7 @@ package project.data.games.connect_four;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import project.data.games.WinState;
 import project.net.Server;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -33,7 +34,7 @@ public class Connect4GameLogicTest {
         board.dropPiece(2,ChipType.RED);
         board.dropPiece(3,ChipType.RED);
 
-        assertTrue( gameLogic.checkWin(), "RED WINS");
+        assertSame(WinState.WIN, gameLogic.getGameEndState());
     }
 
     @Test
@@ -61,8 +62,7 @@ public class Connect4GameLogicTest {
     void checkDrawTest() {
     //update empty board in the server
     gameLogic.updateBoard();
-
-        assertTrue( gameLogic.checkDraw());
+        assertSame(WinState.TIE, gameLogic.getGameEndState());
     }
 
 }
