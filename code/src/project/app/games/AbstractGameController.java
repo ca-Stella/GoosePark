@@ -43,7 +43,6 @@ public abstract class AbstractGameController extends AbstractController {
 		this.opponent = opponent;
 		this.server = server;
 		this.gameFXMLPath = gameFXMLPath;
-
 		// set fxml of the game to reference the game controller
 	}
 

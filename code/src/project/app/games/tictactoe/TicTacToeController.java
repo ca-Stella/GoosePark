@@ -15,9 +15,10 @@ public class TicTacToeController extends AbstractGameController implements Obser
 
 	public TicTacToeController(User player, User opponent, Server server) {
 		super(player, opponent, server, "");
+        // Decide X and O players.
 	}
 
-    public void generateGame() {
+    public void initialize() {
 //        for (int i = 0; i < 3){
 //            for (int j = 0; j < 3){
 //                parent = new TicTacToeMiniBoard();

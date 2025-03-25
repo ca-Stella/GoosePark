@@ -7,25 +7,13 @@ package project.data.games;
 
 public abstract class AbstractBoard {
 
-    protected int BOARD_SIZE;
-//    private GridPane grid;
-
     //TODO is this it for AbstractBoard? I added getters and setters because the attributes are private.
     // but there should be more to it.
+    // Less things
 
-    public int getSize() {
-        return 1;
+    protected boolean isValidMove(){
+        //TODO
+        return true;
     }
 
-    public void setSize(int BOARD_SIZE) {
-        this.BOARD_SIZE = BOARD_SIZE;
-    }
-
-//    public GridPane getGrid() {
-//        return grid;
-//    }
-
-//    public void setGrid(GridPane grid) {
-//        this.grid = grid;
-//    }
 }
