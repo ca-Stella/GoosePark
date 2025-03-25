@@ -45,11 +45,11 @@ public class TestChessTile {
     }
 
     @Test
-    public void setPieceType() {
+    public void testSetPieceType() {
     }
 
     @Test
-    public void getXtile() throws Exception {
+    public void testGetXtile() throws Exception {
         // test x tile is correct
         //create a new piece
         Pawn pawn = new Pawn(true, 1, 1);
@@ -64,7 +64,7 @@ public class TestChessTile {
     }
 
     @Test
-    public void getYtile() throws Exception {
+    public void testGetYtile() throws Exception {
         // test y tile is correct
         //create a new piece
         Pawn pawn = new Pawn(true, 1, 1);
@@ -80,7 +80,7 @@ public class TestChessTile {
     }
 
     @Test
-    public void hasPiece() throws Exception{
+    public void testHasPiece() throws Exception{
         // test has piece is correct
         //create a new piece
         Pawn pawn = new Pawn(true, 1, 1);
@@ -95,7 +95,7 @@ public class TestChessTile {
     }
 
     @Test
-    public void getPiece() throws Exception{
+    public void testGetPiece() throws Exception{
         // test get piece is correct
         //create a new piece
         Pawn pawn = new Pawn(true, 1, 1);
@@ -110,7 +110,7 @@ public class TestChessTile {
     }
 
     @Test
-    public void setPiece() throws Exception{
+    public void testSetPiece() throws Exception{
         // test set piece is correct
         //create a new piece
         Pawn pawn = new Pawn(true, 1, 1);
