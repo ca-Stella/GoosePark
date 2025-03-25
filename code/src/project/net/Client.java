@@ -12,9 +12,6 @@ public class Client {
     private Socket socket;
     private ArrayList<Observer> observerList;
 
-    public Client(){
-
-    }
 
     public int connectToServer(String ip, int port){
         return 1;
