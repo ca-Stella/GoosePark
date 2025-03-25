@@ -1,8 +1,12 @@
 package project.data.games.tictactoe;
 
+import javafx.geometry.Pos;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import project.data.games.WinState;
+
+import java.util.ArrayList;
+import java.util.Arrays;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -11,69 +15,116 @@ class TicTacToeMiniBoardTest {
 
     private TicTacToeMiniBoard topMini; // ETC.
     private TicTacToeMiniBoard botLeftMini; // ETC.
+    private TicTacToeMiniBoard midMini;
 
     @BeforeEach
     void BeforeEach() {
         board = new TicTacToeBoard();
         topMini = board.getMini(Position.TOP); // etc.
         botLeftMini = board.getMini(Position.BOTLEFT); // etc.
+        midMini = board.getMini(Position.MID);
     }
 
     @Test
     void testTTTMiniBoardInitialization() {
         TicTacToeMiniBoard miniboard = new TicTacToeMiniBoard();
-        assertFalse(miniboard.getIsFull());
-        assertEquals(WinState.NONE, miniboard.getEndState());
+        assertFalse(miniboard.getIsFull(), "Board is somehow full.");
+        assertEquals(WinState.NONE, miniboard.getEndState(), "Board winstate is not None.");
     }
 
     @Test
     void testTTTMiniBoardIsValidMoveValid() {
-//      ...
-//        assertTrue(miniboard.isValidMove(Position.MID));
+        assertTrue(topMini.isValidMove(Position.MID), "Middle position not valid.");
     }
 
     @Test
     void testTTTMiniBoardIsValidMoveValidAfterFillingSome() {
-//        assertTrue(miniboard.isValidMove(Position.TOP));
-//        miniboard.placePiece(Position.TOP, PieceType.X);
-//        assertTrue(miniboard.isValidMove(Position.MID));
+        assertTrue(topMini.isValidMove(Position.MID), "Mid position is not initially valid.");
+        topMini.placePiece(Position.TOP, PieceType.X);
+        assertTrue(topMini.isValidMove(Position.MID), "Mid position is not valid when Top position has been taken.");
     }
 
     @Test
     void testTTTMiniBoardIsValidMoveInvalidAfterFilling() {
-//        assertTrue(miniboard.isValidMove(Position.TOP));
-//        miniboard.placePiece(Position.TOP, PieceType.X);
-//        assertTrue(miniboard.isValidMove(Position.MID));
+        assertTrue(topMini.isValidMove(Position.TOP), "Top position is not initially valid.");
+        topMini.placePiece(Position.TOP, PieceType.X);
+        assertFalse(topMini.isValidMove(Position.TOP), "Top position is valid despite being taken.");
     }
 
 
     @Test
     void testTTTMiniBoardGetEmptyPositionsAllEmpty() {
-
+        ArrayList<Position> expected = new ArrayList<>(9);
+        for (int i = 0; i < 9; i++){
+            expected.add(Position.indToPos(i));
+        }
+        assertEquals(expected, topMini.getEmptyPositions(), "Empty positions ArrayList not full.");
     }
+
     @Test
     void testTTTMiniBoardGetEmptyPositionsSomeEmpty() {
+        ArrayList<Position> expected = new ArrayList<>(9);
 
+        int[] excluded = {0, 3};
+
+        for (int i = 0; i < 9; i++){
+            if (!Arrays.asList(excluded).contains(i)){
+                expected.add(Position.indToPos(i));
+            } else {
+                topMini.placePiece(Position.indToPos(i), PieceType.X);
+            }
+        }
+
+        assertEquals(expected, topMini.getEmptyPositions(), "Empty positions likely contained filled positions.");
     }
+
     @Test
     void testTTTMiniBoardGetEmptyPositionsNoneEmpty() {
+        ArrayList<Position> expected = new ArrayList<>(9);
 
+        for (int i = 0; i < 9; i++){
+            topMini.placePiece(Position.indToPos(i), PieceType.X);
+        }
+
+        assertEquals(expected, topMini.getEmptyPositions(), "getEmptyPositions contain filled positions.");
+        assertEquals(0, topMini.getEmptyPositions().size(), "Size of empty positions not 0.");
     }
-
-
 
     @Test
     void testTTTMiniBoardGetEndStateWon() {
+        assertEquals(WinState.NONE, topMini.getEndState(), "Winstate is not initially None.");
+        topMini.placePiece(Position.TOPLEFT, PieceType.X);
+        topMini.placePiece(Position.MIDLEFT, PieceType.X);
+        topMini.placePiece(Position.MIDLEFT, PieceType.X);
+        assertEquals(WinState.WIN, topMini.getEndState(), "Winstate is not Won after a 3 in a row.");
 
+        assertEquals(WinState.NONE, midMini.getEndState());
+        midMini.placePiece(Position.TOPLEFT, PieceType.O);
+        midMini.placePiece(Position.BOTRIGHT, PieceType.O);
+        midMini.placePiece(Position.MID, PieceType.X);
+        assertEquals(WinState.NONE, midMini.getEndState(), "Winstate is not None after some plays.");
     }
+
     @Test
     void testTTTMiniBoardGetEndStateLoss() {
-
+        // Not sure to test this oops
     }
+
     @Test
     void testTTTMiniBoardGetEndStateTie() {
+        assertEquals(WinState.NONE, topMini.getEndState(), "Winstate not initially None.");
+        for (int i = 0; i < 9; i++){
+            if (i%2 == 0){
+                topMini.placePiece(Position.indToPos(i), PieceType.X);
+            }
+            else {
+                topMini.placePiece(Position.indToPos(i), PieceType.O);
+            }
+        }
+        assertEquals(WinState.TIE, topMini.getEndState(), "Board is full with no winner, but winstate is not Tie.");
+    }
 
-    }    @Test
+    @Test
     void testTTTMiniBoardGetEndStateOngoing() {
 
     }
@@ -136,9 +187,14 @@ class TicTacToeMiniBoardTest {
 
     @Test
     void testTTTMiniBoardPlacePieceValid() {
+        assertTrue(topMini.placePiece(Position.TOP, PieceType.X), "Did not place X.");
+        assertTrue(topMini.placePiece(Position.TOP, PieceType.O), "Did not place O.");
     }
 
     @Test
     void testTTTMiniBoardPlacePieceInvalidOnTakenSpace() {
+        topMini.placePiece(Position.TOP, PieceType.X);
+        assertFalse(topMini.placePiece(Position.TOP, PieceType.O), "Placed O on existing piece.");
+        assertFalse(topMini.placePiece(Position.TOP, PieceType.X), "Placed X on existing piece.");
     }
 }

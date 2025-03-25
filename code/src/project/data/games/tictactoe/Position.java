@@ -1,5 +1,7 @@
 package project.data.games.tictactoe;
 
+import javafx.geometry.Pos;
+
 /**
  * This enum is used for all the positions in a tic-tac-toe board.
  */
@@ -53,7 +55,12 @@ public enum Position {
         return col;
     }
 
-    public static Position indTo(int ind) {
+    /**
+     * Returns a position given its index.
+     * @param ind The index of the position.
+     * @return The position of the index.
+     */
+    public static Position indToPos(int ind) {
         return switch (ind){
             case 0 -> TOPLEFT;
             case 1 -> TOP;
