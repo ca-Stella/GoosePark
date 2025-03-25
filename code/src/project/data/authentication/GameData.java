@@ -17,11 +17,30 @@ public class GameData {
     }
 
     //------CLASS ATTRIBUTES-------
-    GameResult gameResult;
-    String gameID;
-    int elo;
-    User opponent;
-    //---END OF CLASS ATTRIBUTES---
+    private GameResult gameResult;
+    private String gameID;
+    private int elo;
+    private User opponent;
+    //---END OF CLASS ATTRIBUTES--
+
+    //---CLASS GETTERS---
+    public GameResult getGameResult(){
+        return this.gameResult;
+    }
+
+    public String getGameID(){
+        return this.gameID;
+    }
+
+    public int getElo(){
+        return this.elo;
+    }
+    public User getOpponent(){
+        return this.opponent;
+    }
+
+
+
 
     /**
      * Creates an instance of GameData, which holds data for a game session

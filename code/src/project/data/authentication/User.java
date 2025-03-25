@@ -284,7 +284,7 @@ public class User {
     public int getWinCount(){
         int wins = 0;
         for(GameData game : gameHistory){
-            if (game.gameResult == GameData.GameResult.WIN){
+            if (game.getGameResult() == GameData.GameResult.WIN){
                 wins += 1;
             }
         }
@@ -300,7 +300,7 @@ public class User {
     public int getLossCount(){
         int losses = 0;
         for(GameData game : gameHistory){
-            if (game.gameResult == GameData.GameResult.DEFEAT){
+            if (game.getGameResult() == GameData.GameResult.DEFEAT){
                 losses += 1;
             }
         }
