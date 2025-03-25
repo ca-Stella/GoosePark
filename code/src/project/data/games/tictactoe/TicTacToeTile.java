@@ -1,34 +1,28 @@
 package project.data.games.tictactoe;
 
-import javafx.scene.control.Button;
-import project.data.profile.User;
-
-
 /**
  * This class is going to serve the purpose of a tile on tic-tac-toe board.
  */
 
 public class TicTacToeTile {
 
-    private User owner;
-    protected Button button;
+    protected boolean taken;
 
-    public TicTacToeTile() {
-        this.button = new Button(" ");
-        this.owner = null;
+    protected PieceType taker;
+
+    public boolean isTaken() {
+        return taken;
     }
 
-    protected void onClick(){
-        //TODO CODE IMPLEMENTATION
-        //I have no idea what to write because the method name isn't helping ;-;
+    public void setTaken(boolean taken) {
+        this.taken = taken;
     }
 
-    public User getOwner(){
-        return this.owner;
+    public PieceType getTaker() {
+        return taker;
     }
 
-    private void updateBoard(){
-        //TODO CODE IMPLEMENTATION
-        //I don't know how we are going to execute this so mb gang.
+    public void setTaker(PieceType taker) {
+        this.taker = taker;
     }
 }

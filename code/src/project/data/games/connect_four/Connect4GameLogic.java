@@ -2,6 +2,7 @@ package project.data.games.connect_four;
 
 import project.data.games.AbstractBoard;
 import project.data.games.IGameLogic;
+import project.data.games.WinState;
 
 public class Connect4GameLogic implements IGameLogic {
 
@@ -18,29 +19,57 @@ public class Connect4GameLogic implements IGameLogic {
     /***
      * Purpose: Updates UI with visual indication of invalid move.
      */
-    @Override
     public void showInvalidMove() {
         //TODO: enable invalid move ui in controller.
     }
 
-    @Override
-    public boolean checkWin() {
+    /**
+     * Create board from string
+     */
+    public AbstractBoard toBoard() {
+        return null;
+    }
+
+    /**
+     * Send the current board (in string) to network.
+     *
+     * @param string String representation of the board
+     * @return true if successful; false otherwise
+     */
+    public boolean sendToNet(String string) {
         return false;
     }
 
-    @Override
-    public boolean checkDraw() {
-        return false;
-    }
     /**
-     *   Purpose: Updates board after a move has been made.
+     * Check the current state of the game.
+     *
+     * @return WIN/LOSS/TIE/NONE for the player based on game state.
      */
     @Override
+    public WinState getGameEndState() {
+        return null;
+    }
+
+    /**
+     * This method is used to play a turn.
+     */
+    @Override
+    public void playTurn() {
+
+    }
+
+    /*
+    /**
+     *   Purpose: Updates board after a move has been made aka render
+     *
+     */
+
     public void updateBoard() {
     }
 
     /**
      *   Purpose: Updates board from an incoming board from the server.
+     *
      */
     @Override
     public void receiveMove(AbstractBoard board) {
