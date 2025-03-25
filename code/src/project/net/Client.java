@@ -20,11 +20,11 @@ public class Client {
         return 1;
     }
 
-    public int sendRequestToServer(Object request, RequestType type){
+    public int sendRequestToServer(Object request, MessageType type){
         return 1;
     }
 
-    public void handleResponse(Object response, RequestType type) {}
+    public void handleResponse(Object response, MessageType type) {}
 
     /**
      * This method adds a new user to the database. Autheniaction's methods first have to make a user then

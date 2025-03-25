@@ -37,7 +37,7 @@ public final class Server {
     }
 
 
-    public int handleRequest(Object request, RequestType type) {
+    public int handleRequest(Object request, MessageType type) {
         return 1;
     }
 
