@@ -74,10 +74,39 @@ public class TestChessGameLogic {
     }
 
     @Test
-    public void isValidMove() {
+    public void testIsValidMove() throws Exception {
+        // test move is within bounds
+
+        //create pieces
+        Pawn pawn = new Pawn(true, 6, 3);
+        Pawn pawn2SameColour = new Pawn(true, 3, 3);
+        Pawn pawn2OppositeColour = new Pawn(false, 4, 3);
+        //create board
+        ChessBoard b = quickSetUp(pawn, pawn2SameColour, pawn2OppositeColour);
+        //test move is within bounds of grid
+        assertTrue(chessGameLogic.isValidMove(5, 3, pawn, b));
+        //test move is outside bounds of grid
+        assertFalse(chessGameLogic.isValidMove(8, 3, pawn, b));
+        assertFalse(chessGameLogic.isValidMove(5, 8, pawn, b));
+        assertFalse(chessGameLogic.isValidMove(-1, 3, pawn, b));
+        assertFalse(chessGameLogic.isValidMove(5, -1, pawn, b));
+        // test move is not on a piece of the same color
+        assertFalse(chessGameLogic.isValidMove(3, 3, pawn, b));
+        // test move is on a piece of the opposite color
+        assertTrue(chessGameLogic.isValidMove(4, 3, pawn, b));
     }
 
     @Test
-    public void checkForCapture() {
+    public void checkForCapture() throws Exception {
+        //create pieces
+        Pawn pawn = new Pawn(true, 6, 3);
+        Pawn pawn2SameColour = new Pawn(true, 3, 3);
+        Pawn pawn2OppositeColour = new Pawn(false, 4, 3);
+        //create board
+        ChessBoard b = quickSetUp(pawn, pawn2SameColour, pawn2OppositeColour);
+        // test capture is on a piece of the opposite color
+        assertTrue(chessGameLogic.checkForCapture(4, 3, pawn, b));
+        // test capture is on a piece of the same color
+        assertFalse(chessGameLogic.checkForCapture(3, 3, pawn, b));
     }
 }

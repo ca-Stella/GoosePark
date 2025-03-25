@@ -127,7 +127,6 @@ public class TestPiece {
     }
     @Test
     public void showRookValidMoves() {
-        
     }
     @Test
     public void showKnightValidMoves() {
