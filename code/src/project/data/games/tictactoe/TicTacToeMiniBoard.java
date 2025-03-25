@@ -6,8 +6,6 @@ package project.data.games.tictactoe;
 
 import project.data.games.WinState;
 import project.data.games.AbstractBoard;
-import project.data.authentication.User;
-import project.data.games.chess.Piece;
 
 import java.util.ArrayList;
 
@@ -64,11 +62,7 @@ public class TicTacToeMiniBoard extends AbstractBoard {
         return false;
     }
 
-    public void setIsFull(boolean isFull) {
-        this.isFull = isFull;
-    }
-
-    public boolean placePiece(Position pos){
+    public boolean placePiece(Position pos, PieceType piece){
         return true;
     }
 }

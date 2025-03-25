@@ -14,14 +14,12 @@ public class Connect4GameLogic implements IGameLogic {
     /***
      * Purpose: Updates UI with visual indication of invalid move.
      */
-    @Override
     public void showInvalidMove() {
     }
 
     /**
      * Create board from string
      */
-    @Override
     public AbstractBoard toBoard() {
         return null;
     }
@@ -32,7 +30,6 @@ public class Connect4GameLogic implements IGameLogic {
      * @param string String representation of the board
      * @return true if successful; false otherwise
      */
-    @Override
     public boolean sendToNet(String string) {
         return false;
     }
@@ -63,8 +60,6 @@ public class Connect4GameLogic implements IGameLogic {
      *
      */
 
-
-    @Override
     public void updateBoard() {
     }
 
@@ -72,7 +67,6 @@ public class Connect4GameLogic implements IGameLogic {
      *   Purpose: Updates board from an incoming board from the server.
      *
      */
-    @Override
     public void receiveMove(AbstractBoard board) {
 
     }

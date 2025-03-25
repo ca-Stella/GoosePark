@@ -1,6 +1,5 @@
 package project.data.games.tictactoe;
 
-import javafx.scene.layout.GridPane;
 import project.data.games.AbstractBoard;
 
 import java.util.ArrayList;

@@ -29,14 +29,14 @@ class TicTacToeMiniBoardTest {
     @Test
     void TestTTTMiniBoardValidMoveAfterFilling() {
         assertTrue(miniboard.isValidMove(Position.TOP));
-        miniboard.placePiece(Position.TOP);
+        miniboard.placePiece(Position.TOP, PieceType.X);
         assertTrue(miniboard.isValidMove(Position.MID));
     }
 
 
     @Test
     void TestTTTMiniBoardInvalidMove() {
-        miniboard.placePiece(Position.TOP);
+        miniboard.placePiece(Position.TOP, PieceType.X);
         assertTrue(miniboard.isValidMove(Position.TOP));
     }
 
@@ -90,12 +90,10 @@ class TicTacToeMiniBoardTest {
 
     @Test
     void TestTTTMiniBoardFull() {
-
     }
 
     @Test
     void TestTTTMiniBoardNotFull() {
-
     }
 
     @Test

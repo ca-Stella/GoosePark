@@ -1,7 +1,5 @@
 package project.data.games;
 
-import javafx.scene.layout.GridPane;
-
 /**
  * This is the abstract class for Board and this is going to be used for all the games.
  * Each game will make a unique board by extending this and executing their own unique board styles.
