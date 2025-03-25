@@ -9,17 +9,9 @@ import project.data.games.WinState;
 
 
 public class TicTacToeGameLogic implements IGameLogic {
+
     private String rulesPath;
     private boolean ourTurn;
-
-    /**
-     * This method sees if the move made by a player is invalid or not.
-     *
-     * @return true if the move valid, else returns false.
-     */
-    public void showInvalidMove() {
-        //TODO CODE IMPLEMENTATION
-    }
 
     /**
      * This method checks for win for all the games.
@@ -47,6 +39,16 @@ public class TicTacToeGameLogic implements IGameLogic {
      */
     public void updateBoard(TicTacToeMoveInfo move) {
         //TODO CODE IMPLEMENTATION
+    }
+
+    /**
+     * This method is used to check if a move is valid.
+      * @param pos is the position to check for the valid move.
+     * @param board is the board that the position is checked on.
+     * @return true if it is a valid move, else return false.
+     */
+    public boolean isValidMove(Position pos, TicTacToeMiniBoard board){
+        return false;
     }
 
     /**

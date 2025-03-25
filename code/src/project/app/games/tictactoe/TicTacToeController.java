@@ -62,4 +62,11 @@ public class TicTacToeController extends AbstractGameController implements Obser
     protected void swap(){
 
     }
+
+    /**
+     * This method shows the user that the move they made was an invalid move.
+     */
+    public void showInvalidMove() {
+        //TODO CODE IMPLEMENTATION
+    }
 }
