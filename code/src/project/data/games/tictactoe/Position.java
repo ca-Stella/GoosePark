@@ -52,4 +52,19 @@ public enum Position {
     public int getCol() {
         return col;
     }
+
+    public static Position indTo(int ind) {
+        return switch (ind){
+            case 0 -> TOPLEFT;
+            case 1 -> TOP;
+            case 2 -> TOPRIGHT;
+            case 3 -> MIDLEFT;
+            case 4 -> MID;
+            case 5 -> MIDRIGHT;
+            case 6 -> BOTLEFT;
+            case 7 -> BOT;
+            case 8 -> BOTRIGHT;
+            default -> null;
+        };
+    }
 }
