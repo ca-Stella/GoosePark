@@ -48,13 +48,16 @@ public class Pawn extends Piece{
             }
         }
         //en passant
-        if(board.getBoard().get(x).get(y-1).getPiece() != null && board.getBoard().get(x).get(y-1).getPiece().getType() == PieceType.PAWN && board.getBoard().get(x).get(y-1).getPiece().isWhite() != piece.isWhite()){
-            //set this piece to a pawn to check for en passant
-            Piece pawn = board.getBoard().get(x).get(y-1).getPiece();
-            if(((Pawn) pawn).getEnPassant()){
-                //check if the tile is open
-                if(chessGameLogic.isValidMove(x-1, y-1, piece, board)){
-                    validMoves.add(board.getBoard().get(x - 1).get(y - 1));
+        if (chessGameLogic.isValidMove(x, y-1, piece, board)) {
+            if (board.getBoard().get(x).get(y - 1).getPiece() != null && board.getBoard().get(x).get(y - 1).getPiece().getType() == PieceType.PAWN && board.getBoard().get(x).get(y - 1).getPiece().isWhite() != piece.isWhite()) {
+                //set this piece to a pawn to check for en passant
+                Piece pawn = board.getBoard().get(x).get(y - 1).getPiece();
+                if (((Pawn) pawn).getEnPassant()) {
+                    //check if the tile is open
+                    if (chessGameLogic.isValidMove(x - 1, y - 1, piece, board)) {
+                        validMoves.add(board.getBoard().get(x - 1).get(y - 1));
+
+                    }
                 }
             }
         }

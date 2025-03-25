@@ -87,7 +87,41 @@ public class TestPiece {
         assertTrue(canMove1space);
         assertFalse(canMove2spaces);
 
+    }
 
+    @Test
+    public void validPawnCapture() throws Exception {
+        // checking capturing any opponent piece is valid with a pawn
+        Pawn pawn = new Pawn(true, 6, 6);
+        Pawn pawn2 = new Pawn(false, 5, 7);
+        Pawn pawn3 = new Pawn(false, 5, 5);
+        board = quickSetUp(pawn, pawn2, pawn3);
+        ArrayList<ChessTile> validMoves = pawn.showValidMoves(board, pawn);
+        assertEquals(4, validMoves.size());
+        boolean canMove1space = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 5 && chessTile.getYtile() == 6);
+        boolean canMove2spaces = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 4 && chessTile.getYtile() == 6);
+        assertTrue(canMove1space);
+        assertTrue(canMove2spaces);
+        boolean canCapture1 = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 5 && chessTile.getYtile() == 7);
+        boolean canCapture2 = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 5 && chessTile.getYtile() == 5);
+        assertTrue(canCapture1);
+        assertTrue(canCapture2);
+
+        // en passant test
+        pawn = new Pawn(true, 6, 4);
+        pawn2 = new Pawn(false, 1, 5);
+        pawn3 = new Pawn(false, 1, 7);
+        board = quickSetUp(pawn, pawn2, pawn3);
+        board.movePiece(4, 4, pawn);
+        board.movePiece(4, 0, pawn3);
+        board.movePiece(4, 3, pawn);
+        board.movePiece(4, 2, pawn2);
+        validMoves = pawn.showValidMoves(board, pawn);
+        assertEquals(2, validMoves.size());
+        canMove1space = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 2 && chessTile.getYtile() == 4);
+        canCapture1 = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 2 && chessTile.getYtile() == 5);
+        assertTrue(canMove1space);
+        assertTrue(canCapture1);
 
 
     }
