@@ -23,6 +23,10 @@ public class Client {
 
     public void handleResponse(Object response, MessageType type) {}
 
+    public User getUser() {
+        return null;
+    }
+
     /**
      * This method adds a new user to the database. Autheniaction's methods first have to make a user then
      * call this method for it to be added to the database. It takes in the new user that was created as
