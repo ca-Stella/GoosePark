@@ -5,7 +5,19 @@ import java.util.ArrayList;
 public class ChessGameLogic {
     public boolean checkForCheck(ChessBoard board){
         // add way to always know where the king is, easier than having to loop through the board to find them
-        // loop through the board and on all opponent pieces call show valid moves, if the king's pos is in any,
+        // loop through the board and on all opponent pieces call show valid moves, if the king's pos is in any,\
+        for(int i = 0; i < board.getBoard().size(); i++){
+            for(int j = 0; j < board.getBoard().size(); j++){
+                if(board.getBoard().get(i).get(j).getPiece() != null){
+                    ArrayList<ChessTile> validMoves = board.getBoard().get(i).get(j).getPiece().showValidMoves(board, board.getBoard().get(i).get(j).getPiece());
+                    for(ChessTile tile : validMoves){
+                        if(tile.getPiece() != null && tile.getPiece().getType() == PieceType.KING && tile.getPiece().isWhite() != board.getBoard().get(i).get(j).getPiece().isWhite()){
+                            return true;
+                        }
+                    }
+                }
+            }
+        }
         // the king is then in check.
         // to check for a valid move for the king we must see if the king has any legal moves to get out of check,
         // this means checking all valid moves for the king and seeing if any are not in any of the valid moves of opponent pieces

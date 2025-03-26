@@ -126,7 +126,15 @@ public class TestPiece {
 
     }
     @Test
-    public void showRookValidMoves() {
+    public void showRookValidMoves() throws Exception{
+        // create pieces for testing
+        Rook rook = new Rook(true, 3, 3);
+        Pawn pawn = new Pawn(true, 3, 5);
+        Pawn pawn2 = new Pawn(false, 3, 7);
+
+        //create board
+        board = quickSetUp(rook, pawn, pawn2);
+
     }
     @Test
     public void showKnightValidMoves() {

@@ -17,8 +17,9 @@ public class ChessBoard {
     }
     private boolean moveEnabled = false;
     private Piece selectedPiece;
-    private boolean whiteTurn = true;
+    public boolean whiteTurn = true;
     private ArrayList<ChessTile> validMoves = new ArrayList<>();
+    private ArrayList<int[]> kingPositions = new ArrayList<>();
 
     public ArrayList<ArrayList<ChessTile>> getBoard() {
         return board;
@@ -101,7 +102,8 @@ public class ChessBoard {
         board.get(7).get(5).setPiece(new Bishop(true, 7, 5));
         board.get(7).get(6).setPiece(new Knight(true, 7, 6));
         board.get(7).get(7).setPiece(new Rook(true, 7, 7));
-
+        kingPositions.add(new int[]{0, 4});
+        kingPositions.add(new int[]{7, 4});
     }
     private boolean isCastleMove = false;
     protected void movePiece(int targetx, int targety, Piece piece){
