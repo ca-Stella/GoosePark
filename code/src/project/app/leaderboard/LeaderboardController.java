@@ -75,4 +75,28 @@ public class LeaderboardController extends AbstractController {
 		// - Update UI with latest rankings
 	}
 
+	/**
+	 * Handles user interaction to change leaderboard sorting
+	 *
+	 * @param sortColumn Column to sort by (e.g., "elo", "wins", "winrate")
+	 * @param ascending Whether to sort in ascending or descending order
+	 */
+	public void changeSorting(String sortColumn, boolean ascending) {
+		// TODO:
+		// - Implement sorting logic for different columns
+		// - Update table view to reflect new sorting
+	}
+
+	/**
+	 * Handles navigation or additional details about a selected player
+	 *
+	 * @param username Username of the selected player
+	 */
+	public void showPlayerDetails(String username) {
+		// TODO:
+		// - Open a detailed view for the selected player
+		// - Display additional statistics
+		// - Potentially navigate to player profile
+	}
+
 }
