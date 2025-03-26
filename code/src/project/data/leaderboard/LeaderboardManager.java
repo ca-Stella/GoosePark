@@ -18,7 +18,7 @@ public class LeaderboardManager {
      * The certain leaderboard will be chosen upon using the dropdown menu choosing the specific "Game"
      */
 
-    public void setupLeaderboardChess(ArrayList<User> users) {
+    public void setupLeaderboard(ArrayList<User> users) {
         eloList = new ArrayList<>();
 
         for (User user : users) {
@@ -29,34 +29,14 @@ public class LeaderboardManager {
         // now, each user's position in the list of users is linked up to their elo in the eloList
 
     }
+        // eloList is now an arrayList of HashMaps (Dictionaries)
+        // depending on the game we want, we collect all elo of that game
+        // to figure out: how exactly are we sorting.
 
-    public void setupLeaderboardTTT(ArrayList<User> users) {
-        eloList = new ArrayList<>();
+            // if we are using comparator, there is no need for bubble sort, and we can start changing that.
 
-        for (User user : users) {
-            eloList.add(user.getElo());
-        }
-        // for each user:
-            // we call LDB_UserT.getTTT_elo() -> put each into the arraylist "eloList"
-        // now, each user's position in the list of users is linked up to their elo in the eloList
-
-    }
-
-    public void setupLeaderboardC4(ArrayList<User> users) {
-        eloList = new ArrayList<>();
-
-        for (User user : users) {
-            eloList.add(user.getElo());
-        }
-        // for each user:
-            // we call LDB_UserT.getCT4_elo() -> put each into the arraylist "eloList"
-        // now, each user's position in the list of users is linked up to their elo in the eloList
-
-    }
-
-    /**
-     * whichever sort is chosen, we use the sort of that game to show it on the GUI (chosen by "Sort By")
-     */
+            // otherwise, bubble sort would require putting all elo of (GAME) into a separate array list
+            // then, we use bubble sort and use double pointers to swap elos and players.
 
     public void sortAscendingOrderChess (ArrayList<User> userArrayList) {
         ArrayList<User> users = new ArrayList<>(userArrayList);
@@ -70,7 +50,7 @@ public class LeaderboardManager {
         }
     }
 
-    public void sortDescendingOrderChess (ArrayList<User> userArrayList) {
+    public void sortDescenditngOrderChess (ArrayList<User> userArrayList) {
         ArrayList<User> users = new ArrayList<>(userArrayList);
         users.sort((o1, o2) -> o2.getElo() - o1.getElo());
         //ArrayList<Integer> eloList = new ArrayList<>();
