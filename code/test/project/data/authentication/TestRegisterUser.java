@@ -84,6 +84,40 @@ public class TestRegisterUser {
     }
 
     /**
+     * Tests if RegisterUser.registerAccount() correctly throws an InvalidPasswordException if the password is too short
+     *
+     * @author Jason Duong
+     */
+    @Test
+    public void testPasswordTooShort() {
+        try {
+            User newUser = RegisterUser.registerAccount(INSERT_VALID_USERNAME, INSERT_VALID_EMAIL, INSERT_PASSWORD_TOO_SHORT);
+            assert false;//Reaches here if no exception was thrown
+        } catch (InvalidPasswordException e){
+            assert true;//Expected to throw this type of exception
+        } catch (RuntimeException e){
+            assert false;//Not supposed to catch any other exception
+        }
+    }
+
+    /**
+     * Tests if RegisterUser.registerAccount() correctly throws an InvalidPasswordException if the password has no special characters
+     *
+     * @author Mohammad Hashmi
+     */
+    @Test
+    public void testPasswordNoSpecialCharacters() {
+        try {
+            User newUser = RegisterUser.registerAccount(INSERT_VALID_USERNAME, INSERT_VALID_EMAIL, INSERT_PASSWORD_NO_SPECIAL_CHARACTERS);
+            assert false;//Reaches here if no exception was thrown
+        } catch (InvalidPasswordException e){
+            assert true;//Expected to throw this type of exception
+        } catch (RuntimeException e){
+            assert false;//Not supposed to catch any other exception
+        }
+    }
+
+    /**
      * Tests if RegisterUser.registerAccount() correctly throws an InvalidUsernameException
      *
      * @author Jason Duong
