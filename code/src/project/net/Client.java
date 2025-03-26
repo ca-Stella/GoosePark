@@ -6,22 +6,22 @@ import java.net.Socket;
 import java.util.ArrayList;
 
 public class Client {
-    private User user;
-    public final String IP_ADDRESS = "127.0.0.1";
-    public final int PORT = 5000;
-    private Socket socket;
-    private ArrayList<Observer> observerList;
+    private static  User user;
+    public static  final String IP_ADDRESS = "127.0.0.1";
+    public static final int PORT = 5000;
+    private static  Socket socket;
+    private static  ArrayList<Observer> observerList;
 
 
-    public int connectToServer(String ip, int port){
+    public static int connectToServer(String ip, int port){
         return 1;
     }
 
-    public int sendRequestToServer(Object request, MessageType type){
+    public static  int sendRequestToServer(Object request, MessageType type){
         return 1;
     }
 
-    public void handleResponse(Object response, MessageType type) {}
+    public static  void handleResponse(Object response, MessageType type) {}
 
     /**
      * This method adds a new user to the database. Autheniaction's methods first have to make a user then
@@ -69,11 +69,11 @@ public class Client {
         return false;
     }
 
-    public void addObserver(Observer observer) {
+    public static  void addObserver(Observer observer) {
 
     }
 
-    public void removeObserver(Observer observer) {
+    public static void removeObserver(Observer observer) {
 
     }
 }
