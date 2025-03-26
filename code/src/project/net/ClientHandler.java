@@ -9,15 +9,16 @@ import java.net.Socket;
 
 public class ClientHandler implements Runnable {
     private Socket clientSocket;
-    private ObjectInputStream ois;
     private ObjectOutputStream oos;
+    private ObjectInputStream ois;
     private User user = null;
 
     public ClientHandler(Socket clientSocket) {
         this.clientSocket = clientSocket;
         try {
-            ois = new ObjectInputStream(this.clientSocket.getInputStream());
             oos = new ObjectOutputStream(this.clientSocket.getOutputStream());
+            oos.flush();
+            ois = new ObjectInputStream(this.clientSocket.getInputStream());
         } catch (IOException e) {
             System.out.println("Error connecting client.");
         }
