@@ -71,4 +71,32 @@ public class MatchTest {
             new Match("CHS001", incorrectPlayers);
         });
     }
+
+    @Test
+    void testGetGameType() throws Match.GameIDExistsException {
+        Match chessMatch = new Match("CHS001", players);
+        assertEquals("chess", chessMatch.getGameType());
+
+        Match tictactoeMatch = new Match("TTT001", players);
+        assertEquals("tictactoe", tictactoeMatch.getGameType());
+
+        Match connect4Match = new Match("CT4001", players);
+        assertEquals("connect4", connect4Match.getGameType());
+
+        Match unknownMatch = new Match("XYZ001", players);
+        assertEquals("unknown", unknownMatch.getGameType());
+    }
+
+    @Test
+    void testGetPlayer() throws Match.GameIDExistsException {
+        Match match = new Match("CHS001", players);
+
+        assertEquals(player1, match.getPlayer(0));
+        assertEquals(player2, match.getPlayer(1));
+
+        assertThrows(IndexOutOfBoundsException.class, () -> {
+            match.getPlayer(2);
+        });
+    }
+
 }
