@@ -1,11 +1,28 @@
 package project.net;
 
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
-public class ServerTest {
-    @Test
-    public void testServer1() {
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
+public class ServerTest {
+    public static Thread serverThread;
+
+    @BeforeAll
+    public static void setup() {
+        serverThread = new Thread(() -> Server.main(new String[0]));
+        serverThread.start();
+        Client.connectToServer("127.0.0.1", 5000);
+    }
+
+    @AfterAll
+    public static void cleanup() {
+        serverThread.interrupt();
+    }
+
+    @Test
+    public void testServerLogin() {
+        assertEquals(1, Server.handleRequest("", MessageType.LOGIN));
     }
 }
