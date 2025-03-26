@@ -42,4 +42,37 @@ public class LeaderboardController extends AbstractController {
 		// - Update table view with results
 	}
 
+	/**
+	 * Filters leaderboard based on game type
+	 *
+	 * @param gameType Type of game to filter (e.g., "chess", "tictactoe", "connect4")
+	 */
+	public void filterLeaderboardByGame(String gameType) {
+		// TODO:
+		// - Filter current leaderboard data by specified game type
+		// - Update table view to show only relevant players
+	}
+
+	/**
+	 * Searches for a specific player in the leaderboard
+	 *
+	 * @param username Username to search for
+	 */
+	public void searchPlayer(String username) {
+		// TODO:
+		// - Search through leaderboard data
+		// - Highlight or filter to show matching player(s)
+		// - Handle cases where player is not found
+	}
+
+	/**
+	 * Refreshes the leaderboard data
+	 * Typically called to get the most up-to-date rankings
+	 */
+	public void refreshLeaderboard() {
+		// TODO:
+		// - Reload leaderboard data from source
+		// - Update UI with latest rankings
+	}
+
 }
