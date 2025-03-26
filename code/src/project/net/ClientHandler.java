@@ -23,6 +23,14 @@ public class ClientHandler implements Runnable {
         }
     }
 
+    public void sendResponse(Object response, MessageType type) {
+        try {
+            oos.writeObject(response);
+        } catch (IOException e) {
+            System.out.println("Error sending response to client.");
+        }
+    }
+
     @Override
     public void run() {
 
