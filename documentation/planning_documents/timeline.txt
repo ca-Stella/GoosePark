@@ -1,8 +1,0 @@
-DeadLines:
-
-March 4 - Use case diagrams and use case descriptions
-March 6 - Class diagrams
-March 7 - Planning documents
-
-March 7 - Iteration 1 submission
-

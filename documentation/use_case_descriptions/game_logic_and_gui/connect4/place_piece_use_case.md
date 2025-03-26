@@ -1,6 +1,6 @@
 **Use case**: Place piece
 
-**Iteration**: # 1, last modification: February 27 by Fred Dilger
+**Iteration**: 1
 
 **Primary Actor**:
 Player

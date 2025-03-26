@@ -1,6 +1,6 @@
 **Use case**: Spin slots
 
-**Iteration**: # 1, last modification: February 28 by Fred Dilger
+**Iteration**: 1
 
 **Primary Actor**:
 Player
