@@ -8,10 +8,20 @@ public class TicTacToeMoveInfo {
     private Position board1;
     private Position board2;
 
-    public TicTacToeMoveInfo(Position boardInd, Position miniInd, PieceType piece) {
+    public TicTacToeMoveInfo() {
+        this.boardIndex = null;
+        this.miniBoardIndex = null;
+        this.piece = null;
+        this.board1 = null;
+        this.board2 = null;
+
+    }
+    public TicTacToeMoveInfo(Position boardInd, Position miniInd, PieceType piece, Position board1, Position board2) {
         this.boardIndex = boardInd;
         this.miniBoardIndex = miniInd;
         this.piece = piece;
+        this.board1 = board1;
+        this.board2 = board1;
 
     }
 
