@@ -11,7 +11,6 @@ import project.data.games.WinState;
 public class TicTacToeGameLogic implements IGameLogic {
 
     private String rulesPath;
-    private boolean ourTurn;
 
     /**
      * This method checks for win for all the games.

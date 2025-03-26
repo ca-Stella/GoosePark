@@ -17,13 +17,18 @@ class TicTacToeMiniBoardTest {
     private TicTacToeMiniBoard botLeftMini; // ETC.
     private TicTacToeMiniBoard midMini;
 
+    private PieceType myPiece = PieceType.X;
+
     @BeforeEach
     void BeforeEach() {
         board = new TicTacToeBoard();
         topMini = board.getMini(Position.TOP); // etc.
         botLeftMini = board.getMini(Position.BOTLEFT); // etc.
         midMini = board.getMini(Position.MID);
+
+
     }
+
 
     @Test
     void testTTTMiniBoardInitialization() {
@@ -95,14 +100,14 @@ class TicTacToeMiniBoardTest {
         assertEquals(WinState.NONE, topMini.getEndState(), "Winstate is not initially None.");
         topMini.placePiece(Position.TOPLEFT, PieceType.X);
         topMini.placePiece(Position.MIDLEFT, PieceType.X);
-        topMini.placePiece(Position.MIDLEFT, PieceType.X);
+        topMini.placePiece(Position.BOTRIGHT, PieceType.X);
         assertEquals(WinState.WIN, topMini.getEndState(), "Winstate is not Won after a 3 in a row.");
 
         assertEquals(WinState.NONE, midMini.getEndState());
         midMini.placePiece(Position.TOPLEFT, PieceType.O);
         midMini.placePiece(Position.BOTRIGHT, PieceType.O);
         midMini.placePiece(Position.MID, PieceType.X);
-        assertEquals(WinState.NONE, midMini.getEndState(), "Winstate is not None after some plays.");
+        assertEquals(WinState.NONE, midMini.getEndState(), "Winstate is not None after some non-winning plays.");
     }
 
     @Test
@@ -126,63 +131,115 @@ class TicTacToeMiniBoardTest {
 
     @Test
     void testTTTMiniBoardGetEndStateOngoing() {
-
+        assertEquals(WinState.NONE, topMini.getEndState(), "Winstate not initially None.");
+        for (int i = 0; i < 8; i++){
+            if (i%2 == 0){
+                topMini.placePiece(Position.indToPos(i), PieceType.X);
+            }
+            else {
+                topMini.placePiece(Position.indToPos(i), PieceType.O);
+            }
+            assertEquals(WinState.NONE, topMini.getEndState(), "Winstate not None after placing pieces.");
+        }
     }
+
     @Test
     void testTTTMiniBoardGetWinnerNone() {
-
+        assertNull(topMini.getWinner(), "Winner not initially None.");
+        for (int i = 0; i < 8; i++){
+            if (i%2 == 0){
+                topMini.placePiece(Position.indToPos(i), PieceType.X);
+            }
+            else {
+                topMini.placePiece(Position.indToPos(i), PieceType.O);
+            }
+            assertNull(topMini.getWinner(), "Winnner is not None after placing pieces.");
+        }
     }
+
     @Test
     void testTTTMiniBoardGetWinnerOne() {
+        assertEquals(WinState.NONE, topMini.getEndState(), "Winstate is not initially None.");
+        topMini.placePiece(Position.TOPLEFT, PieceType.X);
+        topMini.placePiece(Position.MIDLEFT, PieceType.X);
+        topMini.placePiece(Position.BOTRIGHT, PieceType.X);
+        assertEquals(WinState.WIN, topMini.getEndState(), "Winner is not X after a 3 in a row.");
 
+        assertEquals(WinState.NONE, midMini.getEndState(), "Winstate is not initially None.");
+        topMini.placePiece(Position.TOPLEFT, PieceType.O);
+        topMini.placePiece(Position.MIDLEFT, PieceType.O);
+        topMini.placePiece(Position.BOTRIGHT, PieceType.O);
+        assertEquals(WinState.WIN, midMini.getEndState(), "Winner is not O after a 3 in a row.");
     }
 
     @Test
     void testTTTMiniBoardSetIsFullOnEmpty() {
-
+        assertFalse(midMini.getIsFull(), "isFull is true initially.");
+        midMini.setIsFull();
+        assertTrue(midMini.getIsFull(), "isFull not true after setting isFull.");
     }
 
-    @Test
-    void testTTTMiniBoardSetIsFullOnPartial() {
-
-    }
     @Test
     void testTTTMiniBoardSetIsFullOnFull() {
-
+        assertFalse(midMini.getIsFull(), "isFull is true initially.");
+        for (int i = 0; i < 9; i++){
+            topMini.placePiece(Position.indToPos(i), PieceType.X);
+        }
     }
 
     @Test
     void testTTTMiniBoardGetIsFullOnEmpty() {
+        assertFalse(midMini.getIsFull(), "isFull is true initially.");
 
+        midMini.setIsFull();
+        assertTrue(midMini.getIsFull(), "isFull after setting isFull.");
     }
 
     @Test
     void testTTTMiniBoardGetIsFullOnPartial() {
-
+        assertFalse(topMini.getIsFull(), "isFull is true initially.");
+        for (int i = 0; i < 5; i++){
+            if (i%2 == 0){
+                topMini.placePiece(Position.indToPos(i), PieceType.X);
+            }
+            else {
+                topMini.placePiece(Position.indToPos(i), PieceType.O);
+            }
+            assertFalse(topMini.getIsFull(), "isFull is set true when adding positions, but board is not full.");
+        }
     }
+
     @Test
     void testTTTMiniBoardGetIsFullOnFull() {
-
+        assertFalse(topMini.getIsFull(), "isFull is true initially.");
+        for (int i = 0; i < 9; i++) {
+            if (i % 2 == 0) {
+                topMini.placePiece(Position.indToPos(i), PieceType.X);
+            } else {
+                topMini.placePiece(Position.indToPos(i), PieceType.O);
+            }
+        }
+        assertTrue(topMini.getIsFull(), "isFull is false despite board being filled.");
     }
 
 
-    @Test
-    void testTTTMiniBoardAllEmptyIndices() {
-        // getEmptyIndices
-    }
-
-
-    @Test
-    void testTTTMiniBoardSomeEmptyIndices() {
-        // getEmptyIndices
-    }
-
-
-
-    @Test
-    void testTTTMiniBoardNoEmptyIndices() {
-        // getEmptyIndices
-    }
+//    @Test
+//    void testTTTMiniBoardAllEmptyIndices() {
+//        // getEmptyIndices
+//    }
+//
+//
+//    @Test
+//    void testTTTMiniBoardSomeEmptyIndices() {
+//        // getEmptyIndices
+//    }
+//
+//
+//
+//    @Test
+//    void testTTTMiniBoardNoEmptyIndices() {
+//        // getEmptyIndices
+//    }
 
 
     @Test

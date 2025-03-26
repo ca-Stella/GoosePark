@@ -66,7 +66,7 @@ public class TicTacToeController extends AbstractGameController implements Obser
     /**
      * This method shows the user that the move they made was an invalid move.
      */
-    public void showInvalidMove() {
+    protected void showInvalidMove() {
         //TODO CODE IMPLEMENTATION
     }
 }
