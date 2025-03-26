@@ -31,6 +31,10 @@ public class ClientHandler implements Runnable {
         }
     }
 
+    public User getUser() {
+        return user;
+    }
+
     @Override
     public void run() {
 
