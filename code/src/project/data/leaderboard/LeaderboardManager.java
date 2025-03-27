@@ -11,7 +11,7 @@ public class LeaderboardManager {
 
     public LeaderboardManager(ArrayList<User> users) {
         eloList = new ArrayList<>(users);
-        // Option 1: get arraylist of users
+        // Option 1: get arraylist of users - This is the option we are going with!
         // Option 2: use getfromDB(User user)
     }
 
@@ -20,8 +20,6 @@ public class LeaderboardManager {
      */
 
     public void setupLeaderboard(ArrayList<User> users, User self, String attributes) {
-        //eloList = new ArrayList<User>(users);
-
 
         if (attributes.equals("FRIENDS")) {
             // GET THE FRIENDS OF THE CURRENT USER
@@ -35,12 +33,7 @@ public class LeaderboardManager {
             eloList = new ArrayList<>(users);
         }
 
-
-        // for each user:
-            // we call LDB_UserT.getCHE_elo() -> put each into the arraylist "eloList"
-        // now, each user's position in the list of users is linked up to their elo in the eloList
-
-        // Debatably, we don't even need this for loop if we are getting a list of users anyways
+        // We may not even need this 'for' loop if we are getting a list of users anyway
         // As long as they call set up leaderboard once, it will retain the entire time I think
 
     }
@@ -53,42 +46,44 @@ public class LeaderboardManager {
             // otherwise, bubble sort would require putting all elo of (GAME) into a separate array list
             // then, we use bubble sort and use double pointers to swap elos and players.
 
+    /**
+     * Sorts the leaderboard in ascending order.
+     * @param GameType - The type of game that we are developing the leaderboard for.
+     */
+
     public void sortAscendingOrder (String GameType) {
         ArrayList<User> users = new ArrayList<>(eloList);
         users.sort((o1, o2) -> {
-            return Integer.valueOf(o1.getElo()).compareTo(Integer.valueOf(o2.getElo()));
+            return Integer.valueOf(o1.getElo().compareTo(o2.getElo()));
+            // WIP
             }
         );
 
-        // The comparator doe sthe following: it will take the two users, and gets the Integer object (should allow
+        // The comparator does the following: it will take the two users, and gets the Integer object (should allow
         // for greater integers)
-        // It will compare to the other one. (From below, multiplying it by -1 should allow for reversal)
-        // Plase note, add .get(GameType) after the .getElo() in actual implementation
-
-        //ArrayList<Integer> returnList = new ArrayList<>();
-        for (int i = 0; i < returnList.size(); i++) {
-            for (int j = 0; j < returnList.size(); j++){
-                // if the elo in i + 1 is greater than the elo at i
-                // swap the elos in the eloList, and swap the users in the ArrayList "users"
-            }
-        }
+        // It will compare to the other one. (From below, multiplying it by -1 should allow for reversal.)
+        // Please note, add .get(GameType) after the .getElo() in actual implementation.
     }
 
-    public void sortDescenditngOrder (String GameType) {
+    /**
+     * Sorts the leaderboard in descending order.
+     * @param GameType - The type of game that we are developing the leaderboard for.
+     */
+
+    public void sortDescendingOrder (String GameType) {
         ArrayList<User> users = new ArrayList<>(eloList);
         users.sort((o1, o2) -> {
             return -1 * Integer.valueOf(o1.getElo()).compareTo(Integer.valueOf(o2.getElo()));
+            // WIP
             }
         );
-        //ArrayList<Integer> eloList = new ArrayList<>();
-        for (int i = 0; i < eloList.size(); i++) {
-            for (int j = 0; j < eloList.size(); j++) {
-                // if the elo in i + 1 is less than the elo at i
-                // swap the elos in the eloList, and swap the users in the ArrayList "users"
-            }
-        }
     }
 
+    /**
+     * Displays the leaderboard to the GUI.
+     * NOTE: May have to overhaul this current setup depending on how/where we are storing our sorted eloList.
+     * @param users - ArrayList of users that contain...
+     */
     public void displayLeaderboard(ArrayList<User> users) {
         ArrayList<Integer> eloList = new ArrayList<>();
         for (int i = 0; i < users.size(); i++) {
