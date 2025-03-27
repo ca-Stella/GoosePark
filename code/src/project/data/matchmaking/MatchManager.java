@@ -73,4 +73,21 @@ public class MatchManager {
             activeMatches.remove(endedMatch);
         } else throw new NullPointerException("Match cannot be null");
     }
+
+    /**
+     * @author Hayden Dusyk
+     * removes a Match from the activeMatches array, via gameID
+     * @param gameID the gameID of the Match to be removed
+     */
+    void removeMatch(String gameID){
+        Match tempMatch;
+        for (int i = 0; i < activeMatches.size(); i++){
+            tempMatch = activeMatches.get(i);
+            if(tempMatch.getGameID().equals(gameID)){
+                activeMatches.remove(i);
+                return;
+            }
+        }
+        throw new RuntimeException("no Match with given gameID, is currently active");
+    }
 }
