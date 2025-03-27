@@ -12,6 +12,8 @@ public class MatchManagerTest {
     private User player2;
     private ArrayList<User> players;
 
+    private MatchManager testMatchManager;
+
     /**
      *  I just copied this from Yehya's tests, creates fake user to by used by the tests
      */
@@ -31,10 +33,11 @@ public class MatchManagerTest {
             @Override
             public String getUsername() { return "player2"; }
         };
-
+        testMatchManager = new MatchManager();
         players = new ArrayList<>();
         players.add(player1);
         players.add(player2);
+
     }
 
 
@@ -44,7 +47,6 @@ public class MatchManagerTest {
      */
     @Test
     void validConstructorTest(){
-        MatchManager testMatchManager = new MatchManager();
         assertNotNull(testMatchManager);
     }
 
@@ -55,7 +57,6 @@ public class MatchManagerTest {
      */
     @Test
     void createMatchTest_validInput1() throws Match.GameIDExistsException {
-        MatchManager testMatchManager = new MatchManager();
         String gameType = "CHS";
         String gameID = testMatchManager.createMatch(gameType, player1, player2);
         ArrayList<Match> testMatchList = testMatchManager.getActiveMatches();
@@ -71,7 +72,6 @@ public class MatchManagerTest {
      */
     @Test
     void addMatchTest_validInput() throws Match.GameIDExistsException {
-        MatchManager testMatchManager = new MatchManager();
         Match testMatch = new Match("CHS", players);
         testMatchManager.addMatch(testMatch);
         assertEquals(testMatchManager.getActiveMatches().getFirst(), testMatch);
