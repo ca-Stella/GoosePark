@@ -164,8 +164,21 @@ public class TestPiece {
 
     }
     @Test
-    public void validRookCapture() throws Exception{
-        Rook rook = new Rook(true, 5, 3);
+    public void rookValidCapture() throws Exception {
+        // White rook at (4,4) and enemy pawn at (4,6)
+        Rook rook = new Rook(true, 4, 4);
+        Pawn enemyPawn = new Pawn(false, 4, 6);
+        ChessBoard board = quickSetUp(rook, enemyPawn);
+
+        ArrayList<ChessTile> validMoves = rook.showValidMoves(board, rook);
+
+        boolean canCapture = validMoves.stream()
+                .anyMatch(chessTile -> chessTile.getXtile() == 4 && chessTile.getYtile() == 6);
+        assertTrue(canCapture);
+
+        boolean canMovePastEnemy = validMoves.stream()
+                .anyMatch(chessTile -> chessTile.getXtile() == 4 && chessTile.getYtile() == 7);
+        assertFalse(canMovePastEnemy);
     }
     @Test
     public void showKnightValidMoves() throws Exception {
