@@ -19,9 +19,9 @@ public class TestLogInUserSession {
      */
     @Test
     public void loginMaxedLoginAttempts() {
-        User newUser = RegisterUser.registerAccount("bob", "bobsemail@gmail.com", "b0b");
+        User newUser = RegisterUser.registerAccount("bob!#@", "bobsemail@gmail.com", "b0b____");
 
-        int maxedNumberOfLoginAttempts = INSERT_MAXED_NUMBER_OF_LOGIN_ATTEMPTS;
+        int maxedNumberOfLoginAttempts = 5;
 
         LogInUserSession session = new LogInUserSession();
 
@@ -44,7 +44,7 @@ public class TestLogInUserSession {
      */
     @Test
     public void loginIncorrectInfo() {
-        User newUser = RegisterUser.registerAccount("bob", "bobsemail@gmail.com", "b0b");
+        User newUser = RegisterUser.registerAccount("bobjoe", "bobsemail@gmail.com", "b0b+_+_");
 
         LogInUserSession session = new LogInUserSession();
 
@@ -63,12 +63,12 @@ public class TestLogInUserSession {
      */
     @Test
     public void loginCorrectInfo() {
-        User newUser = RegisterUser.registerAccount("bob", "bobsemail@gmail.com", "b0b");
+        User newUser = RegisterUser.registerAccount("bob~<3", "bobsemail@gmail.com", "i hate you gibby");
 
         LogInUserSession session = new LogInUserSession();
 
         try{
-            User result = session.login("bobsemail@gmail.com", "b0b");
+            User result = session.login("bobsemail@gmail.com", "i hate you gibby");
 
             if (!newUser.getLoginStatus()){
                 assert false;//Intentionally will cause the test to fail (user must be logged in)

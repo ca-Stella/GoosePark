@@ -20,8 +20,8 @@ public class TestRegisterUser {
     @Test
     public void createNewUserSuccess() {
         try{
-            User newUser = RegisterUser.registerAccount(INSERT_VALID_USERNAME, INSERT_VALID_EMAIL, INSERT_VALID_PASSWORD);
-            if (Objects.equals(newUser.getUsername(), INSERT_VALID_USERNAME) && Objects.equals(newUser.getEmail(), INSERT_VALID_EMAIL) && Objects.equals(newUser.getPassword(), INSERT_VALID_PASSWORD)){//If the returned User object is created with all of the expected values
+            User newUser = RegisterUser.registerAccount("gibbysbff", "GIBBYNUMBER1FAN@hotmail.com", "$!@#$%^");
+            if (Objects.equals(newUser.getUsername(), "gibbysbff") && Objects.equals(newUser.getEmail(), "GIBBYNUMBER1FAN@hotmail.com") && Objects.equals(newUser.getPassword(), "$!@#$%^")){//If the returned User object is created with all of the expected values
                 assert true;
             }
             assert false;//Reaches here if at least one of the user's attributes is not what is expected
@@ -38,8 +38,8 @@ public class TestRegisterUser {
     @Test
     public void testUsernameIsInDatabaseException() {
         try {
-            User existingUser = RegisterUser.registerAccount(INSERT_VALID_USERNAME, INSERT_VALID_EMAIL, INSERT_VALID_PASSWORD);
-            User newUser = RegisterUser.registerAccount(INSERT_VALID_USERNAME, INSERT_VALID_EMAIL, INSERT_VALID_PASSWORD);
+            User existingUser = RegisterUser.registerAccount("gibbysbff", "GIBBYNUMBER1FAN@hotmail.com", "12345!6");
+            User newUser = RegisterUser.registerAccount("gibbysbff", "GIBBYNUMBER2FAN@hotmail.com", "12345!67");
             assert false;//Reaches here if no exception was thrown
         } catch (UsernameIsInDatabaseException e){
             assert true;//Expected to throw this type of exception
@@ -56,8 +56,8 @@ public class TestRegisterUser {
     @Test
     public void testEmailIsTakenException() {
         try {
-            User existingUser = RegisterUser.registerAccount(INSERT_VALID_USERNAME, INSERT_VALID_EMAIL, INSERT_VALID_PASSWORD);
-            User newUser = RegisterUser.registerAccount(INSERT_VALID_USERNAME, INSERT_VALID_EMAIL, INSERT_VALID_PASSWORD);
+            User existingUser = RegisterUser.registerAccount("barack_obama", "amazoneceo@gmail.com", "a3fl??$%");
+            User newUser = RegisterUser.registerAccount("donald_trump", "amazonceo@gmail.com", "va|id_Pa$$w0rD");
             assert false;//Reaches here if no exception was thrown
         } catch (EmailIsTakenException e){
             assert true;//Expected to throw this type of exception
@@ -74,7 +74,7 @@ public class TestRegisterUser {
     @Test
     public void testInvalidPasswordException() {
         try {
-            User newUser = RegisterUser.registerAccount(INSERT_VALID_USERNAME, INSERT_VALID_EMAIL, INSERT_INVALID_PASSWORD);
+            User newUser = RegisterUser.registerAccount("abcdefghijk", "jeffbezos@outlook.com", "n0tg1bby");
             assert false;//Reaches here if no exception was thrown
         } catch (InvalidPasswordException e){
             assert true;//Expected to throw this type of exception
@@ -91,7 +91,7 @@ public class TestRegisterUser {
     @Test
     public void testPasswordTooShort() {
         try {
-            User newUser = RegisterUser.registerAccount(INSERT_VALID_USERNAME, INSERT_VALID_EMAIL, INSERT_PASSWORD_TOO_SHORT);
+            User newUser = RegisterUser.registerAccount("juliojulio", "julio@julio.julio", "g|bby");
             assert false;//Reaches here if no exception was thrown
         } catch (InvalidPasswordException e){
             assert true;//Expected to throw this type of exception
@@ -108,7 +108,7 @@ public class TestRegisterUser {
     @Test
     public void testPasswordNoSpecialCharacters() {
         try {
-            User newUser = RegisterUser.registerAccount(INSERT_VALID_USERNAME, INSERT_VALID_EMAIL, INSERT_PASSWORD_NO_SPECIAL_CHARACTERS);
+            User newUser = RegisterUser.registerAccount("hguehb", "billgates@gmail.com", "juuujuujuuulio1234567890987654321");
             assert false;//Reaches here if no exception was thrown
         } catch (InvalidPasswordException e){
             assert true;//Expected to throw this type of exception
@@ -125,7 +125,7 @@ public class TestRegisterUser {
     @Test
     public void testInvalidUsernameException() {
         try {
-            User newUser = RegisterUser.registerAccount(INSERT_INVALID_USERNAME, INSERT_VALID_EMAIL, INSERT_VALID_PASSWORD);
+            User newUser = RegisterUser.registerAccount("       e  ", "INSERT_VALID_EMAIL@EMAIL.COM", "VALID_PASSWORD");
             assert false;//Reaches here if no exception was thrown
         } catch (InvalidUsernameException e){
             assert true;//Expected to throw this type of exception
@@ -140,9 +140,9 @@ public class TestRegisterUser {
      * @author Jason Duong
      */
     @Test
-    public void testInvalidUsernameException() {
+    public void testInvalidEmailException() {
         try {
-            User newUser = RegisterUser.registerAccount(INSERT_INVALID_USERNAME, INSERT_INVALID_EMAIL, INSERT_VALID_PASSWORD);
+            User newUser = RegisterUser.registerAccount("aiwhfiu", "uhweifuhwehf", "oisejoisje^^^");
             assert false;//Reaches here if no exception was thrown
         } catch (InvalidEmailException e){
             assert true;//Expected to throw this type of exception
