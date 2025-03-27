@@ -13,4 +13,10 @@ public enum PieceType {
     PieceType(int value){
         this.value = value;
     }
+
+    @Override
+    public String toString(){
+        if (this == O) return "O";
+        return "X";
+    }
 }
