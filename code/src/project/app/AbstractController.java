@@ -1,5 +1,7 @@
 package project.app;
 
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.stage.Stage;
 
@@ -30,7 +32,21 @@ public abstract class AbstractController {
 	 * It then shows the completed scene.
 	 */
 	public void start(Stage stage) {
+		this.stage = stage;
+		Scene scene;
+		FXMLLoader fxmlLoader = new FXMLLoader(getResource());
 
+		try {
+			fxmlLoader.setController(this);
+			scene = new Scene(fxmlLoader.load());
+			connect();
+		} catch (IOException e) {
+			createErrAlert(e, "Failed to load scene");
+			return;
+		}
+
+		stage.setScene(scene);
+		stage.show();
 	}
 
 	/**
@@ -41,11 +57,16 @@ public abstract class AbstractController {
 	protected void connect() throws IOException {}
 
 	/**
-	 * Creates an Alert dialog notifying the player that the scene has failed to load
-	 * and providing a concise and clear reasoning for the failure.
+	 * Creates an alert dialog when an error occurs so that the user knows when something has gone wrong.
+	 * @param err The error that is the cause of this alert.
+	 * @param headerText The text explaining the scenario of the alert.
 	 */
-	private void startFailureAlert() {
-
+	public void createErrAlert(Exception err, String headerText) {
+		Alert alert = new Alert(Alert.AlertType.ERROR);
+		alert.setTitle("Failure");
+		alert.setHeaderText(headerText);
+		alert.setContentText("The following error was thrown:\n" + err.getMessage());
+		alert.showAndWait();
 	}
 
 
