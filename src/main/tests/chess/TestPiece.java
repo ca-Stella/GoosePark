@@ -309,7 +309,39 @@ public class TestPiece {
         Queen queen = new Queen(true, 5, 3);
     }
     @Test
-    public void showBishopValidMoves() {
+    public void showBishopValidMoves() throws Exception {
+        // test for all moves open
+        Bishop bishop = new Bishop(true, 4, 4);
+        Pawn pawn = new Pawn(true, 5, 5);
+        Pawn pawn2 = new Pawn(true, 5, 3);
+        Pawn pawn3 = new Pawn(true, 3, 3);
+        Pawn pawn4 = new Pawn(true, 3, 5);
+        board = quickSetUp(bishop, pawn, pawn2, pawn3, pawn4);
+        ArrayList<ChessTile> validMoves = bishop.showValidMoves(board, bishop);
+        assertEquals(0, validMoves.size());
+        boolean canMoveUpRight = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 3 && chessTile.getYtile() == 5);
+        boolean canMoveUpLeft = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 3 && chessTile.getYtile() == 3);
+        boolean canMoveDownRight = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 5 && chessTile.getYtile() == 5);
+        boolean canMoveDownLeft = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 5 && chessTile.getYtile() == 3);
+        assertFalse(canMoveUpRight);
+        assertFalse(canMoveUpLeft);
+        assertFalse(canMoveDownRight);
+        assertFalse(canMoveDownLeft);
+
+
+        // test for all moves open
+        bishop = new Bishop(true, 4, 4);
+        board = quickSetUp(bishop);
+        validMoves = bishop.showValidMoves(board, bishop);
+        assertEquals(13, validMoves.size());
+        canMoveUpRight = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 1 && chessTile.getYtile() == 7);
+        canMoveUpLeft = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 0 && chessTile.getYtile() == 0);
+        canMoveDownRight = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 7 && chessTile.getYtile() == 7);
+        canMoveDownLeft = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 7 && chessTile.getYtile() == 1);
+        assertTrue(canMoveUpRight);
+        assertTrue(canMoveUpLeft);
+        assertTrue(canMoveDownRight);
+        assertTrue(canMoveDownLeft);
     }
     @Test
     public void validBishopCapture() throws Exception{
