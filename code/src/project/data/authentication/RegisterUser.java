@@ -1,6 +1,7 @@
 package project.data.authentication;
 
 import project.data.authentication.exceptions.*;
+import project.
 
 /**
  * RegisterUser
@@ -27,6 +28,7 @@ public class RegisterUser {
      */
     static public User registerAccount(String username, String email, String password) throws UsernameIsInDatabaseException, EmailIsTakenException, InvalidPasswordException, InvalidUsernameException, InvalidEmailException{
         //Check if the given username is already in the database. If yes then throw the UsernameIsInDatabaseException
+
         //Check if the given email is already in the database. If yes then throw the EmailIsTakenException
         //Check if the given password meets formatting requirements. If no then throw InvalidPasswordException
         //Check if the given username meets formatting requirements. If no then throw InvalidUsernameException
