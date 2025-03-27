@@ -64,4 +64,16 @@ public class MatchManagerTest {
         assertEquals(testMatchList.getFirst().getPlayers(), players);
     }
 
+    /**
+     * @author Hayden Dusyk
+     * test on the addMatch method with a vaild Input
+     * @throws Match.GameIDExistsException idk rn
+     */
+    @Test
+    void addMatchTest_validInput() throws Match.GameIDExistsException {
+        MatchManager testMatchManager = new MatchManager();
+        Match testMatch = new Match("CHS", players);
+        testMatchManager.addMatch(testMatch);
+        assertEquals(testMatchManager.getActiveMatches().getFirst(), testMatch);
+    }
 }
