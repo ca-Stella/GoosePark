@@ -7,6 +7,8 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
 import project.app.games.AbstractGameController;
 import project.data.authentication.User;
+import project.data.games.tictactoe.PieceType;
+import project.data.games.tictactoe.Position;
 import project.data.games.tictactoe.TicTacToeMiniBoard;
 import project.net.Observer;
 import project.net.Server;
@@ -17,8 +19,11 @@ public class TicTacToeController  implements Observer { //mextends AbstractGameC
     public GridPane tttGrid;
     private TicTacToeGameLogic Game;
     private GridPane grid;
-    public TicTacToeController() {
+    private PieceType myPiece;
 
+    public TicTacToeController() {
+        //TODO EDIT LATER
+        myPiece = PieceType.X;
     }
 
 //	public TicTacToeController(User player, User opponent, Server server) {
@@ -44,7 +49,15 @@ public class TicTacToeController  implements Observer { //mextends AbstractGameC
                         button.setOnMouseClicked(new EventHandler<MouseEvent>() {
                             @Override
                             public void handle(MouseEvent mouseEvent) {
+
                                 // do sth handleClick(button, parent, k, l));
+                                boolean done = miniBoard.placePiece(Position.indToPos(1), myPiece); // SOME MATH
+                                if (done) {
+                                    button.setText(myPiece.name());
+                                    button.getStyleClass().add(".taken");
+                                    button.getStyleClass().add(".x");
+                                    button.setDisable(true);
+                                }
                             }
                         });
                     }

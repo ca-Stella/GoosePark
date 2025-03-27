@@ -4,7 +4,24 @@
     -fx-font-size: 12px;
     -fx-background-radius: 5;
     -fx-border-width: 1px;
+
 }
+
+
+.grid-buttons .taken {
+    -fx-background-color: grey;
+
+
+}
+
+.grid-buttons .taken .x {
+
+}
+
+.grid-buttons .taken .o {
+
+}
+
 
 .mini-grid {
     -fx-hgap: 2px;
