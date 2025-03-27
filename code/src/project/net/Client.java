@@ -13,6 +13,12 @@ public class Client {
     private static  ArrayList<Observer> observerList;
 
 
+
+    static{
+        socket = new Socket(IP_ADDRESS,PORT);   // Initialize the socket
+    }
+
+
     public static int connectToServer(String ip, int port){
         return 1;
     }
@@ -69,11 +75,28 @@ public class Client {
         return false;
     }
 
+
+    /**
+     *This methods removes an observer from the observerList
+     *@param observer
+     *@return void
+     *
+     **/
     public static  void addObserver(Observer observer) {
+        if(observer != null && !observerList.contains(observer)){ // Check if the user account exist
+            observerList.add(observer);                           // add observer to observer list
+        }
 
     }
 
-    public static void removeObserver(Observer observer) {
+    /**
+     *This methods removes an observer from the observerList
+     *@param observer
+     *@return void
+     *
+     **/
 
+    public static void removeObserver(Observer observer) {
+        observerList.remove(observer);                          //Remove observer from the observer list
     }
 }
