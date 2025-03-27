@@ -243,7 +243,66 @@ public class TestPiece {
     }
 
     @Test
-    public void showQueenValidMoves() {
+    public void showQueenValidMoves() throws Exception {
+        // test for all moves blocked
+        Queen queen = new Queen(true, 4, 4);
+        Pawn pawn = new Pawn(true, 4, 3);
+        Pawn pawn2 = new Pawn(true, 4, 5);
+        Pawn pawn3 = new Pawn(true, 5, 4);
+        Pawn pawn4 = new Pawn(true, 3, 4);
+        Pawn pawn5 = new Pawn(true, 5, 5);
+        Pawn pawn6 = new Pawn(true, 5, 3);
+        Pawn pawn7 = new Pawn(true, 3, 5);
+        Pawn pawn8 = new Pawn(true, 3, 3);
+        board = quickSetUp(queen, pawn, pawn2, pawn3, pawn4, pawn5, pawn6, pawn7, pawn8);
+        ArrayList<ChessTile> validMoves = queen.showValidMoves(board, queen);
+        assertEquals(0, validMoves.size());
+        boolean canMoveRight = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 4 && chessTile.getYtile() == 5);
+        boolean canMoveLeft = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 4 && chessTile.getYtile() == 3);
+        boolean canMoveUpRight = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 3 && chessTile.getYtile() == 5);
+        boolean canMoveUpLeft = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 3 && chessTile.getYtile() == 3);
+        boolean canMoveDown = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 5 && chessTile.getYtile() == 4);
+        boolean canMoveUp = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 3 && chessTile.getYtile() == 4);
+        boolean canMoveDownLeft = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 5 && chessTile.getYtile() == 3);
+        boolean canMoveDownRight = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 5 && chessTile.getYtile() == 5);
+
+
+
+        assertFalse(canMoveDownLeft);
+        assertFalse(canMoveDownRight);
+        assertFalse(canMoveUpLeft);
+        assertFalse(canMoveUpRight);
+        assertFalse(canMoveRight);
+        assertFalse(canMoveLeft);
+        assertFalse(canMoveDown);
+        assertFalse(canMoveUp);
+
+
+
+        // test for all moves open
+        queen = new Queen(true, 4, 4);
+        board = quickSetUp(queen);
+        validMoves = queen.showValidMoves(board, queen);
+        assertEquals(27, validMoves.size());
+        canMoveRight = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 4 && chessTile.getYtile() == 7);
+        canMoveLeft = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 4 && chessTile.getYtile() == 0);
+        canMoveUpRight = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 1 && chessTile.getYtile() == 7);
+        canMoveUpLeft = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 0 && chessTile.getYtile() == 0);
+        canMoveDown = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 7 && chessTile.getYtile() == 4);
+        canMoveUp = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 0 && chessTile.getYtile() == 4);
+        canMoveDownLeft = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 7 && chessTile.getYtile() == 1);
+        canMoveDownRight = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 7 && chessTile.getYtile() == 7);
+
+
+
+        assertTrue(canMoveRight);
+        assertTrue(canMoveLeft);
+        assertTrue(canMoveUpRight);
+        assertTrue(canMoveUpLeft);
+        assertTrue(canMoveDown);
+        assertTrue(canMoveUp);
+        assertTrue(canMoveDownLeft);
+        assertTrue(canMoveDownRight);
     }
     @Test
     public void validQueenCapture() throws Exception{
