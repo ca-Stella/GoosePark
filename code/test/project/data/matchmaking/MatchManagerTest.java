@@ -2,7 +2,39 @@ package project.data.matchmaking;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import project.data.authentication.User;
+
+import java.util.ArrayList;
+
 import static org.junit.jupiter.api.Assertions.*;
-;
 public class MatchManagerTest {
+    private User player1;
+    private User player2;
+    private ArrayList<User> players;
+
+    /**
+     *  I just copied this from Yehya's tests, creates fake user to by used by the tests
+     */
+    @BeforeEach
+    void setUp() {
+        // Mock User creation (since User class is not fully implemented)
+        player1 = new User("player1", "player1@example.com", "pass1") {
+            @Override
+            public int getElo() { return 1500; }
+            @Override
+            public String getUsername() { return "player1"; }
+        };
+
+        player2 = new User("player2", "player2@example.com", "pass2") {
+            @Override
+            public int getElo() { return 1500; }
+            @Override
+            public String getUsername() { return "player2"; }
+        };
+
+        players = new ArrayList<>();
+        players.add(player1);
+        players.add(player2);
+    }
+
 }
