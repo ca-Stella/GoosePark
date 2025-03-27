@@ -47,6 +47,7 @@ public class TestPiece {
     @BeforeEach
     public void setUp() throws Exception {
 
+
     }
 
     @AfterEach
@@ -146,7 +147,19 @@ public class TestPiece {
         assertFalse(canMoveBack);
 
 
-        // test for piece blocking all moves
+        // test for all moves open
+        rook = new Rook(true, 4, 4);
+        board = quickSetUp(rook);
+        validMoves = rook.showValidMoves(board, rook);
+        assertEquals(14, validMoves.size());
+        canMoveUp = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 0 && chessTile.getYtile() == 4);
+        canMoveBack = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 7 && chessTile.getYtile() == 4);
+        canMoveLeft = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 4 && chessTile.getYtile() == 0);
+        canMoveRight = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 4 && chessTile.getYtile() == 7);
+        assertTrue(canMoveUp);
+        assertTrue(canMoveBack);
+        assertTrue(canMoveLeft);
+        assertTrue(canMoveRight);
 
 
         // test for piece
