@@ -4,6 +4,8 @@ import project.data.authentication.User;
 
 import java.net.Socket;
 import java.util.ArrayList;
+import javax.mail.*;
+import javax.mail.internet.*;
 
 public class Client {
     private static  User user;
@@ -65,6 +67,10 @@ public class Client {
      * */
     public static boolean updateUserInfoDB(User user) {
         return false;
+    }
+
+    public static void sendEmail(String recipient, String subject, String body) {
+
     }
 
     public static  void addObserver(Observer observer) {
