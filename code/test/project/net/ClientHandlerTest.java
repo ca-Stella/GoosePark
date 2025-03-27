@@ -6,9 +6,12 @@ import org.junit.jupiter.api.Test;
 import project.data.authentication.RegisterUser;
 import project.data.authentication.User;
 
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+
 public class ClientHandlerTest {
     public static Thread serverThread;
     public static User user;
+    public static ClientHandler clientHandler;
 
     @BeforeAll
     public static void setup() {
@@ -24,7 +27,15 @@ public class ClientHandlerTest {
     }
 
     @Test
-    public void testClientHandlerSendResponse() {
+    public void testClientHandlerLogin() {
+        Client.sendRequestToServer(user, MessageType.LOGIN);
+        clientHandler = Server.getClientHandler("Test");
+        assertNotNull(clientHandler);
+    }
 
+    @Test
+    public void testClientHandlerSendResponse() {
+        clientHandler.sendResponse("Test response", MessageType.SEND_MOVE);
+        // Make sure client gets response
     }
 }
