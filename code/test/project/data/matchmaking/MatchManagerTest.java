@@ -37,4 +37,14 @@ public class MatchManagerTest {
         players.add(player2);
     }
 
+
+    /**
+     * @author Hayden Dusyk
+     * test to verify that a new MatchManager object can susseccfully be created.
+     */
+    @Test
+    void validConstructorTest(){
+        MatchManager testMatchManager = new MatchManager();
+        assertNotNull(testMatchManager);
+    }
 }
