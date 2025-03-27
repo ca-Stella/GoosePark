@@ -17,7 +17,7 @@ import project.data.games.tictactoe.TicTacToeGameLogic;
 
 public class TicTacToeController  implements Observer { //mextends AbstractGameController
     public GridPane tttGrid;
-    private TicTacToeGameLogic Game;
+    private TicTacToeGameLogic game;
     private GridPane grid;
     private PieceType myPiece;
 
@@ -51,12 +51,19 @@ public class TicTacToeController  implements Observer { //mextends AbstractGameC
                             public void handle(MouseEvent mouseEvent) {
 
                                 // do sth handleClick(button, parent, k, l));
-                                boolean done = miniBoard.placePiece(Position.indToPos(1), myPiece); // SOME MATH
-                                if (done) {
+                                boolean validMove = miniBoard.placePiece(Position.indToPos(1), myPiece); // SOME MATH
+                                if (validMove) {
                                     button.setText(myPiece.name());
                                     button.getStyleClass().add(".taken");
                                     button.getStyleClass().add(".x");
                                     button.setDisable(true);
+
+
+                                    // Make moveInfo
+
+                                    // Check if mini board won
+                                    game.updateBoard();
+
                                 }
                             }
                         });
