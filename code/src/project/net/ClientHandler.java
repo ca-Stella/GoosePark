@@ -6,6 +6,7 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.net.Socket;
+import java.util.List;
 
 public class ClientHandler implements Runnable {
     private Socket clientSocket;
@@ -38,6 +39,15 @@ public class ClientHandler implements Runnable {
 
     @Override
     public void run() {
-
+        while (clientSocket.isConnected()) {
+            try {
+                Object object = ois.readObject();
+                if (object instanceof Message request) {
+                    Server.handleRequest(request.data, request.type);
+                }
+            } catch (IOException | ClassNotFoundException e) {
+                System.out.println(e);
+            }
+        }
     }
 }
