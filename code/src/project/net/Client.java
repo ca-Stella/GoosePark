@@ -73,8 +73,45 @@ public class Client {
         return false;
     }
 
-    public static void sendEmail(String recipient, String subject, String body) {
+    /**
+     * Validates the recipients email address, sends an email to the recipient with the given subject and body.
+     * @param recipient The recipient's email address
+     * @param subject The subject of the email
+     * @param body The body of the email
+     * @throws InvalidEmailException The exception thrown in case of an invalid email
+     */
+    public static void sendEmail(String recipient, String subject, String body) throws InvalidEmailException {
+        // Login credentials for verification email account
+        final string gmailUsername = "omgverify300@gmail.com";
+        final string gmailPassword = "seng300-is-interesting";
 
+        // Set up the email properties ensuring security (TLS) and authentication
+        Properties props = new Properties();
+        props.put("mail.smtp.auth", "true");
+        props.put("mail.smtp.starttls.enable", "true");
+        props.put("mail.smtp.host", "smtp.gmail.com");
+        props.put("mail.smtp.port", "587");
+
+        // Creates a new session with the login credentials
+        Session gmailSession = Session.getInstance(props, new Authenticator() {
+            protected PasswordAuthentication getPasswordAuthentication() {
+                return new PasswordAuthentication(gmailUsername, gmailPassword);
+            }
+        });
+
+        // Attempt to send the email
+        try {
+            Message message = new MimeMessage(gmailSession);
+            message.setFrom(gmailUsername);
+            message.setRecipients(Message.RecipientType.TO, InternetAddress.parse(recipient));
+            message.setSubject(subject);
+            message.setText(body);
+            Transport.send(message);
+
+        // Catch any exceptions and throw an InvalidEmailException
+        } catch (MessagingException e) {
+            throw new InvalidEmailException("Invalid email address");
+        }
     }
 
     public static  void addObserver(Observer observer) {
