@@ -1,14 +1,17 @@
 package project.net;
 
 import project.data.authentication.User;
+import project.data.authentication.exceptions.InvalidEmailException;
 
 import java.net.Socket;
 import java.util.ArrayList;
 
+import java.util.Properties;
+import jakarta.mail.*;
+import jakarta.mail.internet.*;
+
 public class Client {
     private static  User user;
-    public static  final String IP_ADDRESS = "127.0.0.1";
-    public static final int PORT = 5000;
     private static  Socket socket;
     private static  ArrayList<Observer> observerList;
 
@@ -28,6 +31,10 @@ public class Client {
     }
 
     public static  void handleResponse(Object response, MessageType type) {}
+
+    public User getUser() {
+        return null;
+    }
 
     /**
      * This method adds a new user to the database. Autheniaction's methods first have to make a user then
@@ -75,6 +82,46 @@ public class Client {
         return false;
     }
 
+    /**
+     * Validates the recipients email address, sends an email to the recipient with the given subject and body.
+     * @param recipient The recipient's email address
+     * @param subject The subject of the email
+     * @param body The body of the email
+     * @throws InvalidEmailException The exception thrown in case of an invalid email
+     */
+    public static void sendEmail(String recipient, String subject, String body) throws InvalidEmailException {
+        // Login credentials for verification email account
+        final String gmailUsername = "omgverify300@gmail.com";
+        final String gmailPassword = "seng300-is-interesting";
+
+        // Set up the email properties ensuring security (TLS) and authentication
+        Properties props = new Properties();
+        props.put("mail.smtp.auth", "true");
+        props.put("mail.smtp.starttls.enable", "true");
+        props.put("mail.smtp.host", "smtp.gmail.com");
+        props.put("mail.smtp.port", "587");
+
+        // Creates a new session with the login credentials
+        Session gmailSession = Session.getInstance(props, new Authenticator() {
+            protected PasswordAuthentication getPasswordAuthentication() {
+                return new PasswordAuthentication(gmailUsername, gmailPassword);
+            }
+        });
+
+        // Attempt to send the email
+        try {
+            MimeMessage message = new MimeMessage(gmailSession);
+            message.setFrom(gmailUsername);
+            message.setRecipients(MimeMessage.RecipientType.TO, InternetAddress.parse(recipient));
+            message.setSubject(subject);
+            message.setText(body);
+            Transport.send(message);
+
+        // Catch any exceptions and throw an InvalidEmailException
+        } catch (MessagingException e) {
+            throw new InvalidEmailException("Invalid email address");
+        }
+    }
 
     /**
      *This methods removes an observer from the observerList
