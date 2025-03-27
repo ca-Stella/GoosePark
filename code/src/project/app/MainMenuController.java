@@ -2,6 +2,8 @@ package project.app;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.image.ImageView;
 import javafx.stage.Stage;
 import project.data.authentication.User;
 import project.net.Server;
@@ -17,10 +19,12 @@ import java.io.IOException;
  * @author Fred Dilger
  */
 public class MainMenuController extends AbstractController {
-	private static final String FXML_PATH = "main-menu-view.fxml";
+	private static final String FXML_PATH = "main-menu.fxml";
 	@FXML private Button playGameButton;
 	@FXML private Button logOutButton;
 	@FXML private Button profileButton;
+	@FXML private ImageView profileImageView;
+	@FXML private Label profileLabel;
 	@FXML private Button viewLeaderboardButton;
 	private final User user;
 	private final Server server;

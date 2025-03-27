@@ -19,7 +19,7 @@ public class ChatController extends AbstractController {
 	private final ArrayList<String> chatHistory = new ArrayList<>();
 
 	public ChatController() {
-		super("");
+		super("chat.fxml");
 	}
 
 	/**
