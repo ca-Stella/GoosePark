@@ -50,7 +50,7 @@ public final class Server {
         for (int i = 0; i < clients.size(); i++){
             ClientHandler handler = clients.get(i);
             User user = handler.getUser();
-            if(user.getUsername() == username){
+            if(user != null && user.getUsername() == username){
                 return handler;
             }
         }
@@ -66,7 +66,7 @@ public final class Server {
         for (int i = 0; i < clients.size(); i++){
             ClientHandler clientHandler = clients.get(i);
             User user = clientHandler.getUser();
-            if (user.getUsername() != null){
+            if (user != null && user.getUsername() != null){
                 onlineUsers.add(user.getUsername());
             }
         }
