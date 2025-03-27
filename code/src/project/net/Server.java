@@ -1,10 +1,12 @@
 package project.net;
 
+import project.data.authentication.User;
 import project.data.matchmaking.MatchManager;
 
 import java.util.ArrayList;
 import java.net.*;
 import java.io.*;
+import java.util.List;
 
 public final class Server {
     private static ArrayList<ClientHandler> clients;
@@ -36,6 +38,39 @@ public final class Server {
 
     public static int handleRequest(Object request, MessageType type) {
         return 1;
+    }
+
+    /**
+     * Get the client handler by username
+     * if the username is not found, returns null
+     * @param username
+     * @return
+     */
+    private static ClientHandler getClientHandler(String username){
+        for (int i = 0; i < clients.size(); i++){
+            ClientHandler handler = clients.get(i);
+            User user = handler.getUser();
+            if(user.getUsername() == username){
+                return handler;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * returns a list of current online users
+     * @return
+     */
+    private static List getOnlineUsers(){
+        List onlineUsers = new ArrayList<>();
+        for (int i = 0; i < clients.size(); i++){
+            ClientHandler clientHandler = clients.get(i);
+            User user = clientHandler.getUser();
+            if (user.getUsername() != null){
+                onlineUsers.add(user.getUsername());
+            }
+        }
+        return onlineUsers;
     }
 
     private static boolean Login(){
