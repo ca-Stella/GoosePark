@@ -1,4 +1,7 @@
 module project.app {
+	requires org.eclipse.angus.mail;
+	requires jakarta.mail;
+
 	requires javafx.controls;
 	requires javafx.fxml;
 

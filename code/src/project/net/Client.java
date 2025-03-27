@@ -1,11 +1,14 @@
 package project.net;
 
 import project.data.authentication.User;
+import project.data.authentication.exceptions.InvalidEmailException;
 
 import java.net.Socket;
 import java.util.ArrayList;
-import javax.mail.*;
-import javax.mail.internet.*;
+
+import java.util.Properties;
+import jakarta.mail.*;
+import jakarta.mail.internet.*;
 
 public class Client {
     private static  User user;
@@ -82,8 +85,8 @@ public class Client {
      */
     public static void sendEmail(String recipient, String subject, String body) throws InvalidEmailException {
         // Login credentials for verification email account
-        final string gmailUsername = "omgverify300@gmail.com";
-        final string gmailPassword = "seng300-is-interesting";
+        final String gmailUsername = "omgverify300@gmail.com";
+        final String gmailPassword = "seng300-is-interesting";
 
         // Set up the email properties ensuring security (TLS) and authentication
         Properties props = new Properties();
@@ -101,9 +104,9 @@ public class Client {
 
         // Attempt to send the email
         try {
-            Message message = new MimeMessage(gmailSession);
+            MimeMessage message = new MimeMessage(gmailSession);
             message.setFrom(gmailUsername);
-            message.setRecipients(Message.RecipientType.TO, InternetAddress.parse(recipient));
+            message.setRecipients(MimeMessage.RecipientType.TO, InternetAddress.parse(recipient));
             message.setSubject(subject);
             message.setText(body);
             Transport.send(message);

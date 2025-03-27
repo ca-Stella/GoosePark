@@ -1,7 +1,6 @@
 package project.data.authentication;
 
 import project.data.authentication.exceptions.*;
-import project.
 
 /**
  * RegisterUser
