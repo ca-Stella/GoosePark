@@ -127,13 +127,29 @@ public class TestPiece {
     }
     @Test
     public void showRookValidMoves() throws Exception{
-        // create pieces for testing
-        Rook rook = new Rook(true, 3, 3);
-        Pawn pawn = new Pawn(true, 3, 5);
-        Pawn pawn2 = new Pawn(false, 3, 7);
+        // test for piece blocking all moves
+        Rook rook = new Rook(true, 5, 3);
+        Pawn pawn = new Pawn(true, 5, 4);
+        Pawn pawn2 = new Pawn(true, 5, 2);
+        Pawn pawn3 = new Pawn(true, 6, 3);
+        Pawn pawn4 = new Pawn(true, 4, 3);
+        board = quickSetUp(rook, pawn, pawn2, pawn3, pawn4);
+        ArrayList<ChessTile> validMoves = pawn.showValidMoves(board, rook);
+        assertEquals(0, validMoves.size());
+        boolean canMoveRight = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 5 && chessTile.getYtile() == 4);
+        boolean canMoveLeft = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 5 && chessTile.getYtile() == 2);
+        boolean canMoveUp = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 4 && chessTile.getYtile() == 3);
+        boolean canMoveBack = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 6 && chessTile.getYtile() == 3);
+        assertFalse(canMoveRight);
+        assertFalse(canMoveLeft);
+        assertFalse(canMoveUp);
+        assertFalse(canMoveBack);
 
-        //create board
-        board = quickSetUp(rook, pawn, pawn2);
+
+        // test for piece blocking all moves
+
+
+        // test for piece
 
     }
     @Test
