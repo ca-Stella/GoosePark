@@ -27,10 +27,10 @@ public class TicTacToe extends Application {
     public void start(Stage stage) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(TicTacToe.class.getResource("tictactoe.fxml"));
         Scene scene = new Scene(fxmlLoader.load());
-        //Students edit here to set up the scene
         stage.setTitle("TTT (v1)");
+
         stage.setScene(scene);
-//        scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("styles.css")).toExternalForm()); // add css according to lecture
+        scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("styles.css")).toExternalForm()); // add css according to lecture
         stage.show();
     }
 }

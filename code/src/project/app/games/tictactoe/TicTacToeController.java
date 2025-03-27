@@ -32,9 +32,14 @@ public class TicTacToeController  implements Observer { //mextends AbstractGameC
             for (int j = 0; j < 3; j++) {
                 TicTacToeMiniBoard miniBoard = new TicTacToeMiniBoard();
                 GridPane miniGrid = new GridPane();
+                miniGrid.getStyleClass().add("mini-grid");
+                miniGrid.setMinWidth(128);
+                miniGrid.setMaxWidth(128);
                 for (int k = 0; k < 3; k++) {
                     for (int l = 0; l < 3; l++) {
                         Button button = new Button();
+                        button.setPrefWidth(40);
+                        button.setPrefHeight(40);
                         miniGrid.add(button, l, k);
                         button.setOnMouseClicked(new EventHandler<MouseEvent>() {
                             @Override
