@@ -81,8 +81,21 @@ public class MatchManagerTest {
      */
     @Test
     void addMatchTest_validInput() throws Match.GameIDExistsException {
-        Match testMatch = new Match("CHS", players);
+        Match testMatch = new Match("CHS01test", players);
         testMatchManager.addMatch(testMatch);
         assertEquals(testMatchManager.getActiveMatches().getFirst(), testMatch);
+    }
+
+    /**
+     * @author Hayden Dusyk
+     * test to see if the remove match method, can remove a Match
+     */
+    @Test
+    void removeMatchTest_valid1() throws Match.GameIDExistsException {
+        Match testMatch = new Match("CHS01test", players);
+        testMatchManager.addMatch(testMatch);
+        assertEquals(testMatchManager.getActiveMatches().getFirst(), testMatch);
+        testMatchManager.removeMatch(testMatch);
+        assertNull(testMatchManager.getActiveMatches().getFirst());
     }
 }
