@@ -1,0 +1,36 @@
+package project.app.games.tictactoe;
+
+import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+
+import java.io.IOException;
+import java.util.Objects;
+
+
+/**
+ * Application for TicTacToe
+ *
+ * @author Stella Heo
+ * @version 1.0
+ */
+public class TicTacToe extends Application {
+
+    public static final String version = "1.0";
+
+    public static void main(String[] args) {
+        launch(args);
+    }
+
+    @Override
+    public void start(Stage stage) throws IOException {
+        FXMLLoader fxmlLoader = new FXMLLoader(TicTacToe.class.getResource("tictactoe.fxml"));
+        Scene scene = new Scene(fxmlLoader.load());
+        //Students edit here to set up the scene
+        stage.setTitle("TTT (v1)");
+        stage.setScene(scene);
+//        scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("styles.css")).toExternalForm()); // add css according to lecture
+        stage.show();
+    }
+}

@@ -10,4 +10,7 @@ module project.app {
 
 	exports project.app.games.chess;
 	opens project.app.games.chess to javafx.fxml;
+
+	exports project.app.games.tictactoe;
+	opens project.app.games.tictactoe to javafx.fxml;
 }

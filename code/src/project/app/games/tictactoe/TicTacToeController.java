@@ -1,5 +1,9 @@
 package project.app.games.tictactoe;
 
+import javafx.event.EventHandler;
+import javafx.fxml.FXML;
+import javafx.scene.input.MouseButton;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
 import project.app.games.AbstractGameController;
 import project.data.authentication.User;
@@ -9,27 +13,40 @@ import project.net.Server;
 import javafx.scene.control.Button;
 import project.data.games.tictactoe.TicTacToeGameLogic;
 
-public class TicTacToeController extends AbstractGameController implements Observer {
+public class TicTacToeController  implements Observer { //mextends AbstractGameController
+    public GridPane tttGrid;
     private TicTacToeGameLogic Game;
     private GridPane grid;
+    public TicTacToeController() {
 
-	public TicTacToeController(User player, User opponent, Server server) {
-		super(player, opponent, server, "");
-        // Decide X and O players.
-	}
+    }
 
+//	public TicTacToeController(User player, User opponent, Server server) {
+//		super(player, opponent, server, "");
+//        // Decide X and O players.
+//	}
+
+    @FXML
     public void initialize() {
-//        for (int i = 0; i < 3){
-//            for (int j = 0; j < 3){
-//                parent = new TicTacToeMiniBoard();
-//                for (int k = 0; k < 3){
-//                    for (int l = 0; l < 3){
-//                        button = new Button();
-//                        button.setOnClick(handleClick(button, parent, k, l));
-//                    }
-//                }
-//            }
-//        }
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                TicTacToeMiniBoard miniBoard = new TicTacToeMiniBoard();
+                GridPane miniGrid = new GridPane();
+                for (int k = 0; k < 3; k++) {
+                    for (int l = 0; l < 3; l++) {
+                        Button button = new Button();
+                        miniGrid.add(button, l, k);
+                        button.setOnMouseClicked(new EventHandler<MouseEvent>() {
+                            @Override
+                            public void handle(MouseEvent mouseEvent) {
+                                // do sth handleClick(button, parent, k, l));
+                            }
+                        });
+                    }
+                }
+                tttGrid.add(miniGrid, j, i);
+            }
+        }
     }
 
     /**
