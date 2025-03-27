@@ -52,6 +52,15 @@ public class MatchManagerTest {
 
     /**
      * @author Hayden Dusyk
+     * test to verify that the array of active matches is empty of initialization
+     */
+    @Test
+    void getActiveMatchesTest_empty(){
+        assertNull(testMatchManager.getActiveMatches().getFirst());
+    }
+
+    /**
+     * @author Hayden Dusyk
      * test on the createMatch method with a vaild Input
      * @throws Match.GameIDExistsException idk rn
      */
