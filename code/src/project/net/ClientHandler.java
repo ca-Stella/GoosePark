@@ -43,11 +43,26 @@ public class ClientHandler implements Runnable {
             try {
                 Object object = ois.readObject();
                 if (object instanceof Message request) {
-                    Server.handleRequest(request.data, request.type);
+                    handleRequest(request);
                 }
             } catch (IOException | ClassNotFoundException e) {
                 System.out.println(e);
             }
+        }
+    }
+
+    private void handleRequest(Message request) {
+        switch (request.type) {
+            case MessageType.LOGIN:
+                if (request.data instanceof User userToLogin) {
+                    user = userToLogin;
+                }
+                break;
+            case MessageType.LOGOUT:
+                user = null;
+            default:
+                Server.handleRequest(request.data, request.type);
+                break;
         }
     }
 }
