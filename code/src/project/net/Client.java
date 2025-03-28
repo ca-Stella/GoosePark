@@ -63,7 +63,7 @@ public class Client {
      * @param request: the data of the request
      * @param type: the type of message being sent to the server
      */
-    public static  int sendRequestToServer(Object request, MessageType type){
+    public static Object sendRequestToServer(Object request, MessageType type){
         try {
             if (socket == null || socket.isClosed()) {
                 System.out.println("Unable to connect to server. Ensure the server has been started and try again.");
@@ -71,19 +71,17 @@ public class Client {
             }
 
             // Send the request to server
-            oos.writeObject(type);
-            oos.writeObject(request);
+            oos.writeObject(new Message(type, request));
             oos.flush();
 
             // Wait for response from server
-            Object response = ois.readObject();
-            handleResponse(request, type);
+            Object response = responseQueue.take();
 
-            return 0; // Successfully processed request
+            return response; // Successfully processed request
 
-        } catch (IOException | ClassNotFoundException e) {
+        } catch (IOException | InterruptedException e) {
             System.out.println("Error sending request to server: " + e.getMessage());
-            return -1;
+            return null;
         }
     }
 
