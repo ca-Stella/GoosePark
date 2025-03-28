@@ -19,10 +19,10 @@ public class TestUserInformationManager {
      */
     @Test
     public void changeUsernameNotLoggedIn() {
-        User newUser = RegisterUser.registerAccount("bob", "bobsemail@gmail.com", "b0b");
+        User newUser = RegisterUser.registerAccount("bob++", "bobsemail@gmail.com", "b0b+++");
 
         try{
-            UserInformationManager.changeUsername(newUser, "BOB_THE_BEST_PLAYER");
+            UserInformationManager.changeUsername(newUser, "BOB_THE_BEST");
             assert false;//Intentionally will cause the test to fail (method is expected to throw an exception)
         } catch (NotLoggedInException e){
             assert true;//Intentionally will cause the test to pass
@@ -38,11 +38,11 @@ public class TestUserInformationManager {
      */
     @Test
     public void changeUsernameLoggedIn() {
-        User newUser = RegisterUser.registerAccount("bob", "bobsemail@gmail.com", "b0b");
+        User newUser = RegisterUser.registerAccount("bob_=-", "bobsemail@gmail.com", "b0b+++");
 
         try{
-            UserInformationManager.changeUsername(newUser, "BOB_THE_BEST_PLAYER");
-            assertEquals("BOB_THE_BEST_PLAYER", newUser.getUsername());
+            UserInformationManager.changeUsername(newUser, "BOB_THE_BEST");
+            assertEquals("BOB_THE_BEST", newUser.getUsername());
         } catch (RuntimeException e) {//Catches general exceptions
             assert false;//Intentionally will cause the test to fail (not expected to throw an exception)
         }
@@ -55,10 +55,10 @@ public class TestUserInformationManager {
      */
     @Test
     public void changeUsernameIncorrectInfo() {
-        User newUser = RegisterUser.registerAccount("bob", "bobsemail@gmail.com", "b0b");
+        User newUser = RegisterUser.registerAccount("bob:]]", "bobsemail@gmail.com", "b  0 b");
 
         try{
-            UserInformationManager.changeUsername(newUser, INSERT_USERNAME_FORMAT_THATLL_FAIL);
+            UserInformationManager.changeUsername(newUser, "bob :]");
             assert false;//Intentionally will cause the test to fail (method is expected to throw an exception)
         } catch (CannotUpdateUserInformationException e){
             assert true;//Intentionally will cause the test to pass
@@ -74,7 +74,7 @@ public class TestUserInformationManager {
      */
     @Test
     public void changeEmailNotLoggedIn() {
-        User newUser = RegisterUser.registerAccount("bob", "bobsemail@gmail.com", "b0b");
+        User newUser = RegisterUser.registerAccount("bobawd", "bobsemail@gmail.com", "b0b++-");
 
         try{
             UserInformationManager.changeEmail(newUser, "comments@whitehouse.gov");
@@ -93,7 +93,7 @@ public class TestUserInformationManager {
      */
     @Test
     public void changeEmailLoggedIn() {
-        User newUser = RegisterUser.registerAccount("bob", "bobsemail@gmail.com", "b0b");
+        User newUser = RegisterUser.registerAccount("bob-0f", "bobsemail@gmail.com", "b0ba-0wd+");
 
         try{
             UserInformationManager.changeEmail(newUser, "comments@whitehouse.gov");
@@ -110,10 +110,10 @@ public class TestUserInformationManager {
      */
     @Test
     public void changeEmailIncorrectInfo() {
-        User newUser = RegisterUser.registerAccount("bob", "bobsemail@gmail.com", "b0b");
+        User newUser = RegisterUser.registerAccount("bob{}->", "bobsemail@gmail.com", "b0b           ");
 
         try{
-            UserInformationManager.changeEmail(newUser, INSERT_EMAIL_FORMAT_THATLL_FAIL);
+            UserInformationManager.changeEmail(newUser, "SUPER VALID EMAIL YES AT EMAIL.COM");
             assert false;//Intentionally will cause the test to fail (method is expected to throw an exception)
         } catch (CannotUpdateUserInformationException e){
             assert true;//Intentionally will cause the test to pass
@@ -129,7 +129,7 @@ public class TestUserInformationManager {
      */
     @Test
     public void changePasswordNotLoggedIn() {
-        User newUser = RegisterUser.registerAccount("bob", "bobsemail@gmail.com", "b0b");
+        User newUser = RegisterUser.registerAccount("bob=)", "bobsemail@gmail.com", "b0b             ");
 
         try{
             UserInformationManager.changePassword(newUser, "qwertyboi");
@@ -148,11 +148,11 @@ public class TestUserInformationManager {
      */
     @Test
     public void changePasswordLoggedIn() {
-        User newUser = RegisterUser.registerAccount("bob", "bobsemail@gmail.com", "b0b");
+        User newUser = RegisterUser.registerAccount("bob:()", "bobsemail@gmail.com", "b0b :()");
 
         try{
-            UserInformationManager.changePassword(newUser, "qwertyboi");
-            assertEquals("qwertyboi", newUser.getPassword());
+            UserInformationManager.changePassword(newUser, "qwertyboi :O");
+            assertEquals("qwertyboi :O", newUser.getPassword());
         } catch (RuntimeException e) {//Catches general exceptions
             assert false;//Intentionally will cause the test to fail (not expected to throw an exception)
         }
@@ -165,10 +165,10 @@ public class TestUserInformationManager {
      */
     @Test
     public void changePasswordIncorrectInfo() {
-        User newUser = RegisterUser.registerAccount("bob", "bobsemail@gmail.com", "b0b");
+        User newUser = RegisterUser.registerAccount("bob:()", "bobsemail@gmail.com", "b0b :()");
 
         try{
-            UserInformationManager.changePassword(newUser, INSERT_PASSWORD_FORMAT_THATLL_FAIL);
+            UserInformationManager.changePassword(newUser, "qwertyboi");
             assert false;//Intentionally will cause the test to fail (method is expected to throw an exception)
         } catch (CannotUpdateUserInformationException e){
             assert true;//Intentionally will cause the test to pass
@@ -184,7 +184,7 @@ public class TestUserInformationManager {
      */
     @Test
     public void changeEloNotLoggedIn() {
-        User newUser = RegisterUser.registerAccount("bob", "bobsemail@gmail.com", "b0b");
+        User newUser = RegisterUser.registerAccount("bob:O", "bobsemail@gmail.com", "b0b ++++++++");
 
         try{
             UserInformationManager.changeElo(newUser, 100);
@@ -203,11 +203,11 @@ public class TestUserInformationManager {
      */
     @Test
     public void changeEloLoggedIn() {
-        User newUser = RegisterUser.registerAccount("bob", "bobsemail@gmail.com", "b0b");
+        User newUser = RegisterUser.registerAccount("bob:O", "bobsemail@gmail.com", "b0b :O");
 
         try{
-            UserInformationManager.changeElo(newUser, 999999999);
-            assertEquals(999999999, newUser.getElo());
+            UserInformationManager.changeElo(newUser, 999);
+            assertEquals(999, newUser.getElo());
         } catch (RuntimeException e) {//Catches general exceptions
             assert false;//Intentionally will cause the test to fail (not expected to throw an exception)
         }
@@ -220,10 +220,10 @@ public class TestUserInformationManager {
      */
     @Test
     public void changeEloIncorrectInfo() {
-        User newUser = RegisterUser.registerAccount("bob", "bobsemail@gmail.com", "b0b");
+        User newUser = RegisterUser.registerAccount("bob:)", "bobsemail@gmail.com", "b0b :(");
 
         try{
-            UserInformationManager.changeElo(newUser, INSERT_ELO_FORMAT_THATLL_FAIL);
+            UserInformationManager.changeElo(newUser, 999999999);//Elo is too realistically large
             assert false;//Intentionally will cause the test to fail (method is expected to throw an exception)
         } catch (CannotUpdateUserInformationException e){
             assert true;//Intentionally will cause the test to pass
@@ -239,10 +239,10 @@ public class TestUserInformationManager {
      */
     @Test
     public void changeGameHistoryNotLoggedIn() {
-        User newUser = RegisterUser.registerAccount("bob", "bobsemail@gmail.com", "b0b");
-        User opponentUser = RegisterUser.registerAccount("BILLY-BOBBY-JOE", "billybillysilly@gmail.com", "silly");
+        User newUser = RegisterUser.registerAccount("bob:|", "bobsemail@gmail.com", "b0b :sobs:");
+        User opponentUser = RegisterUser.registerAccount("joe:C", "billybillysilly@gmail.com", "silly :silly:");
 
-        GameData properData = new GameData(GameData.GameResult.DEFEAT, INSERT_CORRECT_GAME_ID, INSERT_PROPER_ELO, "BILLY-BOBBY-JOE");
+        GameData properData = new GameData(GameData.GameResult.DEFEAT, INSERT_CORRECT_GAME_ID, 200, 2);
 
         try{
             UserInformationManager.changeGameHistory(newUser, properData);
@@ -261,10 +261,10 @@ public class TestUserInformationManager {
      */
     @Test
     public void changeGameHistoryLoggedIn() {
-        User newUser = RegisterUser.registerAccount("bob", "bobsemail@gmail.com", "b0b");
-        User opponentUser = RegisterUser.registerAccount("BILLY-BOBBY-JOE", "billybillysilly@gmail.com", "silly");
+        User newUser = RegisterUser.registerAccount("bob->", "bobsemail@gmail.com", "b0b<----");
+        User opponentUser = RegisterUser.registerAccount("joe<---", "billybillysilly@gmail.com", "silly_123");
 
-        GameData properData = new GameData(GameData.GameResult.DEFEAT, INSERT_CORRECT_GAME_ID, INSERT_PROPER_ELO, "BILLY-BOBBY-JOE");
+        GameData properData = new GameData(GameData.GameResult.DEFEAT, INSERT_CORRECT_GAME_ID, 200, 2);
 
         try{
             UserInformationManager.changeGameHistory(newUser, properData);
@@ -282,9 +282,10 @@ public class TestUserInformationManager {
     @Test
     public void changeGameHistoryIncorrectInfo() {
         User newUser = RegisterUser.registerAccount("bob", "bobsemail@gmail.com", "b0b");
+        User opponentUser = RegisterUser.registerAccount("joe<---", "billybillysilly@gmail.com", "silly_123");
 
         try{
-            UserInformationManager.changeGameHistory(newUser, INSERT_SOMETHING_INVALID);
+            UserInformationManager.changeGameHistory(newUser, new GameData(GameData.GameResult.DRAW, "not valid game ID", 200, 2));
             assert false;//Intentionally will cause the test to fail (method is expected to throw an exception)
         } catch (CannotUpdateUserInformationException e){
             assert true;//Intentionally will cause the test to pass

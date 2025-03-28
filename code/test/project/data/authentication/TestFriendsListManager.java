@@ -60,7 +60,7 @@ public class TestFriendsListManager {
 
         try{
             FriendsListManager.sendFriendRequest(validUser, validUser2);
-            assertEquals(validUser2, validUser.getFriendRequests().getLast());//Asserts that the most recent friend request of bob is gibby
+            assertEquals(validUser2.getUserID(), validUser.getFriendRequests().getLast());//Asserts that the most recent friend request of bob is gibby
         } catch (UserDoesNotExistException e){
             assert false;//Intentionally fails the test because no exception should be thrown
         }
@@ -133,7 +133,7 @@ public class TestFriendsListManager {
         try{
             FriendsListManager.sendFriendRequest(validUser, validUser2);
             FriendsListManager.rejectFriendRequest(validUser, validUser2);
-            assertFalse(validUser.getFriendRequests().contains(validUser2));//Asserts that the bob's list of friend requests no longer has gibby in it
+            assertFalse(validUser.getFriendRequests().contains(validUser2.getUserID()));//Asserts that the bob's list of friend requests no longer has gibby in it
         } catch (UserDoesNotExistException e){
             assert false;//Intentionally fails the test because no exception should be thrown
         }
@@ -207,7 +207,7 @@ public class TestFriendsListManager {
             FriendsListManager.sendFriendRequest(validUser, validUser2);
             FriendsListManager.acceptFriendRequest(validUser, validUser2);
             FriendsListManager.deleteFriend(validUser, validUser2);
-            assertFalse(validUser.getFriendsList().contains(validUser2));//Asserts that the bob's list of friends no longer has gibby in it
+            assertFalse(validUser.getFriendsList().contains(validUser2.getUserID()));//Asserts that the bob's list of friends no longer has gibby in it
         } catch (UserDoesNotExistException e){
             assert false;//Intentionally fails the test because no exception should be thrown
         }
@@ -280,7 +280,7 @@ public class TestFriendsListManager {
         try{
             FriendsListManager.sendFriendRequest(validUser, validUser2);
             FriendsListManager.acceptFriendRequest(validUser, validUser2);
-            assertTrue(validUser.getFriendsList().contains(validUser2));//Asserts that the bob's list of friends has gibby in it
+            assertTrue(validUser.getFriendsList().contains(validUser2.getUserID()));//Asserts that the bob's list of friends has gibby in it
         } catch (UserDoesNotExistException e){
             assert false;//Intentionally fails the test because no exception should be thrown
         }

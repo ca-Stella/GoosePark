@@ -20,10 +20,10 @@ public class TestResetPasswordSession {
      */
     @Test
     public void sendEmailOTPSuccess() {
-        User user = RegisterUser.registerAccount(INSERT_VALID_USER, INSERT_VALID_EMAIL, INSERT_VALID_PASSWORD);
+        User user = RegisterUser.registerAccount("VALIDUSER", "omgverify300@gmail.com", "i_love_water");
         ResetPasswordSession session = new ResetPasswordSession();
         try{
-            session.sendEmailOTP(INSERT_VALID_EMAIL);
+            session.sendEmailOTP("omgverify300@gmail.com");
             assert true;//Expected to not throw an exception
         } catch (RuntimeException e){
             assert false;//Not expected to catch an exception
@@ -39,9 +39,9 @@ public class TestResetPasswordSession {
     public void sendEmailOTPInvalidEmail() {
         ResetPasswordSession session = new ResetPasswordSession();
         try {
-            session.sendEmailOTP("hehe@gmail.com");
+            session.sendEmailOTP("water.drinker2@gmail.com");
             assert false;//Expected to throw exception
-        } catch (InvalidEmailException){
+        } catch (InvalidEmailException e){
             assert true;//Expected to throw this type of exception
         } catch (RuntimeException e){
             assert false;//Not expected to catch any other exception
@@ -55,10 +55,10 @@ public class TestResetPasswordSession {
      */
     @Test
     public void validateOTPReturnsTrue() {
-        User user = RegisterUser.registerAccount(INSERT_VALID_USER, INSERT_VALID_EMAIL, INSERT_VALID_PASSWORD);
+        User user = RegisterUser.registerAccount("germanjoe", "omgverify300@gmail.com", "joe isn't really german");
         ResetPasswordSession session = new ResetPasswordSession();
         try {
-            session.sendEmailOTP(INSERT_VALID_EMAIL);
+            session.sendEmailOTP("omgverify300@gmail.com");
             //insert code to find what OTP code was sent (requires database or something idk)
             assertTrue(session.validateOTP(INSERT_VALID_OTP));//validateOTP() should return true because the OTP sent is the one it's looking for
         } catch (RuntimeException e){
