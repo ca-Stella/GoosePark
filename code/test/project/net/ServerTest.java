@@ -29,4 +29,51 @@ public class ServerTest {
     public void testServerLogin() {
         assertEquals(1, Server.handleRequest("", MessageType.LOGIN));
     }
+
+    @Test
+    public void testServerLogout() {
+        assertEquals(1, Server.handleRequest("", MessageType.LOGOUT));
+    }
+
+    @Test
+    public void testJoinQueue() {
+        assertEquals(1, Server.handleRequest("", MessageType.JOIN_QUEUE));
+    }
+
+    @Test
+    public void testLeaveQueue() {
+        assertEquals(1, Server.handleRequest("", MessageType.LEAVE_QUEUE));
+    }
+
+    @Test
+    public void testSendMove() {
+        assertEquals(1, Server.handleRequest("", MessageType.SEND_MOVE));
+    }
+
+    @Test
+    public void testReceiveMove() {
+        assertEquals(1, Server.handleRequest("", MessageType.RECEIVE_MOVE));
+    }
+
+    @Test
+    public void testSendChatMessage() {
+        assertEquals(1, Server.handleRequest("", MessageType.SEND_CHAT));
+    }
+
+    @Test
+    public void testReceiveChatMessage() {
+        assertEquals(1, Server.handleRequest("", MessageType.RECEIVE_CHAT));
+    }
+
+    @Test
+    public void testOnlineUsersListContainsLoggedInUser() {
+        // i think this oly works if getOnlineUsers() is public or exposed for test
+        List<String> onlineUsers = Server.getOnlineUsers();
+        assertTrue(onlineUsers.contains("Test"));
+    }
+
+    @Test
+    public void testInvalidMessageType() {
+        assertDoesNotThrow(() -> Server.handleRequest("", null));
+    }
 }
