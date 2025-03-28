@@ -146,7 +146,17 @@ public class MatchTest {
         });
     }
 
+    @Test
+    void testToString() throws Match.GameIDExistsException {
+        Match match = new Match("CHS001", players);
 
-
+        String matchString = match.toString();
+        assertTrue(matchString.contains("Match ID: CHS001"));
+        assertTrue(matchString.contains("Game Type: chess"));
+        assertTrue(matchString.contains("State: NOT_STARTED"));
+        assertTrue(matchString.contains("Players: 2"));
+        assertTrue(matchString.contains("1. " + player1.getUsername()));
+        assertTrue(matchString.contains("2. " + player2.getUsername()));
+    }
 
 }
