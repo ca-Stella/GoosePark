@@ -61,7 +61,7 @@ public final class Server {
      * returns a list of current online users
      * @return
      */
-    private static List getOnlineUsers(){
+    public static List getOnlineUsers(){
         List onlineUsers = new ArrayList<>();
         for (int i = 0; i < clients.size(); i++){
             ClientHandler clientHandler = clients.get(i);
