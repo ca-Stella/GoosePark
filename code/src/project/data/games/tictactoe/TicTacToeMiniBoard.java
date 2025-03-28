@@ -11,7 +11,7 @@ import java.util.ArrayList;
 
 public class TicTacToeMiniBoard extends AbstractBoard {
 
-    private ArrayList<ArrayList<TicTacToeTile>> miniboard;      //it says Array in the diagram but that don't work for this
+    private ArrayList<ArrayList<TicTacToeTile>> tiles;      //it says Array in the diagram but that don't work for this
     private boolean isFull = false;
     private WinState winstate = WinState.NONE;
     private PieceType winner = null;
@@ -20,7 +20,13 @@ public class TicTacToeMiniBoard extends AbstractBoard {
      * This is the constructor for all the TicTacToeMiniBoards.
      */
     public TicTacToeMiniBoard() {
-
+        for (int i = 0; i < 3; i++){
+            ArrayList<TicTacToeTile> row = new ArrayList<>();
+            for (int j = 0; j < 3; j++){
+                row.add(new TicTacToeTile());
+            }
+            tiles.add(row);
+        }
     }
 
     /**
@@ -28,6 +34,11 @@ public class TicTacToeMiniBoard extends AbstractBoard {
      * @return true if it's a valid move, else returns false
      */
     protected boolean isValidMove(Position pos){
+        // If the TicTacToeTile in the position is taken, return false
+        if (this.tiles.get(pos.getRow()).get(pos.getCol()).isTaken()){
+            return false;
+        }
+        // Otherwise, the position is empty and the move is valid
         return true;
     }
 
@@ -36,7 +47,21 @@ public class TicTacToeMiniBoard extends AbstractBoard {
      * @return ArrayList of Positions.
      */
     protected ArrayList<Position> getEmptyPositions() {
-        return new ArrayList<>();
+        // Create a new ArrayList to keep track of empty positions
+        ArrayList<Position> emptyPositions = new ArrayList<>();
+
+        // Iterate through every position
+        for (int i = 0; i < 9; i++){
+            Position currentPosition = Position.indToPos(i);
+
+            // If the tile at the current position is not Taken, add it to emptyPositions
+            if (! this.tiles.get(currentPosition.getRow()).get(currentPosition.getCol()).isTaken()){
+                emptyPositions.add(currentPosition);
+            }
+        }
+
+        // Return emptyPositions
+        return emptyPositions;
     }
 
 
@@ -58,20 +83,40 @@ public class TicTacToeMiniBoard extends AbstractBoard {
 
     /**
      * Sets the mini board to be marked as full.
-     * @return true if the board is full, else returns false.
      */
-    public boolean setIsFull() {
-        return false;
+    public void setIsFull() {
+        this.isFull = true;
     }
     /**
      * Check whether the mini board is full.
      * @return true if the board is full, else returns false.
      */
     public boolean getIsFull() {
-        return false;
+        return this.isFull;
     }
 
     public boolean placePiece(Position pos, PieceType piece){
+        //TODO Code piece being placed
+
+        this.setFlags();
         return true;
+    }
+
+    /**
+     * Sets boolean/enum flags after a piece has been placed. Does various checks.
+     */
+    private void setFlags(){
+        // Set isFull
+        if (this.getEmptyPositions().isEmpty())
+            this.setIsFull();
+
+        // TODO find winner
+        // Set winState
+        if (this.winner != null) {
+            this.winstate = WinState.WIN;
+        }
+        else if (this.isFull){
+            this.winstate = WinState.TIE;
+        }
     }
 }

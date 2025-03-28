@@ -6,9 +6,9 @@ package project.data.games.tictactoe;
 
 public class TicTacToeTile {
 
-    protected boolean taken;
+    private boolean taken;
 
-    protected PieceType taker;
+    private PieceType taker;
 
     public boolean isTaken() {
         return taken;

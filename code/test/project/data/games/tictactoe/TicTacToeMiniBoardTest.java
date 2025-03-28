@@ -1,6 +1,5 @@
 package project.data.games.tictactoe;
 
-import javafx.geometry.Pos;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import project.data.games.WinState;

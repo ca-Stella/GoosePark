@@ -2,9 +2,11 @@ package project.app.games.tictactoe;
 
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
+import javafx.scene.control.Label;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
+import javafx.stage.Popup;
 import project.app.games.AbstractGameController;
 import project.data.authentication.User;
 import project.data.games.tictactoe.PieceType;
@@ -110,5 +112,10 @@ public class TicTacToeController  implements Observer { //mextends AbstractGameC
      */
     protected void showInvalidMove() {
         //TODO CODE IMPLEMENTATION
+
+    }
+
+    protected void showInvalidMove(String errorMessage) {
+        Label error = new Label(errorMessage);
     }
 }

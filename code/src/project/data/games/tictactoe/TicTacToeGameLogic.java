@@ -7,10 +7,13 @@ package project.data.games.tictactoe;
 import project.data.games.IGameLogic;
 import project.data.games.WinState;
 
+import java.util.ArrayList;
+
 
 public class TicTacToeGameLogic implements IGameLogic {
 
     private String rulesPath;
+    private ArrayList<TicTacToeBoard> board;
 
     /**
      * This method checks for win for all the games.
@@ -37,7 +40,10 @@ public class TicTacToeGameLogic implements IGameLogic {
      * This method is used to update the player's board after a move has been made by either of the players.
      */
     public void updateBoard(TicTacToeMoveInfo move) {
-        //TODO CODE IMPLEMENTATION
+        // if (Board.placePiece()):
+        //      if (Board.isWon):
+        //          swap(indice 1, indece 2)
+        //
     }
 
     /**
