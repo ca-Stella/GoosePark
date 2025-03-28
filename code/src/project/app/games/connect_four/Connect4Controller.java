@@ -24,8 +24,8 @@ public class Connect4Controller extends AbstractGameController {
 
     private Server server;
 
-    @FXML private GridPane c4_board;
-    @FXML private ImageView img_1_test;
+    @FXML private GridPane c4_gridPane;
+    @FXML private Button mybutt;
 
 
 	public Connect4Controller(User player, User opponent, Server server) {
@@ -35,12 +35,7 @@ public class Connect4Controller extends AbstractGameController {
 
     public void generateGame() {
 
-        Image tile_img = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/project/app/games/connect_four/resources/tile.png")));
-        Image chip_red = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/project/app/games/connect_four/resources/chip_red.png")));
-        Image chip_yellow = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/project/app/games/connect_four/resources/chip_yellow.png")));
-
-        board = new Connect4Board(chip_red,chip_yellow,tile_img, ChipType.RED);
-
+        board = new Connect4Board(c4_gridPane,ChipType.RED);
         String rulezz = "connect 4 rulezz";
         this.game = new Connect4GameLogic(board,rulezz);
     }
@@ -53,11 +48,16 @@ public class Connect4Controller extends AbstractGameController {
         for (int row = 0; row < board.getBoardSize(); row++) {
             for (int col = 0; col < board.getBoardSize(); col++) {
                 Connect4Tile t = board.getTile(row,col);
-                c4_board.add(t.getStackPane(), col, row);
+                c4_gridPane.add(t.getStackPane(), col, row);
             }
         }
-
         board.setCell(1,1,ChipType.YELLOW);
+
+    }
+    @FXML
+    public void buttPressed(){
+
+        board.dropChip(3,ChipType.YELLOW);
     }
 
 

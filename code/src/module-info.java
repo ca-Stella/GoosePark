@@ -4,8 +4,9 @@ module project.app {
 
 	requires com.almasb.fxgl.all;
 	requires java.desktop;
+    requires javafx.media;
 
-	exports project.app.games;
+    exports project.app.games;
 	opens project.app.games to javafx.fxml;
 
 	exports project.app.games.chess;
