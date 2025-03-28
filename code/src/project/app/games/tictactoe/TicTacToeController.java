@@ -28,21 +28,29 @@ import project.data.games.tictactoe.TicTacToeGameLogic;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Map;
 
 public class TicTacToeController  implements Observer { //mextends AbstractGameController
     public GridPane tttGrid;
     private Position swapPos1;
     private Position swapPos2;
+    private GridPane swapGrid1;
+    private Position swapId1;
+    private Position swapId2;
+    private GridPane swapGrid2;
     public Button swapButton;
     private TicTacToeGameLogic game;
     private PieceType myPiece;
 
-    private ArrayList<GridPane> minis = new ArrayList<>();
+    private HashMap<Position, Position> miniIdToPos;
+    private HashMap<Position, GridPane> miniPosToGrid;
     private boolean buttonsDisabled; // If buttons should all be disabled or not
     public TicTacToeController() {
         //TODO EDIT LATER
         myPiece = PieceType.X;
         game = new TicTacToeGameLogic();
+        miniIdToPos = new HashMap<>();
+        miniPosToGrid = new HashMap<>();
 
 
 
@@ -96,8 +104,9 @@ public class TicTacToeController  implements Observer { //mextends AbstractGameC
 
                     }
                 }
-                minis.add(miniGrid);
+                miniIdToPos.put(Position.indToPos(i*3 + j), Position.indToPos(i*3 + j));
                 tttGrid.add(miniGrid, j, i);
+                miniPosToGrid.put(Position.indToPos(i * 3 + j), miniGrid);
             }
         }
     }
@@ -134,12 +143,13 @@ public class TicTacToeController  implements Observer { //mextends AbstractGameC
      * @param pos Position of the board that the player has won
      */
     protected void swapWonGrid(Position pos) {
-        // Get random position to swap with
-        Position pos2 = game.getRandMiniPosition(pos);
-
-        // Assign positions to swapPos1 and swapPos2
-        this.swapPos1 = pos;
-        this.swapPos2 = pos2;
+        // Get random position to swap with and assign to ID, Pos, and Grid variables
+        swapId1 = pos;
+        swapPos1 = miniIdToPos.get(swapId1);
+        swapId2 = game.getRandMiniPosition(swapId1);
+        swapPos2 = miniIdToPos.get(swapId2);
+        swapGrid1 = getPane(swapPos1, tttGrid);
+        swapGrid2 = getPane(swapPos2, tttGrid);
 
         // Update swap button's text to show pos2
         swapButton.setText("Swap with " + swapPos1.toString() + " mini board");
@@ -148,26 +158,15 @@ public class TicTacToeController  implements Observer { //mextends AbstractGameC
         swapButton.setDisable(false);
 
         // Clear style class/highlights from all grids
-        for (GridPane mini : minis) {
+        for (GridPane mini : miniPosToGrid.values()) {
             mini.getStyleClass().removeAll("grid-1", "grid-2");
         }
 
         // Get the pane and add the highlight/styles
-        GridPane grid1 = getPane(pos, tttGrid);
-        grid1.getStyleClass().add("grid-1");
-        GridPane grid2 = getPane(pos2, tttGrid);
-        grid2.getStyleClass().add("grid-2");
+        swapGrid1.getStyleClass().add("grid-1");
+        swapGrid2.getStyleClass().add("grid-2");
     }
 
-    public static void swap(GridPane n1, GridPane n2) {
-        Integer temp = GridPane.getRowIndex(n1);
-        GridPane.setRowIndex(n1, GridPane.getRowIndex(n2));
-        GridPane.setRowIndex(n2, temp);
-
-        temp = GridPane.getColumnIndex(n1);
-        GridPane.setColumnIndex(n1, GridPane.getColumnIndex(n2));
-        GridPane.setColumnIndex(n2, temp);
-    }
 
     /**
      * Swaps two GridPanes.
@@ -184,17 +183,8 @@ public class TicTacToeController  implements Observer { //mextends AbstractGameC
         //TODO
 //        game.getBoard().swapMinis(pos1, pos2);
 
-        // Get the grid panes
         GridPane grid1 = getPane(swapPos1, tttGrid);
         GridPane grid2 = getPane(swapPos2, tttGrid);
-
-//        tttGrid.getChildren().remove(grid1);
-//        tttGrid.getChildren().remove(grid2);
-//        GridPane.setConstraints(grid1, swapPos2.getCol(), swapPos2.getRow());
-//        tttGrid.add(grid1, swapPos2.getCol(), swapPos2.getRow());
-//        GridPane.setConstraints(grid2, swapPos1.getCol(), swapPos1.getRow());
-//
-//        tttGrid.add(grid2, swapPos1.getCol(), swapPos1.getRow());
 
         swap(grid1, grid2);
 
@@ -212,6 +202,7 @@ public class TicTacToeController  implements Observer { //mextends AbstractGameC
                 new PauseTransition(Duration.seconds(2))
         );
         transition.play();
+
         // Remove highlights
         grid1.getStyleClass().remove("grid-1");
         grid2.getStyleClass().remove("grid-2");
@@ -223,6 +214,37 @@ public class TicTacToeController  implements Observer { //mextends AbstractGameC
         swapButton.setText("Swap board with board #");
 //        swapButton.setDisable(true);
     }
+
+
+    public void swap(GridPane grid1, GridPane grid2) {
+//        Integer temp = GridPane.getRowIndex(n1);
+//        GridPane.setRowIndex(n1, GridPane.getRowIndex(n2));
+//        GridPane.setRowIndex(n2, temp);
+//
+//        temp = GridPane.getColumnIndex(n1);
+//        GridPane.setColumnIndex(n1, GridPane.getColumnIndex(n2));
+//        GridPane.setColumnIndex(n2, temp);
+        miniPosToGrid.replace(swapPos1, swapGrid2);
+        miniPosToGrid.replace(swapPos2, swapGrid1);
+        tttGrid.getChildren().clear();
+        for (Map.Entry<Position, GridPane> ent : miniPosToGrid.entrySet()) {
+            tttGrid.add(ent.getValue(), ent.getKey().getCol(), ent.getKey().getRow());
+        }
+//        tttGrid.getChildren().remove(swapGrid1);
+//        tttGrid.getChildren().remove(swapGrid2);
+//        GridPane.setConstraints(swapGrid1, swapPos2.getCol(), swapPos2.getRow());
+//        tttGrid.add(swapGrid1, swapPos2.getCol(), swapPos2.getRow());
+//        GridPane.setConstraints(swapGrid2, swapPos1.getCol(), swapPos1.getRow());
+//        tttGrid.add(swapGrid2, swapPos1.getCol(), swapPos1.getRow());
+
+
+        miniIdToPos.replace(swapId1, swapPos2);
+        miniIdToPos.replace(swapId2, swapPos1);
+
+        System.out.println(miniIdToPos);
+    }
+
+
 
     /**
      * This method shows the user that the move they made was an invalid move.
