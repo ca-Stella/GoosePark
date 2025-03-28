@@ -186,7 +186,7 @@ public class TicTacToeController  implements Observer { //mextends AbstractGameC
         GridPane grid1 = getPane(swapPos1, tttGrid);
         GridPane grid2 = getPane(swapPos2, tttGrid);
 
-        swap(grid1, grid2);
+        swap();
 
         // Animate the two grids fade in/out
         FadeTransition out1 = swapOutAnimate(grid1);
@@ -216,27 +216,13 @@ public class TicTacToeController  implements Observer { //mextends AbstractGameC
     }
 
 
-    public void swap(GridPane grid1, GridPane grid2) {
-//        Integer temp = GridPane.getRowIndex(n1);
-//        GridPane.setRowIndex(n1, GridPane.getRowIndex(n2));
-//        GridPane.setRowIndex(n2, temp);
-//
-//        temp = GridPane.getColumnIndex(n1);
-//        GridPane.setColumnIndex(n1, GridPane.getColumnIndex(n2));
-//        GridPane.setColumnIndex(n2, temp);
+    public void swap() {
         miniPosToGrid.replace(swapPos1, swapGrid2);
         miniPosToGrid.replace(swapPos2, swapGrid1);
         tttGrid.getChildren().clear();
         for (Map.Entry<Position, GridPane> ent : miniPosToGrid.entrySet()) {
             tttGrid.add(ent.getValue(), ent.getKey().getCol(), ent.getKey().getRow());
         }
-//        tttGrid.getChildren().remove(swapGrid1);
-//        tttGrid.getChildren().remove(swapGrid2);
-//        GridPane.setConstraints(swapGrid1, swapPos2.getCol(), swapPos2.getRow());
-//        tttGrid.add(swapGrid1, swapPos2.getCol(), swapPos2.getRow());
-//        GridPane.setConstraints(swapGrid2, swapPos1.getCol(), swapPos1.getRow());
-//        tttGrid.add(swapGrid2, swapPos1.getCol(), swapPos1.getRow());
-
 
         miniIdToPos.replace(swapId1, swapPos2);
         miniIdToPos.replace(swapId2, swapPos1);
