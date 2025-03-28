@@ -3,6 +3,9 @@ package project.data.matchmaking;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import project.data.matchmaking.QueueManager;
+import project.data.authentication.User;
+
 class QueueManagerTest {
 
     private final queueManager = new QueueManager();
@@ -17,7 +20,7 @@ class QueueManagerTest {
 
     @Test
     testVoidQueue() {
-        assertThrows(NotInQueueException.class, () -> {
+        assertThrows(QueueManager.NotInQueueException.class, () -> {
             queueManager.leaveQueue(userA);
         });
     }
@@ -27,7 +30,7 @@ class QueueManagerTest {
         queueManager.joinQueue(userA);
 
         // Test duplicate joins, and if userA is in the queue
-        assertThrows(InQueueException.class, () -> {
+        assertThrows(QueueManager.InQueueException.class, () -> {
             queueManager.joinQueue(userA);
         });
 
@@ -42,7 +45,7 @@ class QueueManagerTest {
 
         // no matches should be possible, the users have a different elo
         assertEquals(queueManager.isMatchPossible(), false);
-        assertThrows(MatchNotPossibleException.class, () -> {
+        assertThrows(QueueManager.MatchNotPossibleException.class, () -> {
             queueManager.popMatch();
         });
 
@@ -60,8 +63,8 @@ class QueueManagerTest {
 
         // Assert match order is in FIFO order for the queue
         Match match = queueManager.popMatch();
-        assertEquals(match.at(0), userA);
-        assertEquals(match.at(1), userB);
+        assertEquals(match.getPlayer(0), userA);
+        assertEquals(match.getPlayer(1), userB);
     }
 
 }
