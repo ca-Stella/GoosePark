@@ -23,6 +23,7 @@ public class ChessBoard {
     private ChessGameLogic chessGameLogic = new ChessGameLogic();
     public ArrayList<Piece> whitePieces = new ArrayList<>();
     public ArrayList<Piece> blackPieces = new ArrayList<>();
+    public boolean flipSide = false;
 
     public ArrayList<ArrayList<ChessTile>> getBoard() {
         return board;
@@ -140,18 +141,42 @@ public class ChessBoard {
             }
             isCastleMove = false;
         }
+        //remove captured piece from white or black pieces list
+        if(board.get(targetx).get(targety).getPiece() != null){
+            if(board.get(targetx).get(targety).getPiece().isWhite()){
+                whitePieces.remove(board.get(targetx).get(targety).getPiece());
+            }else{
+                blackPieces.remove(board.get(targetx).get(targety).getPiece());
+            }
+        }
+        //remove piece from white or black pieces list
+        if(piece.isWhite()){
+            whitePieces.remove(piece);
+        }else{
+            blackPieces.remove(piece);
+        }
+
         board.get(targetx).get(targety).setPiece(piece);
-        // add piece to white or black pieces list
         // board.get(targetx).get(targety).setPieceType(piece.getType().toString());
         System.out.println("Piece successfully moved " + board.get(targetx).get(targety).getPiece().getType());
         // remove old piece
 
         board.get(piece.getX()).get(piece.getY()).setPiece(null);
+        //remove piece from white or black pieces list
+
 
         // set new piece location
         piece.setX(targetx);
         piece.setY(targety);
         piece.setHasMoved(true);
+
+        // add piece to white or black pieces list
+        if(piece.isWhite()){
+            whitePieces.add(piece);
+        }else{
+            blackPieces.add(piece);
+        }
+
         //check new piece location using board.get(targetx).get(targety).getPiece()
         System.out.println("Piece is now in " + board.get(targetx).get(targety).getXtile() + " " + board.get(targetx).get(targety).getYtile());
 
@@ -160,6 +185,8 @@ public class ChessBoard {
             flipBoard();
             whiteTurn =! whiteTurn;
         }
+
+        // print out piece in p list
 
         //need to add logic for adding and removing pieces from whitePieces and blackPieces
     }
@@ -172,6 +199,7 @@ public class ChessBoard {
     }
 
     public void flipBoard(){
+        flipSide = !flipSide;
         //rotate the board so that we see the game from the perspective of the other player
         for (int i = 0; i < BOARD_SIZE / 2; i++) {
             for (int j = 0; j < BOARD_SIZE; j++) {

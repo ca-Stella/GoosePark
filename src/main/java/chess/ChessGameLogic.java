@@ -25,13 +25,12 @@ public class ChessGameLogic {
         int checkStatus = 0;
 
         //if it is white's turn flip board
-        if(piece.isWhite()){
+        if(!board.flipSide){
             board.flipBoard();
         }
         //iterate through white pieces
         for(Piece p: board.whitePieces){
             //print location of white pieces
-            System.out.println("White piece at: " + p.getX() + " " + p.getY());
             ArrayList<ChessTile> validMoves = p.showValidMoves(board, p);
             for(ChessTile tile: validMoves){
                 if(tile.getPiece() != null && tile.getPiece().getType() == PieceType.KING && !tile.getPiece().isWhite()){
@@ -40,7 +39,9 @@ public class ChessGameLogic {
             }
         }
 
-        board.flipBoard();
+        if(!board.flipSide){
+            board.flipBoard();
+        }
 
         //iterate through black pieces
         for(Piece p: board.blackPieces){
@@ -57,7 +58,7 @@ public class ChessGameLogic {
             }
         }
 
-
+        board.flipBoard();
         board.movePiece(oldX, oldY, piece);
         return checkStatus;
 
