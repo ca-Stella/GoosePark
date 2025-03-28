@@ -8,7 +8,7 @@ import java.util.ArrayList;
  *
  * This class is used to manage the setup, sort, and display of users in the form of a leaderboard
  *
- * @author Linus Yang,
+ * @author Linus Yang, Mekyah Stephenson
  */
 public class LeaderboardManager {
     ArrayList<User> leaderboard;
@@ -17,8 +17,6 @@ public class LeaderboardManager {
 
     public LeaderboardManager(ArrayList<User> users) {
         leaderboard = new ArrayList<>(users);
-        // Option 1: get arraylist of users - This is the option we are going with!
-        // Option 2: use getfromDB(User user)
     }
 
     /**
@@ -27,7 +25,6 @@ public class LeaderboardManager {
 
     public void setupLeaderboard(ArrayList<User> users, User self, String attributes) {
         //eloList = new ArrayList<User>(users);
-
 
         if (attributes.equals("FRIENDS")) {
             // GET THE FRIENDS OF THE CURRENT USER
@@ -58,6 +55,7 @@ public class LeaderboardManager {
     /**
      * Sorts the leaderboard in ascending order.
      * @param GameType - The type of game that we are developing the leaderboard for.
+     * @author - Linus Yang, Mekyah Stephenson
      */
 
     public void sortAscendingOrder (String GameType) {
@@ -77,13 +75,13 @@ public class LeaderboardManager {
     /**
      * Sorts the leaderboard in descending order.
      * @param GameType - The type of game that we are developing the leaderboard for.
+     * @author Linus Yang, Mekyah Stephenson
      */
 
     public void sortDescendingOrder (String GameType) {
         ArrayList<User> users = new ArrayList<>(leaderboard);
         users.sort((o1, o2) -> {
             return -1 * Integer.valueOf(o1.getElo()).compareTo(Integer.valueOf(o2.getElo()));
-            // WIP
             }
         );
     }
@@ -91,7 +89,8 @@ public class LeaderboardManager {
     /**
      * Displays the leaderboard to the GUI.
      * NOTE: May have to overhaul this current setup depending on how/where we are storing our sorted eloList.
-     * @param users - ArrayList of users that contain...
+     * @param users -
+     * @author Mekyah Stephenson
      */
     public void displayLeaderboard(ArrayList<User> users) {
         ArrayList<Integer> eloList = new ArrayList<>();
@@ -102,8 +101,9 @@ public class LeaderboardManager {
     }
 
     /**
-     * Returns the modified leaderboard
+     * Returns the modified leaderboard.
      * @return leaderboardUsers
+     * @author Linus Yang
      */
     public ArrayList<User> returnLeaderboard() {
         return leaderboard;
