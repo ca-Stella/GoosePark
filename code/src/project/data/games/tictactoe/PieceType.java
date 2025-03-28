@@ -1,7 +1,11 @@
 package project.data.games.tictactoe;
 
 /**
- * This enum is used for the piece type in a tic-tac-toe game.
+ * PieceType
+ *
+ * This enum holds representations of the piece types (X, O) in a tic-tac-toe game.
+ *
+ * @author Dhruv Keshwala, Sean de Koning, Stella Heo
  */
 
 public enum PieceType {

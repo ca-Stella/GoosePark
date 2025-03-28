@@ -5,7 +5,11 @@ import project.data.games.AbstractBoard;
 import java.util.ArrayList;
 
 /**
- * This class is going to serve the purpose of a tic-tac-toe board.
+ * TicTacToeMiniBoard
+ *
+ * This class represents the whole main tic-tac-toe board, made up of 3x3 mini boards.
+ *
+ * @author Dhruv Keshwala, Sean de Koning, Stella Heo
  */
 
 public class TicTacToeBoard extends AbstractBoard {

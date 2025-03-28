@@ -1,7 +1,11 @@
 package project.data.games.tictactoe;
 
 /**
- * This method represents the mini boards that will be used in TicTacToeBoard to make the 3x3 grid of tic-tac-toe boards.
+ * TicTacToeMiniBoard
+ *
+ * This class represents the mini boards used in the main TicTacToeBoard. Mini boards are made up of 3x3 tiles.
+ *
+ * @author Dhruv Keshwala, Sean de Koning, Stella Heo
  */
 
 import project.data.games.WinState;
@@ -20,6 +24,7 @@ public class TicTacToeMiniBoard extends AbstractBoard {
      * This is the constructor for all the TicTacToeMiniBoards.
      */
     public TicTacToeMiniBoard() {
+        tiles = new ArrayList<>();
         for (int i = 0; i < 3; i++){
             ArrayList<TicTacToeTile> row = new ArrayList<>();
             for (int j = 0; j < 3; j++){

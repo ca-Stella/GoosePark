@@ -3,7 +3,11 @@ package project.data.games.tictactoe;
 import javafx.geometry.Pos;
 
 /**
- * This enum is used for all the positions in a tic-tac-toe board.
+ * Position
+ *
+ * This enum holds the positions of different indices on a 3x3 tic-tac-toe board.
+ *
+ * @author Dhruv Keshwala, Sean de Koning, Stella Heo
  */
 
 public enum Position {

@@ -10,7 +10,9 @@ import java.util.Objects;
 
 
 /**
- * Application for TicTacToe
+ * TicTacToe
+ *
+ * This is the running application for the tic-tac-toe game, associated with TicTacToeController.
  *
  * @author Stella Heo
  * @version 1.0

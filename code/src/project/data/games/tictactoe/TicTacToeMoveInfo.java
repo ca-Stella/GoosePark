@@ -1,5 +1,15 @@
 package project.data.games.tictactoe;
 
+/**
+ * TicTacToeMoveInfo
+ *
+ * This class holds the information for all the moves made in the game, including the indices
+ * of the position of the move in the main grid as well as the mini grid, what piece was placed, and
+ * which boards must be swapped.
+ *
+ * @author Dhruv Keshwala, Sean de Koning, Stella Heo
+ */
+
 public class TicTacToeMoveInfo {
     private Position boardIndex;
     private Position miniBoardIndex;

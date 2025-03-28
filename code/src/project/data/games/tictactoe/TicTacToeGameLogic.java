@@ -1,7 +1,13 @@
 package project.data.games.tictactoe;
 
+
+
 /**
- * This method is the main functionality of tic-tac-toe game.
+ * TicTacToeGameLogic
+ *
+ * This class holds the main functionality of tic-tac-toe game, including the board.
+ *
+ * @author Dhruv Keshwala, Sean de Koning, Stella Heo
  */
 
 import project.data.games.IGameLogic;

@@ -1,7 +1,11 @@
 package project.data.games.tictactoe;
 
 /**
- * This class is going to serve the purpose of a tile on tic-tac-toe board.
+ * TicTAcToeTile
+ *
+ * This class represents the tile on the tic-tac-toe board.
+ *
+ * @author Dhruv Keshwala, Sean de Koning, Stella Heo
  */
 
 public class TicTacToeTile {
