@@ -86,7 +86,7 @@ public class Client {
      * @param username The username of the user to read from the DB
      * @return The user object with new information from the DB
      * */
-    public static User readUserFromDB(String username) {
+    public static User readUserFromDB(String userID) {
         return null;
     }
 
