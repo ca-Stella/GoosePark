@@ -3,6 +3,7 @@ package project.net;
 import project.data.authentication.User;
 import project.data.authentication.exceptions.InvalidEmailException;
 
+import java.io.IOException;
 import java.net.Socket;
 import java.util.ArrayList;
 
@@ -18,12 +19,26 @@ public class Client {
 
 
     static{
-        socket = new Socket(IP_ADDRESS,PORT);   // Initialize the socket
+        connectToServer("127.0.0.1", 5000);
     }
 
-
-    public static int connectToServer(String ip, int port){
-        return 1;
+    /**
+     * Attempts to connect the client to the server.
+     *
+     * @param ip the IP address of the server
+     * @param port the port the server is listening for connections on
+     * @return true if the client connects successfully, false otherwise
+     */
+    public static boolean connectToServer(String ip, int port){
+        if (socket == null) {
+            try {
+                socket = new Socket(ip, port);   // Initialize the socket
+                return true;
+            } catch (IOException e) {
+                System.out.println("Unable to connect to server. Ensure the server has been started and try again.");
+            }
+        }
+        return false;
     }
 
     public static  int sendRequestToServer(Object request, MessageType type){
