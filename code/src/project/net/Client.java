@@ -21,11 +21,12 @@ public class Client {
     private static ObjectInputStream ois;
 
     /**
-     * Creates input/output streams for sending and receiving objects.
-     *
+     * Initializes connection with server and creates input/output
+     * streams for sending and receiving objects.
      */
     static {
-        // does socket have to be initialized????
+        connectToServer("127.0.0.1", 5000);
+
         try {
             oos = new ObjectOutputStream(socket.getOutputStream());
             oos.flush();
@@ -33,12 +34,6 @@ public class Client {
         } catch (IOException e) {
             System.out.println("Error connecting client.");
         }
-    }
-
-
-
-    static{
-        connectToServer("127.0.0.1", 5000);
     }
 
     /**
