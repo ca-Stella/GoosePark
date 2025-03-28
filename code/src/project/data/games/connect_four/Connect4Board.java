@@ -54,8 +54,8 @@ public class Connect4Board extends AbstractBoard {
         parent.getChildren().add(fallingChip);
         fallingChip.toBack();
 
-        TranslateTransition drop = new TranslateTransition(Duration.millis(400), fallingChip);
-        drop.setToY(targetRow * 45 + gripPane.getLayoutY());
+        TranslateTransition drop = new TranslateTransition(Duration.millis(800), fallingChip);
+        drop.setToY((targetRow * 45)+8 + gripPane.getLayoutY());
 
         int finalRow = targetRow;
 
