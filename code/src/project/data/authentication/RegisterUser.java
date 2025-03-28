@@ -53,7 +53,6 @@ public class RegisterUser {
             throw new InvalidEmailException("Email is not recognized!");
         }
 
-        UUID.randomUUID();
         return new User(username, email, password, UUID.randomUUID().toString());
     }
 }
