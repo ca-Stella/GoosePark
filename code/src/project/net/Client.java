@@ -10,6 +10,8 @@ import java.net.Socket;
 import java.util.ArrayList;
 
 import java.util.Properties;
+import java.util.concurrent.SynchronousQueue;
+
 import jakarta.mail.*;
 import jakarta.mail.internet.*;
 
@@ -19,6 +21,7 @@ public class Client {
     private static ArrayList<project.net.Observer> observerList;
     private static ObjectOutputStream oos;
     private static ObjectInputStream ois;
+    private static SynchronousQueue<Object> responseQueue;
 
     /**
      * Initializes connection with server and creates input/output
