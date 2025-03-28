@@ -38,10 +38,9 @@ public class ClientHandler implements Runnable {
 
     /**
      * Sends a response back to the client being handled.
-     * @param response the data of the response
-     * @param type the type of message being sent back to the client
+     * @param response the response message
      */
-    public void sendResponse(Object response, MessageType type) {
+    public void sendResponse(Message response) {
         try {
             oos.writeObject(response);
         } catch (IOException e) {
@@ -90,7 +89,7 @@ public class ClientHandler implements Runnable {
             case MessageType.LOGOUT:
                 user = null;
             default:
-                Server.handleRequest(request.data, request.type);
+                Server.handleRequest(request);
                 break;
         }
     }

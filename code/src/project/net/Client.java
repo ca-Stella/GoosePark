@@ -62,7 +62,7 @@ public class Client {
         return 1;
     }
 
-    public static  void handleResponse(Object response, MessageType type) {}
+    private static  void handleResponse(Message response) {}
 
     public User getUser() {
         return null;
