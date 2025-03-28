@@ -35,13 +35,13 @@ public class King extends Piece {
             }
         }
         // Castling
-        if (piece.isWhite() && !piece.hasMoved() && !board.getBoard().get(7).get(7).getPiece().hasMoved() && board.getBoard().get(7).get(7).getPiece().getType() == PieceType.ROOK) {
+        if (piece.isWhite() && !piece.hasMoved() && board.getBoard().get(7).get(7).getPiece() != null && !board.getBoard().get(7).get(7).getPiece().hasMoved() && board.getBoard().get(7).get(7).getPiece().getType() == PieceType.ROOK) {
             //check no piece in way
             if(board.getBoard().get(7).get(5).getPiece() == null && board.getBoard().get(7).get(6).getPiece() == null){
                 validMoves.add(board.getBoard().get(7).get(6));
             }
         }
-        if (piece.isWhite() && !piece.hasMoved() && !board.getBoard().get(7).get(0).getPiece().hasMoved() && board.getBoard().get(7).get(0).getPiece().getType() == PieceType.ROOK) {
+        if (piece.isWhite() && !piece.hasMoved() && board.getBoard().get(7).get(0).getPiece() != null && !board.getBoard().get(7).get(0).getPiece().hasMoved() && board.getBoard().get(7).get(0).getPiece().getType() == PieceType.ROOK) {
             //check no piece in way
             if(board.getBoard().get(7).get(1).getPiece() == null && board.getBoard().get(7).get(2).getPiece() == null && board.getBoard().get(7).get(3).getPiece() == null){
                 validMoves.add(board.getBoard().get(7).get(2));
@@ -53,14 +53,14 @@ public class King extends Piece {
         //castling for black pieces
         if (!piece.isWhite() && !piece.hasMoved()) {
             // King-side castling
-            if (!board.getBoard().get(0).get(7).getPiece().hasMoved() && board.getBoard().get(0).get(7).getPiece().getType() == PieceType.ROOK) {
+            if (board.getBoard().get(0).get(7).getPiece() != null && !board.getBoard().get(0).get(7).getPiece().hasMoved() && board.getBoard().get(0).get(7).getPiece().getType() == PieceType.ROOK) {
                 // check no piece in the way
                 if (board.getBoard().get(0).get(5).getPiece() == null && board.getBoard().get(0).get(6).getPiece() == null) {
                     validMoves.add(board.getBoard().get(0).get(6));
                 }
             }
             // Queen-side castling
-            if (!board.getBoard().get(0).get(0).getPiece().hasMoved() && board.getBoard().get(0).get(0).getPiece().getType() == PieceType.ROOK) {
+            if ( board.getBoard().get(0).get(0).getPiece() != null && !board.getBoard().get(0).get(0).getPiece().hasMoved() && board.getBoard().get(0).get(0).getPiece().getType() == PieceType.ROOK) {
                 // check no piece in the way
                 if (board.getBoard().get(0).get(1).getPiece() == null && board.getBoard().get(0).get(2).getPiece() == null && board.getBoard().get(0).get(3).getPiece() == null) {
                     validMoves.add(board.getBoard().get(0).get(2));

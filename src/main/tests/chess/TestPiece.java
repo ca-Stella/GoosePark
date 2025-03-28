@@ -244,11 +244,63 @@ public class TestPiece {
 
     }
     @Test
-    public void validKnightCapture() throws Exception{
-        Knight knight = new Knight(true, 5, 3);
+    public void knightValidCapture() throws Exception {
+        // White knight at (4,4), friendly pawn at (3,3), enemy pawn at (2,3)
+        Knight knight = new Knight(true, 4, 4);
+        Pawn friendlyPawn = new Pawn(true, 3, 3);
+        Pawn enemyPawn = new Pawn(false, 2, 3);
+        ChessBoard board = quickSetUp(knight, friendlyPawn, enemyPawn);
+
+        ArrayList<ChessTile> validMoves = knight.showValidMoves(board, knight);
+
+        boolean canCapture = validMoves.stream()
+                .anyMatch(chessTile -> chessTile.getXtile() == 2 && chessTile.getYtile() == 3);
+        assertTrue(canCapture);
     }
     @Test
     public void showKingValidMoves() {
+    }
+    @Test
+    public void KingValidShortCastle() throws Exception {
+        // White king at (7,4) and white rook at (7,7) with clear squares between.
+        King whiteKing = new King(true, 7, 4);
+        Rook whiteRook = new Rook(true, 7, 7);
+        ChessBoard board = quickSetUp(whiteKing, whiteRook);
+
+        ArrayList<ChessTile> validMoves = whiteKing.showValidMoves(board, whiteKing);
+
+        boolean canShortCastle = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 7 && chessTile.getYtile() == 6);
+        assertTrue(canShortCastle);
+    }
+    @Test
+    public void KingValidLongCastleBlocked() throws Exception {
+        // White king at (7,4), white rook at (7,0), and a friendly bishop at (7,2) blocking the path.
+        King whiteKing = new King(true, 7, 4);
+        Rook whiteRook = new Rook(true, 7, 0);
+        Bishop friendlyBishop = new Bishop(true, 7, 2);
+        ChessBoard board = quickSetUp(whiteKing, whiteRook, friendlyBishop);
+
+        ArrayList<ChessTile> validMoves = whiteKing.showValidMoves(board, whiteKing);
+
+        boolean canLongCastle = validMoves.stream()
+                .anyMatch(chessTile -> chessTile.getXtile() == 7 && chessTile.getYtile() == 2);
+        assertFalse(canLongCastle, "King should not be able to long castle because (7,2) is blocked.");
+    }
+    @Test
+    public void KingValidMovesNoCastleAfterKingMoved() throws Exception {
+        // White king at (7,4) and white rook at (7,7)
+        King whiteKing = new King(true, 7, 4);
+        Rook whiteRook = new Rook(true, 7, 7);
+        ChessBoard board = quickSetUp(whiteKing, whiteRook);
+
+        // Simulate that the king has moved previously.
+        whiteKing.setHasMoved(true);
+
+        ArrayList<ChessTile> validMoves = whiteKing.showValidMoves(board, whiteKing);
+
+        boolean canShortCastle = validMoves.stream()
+                .anyMatch(chessTile -> chessTile.getXtile() == 7 && chessTile.getYtile() == 6);
+        assertFalse(canShortCastle);
     }
     @Test
     public void validKingCapture() throws Exception{
