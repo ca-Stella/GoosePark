@@ -37,10 +37,11 @@
 .grid-1 {
     /*-fx-background-color: red;*/
     -fx-effect: dropshadow(three-pass-box, rgba(245, 229, 142, 0.8), 2, 1, 0, 0);
+    transition: -fx-effect, 20;
 }
 
 .grid-2 {
     /*-fx-background-color: blue;*/
     -fx-effect: dropshadow(three-pass-box, rgba(177, 237, 252, 0.8), 2, 1, 0, 0);
-
+    transition: -fx-effect, 20;
 }

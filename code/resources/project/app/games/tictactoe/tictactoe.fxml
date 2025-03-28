@@ -52,15 +52,11 @@
                   <VBox prefHeight="64.0" prefWidth="400.0">
                      <children>
                         <AnchorPane prefHeight="16.0" prefWidth="400.0" />
-                        <HBox prefHeight="32.0" prefWidth="368.0">
-                           <children>
-                              <Button mnemonicParsing="false" prefHeight="32.0" prefWidth="192.0" text="Swap board with board #" />
-                              <AnchorPane prefHeight="32.0" prefWidth="112.0" />
-                           </children>
+                        <Button fx:id="swapButton" disable="true" mnemonicParsing="false" onMouseClicked="#onSwapClicked" prefHeight="32.0" prefWidth="320.0" text="Swap board with board #">
                            <VBox.margin>
-                              <Insets left="16.0" right="16.0" />
+                              <Insets left="40.0" right="40.0" />
                            </VBox.margin>
-                        </HBox>
+                        </Button>
                      </children>
                   </VBox>
                </children></AnchorPane>

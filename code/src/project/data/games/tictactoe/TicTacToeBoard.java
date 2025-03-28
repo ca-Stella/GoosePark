@@ -46,27 +46,6 @@ public class TicTacToeBoard extends AbstractBoard {
         //TODO CODE IMPLEMENTATION
     }
 
-    /**
-     * Gets a random mini board after a mini board is won to swap with.
-     * Uses getRandMiniIndex to get a value between 0-8, checks it is not the index of the board we are swapping with.
-     *
-     * @return Position of the randomly selected miniboard.
-     */
-    public Position getRandMini(Position pos) {
-        return Position.TOP;
-
-        //TODO CODE IMPLEMENTATION
-    }
-
-    /**
-     * Gets random integer in the range of 0-8.
-     * @return Random integer.
-     */
-    private int getRandMiniIndex() {
-        return 0;
-
-        //TODO CODE IMPLEMENTATION
-    }
 
     /**
      * Set validMiniBoards to the currently valid mini boards' positions that player can select from.

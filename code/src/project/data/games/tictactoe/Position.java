@@ -11,9 +11,9 @@ import javafx.geometry.Pos;
  */
 
 public enum Position {
-    TOPLEFT(0, 0, 0), TOP(1, 0, 1), TOPRIGHT(2, 0, 2),
-    MIDLEFT(3, 1, 0), MID(4, 1, 1), MIDRIGHT(5, 1, 2),
-    BOTLEFT(6, 2, 0), BOT(7, 2, 1), BOTRIGHT(8, 2,2);
+    TOPLEFT(0, 0, 0, "top left"), TOP(1, 0, 1, "top middle"), TOPRIGHT(2, 0, 2, "top right"),
+    MIDLEFT(3, 1, 0, "middle left"), MID(4, 1, 1, "middle middle"), MIDRIGHT(5, 1, 2, "middle right"),
+    BOTLEFT(6, 2, 0, "bottom left"), BOT(7, 2, 1, "bottom middle"), BOTRIGHT(8, 2,2, "bottom right");
 
     /**
      * Index of the position, 0-8.
@@ -29,10 +29,16 @@ public enum Position {
      */
     private final int col;
 
-    Position(int ind, int row, int col) {
+    /**
+     * String version of the position
+     */
+    private final String str;
+
+    Position(int ind, int row, int col, String string) {
         this.ind = ind;
         this.row = row;
         this.col = col;
+        this.str = string;
     }
 
     /**
@@ -77,5 +83,10 @@ public enum Position {
             case 8 -> BOTRIGHT;
             default -> null;
         };
+    }
+
+    @Override
+    public String toString() {
+        return this.str;
     }
 }

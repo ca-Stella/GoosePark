@@ -19,7 +19,12 @@ import java.util.ArrayList;
 public class TicTacToeGameLogic implements IGameLogic {
 
     private String rulesPath;
-    private ArrayList<TicTacToeBoard> board;
+    private TicTacToeBoard board;
+
+
+    public TicTacToeGameLogic() {
+        this.board = new TicTacToeBoard();
+    }
 
     /**
      * This method checks for win for all the games.
@@ -67,6 +72,37 @@ public class TicTacToeGameLogic implements IGameLogic {
      */
     public void playTurn(){
         //TODO EDIT COMMENT when decided what we are going to do
+    }
+
+
+    /**
+     * Gets a random mini board after a mini board is won to swap with.
+     * Uses getRandMiniIndex to get a value between 0-8, checks it is not the index of the board we are swapping with.
+     *
+     * @param pos Position of a pre-selected mini board that is to be swapped with.
+     * @return Position of the randomly selected mini board.
+     */
+    public Position getRandMiniPosition(Position pos) {
+        return Position.TOP;
+
+        //TODO CODE IMPLEMENTATION
+    }
+
+    /**
+     * Gets random integer in the range of 0-8.
+     *
+     * @return Position corresponding to a random integer from 0-8.
+     */
+    private int getRandMiniIndex() {
+        return 0;
+
+        //TODO CODE IMPLEMENTATION
+    }
+
+
+
+    public TicTacToeBoard getBoard() {
+        return this.board;
     }
 
 }
