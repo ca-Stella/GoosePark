@@ -22,6 +22,7 @@ public class User {
     private boolean isLoggedin;
     private ArrayList<User> friendsList;
     private ArrayList<User> pendingFriendRequests;
+    private String userID;
     //---END OF ATTRIBUTES---
 
     /**
@@ -32,7 +33,7 @@ public class User {
      * @param  pass Password
      * @author Nick Holt
      */
-    protected User(String user, String email, String pass){
+    protected User(String user, String email, String pass, String userID){
         this.user = user;
         this.email = email;
         this.password = pass;
@@ -41,6 +42,7 @@ public class User {
         this.friendsList = new ArrayList<>();
         this.pendingFriendRequests = new ArrayList<>();
         this.isLoggedin = false;
+        this.userID = userID;
     }
 
     /**
@@ -62,6 +64,7 @@ public class User {
     protected void setAccountLockedStatus(boolean isLocked){
         this.accountLocked = true;
     }
+
 
     /**
      * Changes the user's number of login attempts. Should not be used to update username directly
@@ -172,6 +175,16 @@ public class User {
     protected void addFriendRequest(User player){
         pendingFriendRequests.add(player);
     }
+
+    /**
+     * Sets user's unique ID, should not be accessed...
+     *
+     * @param  ID to give to the user
+     * @author Nick Holt
+     */
+    protected void setUserID(String ID){
+        this.userID = ID;
+    }
     //----END OF CLASS SETTERS----
 
     //--------CLASS GETTERS-------
@@ -273,6 +286,15 @@ public class User {
      */
     public boolean getLoginStatus(){
         return isLoggedin;
+    }
+    /**
+     * Returns the user's ID
+     *
+     * @return userID as string
+     * @author Nick Holt
+     */
+    public String getUserID(){
+        return userID;
     }
 
     /**

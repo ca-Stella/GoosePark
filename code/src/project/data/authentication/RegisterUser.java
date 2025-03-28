@@ -4,6 +4,7 @@ import project.data.authentication.exceptions.*;
 import project.net.Client;
 
 import java.util.regex.Pattern;
+import java.util.UUID;
 
 /**
  * RegisterUser
@@ -52,7 +53,7 @@ public class RegisterUser {
             throw new InvalidEmailException("Email is not recognized!");
         }
 
-
-        return new User(username, email, password);
+        UUID.randomUUID();
+        return new User(username, email, password, UUID.randomUUID().toString());
     }
 }
