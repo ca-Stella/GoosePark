@@ -152,7 +152,6 @@ public class TicTacToeMiniBoard extends AbstractBoard {
                 this.tiles.get(1).get(1).getTaker() == piece &&
                     this.tiles.get(0).get(2).getTaker() == piece){
 
-            System.out.println("ForwardSlash Diagonal");
             return true;
         }
 
@@ -161,7 +160,6 @@ public class TicTacToeMiniBoard extends AbstractBoard {
                 this.tiles.get(1).get(1).getTaker() == piece &&
                     this.tiles.get(2).get(2).getTaker() == piece){
 
-            System.out.println("BackSlash Diagonal");
             return true;
         }
 
