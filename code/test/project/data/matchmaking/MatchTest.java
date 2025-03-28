@@ -99,4 +99,64 @@ public class MatchTest {
         });
     }
 
+    @Test
+    void testStartMatch() throws Match.GameIDExistsException, Match.InvalidStateException {
+        Match match = new Match("CHS001", players);
+
+        assertTrue(match.startMatch());
+        assertEquals(Match.State.IN_PROGRESS, match.getState());
+
+        // Cannot start an already started match
+        assertThrows(Match.InvalidStateException.class, () -> {
+            match.startMatch();
+        });
+    }
+
+    @Test
+    void testCompleteMatch() throws Match.GameIDExistsException, Match.InvalidStateException {
+        Match match = new Match("CHS001", players);
+
+        // Must start the match first
+        match.startMatch();
+
+        assertTrue(match.completeMatch());
+        assertEquals(Match.State.COMPLETE, match.getState());
+
+        // Cannot complete an already completed match
+        assertThrows(Match.InvalidStateException.class, () -> {
+            match.completeMatch();
+        });
+    }
+
+    @Test
+    void testInvalidStateTransitions() throws Match.GameIDExistsException, Match.InvalidStateException {
+        Match match = new Match("CHS001", players);
+
+        // Cannot go directly from NOT_STARTED to COMPLETE
+        assertThrows(Match.InvalidStateException.class, () -> {
+            match.setState(Match.State.COMPLETE);
+        });
+
+        // Start the match
+        match.startMatch();
+
+        // Cannot go back to NOT_STARTED
+        assertThrows(Match.InvalidStateException.class, () -> {
+            match.setState(Match.State.NOT_STARTED);
+        });
+    }
+
+    @Test
+    void testToString() throws Match.GameIDExistsException {
+        Match match = new Match("CHS001", players);
+
+        String matchString = match.toString();
+        assertTrue(matchString.contains("Match ID: CHS001"));
+        assertTrue(matchString.contains("Game Type: chess"));
+        assertTrue(matchString.contains("State: NOT_STARTED"));
+        assertTrue(matchString.contains("Players: 2"));
+        assertTrue(matchString.contains("1. " + player1.getUsername()));
+        assertTrue(matchString.contains("2. " + player2.getUsername()));
+    }
+
 }
