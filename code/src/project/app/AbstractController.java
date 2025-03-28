@@ -1,6 +1,8 @@
 package project.app;
 
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.stage.Stage;
@@ -33,20 +35,33 @@ public abstract class AbstractController {
 	 */
 	public void start(Stage stage) {
 		this.stage = stage;
-		Scene scene;
+		Scene scene = new Scene((Parent) load());
+
+		if (scene != null) {
+			stage.setScene(scene);
+			stage.show();
+		}
+	}
+
+	/**
+	 * Loads the resource file from FXML_PATH and sets the controller to this controller.
+	 *
+	 * @return A node with controller attached.
+	 */
+	public Node load() {
+		Node node;
 		FXMLLoader fxmlLoader = new FXMLLoader(getResource());
 
 		try {
 			fxmlLoader.setController(this);
-			scene = new Scene(fxmlLoader.load());
+			node = fxmlLoader.load();
 			connect();
 		} catch (IOException e) {
 			createErrAlert(e, "Failed to load scene");
-			return;
+			return null;
 		}
 
-		stage.setScene(scene);
-		stage.show();
+		return node;
 	}
 
 	/**

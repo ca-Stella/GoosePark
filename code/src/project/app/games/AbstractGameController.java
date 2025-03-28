@@ -1,11 +1,20 @@
 package project.app.games;
 
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
+import javafx.scene.layout.StackPane;
 import project.app.AbstractController;
+import project.app.ChatController;
+import project.app.MainMenuController;
+import project.app.profile.ProfileController;
+import project.data.authentication.GameData;
 import project.data.authentication.User;
+import project.net.Client;
+import project.net.RequestType;
 import project.net.Server;
 
 import java.io.IOException;
@@ -20,6 +29,7 @@ import java.io.IOException;
  */
 public abstract class AbstractGameController extends AbstractController {
 	@FXML private Pane gamePane;
+	@FXML private Pane chatPane;
 	@FXML private Button playerProfileButton;
 	@FXML private Button opponentProfileButton;
 	@FXML private Button forfeitButton;
@@ -29,20 +39,20 @@ public abstract class AbstractGameController extends AbstractController {
 	private final String gameFXMLPath;
 	private final User player;
 	private final User opponent;
-	private final Server server;
+	private User currentPlayer;
+	private String gameID;
 
 	/**
 	 * @param player the client user
 	 * @param opponent the opponent user
-	 * @param server the server?
 	 * @param gameFXMLPath the name of the FXML file for the game GUI
 	 */
-	public AbstractGameController(User player, User opponent, Server server, String gameFXMLPath) {
+	public AbstractGameController(User initialPlayer, User player, User opponent, String gameFXMLPath) {
 		super("base-window-view.fxml");
 		this.player = player;
 		this.opponent = opponent;
-		this.server = server;
 		this.gameFXMLPath = gameFXMLPath;
+		this.currentPlayer = initialPlayer;
 
 		// set fxml of the game to reference the game controller
 	}
@@ -54,25 +64,53 @@ public abstract class AbstractGameController extends AbstractController {
 	 */
 	@Override
 	protected void connect() throws IOException {
+		FXMLLoader gameLoader = new FXMLLoader(this.getClass().getResource(gameFXMLPath));
+		gameLoader.setController(this);
+		gamePane.getChildren().add(gameLoader.load());
+
+		ChatController chatController = new ChatController();
+		chatPane.getChildren().add(chatController.load());
 	}
 
 	/**
 	 * Closes the game window and returns the Player to the GameMenu
 	 */
-	private void endGame() {
+	protected void endGame(User winner) {
+		GameData playerData;
+		GameData opponentData;
+		if (winner.equals(player)) {
+			playerData = new GameData(GameData.GameResult.WIN, gameID, 0, opponent.getUsername());
+			opponentData = new GameData(GameData.GameResult.DEFEAT, gameID, 0, player.getUsername());
+		} else {
+			playerData = new GameData(GameData.GameResult.DEFEAT, gameID, 0, opponent.getUsername());
+			opponentData = new GameData(GameData.GameResult.WIN, gameID, 0, player.getUsername());
+		}
 
+//		Client.addGameToUserHistory(player, playerData);
+//		Client.addGameToUserHistory(opponent, opponentData);
+//		new Client().sendRequestToServer(null, MessageType.END_GAME);
+		closeGame();
+	}
+
+	private void closeGame() {
+		MainMenuController mainMenuController = new MainMenuController(player, null);
+		mainMenuController.start(getStage());
 	}
 
 	@FXML
 	protected void onForfeit() {
-
+		endGame(opponent);
 	}
 
 	/**
 	 * Switches the game state to the opposite players turn.
 	 */
 	private void switchTurn() {
-		// this should maybe be in the game logic?
+		if (currentPlayer == player) {
+			currentPlayer = opponent;
+		} else {
+			currentPlayer = player;
+		}
 	}
 
 	/**
@@ -81,7 +119,11 @@ public abstract class AbstractGameController extends AbstractController {
 	 * @param player The selected player, this can either be yourself or your opponent
 	 */
 	private void viewProfile(User player) {
+		ProfileController profileController = new ProfileController(player);
+		StackPane profilePane = new StackPane(profileController.load());
 
+		chatPane.getChildren().add(profilePane);
+		chatPane.addEventHandler(MouseEvent.MOUSE_CLICKED, event -> {chatPane.getChildren().remove(profilePane);});
 	}
 
 	@FXML
@@ -100,5 +142,9 @@ public abstract class AbstractGameController extends AbstractController {
 
 	public User getOpponent() {
 		return opponent;
+	}
+
+	public boolean isPlayersTurn() {
+		return currentPlayer == player;
 	}
 }
