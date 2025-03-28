@@ -3,27 +3,59 @@ package project.net;
 import project.data.authentication.User;
 import project.data.authentication.exceptions.InvalidEmailException;
 
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.net.Socket;
 import java.util.ArrayList;
 
 import java.util.Properties;
+import java.util.concurrent.SynchronousQueue;
+
 import jakarta.mail.*;
 import jakarta.mail.internet.*;
 
 public class Client {
-    private static  User user;
-    private static  Socket socket;
-    private static  ArrayList<Observer> observerList;
+    private static User user;
+    private static Socket socket;
+    private static ArrayList<project.net.Observer> observerList;
+    private static ObjectOutputStream oos;
+    private static ObjectInputStream ois;
+    private static SynchronousQueue<Object> responseQueue;
 
+    /**
+     * Initializes connection with server and creates input/output
+     * streams for sending and receiving objects.
+     */
+    static {
+        connectToServer("127.0.0.1", 5000);
 
-
-    static{
-        socket = new Socket(IP_ADDRESS,PORT);   // Initialize the socket
+        try {
+            oos = new ObjectOutputStream(socket.getOutputStream());
+            oos.flush();
+            ois = new ObjectInputStream(socket.getInputStream());
+        } catch (IOException e) {
+            System.out.println("Error connecting client.");
+        }
     }
 
-
-    public static int connectToServer(String ip, int port){
-        return 1;
+    /**
+     * Attempts to connect the client to the server.
+     *
+     * @param ip the IP address of the server
+     * @param port the port the server is listening for connections on
+     * @return true if the client connects successfully, false otherwise
+     */
+    public static boolean connectToServer(String ip, int port){
+        if (socket == null) {
+            try {
+                socket = new Socket(ip, port);   // Initialize the socket
+                return true;
+            } catch (IOException e) {
+                System.out.println("Unable to connect to server. Ensure the server has been started and try again.");
+            }
+        }
+        return false;
     }
 
     public static  int sendRequestToServer(Object request, MessageType type){
@@ -57,7 +89,7 @@ public class Client {
      * @param username The username of the user to read from the DB
      * @return The user object with new information from the DB
      * */
-    public static User readUserFromDB(String username) {
+    public static User readUserFromDB(String userID) {
         return null;
     }
 
