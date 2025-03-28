@@ -491,25 +491,48 @@ public class TestPiece {
 
     @Test
     public void getX() {
+        // Create a piece (e.g., Pawn) with x=6, y=3
+        Pawn pawn = new Pawn(true, 6, 3);
+        // Verify getX returns 6
+        assertEquals(6, pawn.getX());
     }
 
     @Test
     public void setX() {
+        Pawn pawn = new Pawn(true, 6, 3);
+        pawn.setX(5); // Change x to 5
+        assertEquals(5, pawn.getX());
     }
 
     @Test
     public void getY() {
+        Pawn pawn = new Pawn(true, 6, 3);
+        // Verify getY returns 3
+        assertEquals(3, pawn.getY());
     }
 
     @Test
     public void setY() {
+        Pawn pawn = new Pawn(true, 6, 3);
+        pawn.setY(2); // Change y to 2
+        assertEquals(2, pawn.getY());
     }
 
     @Test
     public void getType() {
+        // Assuming Pawn automatically sets its type to PieceType.PAWN
+        Pawn pawn = new Pawn(true, 6, 3);
+        assertEquals(PieceType.PAWN, pawn.getType());
     }
 
     @Test
     public void isWhite() {
+        // Test a white pawn
+        Pawn whitePawn = new Pawn(true, 6, 3);
+        assertTrue(whitePawn.isWhite());
+
+        // Test a black pawn
+        Pawn blackPawn = new Pawn(false, 1, 4);
+        assertFalse(blackPawn.isWhite());
     }
 }
