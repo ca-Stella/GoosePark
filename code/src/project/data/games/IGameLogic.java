@@ -20,4 +20,5 @@ public interface IGameLogic {
     void playTurn();
 
 
+    void receiveMove(AbstractBoard board);
 }
