@@ -354,8 +354,17 @@ public class TestPiece {
         assertFalse(canShortCastle);
     }
     @Test
-    public void validKingCapture() throws Exception{
-        King king = new King(true, 5, 3);
+    public void validKingCapture() throws Exception {
+        // White king at (4,4), black pawn at (3,4) (directly above the king)
+        King king = new King(true, 4, 4);
+        Pawn enemyPawn = new Pawn(false, 3, 4);
+        board = quickSetUp(king, enemyPawn);
+
+        ArrayList<ChessTile> validMoves = king.showValidMoves(board, king);
+
+        // The king should be able to capture the enemy at (3,4).
+        boolean canCapture = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 3 && chessTile.getYtile() == 4);
+        assertTrue(canCapture);
     }
 
     @Test
@@ -421,8 +430,16 @@ public class TestPiece {
         assertTrue(canMoveDownRight);
     }
     @Test
-    public void validQueenCapture() throws Exception{
-        Queen queen = new Queen(true, 5, 3);
+    public void queenValidCapture() throws Exception {
+        // White queen at (4,4), black pawn at (4,7) (same column, below)
+        Queen queen = new Queen(true, 4, 4);
+        Pawn enemyPawn = new Pawn(false, 4, 7);
+        board = quickSetUp(queen, enemyPawn);
+
+        ArrayList<ChessTile> validMoves = queen.showValidMoves(board, queen);
+
+        boolean canCapture = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 4 && chessTile.getYtile() == 7);
+        assertTrue(canCapture);
     }
     @Test
     public void showBishopValidMoves() throws Exception {
@@ -460,8 +477,16 @@ public class TestPiece {
         assertTrue(canMoveDownLeft);
     }
     @Test
-    public void validBishopCapture() throws Exception{
-        Bishop bishop = new Bishop(true, 5, 3);
+    public void bishopValidCapture() throws Exception {
+        // White bishop at (4,4), black pawn at (2,2) (diagonally up-left)
+        Bishop bishop = new Bishop(true, 4, 4);
+        Pawn enemyPawn = new Pawn(false, 2, 2);
+        board = quickSetUp(bishop, enemyPawn);
+
+        ArrayList<ChessTile> validMoves = bishop.showValidMoves(board, bishop);
+
+        boolean canCapture = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 2 && chessTile.getYtile() == 2);
+        assertTrue(canCapture);
     }
 
     @Test
