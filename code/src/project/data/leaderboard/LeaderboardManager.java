@@ -2,7 +2,6 @@ package project.data.leaderboard;
 import project.data.authentication.User;
 
 import java.util.ArrayList;
-import java.util.Comparator;
 
 /**
  * LeaderboardManager
@@ -12,12 +11,12 @@ import java.util.Comparator;
  * @author Linus Yang,
  */
 public class LeaderboardManager {
-    ArrayList<User> eloList;
+    ArrayList<User> leaderboard;
     // We have two options: either reload this single list by calling setup every display
     // Or we can call it once when the user accesses the leaderboard menu and have three different elo list loaded
 
     public LeaderboardManager(ArrayList<User> users) {
-        eloList = new ArrayList<>(users);
+        leaderboard = new ArrayList<>(users);
         // Option 1: get arraylist of users - This is the option we are going with!
         // Option 2: use getfromDB(User user)
     }
@@ -34,12 +33,13 @@ public class LeaderboardManager {
             // GET THE FRIENDS OF THE CURRENT USER
             // Something like self.getFriendsList(); which returns a list of Users
             // We would then go through this and use the for loop for this list instead
+            ArrayList<User> friendsList = self.getFriendsList();
             for (User user : friendsList) {
-                eloList.add(user);
+                leaderboard.add(user);
             }
         }
         else {
-            eloList = new ArrayList<>(users);
+            leaderboard = new ArrayList<>(users);
         }
 
         // We may not even need this 'for' loop if we are getting a list of users anyway
@@ -61,11 +61,11 @@ public class LeaderboardManager {
      */
 
     public void sortAscendingOrder (String GameType) {
-        ArrayList<User> users = new ArrayList<>(eloList);
+        ArrayList<User> users = new ArrayList<>(leaderboard);
         users.sort((o1, o2) -> {
-            return Integer.valueOf(o1.getElo().compareTo(o2.getElo()));
-            // WIP
-            }
+                    return Integer.valueOf(o1.getElo()).compareTo(Integer.valueOf(o2.getElo()));
+                    // WIP
+                }
         );
 
         // The comparator does the following: it will take the two users, and gets the Integer object (should allow
@@ -80,7 +80,7 @@ public class LeaderboardManager {
      */
 
     public void sortDescendingOrder (String GameType) {
-        ArrayList<User> users = new ArrayList<>(eloList);
+        ArrayList<User> users = new ArrayList<>(leaderboard);
         users.sort((o1, o2) -> {
             return -1 * Integer.valueOf(o1.getElo()).compareTo(Integer.valueOf(o2.getElo()));
             // WIP
@@ -106,6 +106,6 @@ public class LeaderboardManager {
      * @return leaderboardUsers
      */
     public ArrayList<User> returnLeaderboard() {
-        return eloList;
+        return leaderboard;
     }
 }
