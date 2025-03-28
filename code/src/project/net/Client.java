@@ -58,8 +58,33 @@ public class Client {
         return false;
     }
 
+    /**
+     * Sends a request to the server to be handled.
+     * @param request: the data of the request
+     * @param type: the type of message being sent to the server
+     */
     public static  int sendRequestToServer(Object request, MessageType type){
-        return 1;
+        try {
+            if (socket == null || socket.isClosed()) {
+                System.out.println("Unable to connect to server. Ensure the server has been started and try again.");
+                return -1;
+            }
+
+            // Send the request to server
+            oos.writeObject(type);
+            oos.writeObject(request);
+            oos.flush();
+
+            // Wait for response from server
+            Object response = ois.readObject();
+            handleResponse(request, type);
+
+            return 0; // Successfully processed request
+
+        } catch (IOException | ClassNotFoundException e) {
+            System.out.println("Error sending request to server: " + e.getMessage());
+            return -1;
+        }
     }
 
     private static  void handleResponse(Message response) {}
