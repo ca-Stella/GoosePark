@@ -64,7 +64,9 @@ public class Connect4Board extends AbstractBoard {
             ScaleTransition bounce = new ScaleTransition(Duration.millis(150), fallingChip);
             bounce.setFromY(1.0);
             bounce.setToY(1.2);
+            //resets scale to initial value so: 1.0 -> 1.2 -> 1.0
             bounce.setAutoReverse(true);
+            //repeat animation twice
             bounce.setCycleCount(2);
 
             bounce.setOnFinished(ev -> {
