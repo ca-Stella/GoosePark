@@ -18,7 +18,7 @@ public class Connect4GameLogicTest {
     @BeforeEach
     public void setUp(){
 
-        this.board = new Connect4Board();
+        //this.board = new Connect4Board();
         this.gameLogic = new Connect4GameLogic(board,"rules bby");
     }
     @AfterEach

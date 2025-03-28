@@ -11,7 +11,7 @@ public class Connect4Application extends Application {
 	public void start(Stage stage) throws IOException {
 		FXMLLoader fxmlLoader = new FXMLLoader(Connect4Application.class.getResource("c4.fxml"));
 		fxmlLoader.setController(new Connect4Controller(null, null, null));
-		Scene scene = new Scene(fxmlLoader.load(), 500, 500);
+		Scene scene = new Scene(fxmlLoader.load(), 400, 400);
 		stage.setTitle("Connect 4");
 		stage.setScene(scene);
 		stage.show();

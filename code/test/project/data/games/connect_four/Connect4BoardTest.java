@@ -10,7 +10,7 @@ public class Connect4BoardTest {
 
     @BeforeEach
     public void setUp(){
-        board = new Connect4Board();
+        //board = new Connect4Board();
     }
 
     @AfterEach
