@@ -249,7 +249,7 @@ public class TestPiece {
         Knight knight = new Knight(true, 4, 4);
         Pawn friendlyPawn = new Pawn(true, 3, 3);
         Pawn enemyPawn = new Pawn(false, 2, 3);
-        ChessBoard board = quickSetUp(knight, friendlyPawn, enemyPawn);
+        board = quickSetUp(knight, friendlyPawn, enemyPawn);
 
         ArrayList<ChessTile> validMoves = knight.showValidMoves(board, knight);
 
@@ -258,14 +258,65 @@ public class TestPiece {
         assertTrue(canCapture);
     }
     @Test
-    public void showKingValidMoves() {
+    public void kingShowValidMoves() throws Exception {
+        // White king at (4,4), no other pieces
+        King king = new King(true, 4, 4);
+        board = quickSetUp(king);
+
+        ArrayList<ChessTile> validMoves = king.showValidMoves(board, king);
+
+        // A king in the center typically has 8 possible moves
+        assertEquals(8, validMoves.size());
+
+        // Check a few expected squares, e.g. (3,4), (5,5), etc.
+        boolean canMoveUp = validMoves.stream()
+                .anyMatch(chessTile -> chessTile.getXtile() == 3 && chessTile.getYtile() == 4);
+        boolean canMoveUpRight = validMoves.stream()
+                .anyMatch(chessTile -> chessTile.getXtile() == 3 && chessTile.getYtile() == 5);
+        boolean canMoveRight = validMoves.stream()
+                .anyMatch(chessTile -> chessTile.getXtile() == 4 && chessTile.getYtile() == 5);
+        boolean canMoveDownRight = validMoves.stream()
+                .anyMatch(chessTile -> chessTile.getXtile() == 5 && chessTile.getYtile() == 5);
+        boolean canMoveDown = validMoves.stream()
+                .anyMatch(chessTile -> chessTile.getXtile() == 5 && chessTile.getYtile() == 4);
+        boolean canMoveDownLeft = validMoves.stream()
+                .anyMatch(chessTile -> chessTile.getXtile() == 5 && chessTile.getYtile() == 3);
+        boolean canMoveLeft = validMoves.stream()
+                .anyMatch(chessTile -> chessTile.getXtile() == 4 && chessTile.getYtile() == 3);
+        boolean canMoveUpLeft = validMoves.stream()
+                .anyMatch(chessTile -> chessTile.getXtile() == 3 && chessTile.getYtile() == 3);
+
+        assertTrue(canMoveUp);
+        assertTrue(canMoveUpRight);
+        assertTrue(canMoveRight);
+        assertTrue(canMoveDownRight);
+        assertTrue(canMoveDown);
+        assertTrue(canMoveDownLeft);
+        assertTrue(canMoveLeft);
+        assertTrue(canMoveUpLeft);
+
+        king = new King(true, 4, 4);
+        Pawn friendlyPawn = new Pawn(true, 4, 5);
+        board = quickSetUp(king, friendlyPawn);
+
+        validMoves = king.showValidMoves(board, king);
+
+        // The king should NOT be able to move onto (4,5) because a friendly piece is there.
+        canMoveRight = validMoves.stream()
+                .anyMatch(chessTile -> chessTile.getXtile() == 4 && chessTile.getYtile() == 5);
+        assertFalse(canMoveRight);
+
+        // The other 7 surrounding squares (if not blocked by edges) should still be valid.
+        // e.g., up, down, left, diagonals (except the one blocked by friendly piece).
+        // Check that we have 7 valid moves total (assuming no board edge).
+        assertEquals(7, validMoves.size());
     }
     @Test
     public void KingValidShortCastle() throws Exception {
         // White king at (7,4) and white rook at (7,7) with clear squares between.
         King whiteKing = new King(true, 7, 4);
         Rook whiteRook = new Rook(true, 7, 7);
-        ChessBoard board = quickSetUp(whiteKing, whiteRook);
+        board = quickSetUp(whiteKing, whiteRook);
 
         ArrayList<ChessTile> validMoves = whiteKing.showValidMoves(board, whiteKing);
 
@@ -278,7 +329,7 @@ public class TestPiece {
         King whiteKing = new King(true, 7, 4);
         Rook whiteRook = new Rook(true, 7, 0);
         Bishop friendlyBishop = new Bishop(true, 7, 2);
-        ChessBoard board = quickSetUp(whiteKing, whiteRook, friendlyBishop);
+        board = quickSetUp(whiteKing, whiteRook, friendlyBishop);
 
         ArrayList<ChessTile> validMoves = whiteKing.showValidMoves(board, whiteKing);
 
@@ -291,7 +342,7 @@ public class TestPiece {
         // White king at (7,4) and white rook at (7,7)
         King whiteKing = new King(true, 7, 4);
         Rook whiteRook = new Rook(true, 7, 7);
-        ChessBoard board = quickSetUp(whiteKing, whiteRook);
+        board = quickSetUp(whiteKing, whiteRook);
 
         // Simulate that the king has moved previously.
         whiteKing.setHasMoved(true);
