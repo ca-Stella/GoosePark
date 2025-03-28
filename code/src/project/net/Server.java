@@ -14,7 +14,6 @@ public final class Server {
     private static final String IP_ADDRESS = "127.0.0.1";
     private static final int PORT = 5000;
     private static ServerSocket serverSocket;
-    private static Socket client;
 
 
 
@@ -24,11 +23,11 @@ public final class Server {
             System.out.println("Server started");
             System.out.println("Waiting for clients...");
             while (true){
-                client = serverSocket.accept();
+                Socket client = serverSocket.accept();
                 ClientHandler clientHandler = new ClientHandler(client);
+                clients.add(clientHandler);
+                new Thread(clientHandler).start();
             }
-
-
 
         } catch (IOException e) {
             System.out.println(e);
