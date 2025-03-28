@@ -10,16 +10,12 @@ package project.data.games.tictactoe;
 
 public class TicTacToeTile {
 
-    private boolean taken;
+    private boolean taken = false;
 
-    private PieceType taker;
+    private PieceType taker = null;
 
     public boolean isTaken() {
         return taken;
-    }
-
-    public void setTaken(boolean taken) {
-        this.taken = taken;
     }
 
     public PieceType getTaker() {
@@ -27,6 +23,7 @@ public class TicTacToeTile {
     }
 
     public void setTaker(PieceType taker) {
+        this.taken = true;
         this.taker = taker;
     }
 }
