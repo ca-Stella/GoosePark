@@ -130,7 +130,7 @@ public class MatchTest {
 
     @Test
     void testInvalidStateTransitions() throws Match.GameIDExistsException, Match.InvalidStateException {
-        Match match = new Match("CHS001", players);
+        Match match = new Match("CHS001", players); // State initialized to NOT_STARTED
 
         // Cannot go directly from NOT_STARTED to COMPLETE
         assertThrows(Match.InvalidStateException.class, () -> {
@@ -139,6 +139,9 @@ public class MatchTest {
 
         // Start the match
         match.startMatch();
+
+        // Force setting state to COMPLETE
+        match.completeMatch();
 
         // Cannot go back to NOT_STARTED
         assertThrows(Match.InvalidStateException.class, () -> {
@@ -155,6 +158,7 @@ public class MatchTest {
         assertTrue(matchString.contains("Game Type: chess"));
         assertTrue(matchString.contains("State: NOT_STARTED"));
         assertTrue(matchString.contains("Players: 2"));
+        // Failed test because getUsername() is not implemented yet
         assertTrue(matchString.contains("1. " + player1.getUsername()));
         assertTrue(matchString.contains("2. " + player2.getUsername()));
     }
