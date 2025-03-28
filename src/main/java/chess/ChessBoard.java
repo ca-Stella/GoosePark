@@ -20,6 +20,7 @@ public class ChessBoard {
     public boolean whiteTurn = true;
     private ArrayList<ChessTile> validMoves = new ArrayList<>();
     private ArrayList<int[]> kingPositions = new ArrayList<>();
+    private ChessGameLogic chessGameLogic = new ChessGameLogic();
 
     public ArrayList<ArrayList<ChessTile>> getBoard() {
         return board;
@@ -49,6 +50,8 @@ public class ChessBoard {
                                         }
                                     }
                                 }
+                                //check if the move puts us in check
+                                //int checks = chessGameLogic.checkForCheck(this, selectedPiece, tile.getXtile(), tile.getYtile());
                                 validMoves = selectedPiece.showValidMoves(this, selectedPiece);
                                 moveEnabled = true;
                                 System.out.println("Valid moves: ");

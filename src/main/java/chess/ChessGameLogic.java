@@ -3,21 +3,64 @@ package chess;
 import java.util.ArrayList;
 
 public class ChessGameLogic {
-    public boolean checkForCheck(ChessBoard board){
-        // add way to always know where the king is, easier than having to loop through the board to find them
+    //write java doc
+    //main function to help us test
+    /**
+     * This method checks for Check
+     * int 1 is white king in check
+     * int 2 is black king in check
+     * int 0 is no king in check
+     * @param board
+     * @return int[]
+     */
+    public int checkForCheck(ChessBoard board, Piece piece, int x, int y){
+        //then call checks
+        int oldX = piece.getX();
+        int oldY = piece.getY();
+
+        board.movePiece(x, y, piece);
+
         // loop through the board and on all opponent pieces call show valid moves, if the king's pos is in any,\
+        int[] checks = new int[2];
         for(int i = 0; i < board.getBoard().size(); i++){
             for(int j = 0; j < board.getBoard().size(); j++){
                 if(board.getBoard().get(i).get(j).getPiece() != null){
                     ArrayList<ChessTile> validMoves = board.getBoard().get(i).get(j).getPiece().showValidMoves(board, board.getBoard().get(i).get(j).getPiece());
                     for(ChessTile tile : validMoves){
                         if(tile.getPiece() != null && tile.getPiece().getType() == PieceType.KING && tile.getPiece().isWhite() != board.getBoard().get(i).get(j).getPiece().isWhite()){
-                            return true;
+                            if(tile.getPiece().isWhite()){
+                                checks[0] = 1;
+                            }
+                            else{
+                                checks[1] = 1;
+                            }
                         }
                     }
                 }
             }
         }
+
+        //now if our move is putting our king in check we must revert the move and discard it as a potential move
+
+        if(piece.isWhite()){
+            if(checks[0] == 1){
+                board.movePiece(oldX, oldY, piece);
+                return 1;
+            }
+        }
+        else{
+            if(checks[1] == 1){
+                board.movePiece(oldX, oldY, piece);
+                return 2;
+            }
+        }
+
+        //if we are not in check we can keep the move
+        board.movePiece(oldX, oldY, piece);
+        return 0;
+
+
+
         // the king is then in check.
         // to check for a valid move for the king we must see if the king has any legal moves to get out of check,
         // this means checking all valid moves for the king and seeing if any are not in any of the valid moves of opponent pieces
@@ -35,8 +78,6 @@ public class ChessGameLogic {
 
         // This is a rough layout of what we have to do and what we have to figure out on how we want to implement it,
         // hopefully this will help you if you decide to start coding the logic for win conditions!
-
-        return false;
     }
     public boolean checkForCheckmate(){
         return false;
