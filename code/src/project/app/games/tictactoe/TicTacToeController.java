@@ -6,6 +6,7 @@ import javafx.fxml.FXML;
 import javafx.geometry.HPos;
 import javafx.geometry.Insets;
 import javafx.geometry.VPos;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
@@ -199,5 +200,20 @@ public class TicTacToeController  implements Observer { //mextends AbstractGameC
                 .findFirst().get();
     }
 
+
+    @FXML
+    public void onHelpClicked() {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setContentText("""
+                Some text to describe tic-tac-toe mhm
+                TEXT
+                Some text to describe tic-tac-toe mhm
+                
+                For more information, please visit [link-to-README.md] or something
+                """);
+        alert.setHeaderText("\n9x9 Tic-Tac-Toe");
+        alert.setTitle("Information");
+        alert.show();
+    }
 
 }

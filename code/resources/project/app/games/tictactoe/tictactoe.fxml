@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
@@ -11,7 +13,22 @@
    <children>
       <VBox fx:id="tttVBox" maxHeight="528.0" maxWidth="400.0" minHeight="528.0" minWidth="400.0" prefHeight="528.0" prefWidth="400.0">
          <children>
-            <AnchorPane fx:id="tttOpponent" prefHeight="64.0" prefWidth="400.0" />
+            <AnchorPane fx:id="tttOpponent" prefHeight="64.0" prefWidth="400.0">
+               <children>
+                  <VBox prefHeight="64.0" prefWidth="400.0">
+                     <children>
+                        <AnchorPane prefHeight="16.0" prefWidth="400.0" />
+                        <HBox alignment="TOP_RIGHT" prefHeight="32.0" prefWidth="368.0">
+                           <children>
+                              <Button mnemonicParsing="false" onMouseClicked="#onHelpClicked" prefHeight="32.0" prefWidth="64.0" text="Help" />
+                           </children>
+                           <VBox.margin>
+                              <Insets left="16.0" right="16.0" />
+                           </VBox.margin>
+                        </HBox>
+                     </children>
+                  </VBox>
+               </children></AnchorPane>
             <AnchorPane fx:id="tttBoardAnchorPane" prefHeight="400.0" prefWidth="400.0">
                <children>
                   <GridPane fx:id="tttGrid" hgap="4.0" minHeight="400.0" minWidth="400.0" styleClass="grid" vgap="4.0">
@@ -30,7 +47,23 @@
                      </padding>
                   </GridPane>
                </children></AnchorPane>
-            <AnchorPane fx:id="tttPlayer" prefHeight="64.0" prefWidth="400.0" />
+            <AnchorPane fx:id="tttPlayer" prefHeight="64.0" prefWidth="400.0">
+               <children>
+                  <VBox prefHeight="64.0" prefWidth="400.0">
+                     <children>
+                        <AnchorPane prefHeight="16.0" prefWidth="400.0" />
+                        <HBox prefHeight="32.0" prefWidth="368.0">
+                           <children>
+                              <Button mnemonicParsing="false" prefHeight="32.0" prefWidth="192.0" text="Swap board with board #" />
+                              <AnchorPane prefHeight="32.0" prefWidth="112.0" />
+                           </children>
+                           <VBox.margin>
+                              <Insets left="16.0" right="16.0" />
+                           </VBox.margin>
+                        </HBox>
+                     </children>
+                  </VBox>
+               </children></AnchorPane>
          </children>
       </VBox>
    </children>
