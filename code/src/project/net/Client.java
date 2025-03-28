@@ -4,6 +4,8 @@ import project.data.authentication.User;
 import project.data.authentication.exceptions.InvalidEmailException;
 
 import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.net.Socket;
 import java.util.ArrayList;
 
@@ -12,9 +14,26 @@ import jakarta.mail.*;
 import jakarta.mail.internet.*;
 
 public class Client {
-    private static  User user;
-    private static  Socket socket;
-    private static  ArrayList<Observer> observerList;
+    private static User user;
+    private static Socket socket;
+    private static ArrayList<project.net.Observer> observerList;
+    private static ObjectOutputStream oos;
+    private static ObjectInputStream ois;
+
+    /**
+     * Creates input/output streams for sending and receiving objects.
+     *
+     */
+    static {
+        // does socket have to be initialized????
+        try {
+            oos = new ObjectOutputStream(socket.getOutputStream());
+            oos.flush();
+            ois = new ObjectInputStream(socket.getInputStream());
+        } catch (IOException e) {
+            System.out.println("Error connecting client.");
+        }
+    }
 
 
 
