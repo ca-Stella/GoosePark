@@ -83,9 +83,6 @@ public final class Server {
     private static boolean SendMove(){
         return true;
     }
-    private static boolean ReceiveMove(){
-        return true;
-    }
     private static boolean JoinQueue(){
         return true;
     }
@@ -93,9 +90,6 @@ public final class Server {
         return true;
     }
     private static boolean SendChatMessage(){
-        return true;
-    }
-    private static boolean ReceiveChatMessage(){
         return true;
     }
 
