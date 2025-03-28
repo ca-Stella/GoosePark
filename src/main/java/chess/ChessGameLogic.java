@@ -9,6 +9,7 @@ public class ChessGameLogic {
      * This method checks for Check
      * int 1 is white king in check
      * int 2 is black king in check
+     * int 3 is both kings in check
      * int 0 is no king in check
      * @param board
      * @return int[]
@@ -21,44 +22,44 @@ public class ChessGameLogic {
         board.movePiece(x, y, piece);
 
         // loop through the board and on all opponent pieces call show valid moves, if the king's pos is in any,\
-        int[] checks = new int[2];
-        for(int i = 0; i < board.getBoard().size(); i++){
-            for(int j = 0; j < board.getBoard().size(); j++){
-                if(board.getBoard().get(i).get(j).getPiece() != null){
-                    ArrayList<ChessTile> validMoves = board.getBoard().get(i).get(j).getPiece().showValidMoves(board, board.getBoard().get(i).get(j).getPiece());
-                    for(ChessTile tile : validMoves){
-                        if(tile.getPiece() != null && tile.getPiece().getType() == PieceType.KING && tile.getPiece().isWhite() != board.getBoard().get(i).get(j).getPiece().isWhite()){
-                            if(tile.getPiece().isWhite()){
-                                checks[0] = 1;
-                            }
-                            else{
-                                checks[1] = 1;
-                            }
-                        }
+        int checkStatus = 0;
+
+        //if it is white's turn flip board
+        if(piece.isWhite()){
+            board.flipBoard();
+        }
+        //iterate through white pieces
+        for(Piece p: board.whitePieces){
+            //print location of white pieces
+            System.out.println("White piece at: " + p.getX() + " " + p.getY());
+            ArrayList<ChessTile> validMoves = p.showValidMoves(board, p);
+            for(ChessTile tile: validMoves){
+                if(tile.getPiece() != null && tile.getPiece().getType() == PieceType.KING && !tile.getPiece().isWhite()){
+                    checkStatus = 2;
+                }
+            }
+        }
+
+        board.flipBoard();
+
+        //iterate through black pieces
+        for(Piece p: board.blackPieces){
+            ArrayList<ChessTile> validMoves = p.showValidMoves(board, p);
+            for(ChessTile tile: validMoves){
+                if(tile.getPiece() != null && tile.getPiece().getType() == PieceType.KING && tile.getPiece().isWhite()){
+                    if(checkStatus == 2){
+                        checkStatus = 3;
+                    }
+                    else{
+                        checkStatus = 1;
                     }
                 }
             }
         }
 
-        //now if our move is putting our king in check we must revert the move and discard it as a potential move
 
-        if(piece.isWhite()){
-            if(checks[0] == 1){
-                board.movePiece(oldX, oldY, piece);
-                return 1;
-            }
-        }
-        else{
-            if(checks[1] == 1){
-                board.movePiece(oldX, oldY, piece);
-                return 2;
-            }
-        }
-
-        //if we are not in check we can keep the move
         board.movePiece(oldX, oldY, piece);
-        return 0;
-
+        return checkStatus;
 
 
         // the king is then in check.

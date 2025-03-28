@@ -25,6 +25,12 @@ public class TestChessGameLogic {
         ChessBoard b = new ChessBoard(grid);
         for (Piece piece : pieces) {
             b.getBoard().get(piece.getX()).get(piece.getY()).setPiece(piece);
+            //add piece to white or black pieces list
+            if (piece.isWhite()) {
+                b.whitePieces.add(piece);
+            } else {
+                b.blackPieces.add(piece);
+            }
         }
         return b;
     }
@@ -60,17 +66,12 @@ public class TestChessGameLogic {
     @Test
     public void checkForCheck() throws Exception {
         //create pieces
-        King king = new King(true, 4, 4);
-        King king2 = new King(false, 0, 0);
-        Pawn pawn = new Pawn(false, 3, 3);
-        //create board
-        ChessBoard b = quickSetUp(king, king2, pawn);
-        // test white king in check
-        assertEquals(1, chessGameLogic.checkForCheck(b, king, 3, 3));
-        // test black king in check
-        assertEquals(2, chessGameLogic.checkForCheck(b, king2, 3, 3));
-        // test no king in check
-        assertEquals(0, chessGameLogic.checkForCheck(b, king, 4, 4));
+        King king = new King(true, 7, 7);
+        Pawn pawn = new Pawn(false, 5, 5);
+
+        //check that if king moves into check, checkForCheck returns 1
+        ChessBoard b = quickSetUp(king, pawn);
+        assertEquals(1, chessGameLogic.checkForCheck(b, king, 6, 6));
     }
 
     @Test

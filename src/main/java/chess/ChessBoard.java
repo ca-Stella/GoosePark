@@ -21,6 +21,8 @@ public class ChessBoard {
     private ArrayList<ChessTile> validMoves = new ArrayList<>();
     private ArrayList<int[]> kingPositions = new ArrayList<>();
     private ChessGameLogic chessGameLogic = new ChessGameLogic();
+    public ArrayList<Piece> whitePieces = new ArrayList<>();
+    public ArrayList<Piece> blackPieces = new ArrayList<>();
 
     public ArrayList<ArrayList<ChessTile>> getBoard() {
         return board;
@@ -107,6 +109,14 @@ public class ChessBoard {
         board.get(7).get(7).setPiece(new Rook(true, 7, 7));
         kingPositions.add(new int[]{0, 4});
         kingPositions.add(new int[]{7, 4});
+
+        //add pieces to white and black pieces array
+        for(int i = 0; i < BOARD_SIZE; i++){
+            whitePieces.add(board.get(6).get(i).getPiece());
+            whitePieces.add(board.get(7).get(i).getPiece());
+            blackPieces.add(board.get(0).get(i).getPiece());
+            blackPieces.add(board.get(1).get(i).getPiece());
+        }
     }
     private boolean isCastleMove = false;
     protected void movePiece(int targetx, int targety, Piece piece){
@@ -131,13 +141,14 @@ public class ChessBoard {
             isCastleMove = false;
         }
         board.get(targetx).get(targety).setPiece(piece);
-//        board.get(targetx).get(targety).setPieceType(piece.getType().toString());
+        // add piece to white or black pieces list
+        // board.get(targetx).get(targety).setPieceType(piece.getType().toString());
         System.out.println("Piece successfully moved " + board.get(targetx).get(targety).getPiece().getType());
-        //remove old piece
+        // remove old piece
 
         board.get(piece.getX()).get(piece.getY()).setPiece(null);
 
-        //set new piece location
+        // set new piece location
         piece.setX(targetx);
         piece.setY(targety);
         piece.setHasMoved(true);
@@ -149,6 +160,8 @@ public class ChessBoard {
             flipBoard();
             whiteTurn =! whiteTurn;
         }
+
+        //need to add logic for adding and removing pieces from whitePieces and blackPieces
     }
     private void gamblePawn(Piece piece){
         
@@ -158,7 +171,7 @@ public class ChessBoard {
         this.board = board;
     }
 
-    private void flipBoard(){
+    public void flipBoard(){
         //rotate the board so that we see the game from the perspective of the other player
         for (int i = 0; i < BOARD_SIZE / 2; i++) {
             for (int j = 0; j < BOARD_SIZE; j++) {
