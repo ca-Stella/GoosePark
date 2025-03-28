@@ -171,7 +171,7 @@ public class Match {
      * @throws InvalidStateException if the state transition is not allowed
      * @throws NullPointerException if state is null
      */
-    private Match.State setState(Match.State state) throws InvalidStateException, NullPointerException {
+    Match.State setState(Match.State state) throws InvalidStateException, NullPointerException {
         if (state == null) {
             throw new NullPointerException("State cannot be null");
         }
