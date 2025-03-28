@@ -113,6 +113,18 @@ public class MatchManagerTest {
         assertNull(testMatchManager.getActiveMatches().getFirst());
     }
 
+    /**
+     * @author Hayden Dusyk
+     * test to see if the remove match method, can remove a Match via game id using diffrent set up
+     * @throws Match.GameIDExistsException I low-key def need to ask about how we're doing executions
+     */
+    @Test
+    void removeMatchTest_valid3() throws Match.GameIDExistsException {
+        String gameID = testMatchManager.createMatch("CHS", player1, player2);
+        assertNotNull(testMatchManager.activeMatches.getFirst());
+        testMatchManager.removeMatch(gameID);
+        assertNull(testMatchManager.activeMatches.getFirst());
+    }
 
 }
 
