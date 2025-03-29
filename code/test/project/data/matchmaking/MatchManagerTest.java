@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import static org.junit.jupiter.api.Assertions.*;
 import static project.data.matchmaking.Match.State.COMPLETE;
 import static project.data.matchmaking.Match.State.IN_PROGRESS;
-import static project.data.matchmaking.MatchManager.GameType.CHESS;
+import static project.data.matchmaking.MatchManager.GameType.*;
 
 public class MatchManagerTest {
     private User player1;
@@ -193,6 +193,21 @@ public class MatchManagerTest {
     void generateGameIDTest_1() throws Match.GameIDExistsException {
         String gameID = testMatchManager.createMatch(CHESS, player1, player2);
         assertEquals(gameID, "CHS0");
+    }
+
+    /**
+     * @author Hayden Dusyk
+     * test to make sure the benerateGame behaves corectly, with diffrent game types
+     * @throws Match.GameIDExistsException idk
+     */
+    @Test
+    void generateGameIDTest_2() throws Match.GameIDExistsException {
+        String gameID1 = testMatchManager.createMatch(CHESS, player1, player2);
+        String gameID2 = testMatchManager.createMatch(TIC_TAC_TOE, player1, player2);
+        String gameID3 = testMatchManager.createMatch(CONNECT4, player1, player2);
+        assertEquals(gameID1, "CHS0");
+        assertEquals(gameID2, "TTT0");
+        assertEquals(gameID3, "CT40");
     }
 }
 
