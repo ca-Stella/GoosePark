@@ -136,6 +136,17 @@ public class MatchManagerTest {
         assertTrue(testMatchManager.getActiveMatches().isEmpty());
     }
 
+    /**
+     * @author Hayden Dusyk
+     * test to see if the get_Match Method works with a valid input
+     */
+    @Test
+    void get_MatchTest_valid1() throws Match.GameIDExistsException {
+        String gameID = "CHS01test";
+        Match testMatch = new Match(gameID, players);
+        testMatchManager.addMatch(testMatch);
+        assertEquals(testMatchManager.getMatch(gameID), testMatch);
+    }
 }
 
 
