@@ -156,6 +156,17 @@ public class MatchManagerTest {
     void get_MatchTest_invalid1() throws Match.GameIDExistsException {
         assertNull(testMatchManager.getMatch("CHS01test"));
     }
+
+    /**
+     * @author Hayden Dusyk
+     * test to see if the get_Match Method returns null when not empty, but given gameID dose not assosiate with any Matches
+     */
+    @Test
+    void get_MatchTest_invalid2() throws Match.GameIDExistsException {
+        testMatchManager.addMatch(new Match("CHS02test",players));
+        testMatchManager.addMatch(new Match("CHS03test",players));
+        assertNull(testMatchManager.getMatch("CHS01test"));
+    }
 }
 
 
