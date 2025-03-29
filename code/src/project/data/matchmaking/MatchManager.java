@@ -28,7 +28,7 @@ public class MatchManager {
      * add a new match to the matches array
      * @param newMatch, the new Match that was started
      */
-    void addMatch(Match newMatch){
+    public void addMatch(Match newMatch){
         if (newMatch != null) {
             activeMatches.add(newMatch);
         } else throw new NullPointerException("Match cannot be null");
@@ -42,7 +42,7 @@ public class MatchManager {
      * @param player2 one of the player in the new match
      * @return the gameID of the newly created match
      */
-    String createMatch(String gameType, User player1, User player2) throws Match.GameIDExistsException {
+    public String createMatch(String gameType, User player1, User player2) throws Match.GameIDExistsException {
         if ((gameType != null) && (player1 != null) && (player2 != null)) {
 
             // this serves to simulate the creation of the gameID, as the final program will have to make a call to the
@@ -66,11 +66,28 @@ public class MatchManager {
      * removes an ended match from the matches array
      * @param endedMatch, the match that just ended.
      */
-    void removeMatch(Match endedMatch){
+    public void removeMatch(Match endedMatch){
         if (endedMatch != null) {
             // there should probably be an additional check here, to make sure the endedMatch has actually ended and
             // throws an error is the Match is still in progress however there are no methods for me to check this atm
             activeMatches.remove(endedMatch);
         } else throw new NullPointerException("Match cannot be null");
+    }
+
+    /**
+     * @author Hayden Dusyk
+     * removes a Match from the activeMatches array, via gameID
+     * @param gameID the gameID of the Match to be removed
+     */
+    public void removeMatch(String gameID){
+        Match tempMatch;
+        for (int i = 0; i < activeMatches.size(); i++){
+            tempMatch = activeMatches.get(i);
+            if(tempMatch.getGameID().equals(gameID)){
+                activeMatches.remove(i);
+                return;
+            }
+        }
+        throw new RuntimeException("no Match with given gameID, is currently active");
     }
 }
