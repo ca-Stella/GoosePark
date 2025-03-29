@@ -3,6 +3,9 @@ package project.app;
 import javafx.fxml.FXML;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import project.data.authentication.User;
+import project.net.Client;
+import project.net.RequestType;
 
 import java.util.ArrayList;
 
@@ -16,7 +19,7 @@ import java.util.ArrayList;
 public class ChatController extends AbstractController {
 	@FXML private TextArea chatTextArea;
 	@FXML private TextField messageTextField;
-	private final ArrayList<String> chatHistory = new ArrayList<>();
+	private final ArrayList<ChatMessage> chatHistory = new ArrayList<>();
 
 	public ChatController() {
 		super("chat.fxml");
@@ -28,21 +31,36 @@ public class ChatController extends AbstractController {
 	 */
 	@FXML
 	private void onSendMessage() {
+		if (messageTextField.getText().trim().isEmpty()) {
+			return; // dont send empty messages
+		}
+//		ChatMessage message = new ChatMessage(Client.getUser(), messageTextField.getText().trim());
+		messageTextField.clear();
 
+//		receiveMessage(message);
+//		new Client().sendChatMessaage(message);
 	}
 
 	/**
 	 * Receives a message from the opponent through the server and adds it to the chatHistory.
 	 * @param message The message that the opponent sent.
 	 */
-	public void receiveMessage(String message) {
-
+	public void receiveMessage(ChatMessage message) {
+		chatHistory.add(message);
+		updateChat();
 	}
 
 	/**
 	 * Updates the chatTextArea to match the chatHistory
 	 */
 	private void updateChat() {
+		chatTextArea.appendText(chatHistory.getLast().toString());
+	}
 
+	public record ChatMessage(User sender, String message) {
+		@Override
+		public String toString() {
+			return String.format("%-16s > %s", sender.getUsername(), message);
+		}
 	}
 }
