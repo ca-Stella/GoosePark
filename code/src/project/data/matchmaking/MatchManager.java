@@ -53,6 +53,25 @@ public class MatchManager {
 
             return null;
         }
+
+        /**
+         * Get a string representation of the game type
+         *
+         * @return a lowercase string name of the game type
+         */
+        @Override
+        public String toString() {
+            switch (this) {
+                case CHESS:
+                    return "chess";
+                case TIC_TAC_TOE:
+                    return "tictactoe";
+                case CONNECT4:
+                    return "connect4";
+                default:
+                    return "unknown";
+            }
+        }
     }
 
     final int PLAYERS = 2;
