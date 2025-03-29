@@ -167,6 +167,22 @@ public class MatchManagerTest {
         testMatchManager.addMatch(new Match("CHS03test",players));
         assertNull(testMatchManager.getMatch("CHS01test"));
     }
+
+    /**
+     * @author Hayden Dusyk
+     * test for get_Match methed when given gmaID is of a match that has been removed
+     */
+    @Test
+    void get_MatchTest_invalid3() throws Match.GameIDExistsException, Match.InvalidStateException {
+        String gameID = "CHS01test";
+        Match testMatch = new Match(gameID,players);
+        testMatch.setState(IN_PROGRESS);
+        testMatch.setState(COMPLETE);
+        testMatchManager.addMatch(testMatch);
+        assertNotNull(testMatchManager.getMatch(gameID));
+        testMatchManager.removeMatch(gameID);
+        assertNull(testMatchManager.getMatch(gameID));
+    }
 }
 
 
