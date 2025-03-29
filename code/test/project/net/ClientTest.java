@@ -85,8 +85,8 @@ public class ClientTest {
 
     @Test
     public void sendRequestToServer_validRequest_returnsCode() {
-        Object dummyRequest = new Object(); // Replace with real request type later
-        int result = Client.sendRequestToServer(dummyRequest, MessageType.DEFAULT); // assuming MessageType exists
+        Object dummyRequest = new Object(); // todo: replave with real request type later
+        int result = Client.sendRequestToServer(dummyRequest, MessageType.LOGIN);
         assertEquals(1, result); // stub
     }
 
