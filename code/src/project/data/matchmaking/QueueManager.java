@@ -82,6 +82,14 @@ public class QueueManager {
     return matchQueue.size() >= 2;
   }
 
+  /**
+   * Returns the number of users in the queue.
+   * @return The size of the queue; or, the number of users in it
+   */
+  public int size() {
+    return matchQueue.size();
+  }
+
   private class NotInQueueException extends Exception {
   }
 
