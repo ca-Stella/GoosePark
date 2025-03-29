@@ -7,6 +7,9 @@ import project.data.authentication.User;
 import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static project.data.matchmaking.Match.State.COMPLETE;
+import static project.data.matchmaking.Match.State.IN_PROGRESS;
+
 public class MatchManagerTest {
     private User player1;
     private User player2;
@@ -91,8 +94,10 @@ public class MatchManagerTest {
      * test to see if the remove match method, can remove a Match
      */
     @Test
-    void removeMatchTest_valid1() throws Match.GameIDExistsException {
+    void removeMatchTest_valid1() throws Match.GameIDExistsException, Match.InvalidStateException {
         Match testMatch = new Match("CHS01test", players);
+        testMatch.setState(IN_PROGRESS);
+        testMatch.setState(COMPLETE);
         testMatchManager.addMatch(testMatch);
         assertEquals(testMatchManager.getActiveMatches().getFirst(), testMatch);
         testMatchManager.removeMatch(testMatch);
@@ -105,12 +110,14 @@ public class MatchManagerTest {
      * @throws Match.GameIDExistsException I low-key def need to ask about how we're doing executions
      */
     @Test
-    void removeMatchTest_valid2() throws Match.GameIDExistsException {
+    void removeMatchTest_valid2() throws Match.GameIDExistsException, Match.InvalidStateException {
         Match testMatch = new Match("CHS01test", players);
+        testMatch.setState(IN_PROGRESS);
+        testMatch.setState(COMPLETE);
         testMatchManager.addMatch(testMatch);
         assertEquals(testMatchManager.getActiveMatches().getFirst(), testMatch);
         testMatchManager.removeMatch("CHS01test");
-//        assertNull(testMatchManager.getActiveMatches().getFirst());
+        assertTrue(testMatchManager.getActiveMatches().isEmpty());
     }
 
     /**
