@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import static org.junit.jupiter.api.Assertions.*;
 import static project.data.matchmaking.Match.State.COMPLETE;
 import static project.data.matchmaking.Match.State.IN_PROGRESS;
+import static project.data.matchmaking.MatchManager.GameType.CHESS;
 
 public class MatchManagerTest {
     private User player1;
@@ -126,11 +127,14 @@ public class MatchManagerTest {
      * @throws Match.GameIDExistsException I low-key def need to ask about how we're doing executions
      */
     @Test
-    void removeMatchTest_valid3() throws Match.GameIDExistsException {
-        String gameID = testMatchManager.createMatch(MatchManager.GameType.valueOf("CHS"), player1, player2);
+    void removeMatchTest_valid3() throws Match.GameIDExistsException, Match.InvalidStateException {
+        String gameID = testMatchManager.createMatch(CHESS, player1, player2);
         assertNotNull(testMatchManager.getActiveMatches().getFirst());
+        Match testMatch = testMatchManager.getMatch(gameID);
+        testMatch.setState(IN_PROGRESS);
+        testMatch.setState(COMPLETE);
         testMatchManager.removeMatch(gameID);
-        assertNull(testMatchManager.getActiveMatches().getFirst());
+        assertTrue(testMatchManager.getActiveMatches().isEmpty());
     }
 
 }
