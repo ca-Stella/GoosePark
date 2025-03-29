@@ -153,7 +153,7 @@ public class MatchManagerTest {
      * test to see if the get_Match Method returns null when empty
      */
     @Test
-    void get_MatchTest_invalid1() throws Match.GameIDExistsException {
+    void get_MatchTest_invalid1() {
         assertNull(testMatchManager.getMatch("CHS01test"));
     }
 
@@ -182,6 +182,17 @@ public class MatchManagerTest {
         assertNotNull(testMatchManager.getMatch(gameID));
         testMatchManager.removeMatch(gameID);
         assertNull(testMatchManager.getMatch(gameID));
+    }
+
+    /**
+     * @author Hayden Dusyk
+     * test to make sure the benerateGame behaves corectly
+     * @throws Match.GameIDExistsException idk
+     */
+    @Test
+    void generateGameIDTest_1() throws Match.GameIDExistsException {
+        String gameID = testMatchManager.createMatch(CHESS, player1, player2);
+        assertEquals(gameID, "CHS0");
     }
 }
 
