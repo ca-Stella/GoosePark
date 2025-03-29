@@ -17,8 +17,18 @@ public class QueueManager {
     matchQueue.add(user);
   }
 
-  public void leaveQueue(User user) {
-    matchQueue.remove(user);
+  /*
+   * Removes a user from the queue.
+   * If the user isn't in the queue, <code>leaveQueue</code>
+   * throws an exception.
+   * @param user The user to remove from the queue.
+   */
+  public void leaveQueue(User user) throws NotInQueueException {
+    if (matchQueue.contains(user)) {
+        matchQueue.remove(user);
+    } else {
+      throw new NotInQueueException();
+    }
   }
   
 
@@ -60,6 +70,9 @@ public class QueueManager {
    */
   public boolean isMatchPossible() {
     return matchQueue.size() >= 2;
+  }
+
+  private class NotInQueueException extends Exception {
   }
 
   private class QueueOverflowException extends Exception {
