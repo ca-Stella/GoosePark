@@ -66,11 +66,11 @@ public class MatchManagerTest {
      */
     @Test
     void createMatchTest_validInput1() throws Match.GameIDExistsException {
-        String gameType = "CHS";
+        MatchManager.GameType gameType = MatchManager.GameType.valueOf("CHS");
         String gameID = testMatchManager.createMatch(gameType, player1, player2);
         ArrayList<Match> testMatchList = testMatchManager.getActiveMatches();
         assertNotNull(testMatchList.getFirst());
-        assertEquals(gameID.substring(0, 3), gameType);
+        assertEquals(gameID.substring(0, 3), String.valueOf(gameType));
         assertEquals(testMatchList.getFirst().getPlayers(), players);
     }
 
@@ -120,10 +120,10 @@ public class MatchManagerTest {
      */
     @Test
     void removeMatchTest_valid3() throws Match.GameIDExistsException {
-        String gameID = testMatchManager.createMatch("CHS", player1, player2);
-        assertNotNull(testMatchManager.activeMatches.getFirst());
+        String gameID = testMatchManager.createMatch(MatchManager.GameType.valueOf("CHS"), player1, player2);
+        assertNotNull(testMatchManager.getActiveMatches().getFirst());
         testMatchManager.removeMatch(gameID);
-        assertNull(testMatchManager.activeMatches.getFirst());
+        assertNull(testMatchManager.getActiveMatches().getFirst());
     }
 
 }
