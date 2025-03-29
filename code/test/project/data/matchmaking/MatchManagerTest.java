@@ -70,11 +70,10 @@ public class MatchManagerTest {
      */
     @Test
     void createMatchTest_validInput1() throws Match.GameIDExistsException {
-        MatchManager.GameType gameType = MatchManager.GameType.valueOf("CHS");
-        String gameID = testMatchManager.createMatch(gameType, player1, player2);
+        String gameID = testMatchManager.createMatch(CHESS, player1, player2);
         ArrayList<Match> testMatchList = testMatchManager.getActiveMatches();
         assertNotNull(testMatchList.getFirst());
-        assertEquals(gameID.substring(0, 3), String.valueOf(gameType));
+        assertEquals(gameID.substring(0, 3), "CHS");
         assertEquals(testMatchList.getFirst().getPlayers(), players);
     }
 
