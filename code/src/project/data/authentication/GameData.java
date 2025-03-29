@@ -35,7 +35,7 @@ public class GameData {
     public int getElo(){
         return this.elo;
     }
-    public User getOpponent(){
+    public int getOpponent(){
         return this.opponent;
     }
     //---END OF CLASS GETTERS---
