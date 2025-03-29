@@ -20,10 +20,10 @@ public class GameData {
     private GameResult gameResult;
     private String gameID;
     private int elo;
-    private User opponent;
-    //---END OF CLASS ATTRIBUTES--
+    private int opponent;
+    //---END OF CLASS ATTRIBUTES---
 
-    //---CLASS GETTERS---
+    //------CLASS GETTERS-------
     public GameResult getGameResult(){
         return this.gameResult;
     }
@@ -38,19 +38,17 @@ public class GameData {
     public User getOpponent(){
         return this.opponent;
     }
-
-
-
+    //---END OF CLASS GETTERS---
 
     /**
      * Creates an instance of GameData, which holds data for a game session
      *
      * @param  gameResult Result of the game
      * @param  gameID The ID of the game
-     * @param  opponent The username of the opponent
+     * @param  opponentID The user ID of the opponent
      * @author Person1
      */
-    public GameData(GameResult gameResult, String gameID, int elo, String opponent) {
-        //using opponent (it's a username), find the User object for that opponent via database
+    public GameData(GameResult gameResult, String gameID, int elo, int opponentID) {
+        //code
     }
 }

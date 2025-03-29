@@ -20,9 +20,9 @@ public class User {
     private int elo;
     private ArrayList<GameData> gameHistory;
     private boolean isLoggedin;
-    private ArrayList<User> friendsList;
-    private ArrayList<User> pendingFriendRequests;
-    private String userID;
+    private ArrayList<Integer> friendsList;
+    private ArrayList<Integer> pendingFriendRequests;
+    private final int USER_ID;
     //---END OF ATTRIBUTES---
 
     /**
@@ -31,9 +31,10 @@ public class User {
      * @param  user Username
      * @param  email Email
      * @param  pass Password
+     * @param  userID Unique identifier for the user
      * @author Nick Holt
      */
-    protected User(String user, String email, String pass, String userID){
+    protected User(String user, String email, String pass, int userID){
         this.user = user;
         this.email = email;
         this.password = pass;
@@ -42,7 +43,7 @@ public class User {
         this.friendsList = new ArrayList<>();
         this.pendingFriendRequests = new ArrayList<>();
         this.isLoggedin = false;
-        this.userID = userID;
+        this.USER_ID = userID;
     }
 
     /**
@@ -182,8 +183,8 @@ public class User {
      * @param  ID to give to the user
      * @author Nick Holt
      */
-    protected void setUserID(String ID){
-        this.userID = ID;
+    protected void setUserID(int ID){
+        this.USER_ID = ID;
     }
     //----END OF CLASS SETTERS----
 
@@ -211,20 +212,20 @@ public class User {
     /**
      * Returns the user's friends list
      *
-     * @return Array list of type User
+     * @return Array list of type Integer
      * @author Nick Holt
      */
-    public ArrayList<User> getFriendsList(){
+    public ArrayList<Integer> getFriendsList(){
         return this.friendsList;
     }
 
     /**
      * Returns the user's friend requests
      *
-     * @return Array list of type User
+     * @return Array list of type Integer
      * @author Nick Holt
      */
-    public ArrayList<User> getFriendRequests(){
+    public ArrayList<Integer> getFriendRequests(){
         return this.pendingFriendRequests;
     }
 
@@ -287,14 +288,15 @@ public class User {
     public boolean getLoginStatus(){
         return isLoggedin;
     }
+
     /**
      * Returns the user's ID
      *
-     * @return userID as string
+     * @return userID as an Integer
      * @author Nick Holt
      */
-    public String getUserID(){
-        return userID;
+    public int getUserID(){
+        return this.USER_ID;
     }
 
     /**
