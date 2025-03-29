@@ -1,13 +1,43 @@
 package project.data.leaderboard;
 
+import org.junit.jupiter.api.BeforeEach;
 import project.data.authentication.User;
 import org.junit.jupiter.api.Test;
+
+import java.sql.Array;
 import java.util.ArrayList;
 
 public class LeaderboardManagerTest {
-    ArrayList<User> users = new ArrayList<>();
+    private LeaderboardManager testLeaderboardManager;
     private User player1;
     private User player2;
+
+    ArrayList<User> players = new ArrayList<>();
+
+    /**
+     * Copied from MatchTest.java
+     */
+    @BeforeEach
+    void setUp() {
+        // Mock User creation (since User class is not fully implemented)
+        player1 = new User("player1", "player1@example.com", "pass1") {
+            @Override
+            public int getElo() { return 1727; }
+            @Override
+            public String getUsername() { return "player1"; }
+        };
+
+        player2 = new User("player2", "player2@example.com", "pass2") {
+            @Override
+            public int getElo() { return 1505; }
+            @Override
+            public String getUsername() { return "player2"; }
+        };
+
+        players = new ArrayList<>();
+        players.add(player1);
+        players.add(player2);
+    }
 
     /**
      * @author Mekyah Stephenson,
@@ -15,7 +45,7 @@ public class LeaderboardManagerTest {
      */
     @Test
     void setupLeaderboardTest() {
-        // to do
+        testLeaderboardManager.setupLeaderboard(players, player1, "NORMAL");
     }
 
     /**
@@ -24,7 +54,7 @@ public class LeaderboardManagerTest {
      */
     @Test
     void setupLeaderboardFriendsTest() {
-        // to do
+        testLeaderboardManager.setupLeaderboard(players, player1, "FRIEND");
     }
 
     /**
