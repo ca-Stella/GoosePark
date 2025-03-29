@@ -157,21 +157,17 @@ public class Match {
     /**
      * Sets the state of the match
      *
-     * @pre
-     * - state must not be null
+     * @pre - state must not be null
      * - current state must not be COMPLETE
      * - state transition must be valid
-     *
-     * @post
-     * - Match state is updated
+     * @post - Match state is updated
      * - State can only progress forward (NOT_STARTED -> IN_PROGRESS -> COMPLETE)
      *
      * @param state the new state
-     * @return the updated state of the match
      * @throws InvalidStateException if the state transition is not allowed
-     * @throws NullPointerException if state is null
+     * @throws NullPointerException  if state is null
      */
-    Match.State setState(Match.State state) throws InvalidStateException, NullPointerException {
+    public Match.State setState(State state) throws InvalidStateException, NullPointerException {
         if (state == null) {
             throw new NullPointerException("State cannot be null");
         }

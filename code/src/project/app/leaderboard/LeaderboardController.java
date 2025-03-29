@@ -2,6 +2,8 @@ package project.app.leaderboard;
 
 import project.app.AbstractController;
 
+import java.util.ArrayList;
+
 public class LeaderboardController extends AbstractController {
 	public LeaderboardController() {
 		super("");
@@ -50,6 +52,17 @@ public class LeaderboardController extends AbstractController {
 	public void filterLeaderboardByGame(String gameType) {
 		// TODO:
 		// - Filter current leaderboard data by specified game type
+		// - Update table view to show only relevant players
+	}
+
+	/**
+	 * Filters leaderboard based on friends
+	 *
+	 * @param friendsList the friendsList of the user to filer
+	 */
+	public void filterLeaderboardByFriends(ArrayList<Integer> friendsList) {
+		// TODO:
+		// - Filter current leaderboard data by friends in the friendsList
 		// - Update table view to show only relevant players
 	}
 
