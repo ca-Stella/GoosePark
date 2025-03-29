@@ -3,6 +3,13 @@ package project.data.authentication;
 import java.io.File;
 import java.util.*;
 
+/**
+ * Captcha
+ *
+ * Instance of CAPTCHA test when registering user
+ *
+ * @ Nick Holt
+ */
 public class Captcha {
 
     private Map<String, String> codeMap = Map.of(
@@ -21,7 +28,12 @@ public class Captcha {
         this.attempts = 0;
         this.code = getCode();
     }
-
+    /**
+     * gets a random CAPTCHA image from directory
+     *
+     * @return a File that references a CAPTCHA image
+     * @author Nick Holt
+     */
     public File getRandomCaptcha() {
         File folder = new File("code/captcha");
 
@@ -33,7 +45,12 @@ public class Captcha {
         int randomIndex = random.nextInt(imageFiles.size());
         return captchaFile = imageFiles.get(randomIndex);
     }
-
+    /**
+     * gets the code associated with the random CAPTCHA image selected
+     *
+     * @return String that is the code shown in the CAPTCHA
+     * @author Nick Holt
+     */
     public String getCode() {
         return codeMap.get(captchaFile.toString());
     }
