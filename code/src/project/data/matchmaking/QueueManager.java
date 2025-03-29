@@ -76,10 +76,20 @@ public class QueueManager {
   }
 
   /**
-   * Returns true if there exists some tolerance <i>t</i> such that popMatch(t) can form a match.
+   * Returns true if it is possible to make a match given a tolerance level <it>t</it>.
+   * @param t The tolerance level.
+   * @return Whether a match is possible.
    */
-  public boolean isMatchPossible() {
-    return matchQueue.size() >= 2;
+  public boolean isMatchPossible(float t) {
+    for (User u : matchQueue) {
+      for (User v : matchQueue) {
+        float uvElo = Math.abs(u.getElo() - v.getElo());
+        if (uvElo < t) {
+          return true;
+        }
+      }
+    }
+    return false;
   }
 
   /**
