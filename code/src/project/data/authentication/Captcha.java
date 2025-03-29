@@ -1,21 +1,25 @@
 package project.data.authentication;
 
 import java.io.File;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Random;
+import java.util.*;
 
 public class Captcha {
 
+    private Map<String, String> codeMap = Map.of(
+            "code/captcha/captcha (1).png","dUBi1",
+            "code/captcha/captcha (2).png","jPL3H",
+            "code/captcha/captcha (3).png","f1R@S",
+            "code/captcha/captcha (4).png","5h1GgS",
+            "code/captcha/captcha (5).png","hKC1N");
     private File captchaFile;
     private int attempts;
 
-    private int code;
+    private String code;
 
     protected Captcha(File captchaFile, int attempts){
         this.captchaFile = getRandomCaptcha();
         this.attempts = 0;
+        this.code = getCode();
     }
 
     public File getRandomCaptcha() {
@@ -30,6 +34,8 @@ public class Captcha {
         return captchaFile = imageFiles.get(randomIndex);
     }
 
+    public String getCode() {
+        return codeMap.get(captchaFile.toString());
     }
 }
 
