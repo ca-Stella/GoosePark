@@ -13,8 +13,18 @@ import java.util.ArrayList;
 public class QueueManager {
   private ArrayList<User> matchQueue = new ArrayList<>();
 
-  public void joinQueue(User user) throws QueueOverflowException {
-    matchQueue.add(user);
+  /*
+   * Adds a user to the queue.
+   * If the user is already in the queue, <code>joinQueue</code>
+   * throws an exception.
+   * @param user The user to add to the queue.
+   */
+  public void joinQueue(User user) throws InQueueException {
+    if (!matchQueue.contains(user)) {
+      matchQueue.add(user);
+    } else {
+      throw new InQueueException();
+    }
   }
 
   /*
@@ -75,7 +85,7 @@ public class QueueManager {
   private class NotInQueueException extends Exception {
   }
 
-  private class QueueOverflowException extends Exception {
+  private class InQueueException extends Exception {
   }
 
   private class MatchNotPossibleException extends Exception {
