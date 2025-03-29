@@ -15,22 +15,25 @@ import java.util.ArrayList;
 
 public class TicTacToeMiniBoard extends AbstractBoard {
 
-    private ArrayList<ArrayList<TicTacToeTile>> tiles;      //it says Array in the diagram but that don't work for this
+    private final ArrayList<ArrayList<TicTacToeTile>> tiles;      //it says Array in the diagram but that don't work for this
     private boolean isFull;
     private WinState winstate;
     private PieceType winner;
 
     /**
      * The constructor for TicTacToeMiniBoard.
-     * Initializes tiles.
+     * Initializes tiles and .
      */
     public TicTacToeMiniBoard() {
-        tiles = new ArrayList<>();
+        // Initialize fields
         this.winner = null;
         this.winstate = WinState.NONE;
         this.isFull = false;
 
+        // Create a 2d array of TicTacToeTiles
         this.tiles = new ArrayList<>();
+
+        // Fills in tiles with 9 TicTacToeTiles
         for (int i = 0; i < 3; i++){
             ArrayList<TicTacToeTile> row = new ArrayList<>();
             for (int j = 0; j < 3; j++){
@@ -76,10 +79,10 @@ public class TicTacToeMiniBoard extends AbstractBoard {
     }
 
     /**
-     *
-     * @param pos
-     * @param piece
-     * @return
+     * Places a piece in the MiniBoard if valid. Does not modify visuals in GUI.
+     * @param pos The Position of the piece to be placed.
+     * @param piece The PieceType of the piece to be placed. X or O.
+     * @return true if piece was placed. false if piece could not be pieced.
      */
     public boolean placePiece(Position pos, PieceType piece){
 
@@ -91,10 +94,10 @@ public class TicTacToeMiniBoard extends AbstractBoard {
 
             // Set flags with the new board state
             this.setFlags();
-            return true;
+            return true;        // Returns true when a piece was placed
         }
 
-        return false;
+        return false;           // Returns false when a piece was unable to be placed
     }
 
     /**
@@ -128,6 +131,11 @@ public class TicTacToeMiniBoard extends AbstractBoard {
         }
     }
 
+    /**
+     * Checks if a given piece has a win in the board.
+     * @param piece The PieceType to check for a win.
+     * @return true if piece has a win in the board. false if it does not.
+     */
     private boolean checkPieceWon(PieceType piece){
         for (int i = 0; i < 3; i++){
             // Check for horizontal wins
@@ -163,12 +171,13 @@ public class TicTacToeMiniBoard extends AbstractBoard {
             return true;
         }
 
+        // If a winning position has not been found, return false.
         return false;
     }
 
     /**
-     * Get status of this mini board.
-     * @return WinState
+     * Get the winning status of the MiniBoard.
+     * @return The WinState of the board. Win/Tie/None
      */
     public WinState getEndState() {
         return this.winstate;
@@ -176,7 +185,7 @@ public class TicTacToeMiniBoard extends AbstractBoard {
 
     /**
      * This method is used to get the winner of that mini board.
-     * @return the user that won the current mini board.
+     * @return the user that won the current mini board, or null.
      */
     public PieceType getWinner() {
         return winner;
@@ -196,12 +205,24 @@ public class TicTacToeMiniBoard extends AbstractBoard {
         return this.isFull;
     }
 
+    /**
+     * Converts MiniBoard to string for output. In the form:
+     * _ _ _
+     * _ _ _
+     * _ _ _
+     * @return The String version of the board.
+     */
     @Override
     public String toString(){
         StringBuilder result = new StringBuilder();
         for (ArrayList<TicTacToeTile> row : this.tiles) {
             for (TicTacToeTile col : row) {
-                result.append(col.getTaker().toString());
+                if (col.isTaken()){
+                    result.append(col.getTaker().toString());
+                }
+                else {
+                    result.append("_");
+                }
             }
             result.append('\n');
         }
