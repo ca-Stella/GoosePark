@@ -192,6 +192,29 @@ public class Client {
     }
 
     /**
+     * Continuously listens for responses from the server in a background thread.
+     * @return void
+     *
+     */
+    public static void listenForResponses() {
+        Thread listenerThread = new Thread(() -> {
+
+            while (true) {
+                Object obj = ois.readObject();
+                if (obj instanceof Message) {
+                    // cast to Message
+                    Message response = (Message) obj;
+
+                    // for knathan: currently just printing, other stuff implement here!
+                    System.out.println("Received response: " + response);
+
+                }
+            }
+        });
+        listenerThread.start();
+    }
+
+    /**
      *This methods removes an observer from the observerList
      *@param observer
      *@return void
