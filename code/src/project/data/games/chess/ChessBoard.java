@@ -3,6 +3,7 @@ package project.data.games.chess;
 import javafx.fxml.FXML;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
+import javafx.scene.paint.Color;
 
 import java.util.ArrayList;
 
@@ -16,15 +17,211 @@ public class ChessBoard {
     }
     private boolean moveEnabled = false;
     private Piece selectedPiece;
+    public boolean whiteTurn = true;
+    private ArrayList<ChessTile> validMoves = new ArrayList<>();
+    private ArrayList<int[]> kingPositions = new ArrayList<>();
+    private ChessGameLogic chessGameLogic = new ChessGameLogic();
+    public ArrayList<Piece> whitePieces = new ArrayList<>();
+    public ArrayList<Piece> blackPieces = new ArrayList<>();
+    public boolean flipSide = false;
 
-    public void initializeBoard() {}
+    public ArrayList<ArrayList<ChessTile>> getBoard() {
+        return board;
+    }
 
-    private void initializePieces(){}
+    @FXML
+    private void initializeBoard() {
+        for (int i = 0; i < BOARD_SIZE; i++) {
+            board.add(new ArrayList<>());
+            for (int j = 0; j < BOARD_SIZE; j++) {
+                ChessTile tile = new ChessTile(((i + j) % 2 == 0), i, j);
+                board.get(i).add(tile);
+                grid.add(tile, j, i);
+
+                tile.addEventHandler(MouseEvent.MOUSE_CLICKED, event -> {
+                    if (!moveEnabled || (tile.getPiece() != null && tile.getPiece().isWhite() == whiteTurn)) {
+                        System.out.println("Tile clicked: " + tile.getXtile() + " " + tile.getYtile());
+                        if (tile.getPiece() != null) {
+                            if (tile.getPiece().isWhite() == whiteTurn) {
+                                selectedPiece = tile.getPiece();
+                                tile.resetOverlayTile();
+                                if(!validMoves.isEmpty()){
+                                    for(ChessTile validMove : validMoves){
+                                        if(!validMove.hasPiece()) {
+                                            validMove.setPiece(null);
+                                            validMove.resetOverlayTile();
+                                        }
+                                    }
+                                }
+                                //check if the move puts us in check
+                                //int checks = chessGameLogic.checkForCheck(this, selectedPiece, tile.getXtile(), tile.getYtile());
+                                validMoves = selectedPiece.showValidMoves(this, selectedPiece);
+                                moveEnabled = true;
+                                System.out.println("Valid moves: ");
+                                for (ChessTile validMove : validMoves) {
+                                    validMove.setValidMoveOverlay();
+                                    System.out.println(validMove.getXtile() + " " + validMove.getYtile());
+                                }
+                            }
+                        }
+                    } else{
+                        for(ChessTile validMove : validMoves) {
+                            if (tile.getXtile() == validMove.getXtile() && tile.getYtile() == validMove.getYtile()) {
+                                movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
+                                tile.resetOverlayTile();
+                                if(validMoves.size() > 0){
+                                    for(ChessTile validMove1 : validMoves){
+                                        validMove1.resetOverlayTile();
+
+                                    }
+                                }
+                                moveEnabled = false;
+                            }
+                        }
+
+                    }
+                });
+            }
+        }
+    }
+
+    void initializePieces(){
+        board.get(0).get(0).setPiece(new Rook(false, 0, 0));
+        board.get(0).get(1).setPiece(new Knight(false, 0, 1));
+        board.get(0).get(2).setPiece(new Bishop(false, 0, 2));
+        board.get(0).get(3).setPiece(new Queen(false, 0, 3));
+        board.get(0).get(4).setPiece(new King(false, 0, 4));
+        board.get(0).get(5).setPiece(new Bishop(false, 0, 5));
+        board.get(0).get(6).setPiece(new Knight(false, 0, 6));
+        board.get(0).get(7).setPiece(new Rook(false, 0, 7));
+        for (int i = 0; i < BOARD_SIZE; i++) {
+            board.get(1).get(i).setPiece(new Pawn(false, 1, i));
+        }
+        for (int i = 0; i < BOARD_SIZE; i++) {
+            board.get(6).get(i).setPiece(new Pawn(true, 6, i));
+        }
+        board.get(7).get(0).setPiece(new Rook(true, 7, 0));
+        board.get(7).get(1).setPiece(new Knight(true, 7, 1));
+        board.get(7).get(2).setPiece(new Bishop(true, 7, 2));
+        board.get(7).get(3).setPiece(new Queen(true, 7, 3));
+        board.get(7).get(4).setPiece(new King(true, 7, 4));
+        board.get(7).get(5).setPiece(new Bishop(true, 7, 5));
+        board.get(7).get(6).setPiece(new Knight(true, 7, 6));
+        board.get(7).get(7).setPiece(new Rook(true, 7, 7));
+        kingPositions.add(new int[]{0, 4});
+        kingPositions.add(new int[]{7, 4});
+
+        //add pieces to white and black pieces array
+        for(int i = 0; i < BOARD_SIZE; i++){
+            whitePieces.add(board.get(6).get(i).getPiece());
+            whitePieces.add(board.get(7).get(i).getPiece());
+            blackPieces.add(board.get(0).get(i).getPiece());
+            blackPieces.add(board.get(1).get(i).getPiece());
+        }
+    }
+    private boolean isCastleMove = false;
+    protected void movePiece(int targetx, int targety, Piece piece){
+
+        //check if the move is the king castling
+        if(piece.getType() == PieceType.KING && Math.abs(piece.getY() - targety) == 2){
+            System.out.printf("King castling to %d %d\n", targetx, targety);
+            if (whiteTurn) {
+                this.isCastleMove = true;
+                if (targety == 6) {
+                    movePiece(7, 5, board.get(7).get(7).getPiece());
+                } else if (targety == 2) {
+                    movePiece(7, 3, board.get(7).get(0).getPiece());
+                }
+            }else{
+                if (targety == 1){
+                    movePiece(7,2, board.get(7).get(0).getPiece());
+                }else if (targety == 5){
+                    movePiece(7,4, board.get(7).get(7).getPiece());
+                }
+            }
+            isCastleMove = false;
+        }
+        //remove captured piece from white or black pieces list
+        if(board.get(targetx).get(targety).getPiece() != null){
+            if(board.get(targetx).get(targety).getPiece().isWhite()){
+                whitePieces.remove(board.get(targetx).get(targety).getPiece());
+            }else{
+                blackPieces.remove(board.get(targetx).get(targety).getPiece());
+            }
+        }
+        //remove piece from white or black pieces list
+        if(piece.isWhite()){
+            whitePieces.remove(piece);
+        }else{
+            blackPieces.remove(piece);
+        }
+
+        board.get(targetx).get(targety).setPiece(piece);
+        // board.get(targetx).get(targety).setPieceType(piece.getType().toString());
+        System.out.println("Piece successfully moved " + board.get(targetx).get(targety).getPiece().getType());
+        // remove old piece
+
+        board.get(piece.getX()).get(piece.getY()).setPiece(null);
+        //remove piece from white or black pieces list
 
 
-    private void movePiece(int targetx, int targety, Piece piece){}
+        // set new piece location
+        piece.setX(targetx);
+        piece.setY(targety);
+        piece.setHasMoved(true);
 
+        // add piece to white or black pieces list
+        if(piece.isWhite()){
+            whitePieces.add(piece);
+        }else{
+            blackPieces.add(piece);
+        }
+
+        //check new piece location using board.get(targetx).get(targety).getPiece()
+        System.out.println("Piece is now in " + board.get(targetx).get(targety).getXtile() + " " + board.get(targetx).get(targety).getYtile());
+
+        //call flip board for second player
+        if(!isCastleMove){
+            flipBoard();
+            whiteTurn =! whiteTurn;
+        }
+
+        // print out piece in p list
+
+        //need to add logic for adding and removing pieces from whitePieces and blackPieces
+    }
     private void gamblePawn(Piece piece){
-        
+
+    }
+
+    public void setBoard(ArrayList<ArrayList<ChessTile>> board) {
+        this.board = board;
+    }
+
+    public void flipBoard(){
+        flipSide = !flipSide;
+        //rotate the board so that we see the game from the perspective of the other player
+        for (int i = 0; i < BOARD_SIZE / 2; i++) {
+            for (int j = 0; j < BOARD_SIZE; j++) {
+                ChessTile tile1 = board.get(i).get(j);
+                ChessTile tile2 = board.get(BOARD_SIZE - 1 - i).get(BOARD_SIZE - 1 - j);
+
+                // Swap the pieces
+                Piece tempPiece = tile1.getPiece();
+                tile1.setPiece(tile2.getPiece());
+                tile2.setPiece(tempPiece);
+
+                if (tile1.getPiece() != null) {
+                    tile1.getPiece().setX(i);
+                    tile1.getPiece().setY(j);
+                }
+                if (tile2.getPiece() != null) {
+                    tile2.getPiece().setX(BOARD_SIZE - 1 - i);
+                    tile2.getPiece().setY(BOARD_SIZE - 1 - j);
+                }
+
+
+            }
+        }
     }
 }
