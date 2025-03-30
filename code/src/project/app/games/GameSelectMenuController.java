@@ -3,6 +3,7 @@ package project.app.games;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.stage.Stage;
 import project.app.AbstractController;
 import project.data.authentication.User;
 import project.net.Server;
@@ -16,7 +17,6 @@ import project.net.Server;
  * @author Fred Dilger
  */
 public class GameSelectMenuController extends AbstractController {
-	private static final String FXML_PATH = "game-menu-view.fxml";
 	@FXML private Button logoutButton;
 	@FXML private Button challengePlayerButton;
 	@FXML private Button joinQueueButton;
@@ -25,14 +25,10 @@ public class GameSelectMenuController extends AbstractController {
 	@FXML private Button connect4Button;
 	@FXML private Label usernameLabel;
 
-	private String selectedGame; // this should probably be an enum
-	private final Server server;
-	private final User player;
+	private String selectedGame; // TODO: use GameType enum
 
-	public GameSelectMenuController(Server server, User player) {
-		super(FXML_PATH);
-		this.server = server;
-		this.player = player;
+	public GameSelectMenuController(Stage stage) {
+		super(stage, "game-select-menu.fxml");
 	}
 
 	/**

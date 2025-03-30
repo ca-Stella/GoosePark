@@ -24,6 +24,7 @@ import javafx.scene.text.Text;
 import javafx.scene.text.TextAlignment;
 import javafx.util.Duration;
 import javafx.stage.Popup;
+import javafx.stage.Stage;
 import project.app.games.AbstractGameController;
 import project.data.authentication.User;
 import project.data.games.WinState;
@@ -39,7 +40,7 @@ import java.util.stream.Collectors;
 
 
 
-public class TicTacToeController  implements Observer { // extends AbstractGameController
+public class TicTacToeController extends AbstractGameController {
     public GridPane tttGrid;
     private Position swapPos1;
     private Position swapPos2;
@@ -53,12 +54,21 @@ public class TicTacToeController  implements Observer { // extends AbstractGameC
 
     @FXML
     private Label errorLabel;
+    private TicTacToeGameLogic Game;
 
     private HashMap<Position, Position> miniIdToPos;
     private HashMap<Position, StackPane> miniPosToGrid;
     private ArrayList<Button> buttons;
     private ArrayList<Position> validMinis;
-    public TicTacToeController() {
+
+    //	public TicTacToeController(User player, User opponent, Server server) {
+//		super(player, opponent, server, "");
+//        // Decide X and O players.
+//	}
+
+
+    public TicTacToeController(Stage stage, User player, User opponent) {
+        super(stage, null, player, opponent, "");
         //TODO EDIT LATER
         myPiece = PieceType.O;
         game = new TicTacToeGameLogic();
@@ -68,10 +78,11 @@ public class TicTacToeController  implements Observer { // extends AbstractGameC
         validMinis = new ArrayList<>();
     }
 
-//	public TicTacToeController(User player, User opponent, Server server) {
-//		super(player, opponent, server, "");
-//        // Decide X and O players.
-//	}
+
+
+        public void generateGame() {
+
+        }
 
     @FXML
     public void initialize() {
@@ -322,16 +333,15 @@ public class TicTacToeController  implements Observer { // extends AbstractGameC
         // Update swap button's text to show pos2
         swapButton.setText("Swap with " + swapPos2.toString() + " mini board");
 
+
         // Disable all buttons for swap to occur
         disableAllButtons(true);
         // Enable swap button
         swapButton.setDisable(false);
-
         // Clear style class/highlights from all grids
         for (StackPane mini : miniPosToGrid.values()) {
             mini.getStyleClass().removeAll("grid-1", "grid-2");
         }
-
         // Get the pane and add the highlight/styles
         swapGrid1.getStyleClass().add("grid-1");
         swapGrid2.getStyleClass().add("grid-2");
@@ -362,7 +372,6 @@ public class TicTacToeController  implements Observer { // extends AbstractGameC
 
         // Actually swap
         swap();
-
         // Animate the two grids fade in/out
         FadeTransition out1 = swapOutAnimate(grid1);
         FadeTransition out2 = swapOutAnimate(grid2);
@@ -372,7 +381,6 @@ public class TicTacToeController  implements Observer { // extends AbstractGameC
         out2.play();
         in1.play();
         in2.play();
-
         // Hold transition (pause) for 2 seconds
         SequentialTransition transition = new SequentialTransition(
                 new PauseTransition(Duration.seconds(2))
@@ -405,7 +413,6 @@ public class TicTacToeController  implements Observer { // extends AbstractGameC
         // Replace the stack panes in the id-to-pos dictionary (miniIdToPos)
         miniIdToPos.replace(swapId1, swapPos2);
         miniIdToPos.replace(swapId2, swapPos1);
-
         // Clear the main grid
         tttGrid.getChildren().clear();
         // Add stack panes again
