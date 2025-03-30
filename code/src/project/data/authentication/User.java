@@ -1,13 +1,16 @@
 package project.data.authentication;
 
+import project.data.matchmaking.MatchManager;
+
 import java.util.ArrayList;
+import java.util.HashMap;
 
 /**
  * User
  *
  * Contains all attributes of a user
  *
- * @author
+ * @author Nick Holt, Jason Duong
  */
 
 public class User {
@@ -17,11 +20,12 @@ public class User {
     private String user;
     private String email;
     private String password;
-    private int elo;
+    private HashMap<MatchManager.GameType, Integer> elo;//Stores elo rankings for each of the three games
     private ArrayList<GameData> gameHistory;
     private boolean isLoggedin;
-    private ArrayList<User> friendsList;
-    private ArrayList<User> pendingFriendRequests;
+    private ArrayList<Integer> friendsList;
+    private ArrayList<Integer> pendingFriendRequests;
+    private final int USER_ID;
     //---END OF ATTRIBUTES---
 
     /**
@@ -30,20 +34,30 @@ public class User {
      * @param  user Username
      * @param  email Email
      * @param  pass Password
-     * @author Person1
+     * @param  userID Unique identifier for the user
+     * @author Nick Holt
      */
-    protected User(String user, String email, String pass){
-        //initialize default value for elo
-        //initialize array list gameHistory
+    protected User(String user, String email, String pass, int userID){
+        this.user = user;
+        this.email = email;
+        this.password = pass;
+        this.elo.put(MatchManager.GameType.CHESS, 1000);//Sets the default elo rank at 1000 for chess
+        this.elo.put(MatchManager.GameType.TIC_TAC_TOE, 1000);//Sets the default elo rank at 1000 for tic tac toe
+        this.elo.put(MatchManager.GameType.CONNECT4, 1000);//Sets the default elo rank at 1000 for connect 4
+        this.gameHistory = new ArrayList<>();
+        this.friendsList = new ArrayList<>();
+        this.pendingFriendRequests = new ArrayList<>();
+        this.isLoggedin = false;
+        this.USER_ID = userID;
     }
 
     /**
      * Logs out of the user's account
      *
-     * @author Person1
+     * @author Nick Holt
      */
     public void logOut(){
-        //code
+        this.isLoggedin = false;
     }
 
     //--------CLASS SETTERS-------
@@ -51,120 +65,122 @@ public class User {
      * Changes the user's account locked status. Should not be used to update username directly
      *
      * @param  isLocked True if account is locked, false otherwise
-     * @author Person1
+     * @author Nick Holt
      */
     protected void setAccountLockedStatus(boolean isLocked){
-        //code
+        this.accountLocked = true;
     }
+
 
     /**
      * Changes the user's number of login attempts. Should not be used to update username directly
      *
      * @param  newNumber New number for login attempts
-     * @author Person1
+     * @author Nick Holt
      */
     protected void setNumberOfLoginAttempts(int newNumber){
-        //code
+        this.numberOfLoginAttempts = newNumber;
     }
 
     /**
      * Changes the user's username. Should not be used to update username directly
      *
      * @param  newUser New username of user
-     * @author Person1
+     * @author Nick Holt
      */
     protected void setUsername(String newUser){
-        //code
+        this.user = newUser;
     }
 
     /**
      * Changes the user's email. Should not be used to update email directly
      *
      * @param  newEmail New email of user
-     * @author Person1
+     * @author Nick Holt
      */
     protected void setEmail(String newEmail){
-        //code
+        this.email = newEmail;
     }
 
     /**
      * Changes the user's password. Should not be used to update password directly
      *
      * @param  newPass New password of user
-     * @author Person1
+     * @author Nick Holt
      */
     protected void setPassword(String newPass){
-        //code
+        this.password = newPass;
     }
 
     /**
      * Changes the user's elo. Should not be used to update elo directly
      *
      * @param  newElo New elo of user
-     * @author Person1
+     * @param  gameType The game in which the elo ranking will change in
+     * @author Nick Holt, Jason Duong
      */
-    protected void setElo(int newElo){
-        //code
+    protected void setElo(MatchManager.GameType gameType, int newElo){
+        this.elo.put(gameType, newElo);//Replaces the old elo with newElo for the game specified by gameType
     }
 
     /**
      * Add data to a user's game history. Should not be used to update it directly
      *
      * @param  data New game history data to add onto existing data
-     * @author Person1
+     * @author Nick Holt
      */
     protected void setGameHistory(GameData data){
-        //code
+        gameHistory.add(data);
     }
 
     /**
      * Changes the user's login status. Should not be used to update it directly
      *
      * @param  newState New login state
-     * @author Person1
+     * @author Nick Holt
      */
     protected void setLoginStatus(boolean newState){
-        //code
+        isLoggedin = newState;
     }
 
     /**
      * Removes a friend from the user's friends list. Should not be used to update it directly
      *
-     * @param  friend Friend to remove
-     * @author Person1
+     * @param  friendID ID of friend to remove
+     * @author Nick Holt
      */
-    protected void removeFriend(User friend){
-        //code
+    protected void removeFriend(int friendID){
+        this.friendsList.remove(friendID);
     }
 
     /**
      * Removes a friend to the user's friends list. Should not be used to update it directly
      *
-     * @param  player Player to add as a friend
-     * @author Person1
+     * @param  playerID ID of player to add as a friend
+     * @author Nick Holt
      */
-    protected void addFriend(User player){
-        //code
+    protected void addFriend(int playerID){
+        this.friendsList.add(playerID);
     }
 
     /**
      * Removes a player from the user's friend requests. Should not be used to update it directly
      *
-     * @param  player Player to remove from friend requests
-     * @author Person1
+     * @param  playerID ID of player to remove from friend requests
+     * @author Nick Holt
      */
-    protected void removeFriendRequest(User player){
-        //code
+    protected void removeFriendRequest(int playerID){
+        this.pendingFriendRequests.remove(playerID);
     }
 
     /**
      * Adds a player to the user's friend requests. Should not be used to update it directly
      *
-     * @param  player Player to add to friend requests
-     * @author Person1
+     * @param  playerID ID of player to add to friend requests
+     * @author Nick Holt
      */
-    protected void addFriendRequest(User player){
-        //code
+    protected void addFriendRequest(int playerID){
+        pendingFriendRequests.add(playerID);
     }
     //----END OF CLASS SETTERS----
 
@@ -173,120 +189,143 @@ public class User {
      * Returns user's number of login attempts
      *
      * @return Number of login attempts
-     * @author Person1
+     * @author Nick Holt
      */
     public int getNumberOfLoginAttempts(){
-        return -1;
+        return this.numberOfLoginAttempts;
     }
 
     /**
      * Returns the user's account locked status
      *
      * @return True if account is locked, false otherwise
-     * @author Person1
+     * @author Nick Holt
      */
     public boolean getAccountLockedStatus(){
-        return false;
+        return this.accountLocked;
     }
 
     /**
      * Returns the user's friends list
      *
-     * @return Array list of type User
-     * @author Person1
+     * @return Array list of type Integer
+     * @author Nick Holt
      */
-    public ArrayList<User> getFriendsList(){
-        return null;
+    public ArrayList<Integer> getFriendsList(){
+        return this.friendsList;
     }
 
     /**
      * Returns the user's friend requests
      *
-     * @return Array list of type User
-     * @author Person1
+     * @return Array list of type Integer
+     * @author Nick Holt
      */
-    public ArrayList<User> getFriendRequests(){
-        return null;
+    public ArrayList<Integer> getFriendRequests(){
+        return this.pendingFriendRequests;
     }
 
     /**
      * Returns the user's username
      *
      * @return Username as a String
-     * @author Person1
+     * @author Nick Holt
      */
     public String getUsername(){
-        return null;
+        return this.user;
     }
 
     /**
      * Returns the user's email
      *
      * @return Email as a String
-     * @author Person1
+     * @author Nick Holt
      */
     public String getEmail(){
-        return null;
+        return this.email;
     }
 
     /**
      * Returns the user's password
      *
      * @return Password as a String
-     * @author Person1
+     * @author Nick Holt
      */
     public String getPassword(){
-        return null;
+        return this.password;
     }
 
     /**
      * Returns the user's elo score
      *
+     * @param gameType The game in which its associated elo score is returned
      * @return Elo as an int
-     * @author Person1
+     * @author Nick Holt, Jason Duong
      */
-    public int getElo(){
-        return -1;
+    public int getElo(MatchManager.GameType gameType){
+        return this.elo.get(gameType);
     }
 
     /**
      * Returns the user's game history
      *
      * @return Array list of type GameData
-     * @author Person1
+     * @author Nick Holt
      */
     public ArrayList<GameData> getGameHistory(){
-        return null;
+        return this.gameHistory;
     }
 
     /**
      * Returns the user's log in status
      *
      * @return Boolean - true if logged in, false otherwise
-     * @author Person1
+     * @author Nick Holt
      */
     public boolean getLoginStatus(){
-        return false;
+        return isLoggedin;
+    }
+
+    /**
+     * Returns the user's ID
+     *
+     * @return userID as an Integer
+     * @author Nick Holt
+     */
+    public int getUserID(){
+        return this.USER_ID;
     }
 
     /**
      * Returns the user's win count
      *
      * @return Win count as an int
-     * @author Person1
+     * @author Nick Holt
      */
     public int getWinCount(){
-        return -1;
+        int wins = 0;
+        for(GameData game : gameHistory){
+            if (game.getGameResult() == GameData.GameResult.WIN){
+                wins += 1;
+            }
+        }
+        return wins;
     }
 
     /**
      * Returns the user's loss count
      *
      * @return Loss count as an int
-     * @author Person1
+     * @author Nick Holt
      */
     public int getLossCount(){
-        return -1;
+        int losses = 0;
+        for(GameData game : gameHistory){
+            if (game.getGameResult() == GameData.GameResult.DEFEAT){
+                losses += 1;
+            }
+        }
+        return losses;
     }
     //----END OF CLASS GETTERS----
 }

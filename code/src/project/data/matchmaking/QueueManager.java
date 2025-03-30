@@ -13,26 +13,106 @@ import java.util.ArrayList;
 public class QueueManager {
   private ArrayList<User> matchQueue = new ArrayList<>();
 
-  public void joinQueue(User user) throws QueueOverflowException {
-    matchQueue.add(user);
+  /*
+   * Adds a user to the queue.
+   * If the user is already in the queue, <code>joinQueue</code>
+   * throws an exception.
+   * @param user The user to add to the queue.
+   */
+  public void joinQueue(User user) throws InQueueException {
+    if (!matchQueue.contains(user)) {
+      matchQueue.add(user);
+    } else {
+      throw new InQueueException();
+    }
   }
 
-  public void leaveQueue(User user) {
-    matchQueue.remove(user);
+  /*
+   * Removes a user from the queue.
+   * If the user isn't in the queue, <code>leaveQueue</code>
+   * throws an exception.
+   * @param user The user to remove from the queue.
+   */
+  public void leaveQueue(User user) throws NotInQueueException {
+    if (matchQueue.contains(user)) {
+        matchQueue.remove(user);
+    } else {
+      throw new NotInQueueException();
+    }
   }
   
 
   /*
-   * Pops two players from a match based on a tolerance level t.
+   * Pops two players based on a tolerance level t.
    * It begins by finding two players with the lowest elo difference.
    * If that difference is smaller than t, it pops those players from
    * the queue and creates a match from them.
    * @param t The tolerance level.
    * @return A match--if making a match is possible (given t, and the size of the queue)
    */
-  public Match popMatch(float t) throws MatchNotPossibleException, Match.GameIDExistsException {
-    User p1 = null;
-    User p2 = null;
+  public ArrayList<User> popMatch(float t) throws MatchNotPossibleException {
+    ArrayList<User> players;
+    
+    // SCAN:
+    User[] toAdd = scan();
+    
+    // APPEND:
+    if (Math.abs(toAdd[0].getElo() - toAdd[1].getElo()) < t) {
+      players.add(toAdd[0]);
+      players.add(toAdd[1]);
+      leaveQueue(toAdd[0]);
+      leaveQueue(toAdd[1]);
+    }
+
+    // RETURN:
+    if (players.size() >= 2) {
+      return players;
+    } else {
+      throw new MatchNotPossibleException();
+    }
+  }
+
+  /**
+   * Returns true if it is possible to make a match given a tolerance level <it>t</it>.
+   * @param t The tolerance level.
+   * @return Whether a match is possible.
+   */
+  public boolean isMatchPossible(float t) {
+    for (User u : matchQueue) {
+      for (User v : matchQueue) {
+        float uvElo = Math.abs(u.getElo() - v.getElo());
+        if (uvElo < t) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  /**
+   * Returns the number of users in the queue.
+   * @return The size of the queue; or, the number of users in it
+   */
+  public int size() {
+    return matchQueue.size();
+  }
+
+  
+  /**
+   * Scans for two players with the lowest elo, and returns them.
+   * @param users A list of players.
+   */
+  private User[] scan() throws MatchNotPossibleException {
+    // If the number of players is less than 2, return MatchNotPossibleException--there's too few users to do a scan.
+    if (size() < 2) {
+      throw new MatchNotPossibleException();
+    }
+    
+    // Get two players arbitrarily. They could have the lowest elo--but we'll scan to see if we can find anything lower.
+    User p1 = matchQueue.get(0);
+    User p2 = matchQueue.get(1);
+    
+    // Scan for two players with a lower elo.
     for (User u : matchQueue) {
       for (User v : matchQueue) {
         // Calculate difference between elo for u, v and p1, p2
@@ -44,25 +124,15 @@ public class QueueManager {
         }
       }
     }
-    if (p1 != null && p2 != null && Math.abs(p1.getElo() - p2.getElo()) < t) {
-      ArrayList<User> players = new ArrayList<>(); // TODO store players arraylist instead of p1, p2?
-                                                   // depends if we wanna make a match
-      players.add(p1);
-      players.add(p2);
-      return new Match("", players); // TODO: pass game id?
-    } else {
-      throw new MatchNotPossibleException();
-    }
+    
+    // Return the users with the lowest elo.
+    return new User[] {p1, p2};
   }
 
-  /**
-   * Returns true if there exists some tolerance <i>t</i> such that popMatch(t) can form a match.
-   */
-  public boolean isMatchPossible() {
-    return matchQueue.size() >= 2;
+  private class NotInQueueException extends Exception {
   }
 
-  private class QueueOverflowException extends Exception {
+  private class InQueueException extends Exception {
   }
 
   private class MatchNotPossibleException extends Exception {
