@@ -231,6 +231,25 @@ public class Client {
         return req != null;
     }
 
+    /**
+     * sends request to join a queue of some game type
+     * @param gameType
+     * @return
+     */
+    public static boolean joinQueue(GameType gameType){
+        Object req = sendRequestToServer(gameType, MessageType.JOIN_QUEUE);
+        return req != null;
+    }
+
+    /**
+     * sends request to leave a queue of some game type
+     * @param gameType
+     * @return
+     */
+    public static boolean leaveQueue(GameType gameType){
+        Object req = sendRequestToServer(gameType, MessageType.LEAVE_QUEUE);
+        return req != null;
+    }
 
 
 }
