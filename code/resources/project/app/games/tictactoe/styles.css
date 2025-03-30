@@ -9,17 +9,13 @@
 
 }
 
-.grid-buttons .taken {
-    -fx-background-color: grey;
-
-
+.grid-buttons.taken.X {
+    -fx-background-color: rgb(188, 233, 239);
 }
 
-.grid-buttons .taken .x {
+.grid-buttons.taken.O {
+    -fx-background-color: rgb(255, 213, 79);
 
-}
-
-.grid-buttons .taken .o {
 
 }
 
@@ -36,14 +32,14 @@
 
 .grid-1 {
     /*-fx-background-color: red;*/
-    -fx-effect: dropshadow(three-pass-box, rgba(245, 229, 142, 0.8), 2, 1, 0, 0);
-    transition: -fx-effect, 20;
+    -fx-effect: dropshadow(three-pass-box, rgba(81, 45, 168, 0.8), 2, 2, 0, 0);
+    transition: -fx-effect, 10;
 }
 
 .grid-2 {
     /*-fx-background-color: blue;*/
-    -fx-effect: dropshadow(three-pass-box, rgba(177, 237, 252, 0.8), 2, 1, 0, 0);
-    transition: -fx-effect, 20;
+    -fx-effect: dropshadow(three-pass-box, rgba(186, 104, 200, 0.8), 2, 2, 0, 0);
+    transition: -fx-effect, 10;
 }
 
 .won-O {
@@ -52,4 +48,10 @@
 
 .won-X {
     -fx-background-image: url("x.png");
+}
+
+
+/* Error messages */
+#errorLabel {
+    -fx-text-fill: red;
 }

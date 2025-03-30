@@ -49,6 +49,9 @@ public class TicTacToeController  implements Observer { //mextends AbstractGameC
     private TicTacToeGameLogic game;
     private PieceType myPiece;
 
+    @FXML
+    private Label errorLabel;
+
     private HashMap<Position, Position> miniIdToPos;
     private HashMap<Position, StackPane> miniPosToGrid;
     private boolean buttonsDisabled; // If buttons should all be disabled or not
@@ -70,11 +73,13 @@ public class TicTacToeController  implements Observer { //mextends AbstractGameC
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 3; j++) {
 //                TicTacToeMiniBoard miniBoard = new TicTacToeMiniBoard();
+                // Set up the stack pane to place at (i, j) position in main grid
                 StackPane stack = new StackPane();
                 stack.setStyle("-fx-background-color: white");
                 stack.setPrefWidth(128);
                 stack.setPrefHeight(128);
-                GridPane miniGrid = new GridPane();
+
+                // Create label to update border when needed
                 Label label = new Label("");
                 label.setPrefHeight(128);
                 label.setPrefWidth(128);
@@ -82,50 +87,83 @@ public class TicTacToeController  implements Observer { //mextends AbstractGameC
                 label.setFont(new Font(30));
                 label.setStyle("-fx-background-color: white");
 
+                // Make the mini grid pane that will be placed at (i, j) of main grid
+                GridPane miniGrid = new GridPane();
                 miniGrid.getStyleClass().add("mini-grid");
                 miniGrid.setPrefWidth(116);
                 miniGrid.setPrefHeight(116);
+                miniGrid.setPadding(new Insets(2, 2, 2, 2));
                 StackPane.setMargin(miniGrid, new Insets(6, 6, 6, 6));
-
                 miniGrid.setBackground(Background.EMPTY);
+
+                // Add the grid pane and the label to the stack pane
                 stack.getChildren().add(label);
                 stack.getChildren().add(miniGrid);
 
-                miniGrid.setPadding(new Insets(2, 2, 2, 2));
+                int miniIdIndex = i * 3 + j; // Index of the mini grid (ID)
+
                 for (int k = 0; k < 3; k++) {
                     for (int l = 0; l < 3; l++) {
+                        // For each (k, l) cell in the mini grid, create button
                         Button button = new Button();
                         button.setPrefWidth(36);
                         button.setPrefHeight(36);
                         button.getStyleClass().add("grid-buttons");
                         miniGrid.add(button, l, k);
-                        int index = i * 3 + j;
                         button.setOnMouseClicked(new EventHandler<MouseEvent>() {
                             @Override
                             public void handle(MouseEvent mouseEvent) {
                                 if (buttonsDisabled) {
-                                    System.out.println("nop");
+                                    // If buttons are all disabled at the moment, don't do anything
+                                    showInvalidMove("Nop - swapping");
+                                } else if (button.isDisabled()) {
+                                    // If the button is disabled (but not all buttons are), button is taken by a player.
+                                    // Show error message
+                                    showInvalidMove("Nop - already taken");
                                 } else {
+                                    // Else, button is available, so play move
+
+                                    // First, clear error message
+                                    showInvalidMove("");
+
+                                    // Set text of the button
                                     button.setText(myPiece.toString());
+
+                                    // Simply disable button, set button as taken and style button accordingly
+                                    button.getStyleClass().addAll("taken", myPiece.toString());
+
                                     // Make moveInfo
 
-                                    // Check if mini board won
+                                    // Send moveInfo to game
 
-                                    // If won,
-//                                    buttonsDisabled = true;
-                                    label.getStyleClass().add("won-" + myPiece.toString());
+                                    // Check if mini board has been won before this round
+                                    // IF WON, don't check whether this leads to mini board win
 
-                                    triggerSwapOnWon(Position.indToPos(index));
+                                    // ELSE (i.e., mini board not won)
+
+                                        // Check if mini board is now won (i.e., this is the wining move)
+                                        // IF WON,
+                                            // Add mini border styling for winning
+                                            label.getStyleClass().add("won-" + myPiece.toString());
+                                            // Trigger swap
+                                            triggerSwapOnWon(Position.indToPos(miniIdIndex));
+                                            // Disable all buttons for swap to occur
+                                            buttonsDisabled = true;
+
+
+
                                 }
                             }
                         });
 
                     }
                 }
-                miniIdToPos.put(Position.indToPos(i*3 + j), Position.indToPos(i*3 + j));
-
+                // Put the position in as ID and current position in dictionary
+                miniIdToPos.put(Position.indToPos(miniIdIndex), Position.indToPos(i*3 + j));
+                // Add the stack pane into tttGrid
                 tttGrid.add(stack, j, i);
-                miniPosToGrid.put(Position.indToPos(i * 3 + j), stack);
+                // Put the current position and stack pane in dictionary
+                miniPosToGrid.put(Position.indToPos(miniIdIndex), stack);
             }
         }
     }
@@ -152,6 +190,17 @@ public class TicTacToeController  implements Observer { //mextends AbstractGameC
      */
     protected void sendToNet(String string) {
 
+    }
+
+    /**
+     * This method shows the user that the move they made was an invalid move.
+     *
+     * Code adapted from:
+     * https://stackoverflow.com/questions/39149242/how-can-i-do-an-error-messages-in-javafx
+     */
+    @FXML
+    protected void showInvalidMove(String errorMessage) {
+        errorLabel.setText(errorMessage);
     }
 
     //TODO update javadocs with updates to code
@@ -202,9 +251,11 @@ public class TicTacToeController  implements Observer { //mextends AbstractGameC
         //TODO
 //        game.getBoard().swapMinis(pos1, pos2);
 
+        // Get the stack panes that are being swapped
         StackPane grid1 = getPane(swapPos1, tttGrid);
         StackPane grid2 = getPane(swapPos2, tttGrid);
 
+        // Actually swap
         swap();
 
         // Animate the two grids fade in/out
@@ -217,6 +268,7 @@ public class TicTacToeController  implements Observer { //mextends AbstractGameC
         in1.play();
         in2.play();
 
+        // Hold transition (pause) for 2 seconds
         SequentialTransition transition = new SequentialTransition(
                 new PauseTransition(Duration.seconds(2))
         );
@@ -230,32 +282,28 @@ public class TicTacToeController  implements Observer { //mextends AbstractGameC
         buttonsDisabled = false;
 
         // Reset swap button's text
-        swapButton.setText("Swap board with board #");
-//        swapButton.setDisable(true);
+        swapButton.setText("Swap mini board won with ...");
+        swapButton.setDisable(true);
     }
 
-
+    /**
+     * Swaps the two stack panes by updating the dictionaries, removing the stack panes and then re-adding them
+     * in the correct positions.
+     */
     private void swap() {
+        // Replace the stack panes in the pos-to-stackpane dictionary (miniPosToGrid)
         miniPosToGrid.replace(swapPos1, swapGrid2);
         miniPosToGrid.replace(swapPos2, swapGrid1);
-        tttGrid.getChildren().clear();
-        for (Map.Entry<Position, StackPane> ent : miniPosToGrid.entrySet()) {
-            tttGrid.add(ent.getValue(), ent.getKey().getCol(), ent.getKey().getRow());
-        }
-
+        // Replace the stack panes in the id-to-pos dictionary (miniIdToPos)
         miniIdToPos.replace(swapId1, swapPos2);
         miniIdToPos.replace(swapId2, swapPos1);
 
-        System.out.println(miniIdToPos);
-    }
-
-
-
-    /**
-     * This method shows the user that the move they made was an invalid move.
-     */
-    protected void showInvalidMove(String errorMessage) {
-        Label error = new Label(errorMessage);
+        // Clear the main grid
+        tttGrid.getChildren().clear();
+        // Add stack panes again
+        for (Map.Entry<Position, StackPane> ent : miniPosToGrid.entrySet()) {
+            tttGrid.add(ent.getValue(), ent.getKey().getCol(), ent.getKey().getRow());
+        }
     }
 
 
@@ -290,30 +338,33 @@ public class TicTacToeController  implements Observer { //mextends AbstractGameC
     }
 
 
-
     /**
-     * Gets the grid pane at the row and column specified within the mainGrid.
+     * Gets the stack pane at the row and column specified within the mainGrid.
      * This code has been adapted from:
      * https://stackoverflow.com/questions/69098062/how-to-swap-two-gridpane-nodes-in-javafx
      *
      * @param pos Position in the grid
      * @param mainGrid main big grid
-     * @return Mini grid pane at the specified row and column
+     * @return Mini stack pane at the specified row and column
      */
     private StackPane getPane(Position pos, GridPane mainGrid) {
+        // Get row, column
         final int row = pos.getRow();
         final int column = pos.getCol();
+        // Get the correct stack pane based on row and column
         return (StackPane)  mainGrid.getChildren().stream()
                 .filter(node -> GridPane.getRowIndex(node) == row)
                 .filter(node -> GridPane.getColumnIndex(node) == column)
                 .findFirst().get();
-
-//        return (GridPane) a.getChildren().get(1);
     }
 
 
+    /**
+     * Displays the help message when the help button is clicked.
+     */
     @FXML
     public void onHelpClicked() {
+        // Show the text in an Alert of type information
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setContentText("""
                 Some text to describe tic-tac-toe mhm
