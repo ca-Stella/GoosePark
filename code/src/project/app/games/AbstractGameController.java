@@ -20,6 +20,7 @@ import project.net.RequestType;
 import project.net.Server;
 
 import java.io.IOException;
+import java.net.URL;
 
 /**
  * AbstractGameController
@@ -38,9 +39,9 @@ public abstract class AbstractGameController extends AbstractController {
 	@FXML private Button sendMessageButton;
 
 	@FXML private TextField messageTextField;
-	private final String gameFXMLPath;
 	private final User player;
 	private final User opponent;
+	private URL gameResource;
 	private User currentPlayer;
 	private String gameID;
 
@@ -53,8 +54,8 @@ public abstract class AbstractGameController extends AbstractController {
 		super(stage, "game-view.fxml", AbstractGameController.class);
 		this.player = player;
 		this.opponent = opponent;
-		this.gameFXMLPath = gameFXMLPath;
 		this.currentPlayer = initialPlayer;
+		setGameResource(gameFXMLPath);
 
 		// set fxml of the game to reference the game controller
 	}
@@ -66,7 +67,7 @@ public abstract class AbstractGameController extends AbstractController {
 	 */
 	@Override
 	protected void connect() throws IOException {
-		FXMLLoader gameLoader = new FXMLLoader(this.getClass().getResource(gameFXMLPath));
+		FXMLLoader gameLoader = new FXMLLoader(gameResource);
 		gameLoader.setController(this);
 		gamePane.getChildren().add(gameLoader.load());
 
@@ -90,7 +91,7 @@ public abstract class AbstractGameController extends AbstractController {
 
 //		Client.addGameToUserHistory(player, playerData);
 //		Client.addGameToUserHistory(opponent, opponentData);
-//		new Client().sendRequestToServer(null, MessageType.END_GAME);
+//		Client.sendRequestToServer(null, MessageType.END_GAME);
 		closeGame();
 	}
 
@@ -148,5 +149,14 @@ public abstract class AbstractGameController extends AbstractController {
 
 	public boolean isPlayersTurn() {
 		return currentPlayer == player;
+	}
+
+	private void setGameResource(String path) {
+		this.gameResource = this.getClass().getResource(path);
+		assert gameResource != null;
+	}
+
+	public URL getGameResource() {
+		return gameResource;
 	}
 }

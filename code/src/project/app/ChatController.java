@@ -39,7 +39,7 @@ public class ChatController extends AbstractController {
 		messageTextField.clear();
 
 //		receiveMessage(message);
-//		new Client().sendChatMessaage(message);
+//		Client.sendChatMessaage(message);
 	}
 
 	/**
