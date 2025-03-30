@@ -43,16 +43,23 @@ public class QueueManager {
   
 
   /*
-   * Pops two players from a match based on a tolerance level t.
+   * Pops two players based on a tolerance level t.
    * It begins by finding two players with the lowest elo difference.
    * If that difference is smaller than t, it pops those players from
    * the queue and creates a match from them.
    * @param t The tolerance level.
    * @return A match--if making a match is possible (given t, and the size of the queue)
    */
-  public Match popMatch(float t) throws MatchNotPossibleException, Match.GameIDExistsException {
-    User p1 = null;
-    User p2 = null;
+  public ArrayList<User> popMatch(float t) throws MatchNotPossibleException {
+    ArrayList<User> players;
+    
+    // SCAN:
+    if (size() < 2) {
+      throw new MatchNotPossibleException();
+    }
+    // Get two players arbitrarily. They could have the lowest elo--but we'll scan to see if we can find anything lower.
+    User p1 = matchQueue.get(0);
+    User p2 = matchQueue.get(1);
     for (User u : matchQueue) {
       for (User v : matchQueue) {
         // Calculate difference between elo for u, v and p1, p2
@@ -64,12 +71,18 @@ public class QueueManager {
         }
       }
     }
-    if (p1 != null && p2 != null && Math.abs(p1.getElo() - p2.getElo()) < t) {
-      ArrayList<User> players = new ArrayList<>(); // TODO store players arraylist instead of p1, p2?
-                                                   // depends if we wanna make a match
+    
+    // APPEND:
+    if (Math.abs(p1.getElo() - p2.getElo()) < t) {
       players.add(p1);
       players.add(p2);
-      return new Match("", players); // TODO: pass game id?
+      leaveQueue(p1);
+      leaveQueue(p2);
+    }
+
+    // RETURN:
+    if (players.size() >= 2) {
+      return players;
     } else {
       throw new MatchNotPossibleException();
     }
