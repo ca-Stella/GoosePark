@@ -8,12 +8,19 @@ import javafx.fxml.FXML;
 import javafx.geometry.HPos;
 import javafx.geometry.Insets;
 import javafx.geometry.VPos;
+import javafx.scene.Node;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.effect.InnerShadow;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.Background;
+import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.StackPane;
+import javafx.scene.text.Font;
+import javafx.scene.text.Text;
+import javafx.scene.text.TextAlignment;
 import javafx.util.Duration;
 import javafx.stage.Popup;
 import project.app.games.AbstractGameController;
@@ -34,16 +41,16 @@ public class TicTacToeController  implements Observer { //mextends AbstractGameC
     public GridPane tttGrid;
     private Position swapPos1;
     private Position swapPos2;
-    private GridPane swapGrid1;
+    private StackPane swapGrid1;
     private Position swapId1;
     private Position swapId2;
-    private GridPane swapGrid2;
+    private StackPane swapGrid2;
     public Button swapButton;
     private TicTacToeGameLogic game;
     private PieceType myPiece;
 
     private HashMap<Position, Position> miniIdToPos;
-    private HashMap<Position, GridPane> miniPosToGrid;
+    private HashMap<Position, StackPane> miniPosToGrid;
     private boolean buttonsDisabled; // If buttons should all be disabled or not
     public TicTacToeController() {
         //TODO EDIT LATER
@@ -51,9 +58,6 @@ public class TicTacToeController  implements Observer { //mextends AbstractGameC
         game = new TicTacToeGameLogic();
         miniIdToPos = new HashMap<>();
         miniPosToGrid = new HashMap<>();
-
-
-
     }
 
 //	public TicTacToeController(User player, User opponent, Server server) {
@@ -65,48 +69,63 @@ public class TicTacToeController  implements Observer { //mextends AbstractGameC
     public void initialize() {
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 3; j++) {
-                TicTacToeMiniBoard miniBoard = new TicTacToeMiniBoard();
+//                TicTacToeMiniBoard miniBoard = new TicTacToeMiniBoard();
+                StackPane stack = new StackPane();
+                stack.setStyle("-fx-background-color: white");
+                stack.setPrefWidth(128);
+                stack.setPrefHeight(128);
                 GridPane miniGrid = new GridPane();
+                Label label = new Label("");
+                label.setPrefHeight(128);
+                label.setPrefWidth(128);
+                label.setTextAlignment(TextAlignment.CENTER);
+                label.setFont(new Font(30));
+                label.setStyle("-fx-background-color: white");
+
                 miniGrid.getStyleClass().add("mini-grid");
-                miniGrid.setMinWidth(128);
-                miniGrid.setMaxWidth(128);
+                miniGrid.setPrefWidth(116);
+                miniGrid.setPrefHeight(116);
+                StackPane.setMargin(miniGrid, new Insets(6, 6, 6, 6));
+
+                miniGrid.setBackground(Background.EMPTY);
+                stack.getChildren().add(label);
+                stack.getChildren().add(miniGrid);
+
                 miniGrid.setPadding(new Insets(2, 2, 2, 2));
                 for (int k = 0; k < 3; k++) {
                     for (int l = 0; l < 3; l++) {
                         Button button = new Button();
-                        button.setPrefWidth(40);
-                        button.setPrefHeight(40);
+                        button.setPrefWidth(36);
+                        button.setPrefHeight(36);
                         button.getStyleClass().add("grid-buttons");
                         miniGrid.add(button, l, k);
                         int index = i * 3 + j;
-                        final int finI = i;
-                        final int finJ = j;
                         button.setOnMouseClicked(new EventHandler<MouseEvent>() {
                             @Override
                             public void handle(MouseEvent mouseEvent) {
                                 if (buttonsDisabled) {
                                     System.out.println("nop");
                                 } else {
-                                    button.setText("X");
+                                    button.setText(myPiece.toString());
                                     // Make moveInfo
 
                                     // Check if mini board won
 
                                     // If won,
 //                                    buttonsDisabled = true;
+                                    label.getStyleClass().add("won-" + myPiece.toString());
 
-
-                                    swapWonGrid(Position.indToPos(index));
+                                    triggerSwapOnWon(Position.indToPos(index));
                                 }
-
                             }
                         });
 
                     }
                 }
                 miniIdToPos.put(Position.indToPos(i*3 + j), Position.indToPos(i*3 + j));
-                tttGrid.add(miniGrid, j, i);
-                miniPosToGrid.put(Position.indToPos(i * 3 + j), miniGrid);
+
+                tttGrid.add(stack, j, i);
+                miniPosToGrid.put(Position.indToPos(i * 3 + j), stack);
             }
         }
     }
@@ -137,12 +156,12 @@ public class TicTacToeController  implements Observer { //mextends AbstractGameC
 
     //TODO update javadocs with updates to code
     /**
-     * Starts to swap the grids. Gets the random position to swap, and swaps the mini boards in TicTacToeBoard.
+     * Starts to swap the mini grids. Gets the random position to swap, and swaps the mini boards in TicTacToeBoard.
      * Then updates text in the swap button to specify a board.
      *
      * @param pos Position of the board that the player has won
      */
-    protected void swapWonGrid(Position pos) {
+    protected void triggerSwapOnWon(Position pos) {
         // Get random position to swap with and assign to ID, Pos, and Grid variables
         swapId1 = pos;
         swapPos1 = miniIdToPos.get(swapId1);
@@ -158,7 +177,7 @@ public class TicTacToeController  implements Observer { //mextends AbstractGameC
         swapButton.setDisable(false);
 
         // Clear style class/highlights from all grids
-        for (GridPane mini : miniPosToGrid.values()) {
+        for (StackPane mini : miniPosToGrid.values()) {
             mini.getStyleClass().removeAll("grid-1", "grid-2");
         }
 
@@ -183,8 +202,8 @@ public class TicTacToeController  implements Observer { //mextends AbstractGameC
         //TODO
 //        game.getBoard().swapMinis(pos1, pos2);
 
-        GridPane grid1 = getPane(swapPos1, tttGrid);
-        GridPane grid2 = getPane(swapPos2, tttGrid);
+        StackPane grid1 = getPane(swapPos1, tttGrid);
+        StackPane grid2 = getPane(swapPos2, tttGrid);
 
         swap();
 
@@ -216,11 +235,11 @@ public class TicTacToeController  implements Observer { //mextends AbstractGameC
     }
 
 
-    public void swap() {
+    private void swap() {
         miniPosToGrid.replace(swapPos1, swapGrid2);
         miniPosToGrid.replace(swapPos2, swapGrid1);
         tttGrid.getChildren().clear();
-        for (Map.Entry<Position, GridPane> ent : miniPosToGrid.entrySet()) {
+        for (Map.Entry<Position, StackPane> ent : miniPosToGrid.entrySet()) {
             tttGrid.add(ent.getValue(), ent.getKey().getCol(), ent.getKey().getRow());
         }
 
@@ -248,7 +267,7 @@ public class TicTacToeController  implements Observer { //mextends AbstractGameC
      * @param grid grid involved in swap (fading out)
      * @return transition
      */
-    private FadeTransition swapOutAnimate(GridPane grid) {
+    private FadeTransition swapOutAnimate(StackPane grid) {
         FadeTransition fadeTransition = new FadeTransition(Duration.millis(400), grid);
         fadeTransition.setFromValue(1);
         fadeTransition.setToValue(0);
@@ -263,7 +282,7 @@ public class TicTacToeController  implements Observer { //mextends AbstractGameC
      * @param grid grid involved in swap (fading in)
      * @return transition
      */
-    private FadeTransition swapInAnimate(GridPane grid) {
+    private FadeTransition swapInAnimate(StackPane grid) {
         FadeTransition fadeTransition = new FadeTransition(Duration.millis(400), grid);
         fadeTransition.setFromValue(0);
         fadeTransition.setToValue(1);
@@ -281,13 +300,15 @@ public class TicTacToeController  implements Observer { //mextends AbstractGameC
      * @param mainGrid main big grid
      * @return Mini grid pane at the specified row and column
      */
-    private GridPane getPane(Position pos, GridPane mainGrid) {
+    private StackPane getPane(Position pos, GridPane mainGrid) {
         final int row = pos.getRow();
         final int column = pos.getCol();
-        return (GridPane) mainGrid.getChildren().stream()
+        return (StackPane)  mainGrid.getChildren().stream()
                 .filter(node -> GridPane.getRowIndex(node) == row)
                 .filter(node -> GridPane.getColumnIndex(node) == column)
                 .findFirst().get();
+
+//        return (GridPane) a.getChildren().get(1);
     }
 
 

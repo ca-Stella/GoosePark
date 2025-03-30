@@ -45,3 +45,11 @@
     -fx-effect: dropshadow(three-pass-box, rgba(177, 237, 252, 0.8), 2, 1, 0, 0);
     transition: -fx-effect, 20;
 }
+
+.won-O {
+    -fx-background-image: url("o.png");
+}
+
+.won-X {
+    -fx-background-image: url("x.png");
+}
