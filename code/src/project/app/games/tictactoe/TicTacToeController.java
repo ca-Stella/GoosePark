@@ -1,5 +1,6 @@
 package project.app.games.tictactoe;
 
+import com.almasb.fxgl.core.collection.grid.Grid;
 import javafx.animation.FadeTransition;
 import javafx.animation.PauseTransition;
 import javafx.animation.SequentialTransition;
@@ -25,19 +26,19 @@ import javafx.util.Duration;
 import javafx.stage.Popup;
 import project.app.games.AbstractGameController;
 import project.data.authentication.User;
-import project.data.games.tictactoe.PieceType;
-import project.data.games.tictactoe.Position;
-import project.data.games.tictactoe.TicTacToeMiniBoard;
+import project.data.games.tictactoe.*;
 import project.net.Observer;
 import project.net.Server;
 import javafx.scene.control.Button;
-import project.data.games.tictactoe.TicTacToeGameLogic;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.stream.Collectors;
 
-public class TicTacToeController  implements Observer { //mextends AbstractGameController
+
+
+public class TicTacToeController  implements Observer { // extends AbstractGameController
     public GridPane tttGrid;
     private Position swapPos1;
     private Position swapPos2;
@@ -54,13 +55,16 @@ public class TicTacToeController  implements Observer { //mextends AbstractGameC
 
     private HashMap<Position, Position> miniIdToPos;
     private HashMap<Position, StackPane> miniPosToGrid;
-    private boolean buttonsDisabled; // If buttons should all be disabled or not
+    private ArrayList<Button> buttons;
+    private ArrayList<Position> validMinis;
     public TicTacToeController() {
         //TODO EDIT LATER
-        myPiece = PieceType.X;
+        myPiece = PieceType.O;
         game = new TicTacToeGameLogic();
         miniIdToPos = new HashMap<>();
         miniPosToGrid = new HashMap<>();
+        buttons = new ArrayList<>();
+        validMinis = new ArrayList<>();
     }
 
 //	public TicTacToeController(User player, User opponent, Server server) {
@@ -94,13 +98,15 @@ public class TicTacToeController  implements Observer { //mextends AbstractGameC
                 miniGrid.setPrefHeight(116);
                 miniGrid.setPadding(new Insets(2, 2, 2, 2));
                 StackPane.setMargin(miniGrid, new Insets(6, 6, 6, 6));
+
+                int miniIdIndex = i * 3 + j; // Index of the mini grid (ID)
+
                 miniGrid.setBackground(Background.EMPTY);
 
                 // Add the grid pane and the label to the stack pane
                 stack.getChildren().add(label);
                 stack.getChildren().add(miniGrid);
 
-                int miniIdIndex = i * 3 + j; // Index of the mini grid (ID)
 
                 for (int k = 0; k < 3; k++) {
                     for (int l = 0; l < 3; l++) {
@@ -109,22 +115,32 @@ public class TicTacToeController  implements Observer { //mextends AbstractGameC
                         button.setPrefWidth(36);
                         button.setPrefHeight(36);
                         button.getStyleClass().add("grid-buttons");
+                        // Add button to the mini grid
                         miniGrid.add(button, l, k);
+                        // Add button to buttons arraylist
+                        buttons.add(button);
+
+                        int butIdIndex = k * 3 + l;
                         button.setOnMouseClicked(new EventHandler<MouseEvent>() {
                             @Override
                             public void handle(MouseEvent mouseEvent) {
-                                if (buttonsDisabled) {
-                                    // If buttons are all disabled at the moment, don't do anything
-                                    showInvalidMove("Nop - swapping");
-                                } else if (button.isDisabled()) {
+                                if (button.getStyleClass().contains("taken")) {
                                     // If the button is disabled (but not all buttons are), button is taken by a player.
                                     // Show error message
                                     showInvalidMove("Nop - already taken");
+                                } else if (button.getStyleClass().contains("invalid")) {
+                                    showInvalidMove("Nop - invalid");
+                                } else if (button.getStyleClass().contains("swapping")) {
+                                    showInvalidMove("Nop - swapping");
                                 } else {
+
                                     // Else, button is available, so play move
 
                                     // First, clear error message
-                                    showInvalidMove("");
+
+                                        showInvalidMove("None");
+
+                                    //
 
                                     // Set text of the button
                                     button.setText(myPiece.toString());
@@ -133,22 +149,10 @@ public class TicTacToeController  implements Observer { //mextends AbstractGameC
                                     button.getStyleClass().addAll("taken", myPiece.toString());
 
                                     // Make moveInfo
+                                    TicTacToeMoveInfo moveInfo = new TicTacToeMoveInfo();
 
-                                    // Send moveInfo to game
-
-                                    // Check if mini board has been won before this round
-                                    // IF WON, don't check whether this leads to mini board win
-
-                                    // ELSE (i.e., mini board not won)
-
-                                        // Check if mini board is now won (i.e., this is the wining move)
-                                        // IF WON,
-                                            // Add mini border styling for winning
-                                            label.getStyleClass().add("won-" + myPiece.toString());
-                                            // Trigger swap
-                                            triggerSwapOnWon(Position.indToPos(miniIdIndex));
-                                            // Disable all buttons for swap to occur
-                                            buttonsDisabled = true;
+                                    // Play turn in game
+                                    playTurn(Position.indToPos(miniIdIndex), Position.indToPos(butIdIndex), label, moveInfo);
 
 
 
@@ -192,8 +196,10 @@ public class TicTacToeController  implements Observer { //mextends AbstractGameC
 
     }
 
+
+
     /**
-     * This method shows the user that the move they made was an invalid move.
+     * Shows the user that the move they made was an invalid move.
      *
      * Code adapted from:
      * https://stackoverflow.com/questions/39149242/how-can-i-do-an-error-messages-in-javafx
@@ -201,6 +207,126 @@ public class TicTacToeController  implements Observer { //mextends AbstractGameC
     @FXML
     protected void showInvalidMove(String errorMessage) {
         errorLabel.setText(errorMessage);
+    }
+
+
+
+
+
+    protected void playTurn(Position miniPos, Position tilePos, Label label, TicTacToeMoveInfo moveInfo) {
+        game.updateBoard(moveInfo);
+
+        // Send moveInfo to game
+
+        // Check if mini board has been won before this round
+        // IF WON before, don't check whether this leads to mini board win
+        // ELSE (i.e., mini board not won before)
+
+        validMinis = game.getBoard().getValidMinis();
+
+        for (StackPane stack : miniPosToGrid.values()) {
+            GridPane grid = (GridPane) stack.getChildren().getLast();
+            for (Node node : grid.getChildren()) {
+                if (node.getStyleClass().contains("invalid")) {
+                    node.getStyleClass().remove("invalid");
+                    node.setDisable(true);
+                }
+            }
+        }
+
+        for (Map.Entry<Position, Position> entry : miniIdToPos.entrySet()) {
+            // If this is not a button in a miniboard that can be played in, set style on button
+            if (!validMinis.contains(entry.getKey())) {
+                StackPane stack = getPane(entry.getKey(), tttGrid);
+                GridPane grid = (GridPane) stack.getChildren().getLast();
+                for (Node node : grid.getChildren()) {
+                    if (!node.getStyleClass().contains("taken")) {
+                        node.getStyleClass().add("invalid");
+                        node.setDisable(false);
+                    }
+                }
+            }
+
+
+            // Check if mini board is now won (i.e., this is the wining move)
+            // IF WON NOW,
+            // Add mini border styling for winning
+            label.getStyleClass().add("won-" + myPiece.toString());
+            // Trigger swap
+            triggerSwapOnWon(miniPos);
+            // Disable all buttons for swap to occur
+            disableAllButtons(true);
+
+
+        }
+    }
+
+
+
+
+
+
+    /**
+     * Disables or enables all buttons in a mini board.
+     *
+     * @param stack StackPane that has the GridPane form which buttons should be disabled from
+     * @param disable True if buttons should be disabled. False otherwise.
+     */
+    protected void disableMini(StackPane stack, boolean disable) {
+        GridPane grid = (GridPane) stack.getChildren().getLast();
+        ArrayList<Button> buttons = new ArrayList<>();
+        for (Node button : grid.getChildren()) {
+            buttons.add((Button) button);
+        }
+        if (disable) {
+            stack.getStyleClass().add("invalidBoard");
+
+            for (Button button : buttons) {
+                if (!button.getStyleClass().contains("taken")) {
+                    button.setDisable(true);
+                    button.getStyleClass().add("invalidBoard");
+                }
+            }
+        } else {
+            for (Button button : buttons) {
+                stack.getStyleClass().remove("invalidBoard");
+
+                if (button.getStyleClass().contains("invalidBoard")) {
+                    button.setDisable(false);
+                    button.getStyleClass().remove("invalidBoard");
+                }
+            }
+        }
+
+    }
+
+
+
+    /**
+     * Disables a mini board.
+     *
+     * @param disable True if buttons are to be disabled. Otherwise, false.
+     */
+    protected void disableAllButtons(boolean disable) {
+        if (disable) {
+
+            // Disable all buttons in the grid that aren't already disabled
+            for (Button button : buttons) {
+                if (!button.getStyleClass().contains("taken")) {
+                    button.getStyleClass().add("disabled");
+                    button.setDisable(true);
+                }
+            }
+        } else {
+
+            // Enable all buttons that aren't already taken
+            for (Button button : buttons) {
+                if (!button.getStyleClass().contains("taken")) {
+                    button.setDisable(false);
+                    button.getStyleClass().remove("disabled");
+                }
+            }
+        }
     }
 
     //TODO update javadocs with updates to code
@@ -237,10 +363,10 @@ public class TicTacToeController  implements Observer { //mextends AbstractGameC
 
 
     /**
-     * Swaps two GridPanes.
+     * Swaps two GridPanes and swaps mini boards in GameLogic as well.
      *
      * precondition: Received two indices that are swapped in board to swap in the controller/application.
-     *              Player has clicked on the swap with... button to confirm/acknowledge the swap.
+     *              Player has clicked on the swap button to confirm/acknowledge the swap.
      * postcondition: Swaps two grid panes to line up with the swap in the board.
      *
      */
@@ -250,6 +376,9 @@ public class TicTacToeController  implements Observer { //mextends AbstractGameC
         // Swap boards in the game
         //TODO
 //        game.getBoard().swapMinis(pos1, pos2);
+
+        // Clear the error message
+        showInvalidMove("");
 
         // Get the stack panes that are being swapped
         StackPane grid1 = getPane(swapPos1, tttGrid);
@@ -279,7 +408,7 @@ public class TicTacToeController  implements Observer { //mextends AbstractGameC
         grid2.getStyleClass().remove("grid-2");
 
         // Make grid clickable again
-        buttonsDisabled = false;
+        disableAllButtons(false);
 
         // Reset swap button's text
         swapButton.setText("Swap mini board won with ...");

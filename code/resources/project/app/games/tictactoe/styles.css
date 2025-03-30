@@ -19,6 +19,14 @@
 
 }
 
+.invalid {
+    -fx-background-color: rgb(210, 210, 210);
+}
+
+.swapping{
+    -fx-background-color: rgb(210, 210, 210);
+}
+
 
 .mini-grid {
     -fx-hgap: 2px;
