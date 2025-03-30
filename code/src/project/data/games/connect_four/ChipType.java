@@ -11,7 +11,7 @@ public enum ChipType {
     GREEN,
     NONE,       //Represents an empty tile
     BOMB,       //Represents special bomb chip
-    NOPE,       //Represents special nope chip TODO does this block anotehr player from playing a special chip
+    NOPE,       //Represents special nope chip TODO does this block anotehr player from playing a special chip??
     GRAVITY,    //Represents special gravity chip
     EXPANSION;  //Represents special expasion chip
     // TODO I am still confused as what expansion does exactly so I have yet to design a chip for it (ᵕ—ᴗ—)

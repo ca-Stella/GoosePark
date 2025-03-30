@@ -12,6 +12,7 @@ import java.util.Objects;
 
 public class Connect4Tile {
 
+    private Connect4Board board;
     /***
      * container for overlapping images (helps with management of images)
      */
@@ -115,6 +116,21 @@ public class Connect4Tile {
     }
     public StackPane getStackPane() {
         return stackPane;
+    }
+
+    /**
+     * Handles the click event for placing a GRAVITY chip.
+     * This method is called when the player clicks on a tile while holding a GRAVITY chip.
+     * The gravity chip will be placed exactly on the clicked tile if it is empty.
+     *
+     * @param mouseEvent The mouse click event
+     * @param chip The chip to place (must be GRAVITY)
+     */
+    //TODO: rough need the game board created first for this work and to expand on lol (ｏ´_｀ｏ)
+    public void onTileClickedGravity(MouseEvent mouseEvent, ChipType chip) {
+        if (chip == ChipType.GRAVITY) {
+            board.handlePlacementGravityChip(row, col, chip);
+        }
     }
 
 }

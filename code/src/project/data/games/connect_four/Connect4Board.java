@@ -16,6 +16,9 @@ public class Connect4Board extends AbstractBoard {
     private final int size = 7;
     private final Connect4Tile[][] board = new Connect4Tile[size][size];
 
+    private final int ROWS = size;
+    private final int COLS = size;
+
     private Image red_chip;
     private Image yellow_chip;
 
@@ -141,20 +144,68 @@ public class Connect4Board extends AbstractBoard {
 
     }
 
+    /**
+     * Handles placement of NON anti gravity chip in specified column.
+     * Chip should fall to the lowest available position or stack directly on
+     * of a gravity chip if present.
+     * Special chips such as NOPE, EXPANSION, BOMB are treated like normal chips for placement purposes.
+     *
+     * @param col  the column index where the chip is to be dropped
+     * @param chip the chip type to be dropped (normal or special)
+     */
+    private void handlePlacementNotGravityChip(int col, ChipType chip){
+        //start from bottom of row going up (row 6 to 0)
+        for (int row = ROWS - 1; row >= 0 ; row--) {
+            if (board[row][col].isEmpty()) {
+                //case 1: Column contains NO gravity Chip
+                if (row == ROWS - 1 || board[row + 1][col].getChip() != ChipType.GRAVITY) {
+                    board[row][col].setChip(chip);
+                }
+                //TODO: do i update board here??? (Ծ_Ծ
+            } else if (board[row][col].getChip() == ChipType.GRAVITY) {
+                //Case 2: gravity chip in column stack piece on top
+                //check within board dimensions (ie gravity chip isnt in top row)
+                //check piece above chip is empty
+                if((row - 1) >= 0 && board[row - 1][col].isEmpty()){
+                    //add chip above gravity piece
+                    board[row - 1][col].setChip(chip);
+                }
+                //TODO : Update board?????? (Ծ_Ծ
+            }
+        }
+    }
+
+    /**
+     * Handles placement of a GRAVITY chip (anti-gravity chip) in the specified column.
+     * The gravity chip stays exactly on the tile the user clicks without falling.
+     * If the selected tile is already occupied, the move is considered invalid.
+     *
+     * @param col  the column index where the chip is to be placed
+     * @param chip Anti-Gravity Chip
+     */
+    public void handlePlacementGravityChip(int row, int col, ChipType chip){
+        if (board[row][col].isEmpty()) {
+            board[row][col].setChip(ChipType.GRAVITY);
+        }
+    }
 
     //TODO: temp name placeChip (i want to call it dropChip but do not want to remove Nicos work)
     /**
      * Attempts to drop a chip into the given column following the Connect 4 rules.
-     * The chip will fall to the lowest available position or stack on top of a gravity chip.
+     * The chip will fall to the lowest available position.
      * Returns true if the chip was successfully placed, false if the column is full.
      *
      * @param col  the column index where the chip is to be dropped
      * @param chip the chip type to be dropped (normal or special)
      * @return true if the chip was placed successfully, false otherwise
      */
-
     public boolean placeChip(int col, ChipType chip) {
-        // TODO: Implement actual drop logic
+        //TODO: HANDLE regular/special chips except gravity
+        if(chip != ChipType.GRAVITY){
+            handlePlacementNotGravityChip(col, chip);
+            return true;
+        }
+        //TODO: add special chip triggers here ???
         return false;
     }
 }
