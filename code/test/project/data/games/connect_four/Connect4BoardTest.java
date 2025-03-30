@@ -36,4 +36,18 @@ public class Connect4BoardTest {
     @Test
     public void testSetGravity(){
     }
+
+    //Tests for dropChip currently under temp name placeChip
+    @Test
+    public void testDropChipInEmptyColumn(){
+    }
+
+    @Test
+    public void testDropChipOnTopOfGravityChip(){
+    }
+
+    @Test
+    public void testDropChipOnFullColumn(){
+
+    }
 }
