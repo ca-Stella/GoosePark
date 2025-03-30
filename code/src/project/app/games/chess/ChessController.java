@@ -22,8 +22,10 @@ public class ChessController extends AbstractGameController {
 
 	@FXML
 	private void initialize() {
-		ChessBoard chessBoard = new ChessBoard(grid);
-		chessBoard.initializeBoard();
+		board = new ChessBoard(grid);
+		// set up the board
+		board.initializeBoard();
+
 	}
 
 }

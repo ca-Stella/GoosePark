@@ -7,8 +7,10 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.RowConstraints;
 import org.junit.Before;
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import project.data.games.chess.*;
 
 import java.util.concurrent.Callable;
 
@@ -20,7 +22,7 @@ public class TestChessGameLogic {
     ChessGameLogic chessGameLogic;
     ChessBoard board;
 
-    public ChessBoard quickSetUp(Piece ... pieces) throws Exception {
+    public ChessBoard quickSetUp(Piece... pieces) throws Exception {
         grid = create8x8GridPane();
         ChessBoard b = new ChessBoard(grid);
         for (Piece piece : pieces) {
@@ -71,7 +73,7 @@ public class TestChessGameLogic {
 
         //check that if king moves into check, checkForCheck returns 1
         ChessBoard b = quickSetUp(king, pawn);
-        assertEquals(1, chessGameLogic.checkForCheck(b, king, 6, 6));
+        Assertions.assertEquals(1, chessGameLogic.checkForCheck(b, king, 6, 6));
     }
     @Test
     public void checkForCheckBlackKing() throws Exception {
@@ -82,7 +84,7 @@ public class TestChessGameLogic {
         //check that if king moves into check, checkForCheck returns 2
         ChessBoard b = quickSetUp(king, pawn);
         b.flipBoard();
-        assertEquals(2, chessGameLogic.checkForCheck(b, king, 1, 1));
+        Assertions.assertEquals(2, chessGameLogic.checkForCheck(b, king, 1, 1));
     }
 
     @Test
@@ -108,16 +110,16 @@ public class TestChessGameLogic {
         //create board
         ChessBoard b = quickSetUp(pawn, pawn2SameColour, pawn2OppositeColour);
         //test move is within bounds of grid
-        assertTrue(chessGameLogic.isValidMove(5, 3, pawn, b));
+        Assertions.assertTrue(chessGameLogic.isValidMove(5, 3, pawn, b));
         //test move is outside bounds of grid
-        assertFalse(chessGameLogic.isValidMove(8, 3, pawn, b));
-        assertFalse(chessGameLogic.isValidMove(5, 8, pawn, b));
-        assertFalse(chessGameLogic.isValidMove(-1, 3, pawn, b));
-        assertFalse(chessGameLogic.isValidMove(5, -1, pawn, b));
+        Assertions.assertFalse(chessGameLogic.isValidMove(8, 3, pawn, b));
+        Assertions.assertFalse(chessGameLogic.isValidMove(5, 8, pawn, b));
+        Assertions.assertFalse(chessGameLogic.isValidMove(-1, 3, pawn, b));
+        Assertions.assertFalse(chessGameLogic.isValidMove(5, -1, pawn, b));
         // test move is not on a piece of the same color
-        assertFalse(chessGameLogic.isValidMove(3, 3, pawn, b));
+        Assertions.assertFalse(chessGameLogic.isValidMove(3, 3, pawn, b));
         // test move is on a piece of the opposite color
-        assertTrue(chessGameLogic.isValidMove(4, 3, pawn, b));
+        Assertions.assertTrue(chessGameLogic.isValidMove(4, 3, pawn, b));
     }
 
     @Test
@@ -129,8 +131,8 @@ public class TestChessGameLogic {
         //create board
         ChessBoard b = quickSetUp(pawn, pawn2SameColour, pawn2OppositeColour);
         // test capture is on a piece of the opposite color
-        assertTrue(chessGameLogic.checkForCapture(4, 3, pawn, b));
+        Assertions.assertTrue(chessGameLogic.checkForCapture(4, 3, pawn, b));
         // test capture is on a piece of the same color
-        assertFalse(chessGameLogic.checkForCapture(3, 3, pawn, b));
+        Assertions.assertFalse(chessGameLogic.checkForCapture(3, 3, pawn, b));
     }
 }

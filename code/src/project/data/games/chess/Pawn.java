@@ -1,8 +1,7 @@
 package project.data.games.chess;
 
 import java.util.ArrayList;
-import chess.ChessGameLogic;
-import chess.ChessBoard;
+
 
 public class Pawn extends Piece {
     public Pawn(boolean white, int x, int y) {

@@ -6,8 +6,10 @@ import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.RowConstraints;
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import project.data.games.chess.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -15,7 +17,7 @@ public class TestChessBoard {
     @FXML
     GridPane grid;
 
-    public ChessBoard quickSetUp(Piece ... pieces) throws Exception {
+    public ChessBoard quickSetUp(Piece... pieces) throws Exception {
         grid = create8x8GridPane();
         ChessBoard b = new ChessBoard(grid);
         for (Piece piece : pieces) {
@@ -51,19 +53,19 @@ public class TestChessBoard {
         // test board exists
         try {
             ChessBoard b = quickSetUp();
-            assertNotNull(b.getBoard());
+            Assertions.assertNotNull(b.getBoard());
         } catch (Exception e) {
-            fail("getBoard exist test failed");
+            Assertions.fail("getBoard exist test failed");
         }
         //test board is 8x8
         try {
             ChessBoard b = quickSetUp();
-            assertEquals(8, b.getBoard().size());
+            Assertions.assertEquals(8, b.getBoard().size());
             for (int i = 0; i < 8; i++) {
-                assertEquals(8, b.getBoard().get(i).size());
+                Assertions.assertEquals(8, b.getBoard().get(i).size());
             }
         } catch (Exception e) {
-            fail("getBoard grid size test failed");
+            Assertions.fail("getBoard grid size test failed");
         }
     }
 
@@ -74,19 +76,19 @@ public class TestChessBoard {
             ChessBoard b = quickSetUp();
             for (int i = 0; i < 8; i++) {
                 for (int j = 0; j < 8; j++) {
-                    assertNull(b.getBoard().get(i).get(j).getPiece());
+                    Assertions.assertNull(b.getBoard().get(i).get(j).getPiece());
                 }
             }
         } catch (Exception e) {
-            fail("initializePieces empty board test failed");
+            Assertions.fail("initializePieces empty board test failed");
         }
         // test board has pieces
         try {
             Piece piece = new Rook(true, 0, 0);
             ChessBoard b = quickSetUp(piece);
-            assertNotNull(b.getBoard().get(0).get(0).getPiece());
+            Assertions.assertNotNull(b.getBoard().get(0).get(0).getPiece());
         } catch (Exception e) {
-            fail("initializePieces piece test failed");
+            Assertions.fail("initializePieces piece test failed");
         }
 
     }
