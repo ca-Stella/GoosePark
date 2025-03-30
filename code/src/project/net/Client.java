@@ -63,7 +63,7 @@ public class Client {
      * @param request: the data of the request
      * @param type: the type of message being sent to the server
      */
-    public static Object sendRequestToServer(Object request, MessageType type){
+    public static  int sendRequestToServer(Object request, MessageType type){
         try {
             if (socket == null || socket.isClosed()) {
                 System.out.println("Unable to connect to server. Ensure the server has been started and try again.");
@@ -71,21 +71,23 @@ public class Client {
             }
 
             // Send the request to server
-            oos.writeObject(new Message(type, request));
+            oos.writeObject(type);
+            oos.writeObject(request);
             oos.flush();
 
             // Wait for response from server
-            Object response = responseQueue.take();
+            Object response = ois.readObject();
+            handleResponse(request, type);
 
-            return response; // Successfully processed request
+            return 0; // Successfully processed request
 
-        } catch (IOException | InterruptedException e) {
+        } catch (IOException | ClassNotFoundException e) {
             System.out.println("Error sending request to server: " + e.getMessage());
-            return null;
+            return -1;
         }
     }
 
-    private static  void handleResponse(Message response) {}
+    public static  void handleResponse(Object response, MessageType type) {}
 
     public User getUser() {
         return null;
@@ -109,7 +111,7 @@ public class Client {
      * the rest of the attributes that the user should have. With the information from the DB the user object is editted
      * and returned.
      *
-     * @param userID The username of the user to read from the DB
+     * @param username The username of the user to read from the DB
      * @return The user object with new information from the DB
      * */
     public static User readUserFromDB(String userID) {
@@ -179,9 +181,9 @@ public class Client {
     }
 
     /**
-     *This methods removes an observer from the observerList
-     *@param observer
-     *@return void
+     * This method removes an observer from the observerList
+     * @param observer
+     * @return void
      *
      **/
     public static  void addObserver(Observer observer) {
@@ -192,41 +194,35 @@ public class Client {
     }
 
     /**
-     * Continuously listens for responses from the server in a background thread.
+     * This method removes an observer from the observerList
+     * @param observer
      * @return void
-     *
-     */
-    public static void listenForResponses() {
-        Thread listenerThread = new Thread(() -> {
-
-            while (true) {
-                Object obj = null;
-                try {
-                    obj = ois.readObject();
-                } catch (IOException | ClassNotFoundException e) {
-                    throw new RuntimeException(e);
-                }
-                if (obj instanceof Message) {
-                    // cast to Message
-                    Message response = (Message) obj;
-
-                    // for knathan: currently just printing, other stuff implement here!
-                    System.out.println("Received response: " + response);
-
-                }
-            }
-        });
-        listenerThread.start();
-    }
-
-    /**
-     *This methods removes an observer from the observerList
-     *@param observer
-     *@return void
      *
      **/
 
     public static void removeObserver(Observer observer) {
         observerList.remove(observer);                          //Remove observer from the observer list
     }
+
+    /**
+     * Sends a login request to the server
+     * @param user to login
+     * @return true if login was successful, false otherwise
+     */
+    public static boolean loginUser(User user) {
+        int req = sendRequestToServer(user, MessageType.LOGIN);
+        return req == 0; // true if request was processed
+    }
+
+    /**
+     * Sends a logout request to the server
+     * @return true if logout of client was successful, false otherwise
+     */
+    public static boolean logoutUser() {
+        int req = sendRequestToServer(user, MessageType.LOGOUT);
+        return req == 0; // true if request was processed
+    }
+
+
+
 }
