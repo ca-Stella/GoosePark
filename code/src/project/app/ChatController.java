@@ -3,6 +3,7 @@ package project.app;
 import javafx.fxml.FXML;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.stage.Stage;
 import project.data.authentication.User;
 import project.net.Client;
 import project.net.RequestType;
@@ -21,8 +22,8 @@ public class ChatController extends AbstractController {
 	@FXML private TextField messageTextField;
 	private final ArrayList<ChatMessage> chatHistory = new ArrayList<>();
 
-	public ChatController() {
-		super("chat.fxml");
+	public ChatController(Stage stage) {
+		super(stage, "chat.fxml");
 	}
 
 	/**

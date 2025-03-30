@@ -2,7 +2,6 @@ package project.app;
 
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
-import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.stage.Stage;
@@ -20,25 +19,35 @@ import java.net.URL;
  */
 public abstract class AbstractController {
 	private Stage stage = null;
-	private final String RESOURCE_PATH;
+	private URL resource;
 
 	/**
+	 * @param stage The stage that the scene will be added to
 	 * @param fxmlPath The file name of the FXML resource file that will be loaded and connected to this controller.
 	 */
-	public AbstractController(String fxmlPath) {
-		RESOURCE_PATH = fxmlPath;
+	public AbstractController(Stage stage, String fxmlPath) {
+		this(stage, fxmlPath, null);
+	}
+
+	/**
+	 * @param stage The stage that the scene will be added to
+	 * @param fxmlPath The path for the FXML resource file that will be loaded and connected to this controller
+	 * @param controllerClass The specific class of the controller if different then "this.getClass()"
+	 */
+	public AbstractController(Stage stage, String fxmlPath, Class<? extends AbstractController> controllerClass) {
+		setResource(fxmlPath, controllerClass);
+		this.stage = stage;
 	}
 
 	/**
 	 * Loads the resource files from FXML_PATH then sets the controller for the window to this controller.
 	 * It then shows the completed scene.
 	 */
-	public void start(Stage stage) {
-		this.stage = stage;
-		Scene scene = new Scene((Parent) load());
+	public void start() {
+		Scene node = (Scene) load();
 
-		if (scene != null) {
-			stage.setScene(scene);
+		if (node != null) {
+			stage.setScene(node);
 			stage.show();
 		}
 	}
@@ -48,20 +57,20 @@ public abstract class AbstractController {
 	 *
 	 * @return A node with controller attached.
 	 */
-	public Node load() {
-		Node node;
+	public Object load() {
+		Object obj;
 		FXMLLoader fxmlLoader = new FXMLLoader(getResource());
 
 		try {
 			fxmlLoader.setController(this);
-			node = fxmlLoader.load();
+			obj = fxmlLoader.load();
 			connect();
 		} catch (IOException e) {
 			createErrAlert(e, "Failed to load scene");
 			return null;
 		}
 
-		return node;
+		return obj;
 	}
 
 	/**
@@ -84,12 +93,19 @@ public abstract class AbstractController {
 		alert.showAndWait();
 	}
 
+	private void setResource(String path, Class<? extends AbstractController> resourceClass) {
+		if (resourceClass == null) {
+			resourceClass = this.getClass();
+		}
+		this.resource = resourceClass.getResource(path);
+		assert resource != null;
+	}
 
 	/**
 	 * @return The resource path for the FXML file of this controller.
 	 */
 	public URL getResource() {
-		return this.getClass().getResource(RESOURCE_PATH);
+		return resource;
 	}
 
 	public Stage getStage() {

@@ -2,11 +2,13 @@ package project.app.games;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
+import javafx.stage.Stage;
 import project.app.AbstractController;
 import project.app.ChatController;
 import project.app.MainMenuController;
@@ -47,8 +49,8 @@ public abstract class AbstractGameController extends AbstractController {
 	 * @param opponent the opponent user
 	 * @param gameFXMLPath the name of the FXML file for the game GUI
 	 */
-	public AbstractGameController(User initialPlayer, User player, User opponent, String gameFXMLPath) {
-		super("base-window-view.fxml");
+	public AbstractGameController(Stage stage, User initialPlayer, User player, User opponent, String gameFXMLPath) {
+		super(stage, "game-view.fxml", AbstractGameController.class);
 		this.player = player;
 		this.opponent = opponent;
 		this.gameFXMLPath = gameFXMLPath;
@@ -68,8 +70,8 @@ public abstract class AbstractGameController extends AbstractController {
 		gameLoader.setController(this);
 		gamePane.getChildren().add(gameLoader.load());
 
-		ChatController chatController = new ChatController();
-		chatPane.getChildren().add(chatController.load());
+		ChatController chatController = new ChatController(getStage());
+		chatPane.getChildren().add((Node) chatController.load());
 	}
 
 	/**
@@ -93,8 +95,8 @@ public abstract class AbstractGameController extends AbstractController {
 	}
 
 	private void closeGame() {
-		MainMenuController mainMenuController = new MainMenuController(player, null);
-		mainMenuController.start(getStage());
+		MainMenuController mainMenuController = new MainMenuController(getStage());
+		mainMenuController.start();
 	}
 
 	@FXML
@@ -119,8 +121,8 @@ public abstract class AbstractGameController extends AbstractController {
 	 * @param player The selected player, this can either be yourself or your opponent
 	 */
 	private void viewProfile(User player) {
-		ProfileController profileController = new ProfileController(player);
-		StackPane profilePane = new StackPane(profileController.load());
+		ProfileController profileController = new ProfileController(getStage(), player);
+		StackPane profilePane = new StackPane((Node) profileController.load());
 
 		chatPane.getChildren().add(profilePane);
 		chatPane.addEventHandler(MouseEvent.MOUSE_CLICKED, event -> {chatPane.getChildren().remove(profilePane);});
