@@ -19,7 +19,7 @@ public class GameData {
     //------CLASS ATTRIBUTES-------
     private GameResult gameResult;
     private String gameID;
-    private int elo;
+    private int changeInElo;
     private int opponent;
     //---END OF CLASS ATTRIBUTES---
 
@@ -32,8 +32,8 @@ public class GameData {
         return this.gameID;
     }
 
-    public int getElo(){
-        return this.elo;
+    public int getChangeInElo(){
+        return this.changeInElo;
     }
     public int getOpponent(){
         return this.opponent;
@@ -46,9 +46,10 @@ public class GameData {
      * @param  gameResult Result of the game
      * @param  gameID The ID of the game
      * @param  opponentID The user ID of the opponent
+     * @param  changeInElo The change in a player's elo as a result of the game session
      * @author Person1
      */
-    public GameData(GameResult gameResult, String gameID, int elo, int opponentID) {
+    public GameData(GameResult gameResult, String gameID, int changeInElo, int opponentID) {
         //code
     }
 }

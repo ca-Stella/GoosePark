@@ -2,6 +2,7 @@ package project.data.authentication;
 
 import project.data.authentication.exceptions.CannotUpdateUserInformationException;
 import project.data.authentication.exceptions.NotLoggedInException;
+import project.data.matchmaking.MatchManager;
 import project.net.Client;
 
 import java.util.ArrayList;
@@ -90,11 +91,30 @@ public class UserInformationManager {
      *
      * @param  player Player whose username will be changed
      * @param  newElo New elo score for player
+     * @param  gameType The game whose associated elo rank will change in
      * @throws CannotUpdateUserInformationException If updating is unsuccessful
      * @throws NotLoggedInException If player is not logged in but attempts to change their information
-     * @author Person1
+     * @author Jason Duong
      */
-    static public void changeElo(User player, int newElo) throws CannotUpdateUserInformationException, NotLoggedInException {
+    static public void changeElo(User player, int newElo, MatchManager.GameType gameType) throws CannotUpdateUserInformationException, NotLoggedInException {
+        //--Checks if the player is logged in--
+        if (!player.getAccountLockedStatus()){//Player is not logged in
+            throw new NotLoggedInException("Cannot change username. User is not logged in");
+        }
+        //-------------------------------------
+
+        //--Check if the new elo is <0--
+        if (newElo < 0){//Elo provided is negative
+            throw new CannotUpdateUserInformationException("Cannot change elo. Given elo rank is negative");
+        }
+        //------------------------------
+
+        //--Check if the new elo is above the set maximum--
+        //-------------------------------------------------
+
+        //--Update the player's elo rank--
+        player.setElo(gameType, newElo);
+        //--------------------------------
         //check for valid data (newElo >= 0 or whatever the min elo is)
     }
 

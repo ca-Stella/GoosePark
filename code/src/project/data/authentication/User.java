@@ -1,13 +1,16 @@
 package project.data.authentication;
 
+import project.data.matchmaking.MatchManager;
+
 import java.util.ArrayList;
+import java.util.HashMap;
 
 /**
  * User
  *
  * Contains all attributes of a user
  *
- * @author
+ * @author Nick Holt, Jason Duong
  */
 
 public class User {
@@ -17,7 +20,7 @@ public class User {
     private String user;
     private String email;
     private String password;
-    private int elo;
+    private HashMap<MatchManager.GameType, Integer> elo;//Stores elo rankings for each of the three games
     private ArrayList<GameData> gameHistory;
     private boolean isLoggedin;
     private ArrayList<Integer> friendsList;
@@ -38,7 +41,9 @@ public class User {
         this.user = user;
         this.email = email;
         this.password = pass;
-        this.elo = 1000; // Default elo?
+        this.elo.put(MatchManager.GameType.CHESS, 1000);//Sets the default elo rank at 1000 for chess
+        this.elo.put(MatchManager.GameType.TIC_TAC_TOE, 1000);//Sets the default elo rank at 1000 for tic tac toe
+        this.elo.put(MatchManager.GameType.CONNECT4, 1000);//Sets the default elo rank at 1000 for connect 4
         this.gameHistory = new ArrayList<>();
         this.friendsList = new ArrayList<>();
         this.pendingFriendRequests = new ArrayList<>();
@@ -111,10 +116,11 @@ public class User {
      * Changes the user's elo. Should not be used to update elo directly
      *
      * @param  newElo New elo of user
-     * @author Nick Holt
+     * @param  gameType The game in which the elo ranking will change in
+     * @author Nick Holt, Jason Duong
      */
-    protected void setElo(int newElo){
-        this.elo = newElo;
+    protected void setElo(MatchManager.GameType gameType, int newElo){
+        this.elo.put(gameType, newElo);//Replaces the old elo with newElo for the game specified by gameType
     }
 
     /**
@@ -140,51 +146,41 @@ public class User {
     /**
      * Removes a friend from the user's friends list. Should not be used to update it directly
      *
-     * @param  friend Friend to remove
+     * @param  friendID ID of friend to remove
      * @author Nick Holt
      */
-    protected void removeFriend(User friend){
-        this.friendsList.remove(friend);
+    protected void removeFriend(int friendID){
+        this.friendsList.remove(friendID);
     }
 
     /**
      * Removes a friend to the user's friends list. Should not be used to update it directly
      *
-     * @param  player Player to add as a friend
+     * @param  playerID ID of player to add as a friend
      * @author Nick Holt
      */
-    protected void addFriend(User player){
-        this.friendsList.add(player);
+    protected void addFriend(int playerID){
+        this.friendsList.add(playerID);
     }
 
     /**
      * Removes a player from the user's friend requests. Should not be used to update it directly
      *
-     * @param  player Player to remove from friend requests
+     * @param  playerID ID of player to remove from friend requests
      * @author Nick Holt
      */
-    protected void removeFriendRequest(User player){
-        this.pendingFriendRequests.remove(player);
+    protected void removeFriendRequest(int playerID){
+        this.pendingFriendRequests.remove(playerID);
     }
 
     /**
      * Adds a player to the user's friend requests. Should not be used to update it directly
      *
-     * @param  player Player to add to friend requests
+     * @param  playerID ID of player to add to friend requests
      * @author Nick Holt
      */
-    protected void addFriendRequest(User player){
-        pendingFriendRequests.add(player);
-    }
-
-    /**
-     * Sets user's unique ID, should not be accessed...
-     *
-     * @param  ID to give to the user
-     * @author Nick Holt
-     */
-    protected void setUserID(int ID){
-        this.USER_ID = ID;
+    protected void addFriendRequest(int playerID){
+        pendingFriendRequests.add(playerID);
     }
     //----END OF CLASS SETTERS----
 
@@ -262,11 +258,12 @@ public class User {
     /**
      * Returns the user's elo score
      *
+     * @param gameType The game in which its associated elo score is returned
      * @return Elo as an int
-     * @author Nick Holt
+     * @author Nick Holt, Jason Duong
      */
-    public int getElo(){
-        return this.elo;
+    public int getElo(MatchManager.GameType gameType){
+        return this.elo.get(gameType);
     }
 
     /**
