@@ -1,0 +1,70 @@
+package project.data.matchmaking;
+
+import project.data.authentication.User;
+import java.util.ArrayList;
+
+/**
+ * QueueManager
+ *
+ * ELO-based queue structure for users.
+ *
+ * @author Spike Mellino
+ */
+public class QueueManager {
+  private ArrayList<User> matchQueue = new ArrayList<>();
+
+  public void joinQueue(User user) throws QueueOverflowException {
+    matchQueue.add(user);
+  }
+
+  public void leaveQueue(User user) {
+    matchQueue.remove(user);
+  }
+  
+
+  /*
+   * Pops two players from a match based on a tolerance level t.
+   * It begins by finding two players with the lowest elo difference.
+   * If that difference is smaller than t, it pops those players from
+   * the queue and creates a match from them.
+   * @param t The tolerance level.
+   * @return A match--if making a match is possible (given t, and the size of the queue)
+   */
+  public Match popMatch(float t) throws MatchNotPossibleException, Match.GameIDExistsException {
+    User p1 = null;
+    User p2 = null;
+    for (User u : matchQueue) {
+      for (User v : matchQueue) {
+        // Calculate difference between elo for u, v and p1, p2
+        float uvElo = Math.abs(u.getElo() - v.getElo());
+        float p12Elo = Math.abs(p1.getElo() - p2.getElo());
+        if (u != v && p1 != null && p2 != null && uvElo < p12Elo) {
+          p1 = u;
+          p2 = v;
+        }
+      }
+    }
+    if (p1 != null && p2 != null && Math.abs(p1.getElo() - p2.getElo()) < t) {
+      ArrayList<User> players = new ArrayList<>(); // TODO store players arraylist instead of p1, p2?
+                                                   // depends if we wanna make a match
+      players.add(p1);
+      players.add(p2);
+      return new Match("", players); // TODO: pass game id?
+    } else {
+      throw new MatchNotPossibleException();
+    }
+  }
+
+  /**
+   * Returns true if there exists some tolerance <i>t</i> such that popMatch(t) can form a match.
+   */
+  public boolean isMatchPossible() {
+    return matchQueue.size() >= 2;
+  }
+
+  private class QueueOverflowException extends Exception {
+  }
+
+  private class MatchNotPossibleException extends Exception {
+  }
+}
