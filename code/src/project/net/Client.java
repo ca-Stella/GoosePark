@@ -26,6 +26,10 @@ public class Client {
 
     public void handleResponse(Object response, RequestType type) {}
 
+    public User getUser() {
+        return null;
+    }
+
     /**
      * This method adds a new user to the database. Autheniaction's methods first have to make a user then
      * call this method for it to be added to the database. It takes in the new user that was created as
@@ -48,6 +52,15 @@ public class Client {
      * @return The user object with new information from the DB
      * */
     public static User readUserFromDB(String username) {
+        return null;
+    }
+
+    /**
+     * Returns an ArrayList of all users in the database.
+     *
+     * @return The ArrayList with User objects, contains all users in DB
+     * */
+    public static ArrayList<User> readAllUsersFromDB() {
         return null;
     }
 
