@@ -15,6 +15,12 @@ public class TicTacToeMoveInfo {
     private Position miniBoardIndex;
     private PieceType piece;
 
+    private final Integer INDEX_BOARD_INDEX = 0;            //is the index of board index
+    private final Integer INDEX_MINIBOARD_INDEX = 1;        //is the index of the position to place the piece on
+    private final Integer INDEX_PIECE = 2;                  //is the index of the piece
+    private final Integer INDEX_BOARD1_INDEX = 3;           //is the index of the board1 for swap
+    private final Integer INDEX_BOARD2_INDEX = 4;           //is the index of the board2 for swap
+
     private Position board1;
     private Position board2;
 
@@ -36,7 +42,12 @@ public class TicTacToeMoveInfo {
     }
 
     public TicTacToeMoveInfo(String string) {
-
+        String[] info = string.split(" ");
+        this.boardIndex = Position.indToPos(Integer.parseInt(info[INDEX_BOARD_INDEX]));
+        this.miniBoardIndex = Position.indToPos(Integer.parseInt(info[INDEX_MINIBOARD_INDEX]));
+        this.piece = PieceType.getPiece(Integer.parseInt(info[INDEX_PIECE]));
+        this.board1 = Position.indToPos(Integer.parseInt(info[INDEX_BOARD1_INDEX]));
+        this.board2 = Position.indToPos(Integer.parseInt(info[INDEX_BOARD2_INDEX]));
     }
 
     /**
@@ -45,7 +56,8 @@ public class TicTacToeMoveInfo {
      * @return String representation of the move
      */
     public String toString() {
-        return "";
+        return String.format("%d %d %d %d %d", this.getBoardIndex().getInd(), this.getMiniBoardIndex().getInd(),
+                this.getPiece().getValue(), this.getBoard1().getInd(), this.getBoard2().getInd());
     };
 
     public Position getBoardIndex() {
