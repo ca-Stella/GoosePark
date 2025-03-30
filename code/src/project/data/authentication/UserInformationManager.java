@@ -2,13 +2,17 @@ package project.data.authentication;
 
 import project.data.authentication.exceptions.CannotUpdateUserInformationException;
 import project.data.authentication.exceptions.NotLoggedInException;
+import project.data.matchmaking.MatchManager;
+import project.net.Client;
+
+import java.util.ArrayList;
 
 /**
  * UserInformationManager
  *
  * Handles requests to update information about a user
  *
- * @author
+ * @author Jason Duong
  */
 
 public class UserInformationManager {
@@ -17,12 +21,43 @@ public class UserInformationManager {
      *
      * @param  player Player whose username will be changed
      * @param  newUsername New username for player
-     * @throws CannotUpdateUserInformationException If updating is unsuccessful
+     * @throws CannotUpdateUserInformationException If the new username does not follow proper formatting (specific violations mentioned in exception message)
      * @throws NotLoggedInException If player is not logged in but attempts to change their information
-     * @author Person1
+     * @author Jason Duong
      */
     static public void changeUsername(User player, String newUsername) throws CannotUpdateUserInformationException, NotLoggedInException {
-        //check for valid username (make sure username conforms to req, idk what thatll be though)
+        //--Checks if the player is logged in--
+        if (!player.getAccountLockedStatus()){//Player is not logged in
+            throw new NotLoggedInException("Cannot change username. User is not logged in");
+        }
+        //-------------------------------------
+
+        //--Checks if the new username is taken--
+        ArrayList<User> listOfAllPlayers = Client.readAllUsersFromDB();//Gets the list of every player in the database
+
+        //For each loop that iterates through every player in the database
+        for (User nextPlayer : listOfAllPlayers) {//Gets the next player in the list
+            if (nextPlayer.getUsername().equals(newUsername)) {//If there's a player with the same username
+                throw new CannotUpdateUserInformationException("Cannot update user information. Username already exists");
+            }
+        }
+        //---------------------------------------
+
+        //--Checks if the new username is too short (< 5) or too long (> 12)--
+        if (newUsername.length() < 5){//The new username is too short
+            throw new CannotUpdateUserInformationException("Cannot update user information. Username is too short");
+        } else if (newUsername.length() > 12){//The new username is too long
+            throw new CannotUpdateUserInformationException("Cannot update user information. Username is too long");
+        }
+        //--------------------------------------------------------------------
+
+        //--Checks if the new username contains any spaces--
+        if (newUsername.contains(" ")){//If the new username contains any spaces
+            throw new CannotUpdateUserInformationException("Cannot update user information. Username contains a space");
+        }
+        //--------------------------------------------------
+
+        player.setUsername(newUsername);//Changes the player's username once all input checks have been passed
     }
 
     /**
@@ -56,11 +91,30 @@ public class UserInformationManager {
      *
      * @param  player Player whose username will be changed
      * @param  newElo New elo score for player
+     * @param  gameType The game whose associated elo rank will change in
      * @throws CannotUpdateUserInformationException If updating is unsuccessful
      * @throws NotLoggedInException If player is not logged in but attempts to change their information
-     * @author Person1
+     * @author Jason Duong
      */
-    static public void changeElo(User player, int newElo) throws CannotUpdateUserInformationException, NotLoggedInException {
+    static public void changeElo(User player, int newElo, MatchManager.GameType gameType) throws CannotUpdateUserInformationException, NotLoggedInException {
+        //--Checks if the player is logged in--
+        if (!player.getAccountLockedStatus()){//Player is not logged in
+            throw new NotLoggedInException("Cannot change username. User is not logged in");
+        }
+        //-------------------------------------
+
+        //--Check if the new elo is <0--
+        if (newElo < 0){//Elo provided is negative
+            throw new CannotUpdateUserInformationException("Cannot change elo. Given elo rank is negative");
+        }
+        //------------------------------
+
+        //--Check if the new elo is above the set maximum--
+        //-------------------------------------------------
+
+        //--Update the player's elo rank--
+        player.setElo(gameType, newElo);
+        //--------------------------------
         //check for valid data (newElo >= 0 or whatever the min elo is)
     }
 

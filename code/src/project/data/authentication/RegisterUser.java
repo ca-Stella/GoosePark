@@ -1,6 +1,10 @@
 package project.data.authentication;
 
 import project.data.authentication.exceptions.*;
+import project.net.Client;
+
+import java.util.regex.Pattern;
+import java.util.UUID;
 
 /**
  * RegisterUser
@@ -26,11 +30,31 @@ public class RegisterUser {
      * @author Person1
      */
     static public User registerAccount(String username, String email, String password) throws UsernameIsInDatabaseException, EmailIsTakenException, InvalidPasswordException, InvalidUsernameException, InvalidEmailException{
-        //Check if the given username is already in the database. If yes then throw the UsernameIsInDatabaseException
-        //Check if the given email is already in the database. If yes then throw the EmailIsTakenException
-        //Check if the given password meets formatting requirements. If no then throw InvalidPasswordException
-        //Check if the given username meets formatting requirements. If no then throw InvalidUsernameException
-        //Check if the given email exists. If no then throw InvalidEmailException
-        return new User(username, email, password);
+        Pattern p = Pattern.compile("^(?![_.-])[A-Za-z0-9._%+-]+(?:[A-Za-z0-9._%+-]*[A-Za-z0-9])?@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$");
+
+        if (Client.readAllUsersFromDB() != null) {
+            for(User u: Client.readAllUsersFromDB()) {
+                if (u.getUsername().equals(username)) {
+                    throw new UsernameIsInDatabaseException("Username is already taken!");
+                }
+                if (u.getEmail().equals(username)) {
+                    throw new EmailIsTakenException("There is already an account associated with this email!");
+                }
+            }
+        }
+        if (username.isBlank()) {
+            throw new InvalidUsernameException("Username cannot be empty!");
+        }
+        if (username.contains(" ")){
+            throw new InvalidUsernameException("Username cannot contain spaces!");
+        }
+        if (password.length()<6||password.matches("[A-Za-z0-9]+")){
+            throw new InvalidPasswordException("Password must be 6 or more characters long and contain a special character.");
+        }
+        if (!p.matcher(email).matches()){
+            throw new InvalidEmailException("Email is not recognized!");
+        }
+
+        return new User(username, email, password, UUID.randomUUID().toString());
     }
 }
