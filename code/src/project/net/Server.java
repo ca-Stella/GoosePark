@@ -41,16 +41,16 @@ public final class Server {
     }
 
     /**
-     * Get the client handler by username
-     * if the username is not found, returns null
-     * @param username
+     * Get the client handler by userID
+     * if the userID is not found, returns null
+     * @param userID
      * @return
      */
-    private static ClientHandler getClientHandler(String username){
+    private static ClientHandler getClientHandlerByID(int userID){
         for (int i = 0; i < clients.size(); i++){
             ClientHandler handler = clients.get(i);
             User user = handler.getUser();
-            if(user != null && user.getUsername() == username){
+            if(user != null && user.getUserID() == userID){
                 return handler;
             }
         }
