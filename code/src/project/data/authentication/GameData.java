@@ -5,7 +5,7 @@ package project.data.authentication;
  *
  * Class that holds data from a game for a specific player, including opponent, GameID, GameResult, elo
  *
- * @author
+ * @author Nick Holt, Jason Duong
  */
 
 public class GameData {
@@ -20,7 +20,7 @@ public class GameData {
     private GameResult gameResult;
     private String gameID;
     private int changeInElo;
-    private int opponent;
+    private int opponentID;
     //---END OF CLASS ATTRIBUTES---
 
     //------CLASS GETTERS-------
@@ -36,7 +36,7 @@ public class GameData {
         return this.changeInElo;
     }
     public int getOpponent(){
-        return this.opponent;
+        return this.opponentID;
     }
     //---END OF CLASS GETTERS---
 
@@ -47,9 +47,12 @@ public class GameData {
      * @param  gameID The ID of the game
      * @param  opponentID The user ID of the opponent
      * @param  changeInElo The change in a player's elo as a result of the game session
-     * @author Person1
+     * @author Jason Duong
      */
     public GameData(GameResult gameResult, String gameID, int changeInElo, int opponentID) {
-        //code
+        this.gameResult = gameResult;
+        this.gameID = gameID;
+        this.changeInElo = changeInElo;
+        this.opponentID = opponentID;
     }
 }
