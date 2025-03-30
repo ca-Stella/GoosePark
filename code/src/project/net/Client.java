@@ -1,11 +1,13 @@
 package project.net;
 
+import project.data.authentication.GameData;
 import project.data.authentication.User;
 import project.data.authentication.exceptions.InvalidEmailException;
 
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.io.Serializable;
 import java.net.Socket;
 import java.util.ArrayList;
 
@@ -18,7 +20,7 @@ import jakarta.mail.internet.*;
 public class Client {
     private static User user;
     private static Socket socket;
-    private static ArrayList<project.net.Observer> observerList;
+    private static ArrayList<Observer> observerList;
     private static ObjectOutputStream oos;
     private static ObjectInputStream ois;
     private static SynchronousQueue<Object> responseQueue;
@@ -87,7 +89,11 @@ public class Client {
         }
     }
 
-    public static  void handleResponse(Object response, MessageType type) {}
+    public static  void handleResponse(Object response, MessageType type) {
+        for(Observer observer : observerList){
+            observer.update(response);
+        }
+    }
 
     public User getUser() {
         return null;
@@ -111,7 +117,7 @@ public class Client {
      * the rest of the attributes that the user should have. With the information from the DB the user object is editted
      * and returned.
      *
-     * @param username The username of the user to read from the DB
+     * @param userID The username of the user to read from the DB
      * @return The user object with new information from the DB
      * */
     public static User readUserFromDB(String userID) {
@@ -221,6 +227,15 @@ public class Client {
     public static boolean logoutUser() {
         int req = sendRequestToServer(user, MessageType.LOGOUT);
         return req == 0; // true if request was processed
+    }
+
+    public static boolean sendFriendRequest(Serializable friendRequestData){
+        int req = sendRequestToServer(friendRequestData, MessageType.SEND_FRIEND_REQUEST);
+        return (req == 0) ? true : false ;
+    }
+    public static boolean endGame(GameData gameData){
+        int req = sendRequestToServer(gameData,MessageType.END_GAME);
+        return (req == 0) ? true : false ;
     }
 
 
