@@ -2,6 +2,7 @@ package project.app.games;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.stage.Stage;
 import project.app.AbstractController;
 import project.data.authentication.GameData;
 import project.data.authentication.User;
@@ -21,9 +22,6 @@ public class GameOverController extends AbstractController {
 	@FXML private Button opponentProfileButton;
 	@FXML private Button addFriendButton;
 	private final GameData gameData;
-	private final User player;
-	private final User opponent;
-	private final Server server;
 
 	/**
 	 * Displays the game result to the player as well as the elo that was gained or lost from the match.
@@ -32,12 +30,9 @@ public class GameOverController extends AbstractController {
 	 * @param server the server?
 	 * @param gameData the data from the game that was just completed
 	 */
-	public GameOverController(User player, User opponent, Server server, GameData gameData, GameData gameData1) {
-		super("");
-		this.player = player;
-		this.opponent = opponent;
-		this.server = server;
-		this.gameData = gameData1;
+	public GameOverController(Stage stage, GameData gameData) {
+		super(stage,"game-over.fxml");
+		this.gameData = gameData;
 	}
 
 	/**
@@ -64,10 +59,14 @@ public class GameOverController extends AbstractController {
 	}
 
 	@FXML
-	private void onViewPayerProfile() { viewProfile(player); }
+	private void onViewPayerProfile() {
+//		viewProfile(Client.getUser());
+	}
 
 	@FXML
-	private void onViewOpponentProfile() { viewProfile(opponent); }
+	private void onViewOpponentProfile() {
+//		viewProfile(gameData.getOpponent);
+	}
 
 	/**
 	 * Send a friend request to your opponent through the server
