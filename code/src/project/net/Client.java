@@ -65,7 +65,7 @@ public class Client {
      * @param request: the data of the request
      * @param type: the type of message being sent to the server
      */
-    public static  int sendRequestToServer(Object request, MessageType type){
+    public static Object sendRequestToServer(Object request, MessageType type){
         try {
             if (socket == null || socket.isClosed()) {
                 System.out.println("Unable to connect to server. Ensure the server has been started and try again.");
@@ -73,23 +73,21 @@ public class Client {
             }
 
             // Send the request to server
-            oos.writeObject(type);
-            oos.writeObject(request);
+            oos.writeObject(new Message(type, request));
             oos.flush();
 
             // Wait for response from server
-            Object response = ois.readObject();
-            handleResponse(request, type);
+            Object response = responseQueue.take();
 
-            return 0; // Successfully processed request
+            return response; // Successfully processed request
 
-        } catch (IOException | ClassNotFoundException e) {
+        } catch (IOException | InterruptedException e) {
             System.out.println("Error sending request to server: " + e.getMessage());
-            return -1;
+            return null;
         }
     }
 
-    public static  void handleResponse(Object response, MessageType type) {
+    public static  void handleResponse(Message response) {
         for(Observer observer : observerList){
             observer.update(response);
         }
@@ -187,9 +185,9 @@ public class Client {
     }
 
     /**
-     * This method removes an observer from the observerList
-     * @param observer
-     * @return void
+     *This methods removes an observer from the observerList
+     *@param observer
+     *@return void
      *
      **/
     public static  void addObserver(Observer observer) {
@@ -200,9 +198,37 @@ public class Client {
     }
 
     /**
-     * This method removes an observer from the observerList
-     * @param observer
+     * Continuously listens for responses from the server in a background thread.
      * @return void
+     *
+     */
+    public static void listenForResponses() {
+        Thread listenerThread = new Thread(() -> {
+
+            while (true) {
+                Object obj = null;
+                try {
+                    obj = ois.readObject();
+                } catch (IOException | ClassNotFoundException e) {
+                    throw new RuntimeException(e);
+                }
+                if (obj instanceof Message) {
+                    // cast to Message
+                    Message response = (Message) obj;
+
+                    // for knathan: currently just printing, other stuff implement here!
+                    System.out.println("Received response: " + response);
+
+                }
+            }
+        });
+        listenerThread.start();
+    }
+
+    /**
+     *This methods removes an observer from the observerList
+     *@param observer
+     *@return void
      *
      **/
 
@@ -216,8 +242,8 @@ public class Client {
      * @return true if login was successful, false otherwise
      */
     public static boolean loginUser(User user) {
-        int req = sendRequestToServer(user, MessageType.LOGIN);
-        return req == 0; // true if request was processed
+        Object req = sendRequestToServer(user, MessageType.LOGIN);
+        return req != null; // true if request was processed
     }
 
     /**
@@ -225,8 +251,8 @@ public class Client {
      * @return true if logout of client was successful, false otherwise
      */
     public static boolean logoutUser() {
-        int req = sendRequestToServer(user, MessageType.LOGOUT);
-        return req == 0; // true if request was processed
+        Object req = sendRequestToServer(user, MessageType.LOGOUT);
+        return req != null; // true if request was processed
     }
 
     /**
@@ -234,8 +260,8 @@ public class Client {
      * @return true if friend request is successful and false if not
      */
     public static boolean sendFriendRequest(Serializable friendRequestData){
-        int req = sendRequestToServer(friendRequestData, MessageType.SEND_FRIEND_REQUEST);
-        return (req == 0) ? true : false ;
+        Object req = sendRequestToServer(friendRequestData, MessageType.SEND_FRIEND_REQUEST);
+        return req != null;
     }
 
     /**
@@ -243,8 +269,8 @@ public class Client {
      * @return true if end game  is successful and false if not
      */
     public static boolean endGame(GameData gameData){
-        int req = sendRequestToServer(gameData,MessageType.END_GAME);
-        return (req == 0) ? true : false ;
+        Object req = sendRequestToServer(gameData,MessageType.END_GAME);
+        return req != null;
     }
 
 
