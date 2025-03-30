@@ -192,6 +192,42 @@ public class MatchManager {
     public void addMatch(Match newMatch) {
         if (newMatch != null) {
             activeMatches.add(newMatch);
+
+            // Update the appropriate counter if needed based on the match's game ID
+            // This ensures counter values stay in sync when matches are added directly
+            String gameID = newMatch.getGameID();
+            GameType gameType = GameType.fromGameID(gameID);
+
+            if (gameType != null) {
+                try {
+                    // Extract the numeric part of the game ID and update the counter if necessary
+                    String numericPart = gameID.substring(gameType.getPrefix().length());
+                    int gameNumber = Integer.parseInt(numericPart);
+
+                    // If the extracted number is greater than or equal to our current counter,
+                    // update the counter to be one higher to avoid duplicates in future
+                    switch (gameType) {
+                        case CHESS:
+                            if (gameNumber >= chessGameCounter) {
+                                chessGameCounter = gameNumber + 1;
+                            }
+                            break;
+                        case TIC_TAC_TOE:
+                            if (gameNumber >= ticTacToeGameCounter) {
+                                ticTacToeGameCounter = gameNumber + 1;
+                            }
+                            break;
+                        case CONNECT4:
+                            if (gameNumber >= connect4GameCounter) {
+                                connect4GameCounter = gameNumber + 1;
+                            }
+                            break;
+                    }
+                } catch (NumberFormatException | IndexOutOfBoundsException e) {
+                    // Log but don't throw an exception as this is a secondary operation
+                    System.err.println("Warning: Could not parse game number from ID: " + gameID);
+                }
+            }
         } else throw new NullPointerException("Match cannot be null");
     }
 
@@ -246,6 +282,57 @@ public class MatchManager {
         }
 
         return prefix + gameNumber;
+    }
+
+    /**
+     * Gets the highest game ID number currently in use for a specific game type
+     * This can be used to verify or update counter values
+     *
+     * @param gameType the type of game to check
+     * @return the highest game number found, or -1 if no matches of that type exist
+     */
+    public int getHighestGameNumber(GameType gameType) {
+        String prefix = gameType.getPrefix();
+        int highestNumber = -1;
+
+        for (Match match : activeMatches) {
+            String gameID = match.getGameID();
+            if (gameID.startsWith(prefix)) {
+                try {
+                    int number = Integer.parseInt(gameID.substring(prefix.length()));
+                    if (number > highestNumber) {
+                        highestNumber = number;
+                    }
+                } catch (NumberFormatException | IndexOutOfBoundsException e) {
+                    // Skip game IDs that don't follow the expected format
+                    continue;
+                }
+            }
+        }
+
+        return highestNumber;
+    }
+
+    /**
+     * Synchronizes all game counters with the highest values currently in use
+     * This is useful when loading existing matches from persistence
+     */
+    public void synchronizeCounters() {
+        int highestChessNumber = getHighestGameNumber(GameType.CHESS);
+        int highestTTTNumber = getHighestGameNumber(GameType.TIC_TAC_TOE);
+        int highestC4Number = getHighestGameNumber(GameType.CONNECT4);
+
+        if (highestChessNumber >= 0 && highestChessNumber >= chessGameCounter) {
+            chessGameCounter = highestChessNumber + 1;
+        }
+
+        if (highestTTTNumber >= 0 && highestTTTNumber >= ticTacToeGameCounter) {
+            ticTacToeGameCounter = highestTTTNumber + 1;
+        }
+
+        if (highestC4Number >= 0 && highestC4Number >= connect4GameCounter) {
+            connect4GameCounter = highestC4Number + 1;
+        }
     }
 
     /**
