@@ -229,10 +229,19 @@ public class Client {
         return req == 0; // true if request was processed
     }
 
+    /**
+     * @param friendRequestData
+     * @return true if friend request is successful and false if not
+     */
     public static boolean sendFriendRequest(Serializable friendRequestData){
         int req = sendRequestToServer(friendRequestData, MessageType.SEND_FRIEND_REQUEST);
         return (req == 0) ? true : false ;
     }
+
+    /**
+     * @param gameData
+     * @return true if end game  is successful and false if not
+     */
     public static boolean endGame(GameData gameData){
         int req = sendRequestToServer(gameData,MessageType.END_GAME);
         return (req == 0) ? true : false ;
