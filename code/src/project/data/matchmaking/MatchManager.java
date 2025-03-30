@@ -86,6 +86,78 @@ public class MatchManager {
     }
 
     /**
+     * Set the chess game counter to a specific value
+     * Used to restore counter value from persistence
+     *
+     * @param counter The value to set the chess game counter to
+     */
+    public void setChessGameCounter(int counter) {
+        if (counter >= 0) {
+            this.chessGameCounter = counter;
+        } else {
+            throw new IllegalArgumentException("Counter value cannot be negative");
+        }
+    }
+
+    /**
+     * Set the tic-tac-toe game counter to a specific value
+     * Used to restore counter value from persistence
+     *
+     * @param counter The value to set the tic-tac-toe game counter to
+     */
+    public void setTicTacToeGameCounter(int counter) {
+        if (counter >= 0) {
+            this.ticTacToeGameCounter = counter;
+        } else {
+            throw new IllegalArgumentException("Counter value cannot be negative");
+        }
+    }
+
+    /**
+     * Set the connect4 game counter to a specific value
+     * Used to restore counter value from persistence
+     *
+     * @param counter The value to set the connect4 game counter to
+     */
+    public void setConnect4GameCounter(int counter) {
+        if (counter >= 0) {
+            this.connect4GameCounter = counter;
+        } else {
+            throw new IllegalArgumentException("Counter value cannot be negative");
+        }
+    }
+
+    /**
+     * Get the current chess game counter value
+     * Used for saving counter to persistence
+     *
+     * @return The current chess game counter value
+     */
+    public int getChessGameCounter() {
+        return this.chessGameCounter;
+    }
+
+    /**
+     * Get the current tic-tac-toe game counter value
+     * Used for saving counter to persistence
+     *
+     * @return The current tic-tac-toe game counter value
+     */
+    public int getTicTacToeGameCounter() {
+        return this.ticTacToeGameCounter;
+    }
+
+    /**
+     * Get the current connect4 game counter value
+     * Used for saving counter to persistence
+     *
+     * @return The current connect4 game counter value
+     */
+    public int getConnect4GameCounter() {
+        return this.connect4GameCounter;
+    }
+
+    /**
      * Get all currently active matches
      *
      * @return ArrayList of all active matches regardless of game type
