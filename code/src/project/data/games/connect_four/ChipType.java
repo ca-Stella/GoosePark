@@ -9,17 +9,16 @@ public enum ChipType {
     YELLOW,
     BLUE,
     GREEN,
-    NONE,       //Represents an empty tile
-    BOMB,       //Represents special bomb chip
-    NOPE,       //Represents special nope chip TODO does this block anotehr player from playing a special chip??
-    GRAVITY,    //Represents special gravity chip
-    EXPANSION;  //Represents special expasion chip
-    // TODO I am still confused as what expansion does exactly so I have yet to design a chip for it (ᵕ—ᴗ—)
+    NONE,       //Represents an empty tile: empty tile
+    BOMB,       //Represents special bomb chip: chip that destroys all chips around bomb.
+    NOPE,       //Represents special nope chip: chip that undo the other player last move
+    GRAVITY,    //Represents special gravity chip: chip that doesn't need a chip below to be at a particular spot
+    RAINBOW;    //Represents special rainbow chip: chip that can be used by either player
 
 
     //Helper method to check if it is a special chip
     public boolean isSpecial(){
-        return (this == BOMB) || (this == GRAVITY) || (this == EXPANSION) || (this == NOPE);
+        return (this == BOMB) || (this == GRAVITY) || (this == RAINBOW) || (this == NOPE);
     }
 
     //Helper method to check if its a regular/player chip

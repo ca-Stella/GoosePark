@@ -57,7 +57,10 @@ public class Connect4Controller extends AbstractGameController {
     @FXML
     public void buttPressed(){
 
-        board.dropChip(3,ChipType.YELLOW);
+        //board.dropChipAnimation(3,ChipType.YELLOW);
+        //board.loadBoard("[0,0,RED], [0,0,RED], [0,0,RED], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,YELLOW], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,RED], [0,0,NONE], [0,0,RED], [0,0,RED], [0,0,RED], [0,0,NONE], [0,0,NONE], [0,0,NONE]");
+        System.out.println(board.packBoard());
+
     }
 
 

@@ -58,8 +58,10 @@ public class Connect4Tile {
         this.stackPane = new StackPane(tile_view,chip_view);
         stackPane.setOnMouseClicked(e -> onTileClicked(player_chip));
 
-
-
+    }
+    @Override
+    public String toString(){
+        return String.format("[%d,%d,%s]",this.row,this.col,this.getChip());
     }
 
     public void onTileClicked(ChipType color) {

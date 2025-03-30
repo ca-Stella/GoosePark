@@ -10,6 +10,9 @@ import javafx.util.Duration;
 
 import project.data.games.AbstractBoard;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Objects;
 
 public class Connect4Board extends AbstractBoard {
@@ -24,13 +27,16 @@ public class Connect4Board extends AbstractBoard {
 
     private GridPane gripPane;
 
+    private Action recent_action;
+
 
     public Connect4Board(GridPane gp,ChipType player_chip){
 
         Image tile_img = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/project/app/games/connect_four/resources/tile.png")));
-        this.red_chip = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/project/app/games/connect_four/resources/chip_red.png")));;
+        this.red_chip = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/project/app/games/connect_four/resources/RedBombC4Chip.png")));;
         this.yellow_chip = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/project/app/games/connect_four/resources/chip_yellow.png")));;
         this.gripPane = gp;
+        this.recent_action = Action.NONE;
         for (int i = 0; i < size ; i++) {
             for (int j = 0; j < size; j++) {
                 this.board[i][j] = new Connect4Tile(red_chip,yellow_chip,tile_img,player_chip);
@@ -38,7 +44,68 @@ public class Connect4Board extends AbstractBoard {
         }
     }
 
-    public void dropChip(int col, ChipType player) {
+    /***
+     * transforms the connect4Board obj into a string
+     * @return comma separated string of each tile of the board.
+     */
+    @Override
+    public String toString(){
+    ArrayList<String> tiles_list = new ArrayList<>();
+
+        for (Connect4Tile[] row : board) {
+            for (Connect4Tile tile : row) {
+                //add tile formatted
+                tiles_list.add(tile.toString());
+            }
+        }
+        return String.join(", ",tiles_list);
+    }
+
+    /***
+     * Creates the string to be sent to the server it includes coordinates, chipType and type of action in the string
+     * @return
+     */
+    public String packBoard(){
+        return this.toString() + "," + this.recent_action.toString();
+    }
+    public void loadBoard(String board){
+        //split by delimiter
+        String[] tiles = board.split("],");
+
+        for (int i = 0; i < size*size; i++) {
+
+            if(tiles[i].startsWith("[")){
+                //remove [
+                tiles[i] = tiles[i].substring(1);
+            } else if (tiles[i].startsWith(" [")){
+                tiles[i] = tiles[i].substring(2);
+            }
+            if(tiles[i].endsWith("]")){
+                tiles[i] = tiles[i].substring(0, tiles[i].length()-1);
+            }
+
+        }
+        System.out.println(Arrays.toString(tiles));
+        int item_no = 0;
+        for (int row = 0; row < size; row++) {
+            for (int col = 0; col < size; col++) {
+                int x = Integer.parseInt(tiles[item_no].substring(0,1));
+                int y = Integer.parseInt(tiles[item_no].substring(2,3));
+                ChipType c = ChipType.valueOf(tiles[item_no].substring(4));
+
+                this.board[row][col].setRow(x);
+                this.board[row][col].setCol(y);
+                this.board[row][col].setChip(c);
+
+                item_no++;
+            }
+        }
+
+    }
+
+
+    //TODO: THIS IS PART OF DROP ANIMATION
+    public void dropChipAnimation(int col, ChipType player) {
         int targetRow = getBottom(col);
         if (targetRow == -1) return;
 
@@ -91,6 +158,7 @@ public class Connect4Board extends AbstractBoard {
      * @param col column
      * @return row index of bottom or -1 column full.
      */
+    //TODO: This works for default connect for but wont work with gravity chip since it from bottom to top, gravity req top to bottom approach.
     private int getBottom(int col) {
         for (int i = size-1; i >= 0 ; i--) {
 
@@ -131,11 +199,12 @@ public class Connect4Board extends AbstractBoard {
         return board[row][col];
     }
     public int getBoardSize(){
-        return this.size;//this.getBOARD_SIZE();
+        return this.size;
     }
     public Connect4Tile[][] getBoard(){
         return this.board;
     }
+    public Action getAction(){return this.recent_action;}
 
     public void setCell(int row, int col,ChipType c) {
 
@@ -190,6 +259,7 @@ public class Connect4Board extends AbstractBoard {
     }
 
     //TODO: temp name placeChip (i want to call it dropChip but do not want to remove Nicos work)
+    //TODO: Name is different now feel free to change it.
     /**
      * Attempts to drop a chip into the given column following the Connect 4 rules.
      * The chip will fall to the lowest available position.
