@@ -140,4 +140,21 @@ public class Connect4Board extends AbstractBoard {
        tile.setChip(c);
 
     }
+
+
+    //TODO: temp name placeChip (i want to call it dropChip but do not want to remove Nicos work)
+    /**
+     * Attempts to drop a chip into the given column following the Connect 4 rules.
+     * The chip will fall to the lowest available position or stack on top of a gravity chip.
+     * Returns true if the chip was successfully placed, false if the column is full.
+     *
+     * @param col  the column index where the chip is to be dropped
+     * @param chip the chip type to be dropped (normal or special)
+     * @return true if the chip was placed successfully, false otherwise
+     */
+
+    public boolean placeChip(int col, ChipType chip) {
+        // TODO: Implement actual drop logic
+        return false;
+    }
 }
