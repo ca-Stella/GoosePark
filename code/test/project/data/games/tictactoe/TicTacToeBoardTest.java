@@ -42,12 +42,13 @@ public class TicTacToeBoardTest {
 
     @Test
     void testTicTacToeBoardIsValidMoveValid() {
-
+        assertTrue(board.isValidMove(Position.TOPLEFT, Position.MIDLEFT));
     }
 
     @Test
     void testTicTacToeBoardIsValidMoveInvalid() {
-
+        assertTrue(board.getMini(Position.TOPLEFT).placePiece(Position.MID, PieceType.X));
+        assertFalse(board.isValidMove(Position.TOPLEFT, Position.MID));
     }
 
     @Test
@@ -72,7 +73,10 @@ public class TicTacToeBoardTest {
         ArrayList<Position> someValid = new ArrayList<Position>(Arrays.asList(Position.TOPLEFT, Position.TOP, Position.TOPRIGHT, Position.MIDLEFT, Position.MID, Position.BOT, Position.BOTRIGHT));
         board.getMini(Position.MIDRIGHT).setIsFull();
         board.getMini(Position.BOTLEFT).setIsFull();
-        assertEquals(someValid, board.getValidMinis(), "midright and botleft not excluded");
+
+        //TODO how the fuck does this not work, check the code for make Valid Mini
+
+        assertEquals(someValid, board.makeValidMini(), "midright and botleft not excluded");
     }
 
     @Test
