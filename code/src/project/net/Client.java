@@ -1,5 +1,8 @@
 package project.net;
 
+import com.google.api.core.ApiFuture;
+import com.google.cloud.firestore.DocumentReference;
+import com.google.cloud.firestore.DocumentSnapshot;
 import project.data.authentication.GameData;
 import project.data.authentication.User;
 import project.data.authentication.exceptions.InvalidEmailException;
@@ -19,9 +22,8 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
 import java.net.Socket;
-import java.util.ArrayList;
+import java.util.*;
 
-import java.util.Properties;
 import java.util.concurrent.SynchronousQueue;
 
 import jakarta.mail.*;
@@ -148,8 +150,33 @@ public class Client {
      * @return The user object with new information from the DB
      * */
     public static User readUserFromDB(String userID) {
-        Firestore db = initDB();
+        try {
+            Firestore db = initDB();
+            DocumentReference docRef = db.collection("users").document(userID);
+            // asynchronously retrieve the document
+            ApiFuture<DocumentSnapshot> future = docRef.get();
 
+            // future.get() blocks on response
+            DocumentSnapshot document = future.get();
+
+
+            if (document.exists()) {
+                Map<String, Object> resp = document.getData();
+                System.out.println("Document data: " + resp);
+
+                User user = new User((String)resp.get("user_name"), (String)resp.get("email"), (String)resp.get("password"),
+                        (String)userID);
+
+
+                List<Object> objects2 = Arrays.asList(resp.get("gameHistory"));
+                System.out.println(objects2);
+
+            } else {
+                System.out.println("No such document!");
+            }
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
         return null;
     }
 

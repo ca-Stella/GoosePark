@@ -10,6 +10,7 @@ module project.app {
     requires com.google.auth.oauth2;
     requires google.cloud.firestore;
     requires firebase.admin;
+    requires com.google.api.apicommon;
 
     exports project.app.games;
 	opens project.app.games to javafx.fxml;
