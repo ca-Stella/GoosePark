@@ -20,7 +20,7 @@ public class GameData {
     private GameResult gameResult;
     private String gameID;
     private int changeInElo;
-    private int opponentID;
+    private String opponentID;
     //---END OF CLASS ATTRIBUTES---
 
     //------CLASS GETTERS-------
@@ -35,7 +35,7 @@ public class GameData {
     public int getChangeInElo(){
         return this.changeInElo;
     }
-    public int getOpponent(){
+    public String getOpponent(){
         return this.opponentID;
     }
     //---END OF CLASS GETTERS---
@@ -49,7 +49,7 @@ public class GameData {
      * @param  changeInElo The change in a player's elo as a result of the game session
      * @author Jason Duong
      */
-    public GameData(GameResult gameResult, String gameID, int changeInElo, int opponentID) {
+    public GameData(GameResult gameResult, String gameID, int changeInElo, String opponentID) {
         this.gameResult = gameResult;
         this.gameID = gameID;
         this.changeInElo = changeInElo;

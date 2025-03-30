@@ -25,7 +25,7 @@ public class User {
     private boolean isLoggedin;
     private ArrayList<Integer> friendsList;
     private ArrayList<Integer> pendingFriendRequests;
-    private final int USER_ID;
+    private final String USER_ID;
     //---END OF ATTRIBUTES---
 
     /**
@@ -37,7 +37,7 @@ public class User {
      * @param  userID Unique identifier for the user
      * @author Nick Holt
      */
-    protected User(String user, String email, String pass, int userID){
+    public User(String user, String email, String pass, String userID){
         this.user = user;
         this.email = email;
         this.password = pass;
@@ -292,7 +292,7 @@ public class User {
      * @return userID as an Integer
      * @author Nick Holt
      */
-    public int getUserID(){
+    public String getUserID(){
         return this.USER_ID;
     }
 

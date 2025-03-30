@@ -1,17 +1,29 @@
 package project.net;
 
+import com.google.api.core.ApiFuture;
+import com.google.cloud.firestore.DocumentReference;
+import com.google.cloud.firestore.DocumentSnapshot;
 import project.data.authentication.GameData;
 import project.data.authentication.User;
 import project.data.authentication.exceptions.InvalidEmailException;
 
+import com.google.auth.oauth2.GoogleCredentials;
+import com.google.cloud.firestore.Firestore;
+
+import com.google.firebase.FirebaseApp;
+import com.google.firebase.FirebaseOptions;
+import com.google.firebase.cloud.FirestoreClient;
+
+import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStream;
+
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
 import java.net.Socket;
-import java.util.ArrayList;
+import java.util.*;
 
-import java.util.Properties;
 import java.util.concurrent.SynchronousQueue;
 
 import jakarta.mail.*;
@@ -97,6 +109,25 @@ public class Client {
         return null;
     }
 
+    private static Firestore initDB() {
+        // Use a service account
+        try {
+            InputStream serviceAccount = new FileInputStream("src/main/resources/seng300-w25-db-firebase-adminsdk-fbsvc-b24bed2551.json");
+            GoogleCredentials credentials = GoogleCredentials.fromStream(serviceAccount);
+            FirebaseOptions options = new FirebaseOptions.Builder()
+                    .setCredentials(credentials)
+                    .build();
+            FirebaseApp.initializeApp(options);
+
+            Firestore db = FirestoreClient.getFirestore();
+            System.out.println("Firestore initialized successfully!");
+
+            return db;
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
     /**
      * This method adds a new user to the database. Autheniaction's methods first have to make a user then
      * call this method for it to be added to the database. It takes in the new user that was created as
@@ -119,6 +150,33 @@ public class Client {
      * @return The user object with new information from the DB
      * */
     public static User readUserFromDB(String userID) {
+        try {
+            Firestore db = initDB();
+            DocumentReference docRef = db.collection("users").document(userID);
+            // asynchronously retrieve the document
+            ApiFuture<DocumentSnapshot> future = docRef.get();
+
+            // future.get() blocks on response
+            DocumentSnapshot document = future.get();
+
+
+            if (document.exists()) {
+                Map<String, Object> resp = document.getData();
+                System.out.println("Document data: " + resp);
+
+                User user = new User((String)resp.get("user_name"), (String)resp.get("email"), (String)resp.get("password"),
+                        (String)userID);
+
+
+                List<Object> objects2 = Arrays.asList(resp.get("gameHistory"));
+                System.out.println(objects2);
+
+            } else {
+                System.out.println("No such document!");
+            }
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
         return null;
     }
 
