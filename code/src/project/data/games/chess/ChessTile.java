@@ -44,16 +44,23 @@ public class ChessTile extends StackPane {
         }
         return piece;
     }
+
     public void setValidMoveOverlay() {
         if (overlay == null) {
             overlay = new Rectangle(tile.getWidth(), tile.getHeight());
             overlay.setFill(Color.color(1, 1, 0, 0.36)); // 36% opaque yellow
             getChildren().add(overlay);
         }
-
-
-
     }
+
+    public void setValidMoveCheck() {
+        if (overlay == null) {
+            overlay = new Rectangle(tile.getWidth(), tile.getHeight());
+            overlay.setFill(Color.color(1, 0, 0, 0.36)); // 36% opaque yellow
+            getChildren().add(overlay);
+        }
+    }
+
     public void resetOverlayTile() {
        if (overlay != null) {
            getChildren().remove(overlay);

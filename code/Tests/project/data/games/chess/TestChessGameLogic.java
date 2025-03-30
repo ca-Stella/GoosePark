@@ -1,4 +1,4 @@
-package chess;
+package project.data.games.chess;
 
 
 import javafx.fxml.FXML;
@@ -78,13 +78,16 @@ public class TestChessGameLogic {
     @Test
     public void checkForCheckBlackKing() throws Exception {
         //create pieces
-        King king = new King(false, 0, 0);
-        Pawn pawn = new Pawn(true, 2, 2);
+        King king = new King(false, 7, 7);
+        Pawn pawn = new Pawn(true, 5, 5);
 
-        //check that if king moves into check, checkForCheck returns 2
+        //setup board
         ChessBoard b = quickSetUp(king, pawn);
+
         b.flipBoard();
+
         Assertions.assertEquals(2, chessGameLogic.checkForCheck(b, king, 1, 1));
+
     }
 
     @Test

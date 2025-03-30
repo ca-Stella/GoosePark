@@ -67,7 +67,51 @@ public class ChessBoard {
                     } else{
                         for(ChessTile validMove : validMoves) {
                             if (tile.getXtile() == validMove.getXtile() && tile.getYtile() == validMove.getYtile()) {
-                                movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
+                                //check if the move puts us in check
+                                int checks = chessGameLogic.checkForCheck(this, selectedPiece, tile.getXtile(), tile.getYtile());
+                                if (whiteTurn) {
+                                    if (checks == 1 || checks == 3) {
+                                        //announce puts own king in check
+                                        System.out.println("White king in check cant move there");
+                                    }
+                                    else if (checks == 2) {
+                                        //move is ok
+                                        movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
+                                        // announce which king in check;
+                                        System.out.println("Black king in check");
+                                        //highlight the black king
+                                        for(Piece blackPiece : blackPieces){
+                                            if(blackPiece.getType() == PieceType.KING){
+                                                board.get(blackPiece.getX()).get(blackPiece.getY()).setValidMoveCheck();
+                                            }
+                                        }
+                                    }else{
+                                        //move is ok
+                                        movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
+                                    }
+                                }else{
+                                    if (checks == 2 || checks == 3) {
+                                        //announce puts own king in check
+                                        System.out.println("Black king in check cant move there");
+                                    }
+                                    else if (checks == 1) {
+                                        //move is ok
+                                        movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
+                                        // announce which king in check;
+                                        System.out.println("White king in check");
+                                        //highlight the white king
+                                        for(Piece whitePiece : whitePieces){
+                                            if(whitePiece.getType() == PieceType.KING){
+                                                board.get(whitePiece.getX()).get(whitePiece.getY()).setValidMoveCheck();
+                                            }
+                                        }
+
+                                    }
+                                    else{
+                                        //move is ok
+                                        movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
+                                    }
+                                }
                                 tile.resetOverlayTile();
                                 if(validMoves.size() > 0){
                                     for(ChessTile validMove1 : validMoves){
@@ -78,14 +122,13 @@ public class ChessBoard {
                                 moveEnabled = false;
                             }
                         }
-
                     }
                 });
             }
         }
     }
 
-    void initializePieces(){
+    public void initializePieces(){
         board.get(0).get(0).setPiece(new Rook(false, 0, 0));
         board.get(0).get(1).setPiece(new Knight(false, 0, 1));
         board.get(0).get(2).setPiece(new Bishop(false, 0, 2));

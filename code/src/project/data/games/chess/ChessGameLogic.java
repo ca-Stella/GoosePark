@@ -21,47 +21,60 @@ public class ChessGameLogic {
 
         board.movePiece(x, y, piece);
 
-        // loop through the board and on all opponent pieces call show valid moves, if the king's pos is in any,\
         int checkStatus = 0;
 
-        //if it is white's turn flip board
-        if(!board.flipSide){
-            board.flipBoard();
-        }
-        //iterate through white pieces
-        for(Piece p: board.whitePieces){
-            //print location of white pieces
-            ArrayList<ChessTile> validMoves = p.showValidMoves(board, p);
-            for(ChessTile tile: validMoves){
-                if(tile.getPiece() != null && tile.getPiece().getType() == PieceType.KING && !tile.getPiece().isWhite()){
-                    checkStatus = 2;
-                }
-            }
-        }
-
-        if(!board.flipSide){
-            board.flipBoard();
-        }
-
-        //iterate through black pieces
-        for(Piece p: board.blackPieces){
-            ArrayList<ChessTile> validMoves = p.showValidMoves(board, p);
-            for(ChessTile tile: validMoves){
-                if(tile.getPiece() != null && tile.getPiece().getType() == PieceType.KING && tile.getPiece().isWhite()){
-                    if(checkStatus == 2){
-                        checkStatus = 3;
-                    }
-                    else{
+        if(piece.isWhite()){
+            for(Piece blackPiece : board.blackPieces){
+                for(ChessTile validMove : blackPiece.showValidMoves(board, blackPiece)){
+                    if(validMove.getPiece() != null && validMove.getPiece().getType() == PieceType.KING && validMove.getPiece().isWhite()){
                         checkStatus = 1;
                     }
                 }
             }
+
+            board.flipBoard();
+
+            for(Piece whitePiece : board.whitePieces){
+                for(ChessTile validMove : whitePiece.showValidMoves(board, whitePiece)){
+                    if(validMove.getPiece() != null && validMove.getPiece().getType() == PieceType.KING && !validMove.getPiece().isWhite()){
+                        if(checkStatus == 1){
+                            checkStatus = 3;
+                        }
+                        else{
+                            checkStatus = 2;
+                        }
+                    }
+                }
+            }
+        }else{
+            for(Piece whitePiece : board.whitePieces){
+                for(ChessTile validMove : whitePiece.showValidMoves(board, whitePiece)){
+                    System.out.printf("We are checking the attacking piece moves: %d %d\n", validMove.getXtile(), validMove.getYtile());
+                    if(validMove.getPiece() != null && validMove.getPiece().getType() == PieceType.KING && !validMove.getPiece().isWhite()){
+                        checkStatus = 2;
+                    }
+                }
+            }
+
+            board.flipBoard();
+
+            for(Piece blackPiece : board.blackPieces){
+                for(ChessTile validMove : blackPiece.showValidMoves(board, blackPiece)){
+                    if(validMove.getPiece() != null && validMove.getPiece().getType() == PieceType.KING && validMove.getPiece().isWhite()){
+                        if(checkStatus == 2){
+                            checkStatus = 3;
+                        }
+                        else{
+                            checkStatus = 1;
+                        }
+                    }
+                }
+            }
         }
 
-        board.flipBoard();
         board.movePiece(oldX, oldY, piece);
+        board.flipBoard();
         return checkStatus;
-
 
         // the king is then in check.
         // to check for a valid move for the king we must see if the king has any legal moves to get out of check,
@@ -110,4 +123,5 @@ public class ChessGameLogic {
     public boolean checkForCapture(int x, int y, Piece piece, ChessBoard board){
         return board.getBoard().get(x).get(y).getPiece().isWhite() != piece.isWhite();
     }
+
 }
