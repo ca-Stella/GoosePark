@@ -78,7 +78,7 @@ public class TestChessGameLogic {
     @Test
     public void checkForCheckBlackKing() throws Exception {
         //create pieces
-        King king = new King(false, 7, 7);
+        King king = new King(false, 3, 0);
         Pawn pawn = new Pawn(true, 5, 5);
 
         //setup board
@@ -86,7 +86,7 @@ public class TestChessGameLogic {
 
         b.flipBoard();
 
-        Assertions.assertEquals(2, chessGameLogic.checkForCheck(b, king, 1, 1));
+        Assertions.assertEquals(2, chessGameLogic.checkForCheck(b, king, 3, 1));
 
     }
 
