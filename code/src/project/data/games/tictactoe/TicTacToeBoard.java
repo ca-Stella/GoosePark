@@ -5,6 +5,7 @@ import project.data.games.AbstractBoard;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import project.data.games.tictactoe.PieceType;
 
@@ -86,10 +87,14 @@ public class TicTacToeBoard extends AbstractBoard {
      * @param positions ArrayList of valid mini boards' positions that the player can choose from.
      */
     public void setValidMinis(ArrayList<Position> positions) {
-        validMiniBoards = positions;
+        // Clear valid mini boards
+        validMiniBoards.clear();
+        for (Position position : positions) {
+            validMiniBoards.add(position);
+        }
     }
 
-// TODO i don't think we need both of these and i think these should just be one method taking in a Position (ID) and returning list of valid mini boards via Positions (ID's)
+// TODO
     // TODO if board at position is full, then let every board that is not full be valid
     // TODO if board at position is not full, compute the valid position (ID) that the next player can play in
     /**
@@ -108,18 +113,14 @@ public class TicTacToeBoard extends AbstractBoard {
     }
 
 
-    //TODO this is a stub i made for now
     /**
      * Get currently valid mini boards. Checks which mini boards are valid when called.
      *
      * @return ArrayList of valid mini boards' positions that the player can choose from.
      */
     public ArrayList<Position> getValidMinis() {
-//        return this.validMiniBoards;
-        ArrayList<Position> tmp =  new ArrayList<>();
-        tmp.add(Position.TOPLEFT);
-        tmp.add(Position.TOP);
-        return tmp;
+        System.out.println(validMiniBoards);
+        return this.validMiniBoards;
     }
 
 
@@ -155,11 +156,28 @@ public class TicTacToeBoard extends AbstractBoard {
     /**
      * Gets the mini board with a specific position ID within the tic-tac-toe board.
      *
-     * @param position Mini board of the specified ID position
+     * @param position specified ID position of the mini board
+     * @return TicTacToeMiniBoard with that ID
      */
     public TicTacToeMiniBoard getMini(Position position) {
         Position miniId = miniIdToPos.get(position);
         return this.board.get(miniId.getCol()).get(miniId.getRow());
+    }
+
+    /**
+     * Gets the mini board at a specific position within the tic-tac-toe board.
+     *
+     * @param position Specified position of the mini board
+     * @return TicTacToeMiniBoard at that position
+     */
+    public TicTacToeMiniBoard getMiniByPos(Position position) {
+        // If position is the same as the dictionary's position (value of entry), return that mini board
+        for (Map.Entry<Position, Position> entry : miniIdToPos.entrySet()) {
+            if (miniIdToPos.get(entry.getKey()) == position) {
+                return getMini(entry.getKey());
+            }
+        }
+        return null;
     }
 
 }

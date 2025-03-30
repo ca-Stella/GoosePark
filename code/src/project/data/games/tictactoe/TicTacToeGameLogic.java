@@ -60,37 +60,32 @@ public class TicTacToeGameLogic implements IGameLogic {
 
     /**
      * This method is used to update the player's board after a move has been made by either of the players.
+     *
+     * @param move MoveInfo of the move made.
      */
     public void updateBoard(TicTacToeMoveInfo move) {
-
-        /**
-         * This gets all necessary information out of MoveInfo
-         */
+        // This gets all necessary information out of MoveInfo
         Position miniBoardPos = move.getBoardIndex();
         Position buttonPos = move.getMiniBoardIndex();
         PieceType pieceType = move.getPiece();
-        Position board1Pos = move.getBoard1();
-        Position board2Pos = move.getBoard2();
+        Position board1Id = move.getBoard1();
+        Position board2Id = move.getBoard2();
 
-        /**
-         * This places the piece on the miniBoard
-         */
+        // This places the piece on the miniBoard
         board.getMini(miniBoardPos).placePiece(buttonPos, pieceType);
 
-        /**
-         * This sees that if the position of boards to be swapped are different.
-         * If they are, it does the swap, else it ignores the swap.
-         */
-        if (board1Pos != board2Pos){                    //if the positions of board to be swapped are different
-            board.swapMinis(board1Pos, board2Pos);      //board swaps them
+        // This sees that if the position of boards to be swapped are different.
+        // If they are, it does the swap, else it ignores the swap.
+        if (board1Id != board2Id){                    //if the positions of board to be swapped are different
+            board.swapMinis(board1Id, board2Id);      //board swaps them
         }
 
-        /**
+        /*
          * This gets the appropriate valid Mini.
          * If the board to go to is full, then it allows the player to place the piece anywhere.
          * Else, it goes to that one board as there is a place where a piece can be placed.
          */
-        TicTacToeMiniBoard goToBoard = board.getMini(buttonPos);    //gets the board that it is supposed to go to
+        TicTacToeMiniBoard goToBoard = board.getMiniByPos(buttonPos);    //gets the board that it is supposed to go to
         ArrayList<Position> validMini = new ArrayList<>();          //initialises the array for validMini
         if (goToBoard.getIsFull()){                                 //checks if the board to go to is full
             for (int i = 0; i < 3; i++) {                           //if it is, checks for all the boards
@@ -141,8 +136,13 @@ public class TicTacToeGameLogic implements IGameLogic {
      * @return Position of the randomly selected mini board.
      */
     public Position getRandMiniPosition(Position pos) {
-        Random random = new Random();
-        return Position.indToPos(random.nextInt(0, 9));
+        int r = getRandMiniIndex();
+
+        //TODO maybe: if the swapping board is the same as the board at position, then somehow randomize again?
+        while (r == pos.getInd()) {
+            r = getRandMiniIndex();
+        }
+        return Position.indToPos(r);
     }
 
     /**
@@ -155,12 +155,12 @@ public class TicTacToeGameLogic implements IGameLogic {
         return random.nextInt(0,9);
     }
 
-    public TicTacToeBoard getBoard() {
-        return this.board;
-    }
-
     //TODO i need a way to know if a move WILL lead to a board win from controller (without playing the move yet)
     public boolean willMiniWin(Position miniIdPos, Position tilePos, PieceType piece) {
         return true;
+    }
+
+    public TicTacToeBoard getBoard() {
+        return this.board;
     }
 }
