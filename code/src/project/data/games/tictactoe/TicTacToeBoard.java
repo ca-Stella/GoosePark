@@ -4,6 +4,8 @@ import project.data.games.AbstractBoard;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
+
 import project.data.games.tictactoe.PieceType;
 
 /**
@@ -23,19 +25,14 @@ public class TicTacToeBoard extends AbstractBoard {
 
 
     public TicTacToeBoard() {
+        // Initialize id:position dictionary
+        miniIdToPos = new HashMap<>();
+        for (Position pos : Position.values()) {
+            miniIdToPos.put(pos, pos);
+        }
 
-        /**
-         * This is done as in the beginning, all the valid boards are valid.
-         */
-        validMiniBoards.add(Position.TOPLEFT);
-        validMiniBoards.add(Position.TOP);
-        validMiniBoards.add(Position.TOPRIGHT);
-        validMiniBoards.add(Position.MIDLEFT);
-        validMiniBoards.add(Position.MID);
-        validMiniBoards.add(Position.MIDRIGHT);
-        validMiniBoards.add(Position.BOTLEFT);
-        validMiniBoards.add(Position.BOT);
-        validMiniBoards.add(Position.BOTRIGHT);
+        //This is done as in the beginning, all the valid boards are valid.
+        validMiniBoards.addAll(List.of(Position.values()));
 
         for (int i = 0; i < 3; i++) {         //TODO this is needed right? we didn't have it and to me if felt like this
             ArrayList<TicTacToeMiniBoard> row = new ArrayList<>();  //TODO is basic so maybe it is implemented somewhere else
@@ -50,29 +47,36 @@ public class TicTacToeBoard extends AbstractBoard {
     /**
      * This method is used to check if the move made is valid or not.
      *
-     * @param boardPos Position of miniboard within the big board
-     * @param miniPos Position of tile wihtin the miniboard
+     * @param miniIdPos Position of miniboard within the big board
+     * @param tilePos Position of tile within the miniboard
      *
      * @return true if the move is valid, else return is false.
      */
-    protected boolean isValidMove(Position boardPos, Position miniPos){
-        return board.get(boardPos.getRow()).get(boardPos.getCol()).isValidMove(miniPos);
+    protected boolean isValidMove(Position miniIdPos, Position tilePos){
+        Position miniPos = miniIdToPos.get(miniIdPos);
+        TicTacToeMiniBoard miniBoard = board.get(miniPos.getRow()).get(miniPos.getCol());
+        return miniBoard.isValidMove(tilePos);
     }
 
 
     /**
      * Swaps two minis when a miniboard has been taken by a player.
      *
-     * @param first Position of the first miniboard.
-     * @param second Position of the other miniboard.
+     * @param firstId Position ID of the first miniboard.
+     * @param secondId Position ID of the other miniboard.
      */
-    public void swapMinis(Position first, Position second) {
+    public void swapMinis(Position firstId, Position secondId) {
+        // Get positions from ID's
+        Position first = miniIdToPos.get(firstId);
+        Position second = miniIdToPos.get(secondId);
+
+        //TODO Maybe add comments for readability?
         TicTacToeMiniBoard board1 = board.get(first.getRow()).get(first.getCol());
         board.get(first.getRow()).set(first.getCol(), board.get(second.getRow()).get(second.getCol()));
         board.get(second.getRow()).set(second.getCol(), board1);
 
-        miniIdToPos.put(first, second);
-        miniIdToPos.put(second, first);
+        miniIdToPos.replace(firstId, second);
+        miniIdToPos.replace(secondId, first);
     }
 
 
@@ -85,19 +89,9 @@ public class TicTacToeBoard extends AbstractBoard {
         validMiniBoards = positions;
     }
 
-    /**
-     * Get currently valid mini boards. Checks which mini boards are valid when called.
-     *
-     * @return ArrayList of valid mini boards' positions that the player can choose from.
-     */
-    public ArrayList<Position> getValidMinis() {
-//        return this.validMiniBoards;
-        ArrayList<Position> tmp =  new ArrayList<>();
-        tmp.add(Position.TOPLEFT);
-        tmp.add(Position.TOP);
-        return tmp;
-    }
-
+// TODO i don't think we need both of these and i think these should just be one method taking in a Position (ID) and returning list of valid mini boards via Positions (ID's)
+    // TODO if board at position is full, then let every board that is not full be valid
+    // TODO if board at position is not full, compute the valid position (ID) that the next player can play in
     /**
      * This method is used to get the list of all valid mini boards at any time.
      * @return returns an arraylist of positions of the mini boards which are not full.
@@ -112,7 +106,24 @@ public class TicTacToeBoard extends AbstractBoard {
         }
         return valid;
     }
-    
+
+
+    //TODO this is a stub i made for now
+    /**
+     * Get currently valid mini boards. Checks which mini boards are valid when called.
+     *
+     * @return ArrayList of valid mini boards' positions that the player can choose from.
+     */
+    public ArrayList<Position> getValidMinis() {
+//        return this.validMiniBoards;
+        ArrayList<Position> tmp =  new ArrayList<>();
+        tmp.add(Position.TOPLEFT);
+        tmp.add(Position.TOP);
+        return tmp;
+    }
+
+
+    //TODO JAVADOCS
     public PieceType checkWin(){
         /**
          * This for loop checks for all the rows and columns for win
@@ -142,12 +153,13 @@ public class TicTacToeBoard extends AbstractBoard {
 
 
     /**
-     * Gets the mini board at a specific position within the tic-tac-toe board.
+     * Gets the mini board with a specific position ID within the tic-tac-toe board.
      *
-     * @param position Position of miniboard (within the board) that we want
+     * @param position Mini board of the specified ID position
      */
     public TicTacToeMiniBoard getMini(Position position) {
-        return this.board.get(position.getCol()).get(position.getRow());
+        Position miniId = miniIdToPos.get(position);
+        return this.board.get(miniId.getCol()).get(miniId.getRow());
     }
 
 }

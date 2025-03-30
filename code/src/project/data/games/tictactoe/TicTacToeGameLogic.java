@@ -158,4 +158,9 @@ public class TicTacToeGameLogic implements IGameLogic {
     public TicTacToeBoard getBoard() {
         return this.board;
     }
+
+    //TODO i need a way to know if a move WILL lead to a board win from controller (without playing the move yet)
+    public boolean willMiniWin(Position miniIdPos, Position tilePos, PieceType piece) {
+        return true;
+    }
 }
