@@ -1,6 +1,8 @@
 package project.data.matchmaking;
 
+import project.data.authentication.GameData;
 import project.data.authentication.User;
+import project.data.authentication.UserInformationManager;
 
 import java.util.ArrayList;
 
@@ -246,25 +248,137 @@ public class Match {
     }
 
     /**
-     * Complete the match
+     * Complete the match and handle post-game functionality
      *
      * @pre
      * - Match must be in IN_PROGRESS state
      *
      * @post
      * - Match state changes to COMPLETE
+     * - GameData is created for both players
+     * - Each player's game history is updated
+     * - Each player's Elo rating is updated
      * - Returns true if match was successfully completed
      *
+     * @param winner The index of the winning player (0 for player 1, 1 for player 2), -1 for a draw
      * @return true if the match was successfully completed
      * @throws InvalidStateException if the match is not in progress
      */
-    public boolean completeMatch() throws InvalidStateException {
+    public boolean completeMatch(int winner) throws InvalidStateException {
         if (this.state != State.IN_PROGRESS) {
             throw new InvalidStateException("Match must be in progress to complete it");
         }
 
         setState(State.COMPLETE);
-        return true;
+
+        // Calculate Elo changes and create GameData for both players
+        try {
+            User player1 = players.get(0);
+            User player2 = players.get(1);
+
+            // Get current Elo ratings
+            MatchManager.GameType gameType = convertGameTypeString(getGameType());
+            int player1Elo = player1.getElo(gameType);
+            int player2Elo = player2.getElo(gameType);
+
+            // Calculate Elo changes based on game result
+            int[] eloChanges = calculateEloChanges(player1Elo, player2Elo, winner);
+            int player1EloChange = eloChanges[0];
+            int player2EloChange = eloChanges[1];
+
+            // Update Elo ratings
+            UserInformationManager.changeElo(player1, player1Elo + player1EloChange, gameType);
+            UserInformationManager.changeElo(player2, player2Elo + player2EloChange, gameType);
+
+            // Create GameData objects for both players
+            GameData.GameResult player1Result, player2Result;
+
+            if (winner == 0) {
+                // Player 1 wins, Player 2 loses
+                player1Result = GameData.GameResult.WIN;
+                player2Result = GameData.GameResult.DEFEAT;
+            } else if (winner == 1) {
+                // Player 1 loses, Player 2 wins
+                player1Result = GameData.GameResult.DEFEAT;
+                player2Result = GameData.GameResult.WIN;
+            } else {
+                // Both players draw
+                player1Result = GameData.GameResult.DRAW;
+                player2Result = GameData.GameResult.DRAW;
+            }
+
+            GameData player1GameData = new GameData(player1Result, gameID, player1EloChange, player2.getUserID());
+            GameData player2GameData = new GameData(player2Result, gameID, player2EloChange, player1.getUserID());
+
+            // Update game history for both players
+            UserInformationManager.changeGameHistory(player1, player1GameData);
+            UserInformationManager.changeGameHistory(player2, player2GameData);
+
+            return true;
+        } catch (Exception e) {
+            // Log the exception
+            System.err.println("Error completing match: " + e.getMessage());
+            return false;
+        }
+    }
+
+    /**
+     * Helper method to convert string game type to MatchManager.GameType enum
+     *
+     * @param gameTypeString the string representation of game type
+     * @return the corresponding MatchManager.GameType enum value
+     */
+    private MatchManager.GameType convertGameTypeString(String gameTypeString) {
+        switch (gameTypeString.toLowerCase()) {
+            case "chess":
+                return MatchManager.GameType.CHESS;
+            case "tictactoe":
+                return MatchManager.GameType.TIC_TAC_TOE;
+            case "connect4":
+                return MatchManager.GameType.CONNECT4;
+            default:
+                throw new IllegalArgumentException("Unknown game type: " + gameTypeString);
+        }
+    }
+
+    /**
+     * Calculate Elo changes for both players based on game result
+     *
+     * @param player1Elo current Elo of player 1
+     * @param player2Elo current Elo of player 2
+     * @param winner index of winner (0 for player 1, 1 for player 2, -1 for draw)
+     * @return array containing Elo changes [player1EloChange, player2EloChange]
+     */
+    private int[] calculateEloChanges(int player1Elo, int player2Elo, int winner) {
+        // K-factor determines the maximum possible adjustment
+        final int K = 32;
+
+        // Calculate expected outcome based on Elo difference
+        double expectedScore1 = 1.0 / (1.0 + Math.pow(10, (player2Elo - player1Elo) / 400.0));
+        double expectedScore2 = 1.0 / (1.0 + Math.pow(10, (player1Elo - player2Elo) / 400.0));
+
+        // Actual scores based on game result
+        double actualScore1, actualScore2;
+
+        if (winner == 0) {
+            // Player 1 wins
+            actualScore1 = 1.0;
+            actualScore2 = 0.0;
+        } else if (winner == 1) {
+            // Player 2 wins
+            actualScore1 = 0.0;
+            actualScore2 = 1.0;
+        } else {
+            // Draw
+            actualScore1 = 0.5;
+            actualScore2 = 0.5;
+        }
+
+        // Calculate Elo adjustments
+        int player1Adjustment = (int) Math.round(K * (actualScore1 - expectedScore1));
+        int player2Adjustment = (int) Math.round(K * (actualScore2 - expectedScore2));
+
+        return new int[] {player1Adjustment, player2Adjustment};
     }
 
     /**
