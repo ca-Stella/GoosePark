@@ -7,8 +7,11 @@ module project.app {
 
 	requires com.almasb.fxgl.all;
 	requires java.desktop;
+    requires com.google.auth.oauth2;
+    requires google.cloud.firestore;
+    requires firebase.admin;
 
-	exports project.app.games;
+    exports project.app.games;
 	opens project.app.games to javafx.fxml;
 
 	exports project.app.games.chess;

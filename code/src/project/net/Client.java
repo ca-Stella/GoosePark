@@ -4,7 +4,17 @@ import project.data.authentication.GameData;
 import project.data.authentication.User;
 import project.data.authentication.exceptions.InvalidEmailException;
 
+import com.google.auth.oauth2.GoogleCredentials;
+import com.google.cloud.firestore.Firestore;
+
+import com.google.firebase.FirebaseApp;
+import com.google.firebase.FirebaseOptions;
+import com.google.firebase.cloud.FirestoreClient;
+
+import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStream;
+
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
@@ -97,8 +107,23 @@ public class Client {
         return null;
     }
 
-    public User getUser() {
-        return null;
+    private static Firestore initDB() {
+        // Use a service account
+        try {
+            InputStream serviceAccount = new FileInputStream("src/main/resources/seng300-w25-db-firebase-adminsdk-fbsvc-b24bed2551.json");
+            GoogleCredentials credentials = GoogleCredentials.fromStream(serviceAccount);
+            FirebaseOptions options = new FirebaseOptions.Builder()
+                    .setCredentials(credentials)
+                    .build();
+            FirebaseApp.initializeApp(options);
+
+            Firestore db = FirestoreClient.getFirestore();
+            System.out.println("Firestore initialized successfully!");
+
+            return db;
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     /**
@@ -123,6 +148,8 @@ public class Client {
      * @return The user object with new information from the DB
      * */
     public static User readUserFromDB(String userID) {
+        Firestore db = initDB();
+
         return null;
     }
 
