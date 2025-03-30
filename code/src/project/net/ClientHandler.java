@@ -81,12 +81,12 @@ public class ClientHandler implements Runnable {
      */
     private void handleRequest(Message request) {
         switch (request.type) {
-            case MessageType.LOGIN:
+            case LOGIN:
                 if (request.data instanceof User userToLogin) {
                     user = userToLogin;
                 }
                 break;
-            case MessageType.LOGOUT:
+            case LOGOUT:
                 user = null;
             default:
                 Server.handleRequest(request);
