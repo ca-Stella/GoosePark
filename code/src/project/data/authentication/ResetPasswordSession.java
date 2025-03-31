@@ -2,6 +2,10 @@ package project.data.authentication;
 
 import project.data.authentication.exceptions.InvalidEmailException;
 
+import java.util.Objects;
+import java.util.Random;
+import project.net.Client;
+
 /**
  * ResetPasswordSession
  *
@@ -22,6 +26,10 @@ public class ResetPasswordSession {
      * @author Person1
      */
     public ResetPasswordSession(){
+        Random random = new Random();
+        int OTP = random.nextInt(100000, 1000000);
+        this.OTP = Integer.toString(OTP);
+
         //Randomly generate a new OTP. this.OTP = new OTP
     }
 
@@ -34,19 +42,33 @@ public class ResetPasswordSession {
      */
     public void sendEmailOTP(String email) throws InvalidEmailException {
         //Check if given email matches to some user. If not then throw InvalidEmailException
-        //send a OTP to the email provided
+        User user = Database.readUserFromDBWithEmail(email);
+        if (user == null) {
+            throw new InvalidEmailException("Email is not recognized");
+        } else {
+            //send email to user.getEmail() with the OTP
+            Client.sendEmail(email, "Password Reset OTP", "Your OTP is: " + this.OTP);
+        }
         //make this.email = email
+        this.email = email;
     }
 
     /**
      * Validates a given OTP with the one generated at the beginning of the session
      *
      * @param  otp The OTP a user provides that will be compared with the one generated
+     * @param  email The email the OTP was sent to
      * @return true if OTP provided is correct, false otherwise
      * @author Person1
      */
-    public boolean validateOTP(String otp) {
-        //if this.OTP == otp then
+    public boolean validateOTP(String otp, String email) {
+        // Check the otp provided by the user with the one generated at the beginning of the session
+        if (Objects.equals(this.OTP, otp)) {
+            User user = Database.readUserFromDBWithEmail(email);
+            user.setAccountLockedStatus(false);
+            user.setNumberOfLoginAttempts(0);
+            return true;
+        }
         //  get User object based on email provided (database search)
         //  user.setAccountLockedStatus(false) //Unlocks acc
         //  user.setNumberOfLoginAttempts(0)  //reset number of login attempts
