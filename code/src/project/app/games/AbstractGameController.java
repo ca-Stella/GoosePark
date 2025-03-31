@@ -68,12 +68,15 @@ public abstract class AbstractGameController extends AbstractController {
 	@Override
 	protected void connect() throws IOException {
 		FXMLLoader gameLoader = new FXMLLoader(gameResource);
-//		gameLoader.setController(this);
+		gameLoader.setController(this);
 		gamePane.getChildren().add(gameLoader.load());
+		initialize();
 
 		ChatController chatController = new ChatController(getStage());
 		chatPane.getChildren().add((Node) chatController.load());
 	}
+
+	protected void initialize() {}
 
 	/**
 	 * Closes the game window and returns the Player to the GameMenu

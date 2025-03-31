@@ -21,8 +21,8 @@ public class ChessController extends AbstractGameController {
 		super(stage, null, player, opponent,"chess-view.fxml");
 	}
 
-	@FXML
-	private void initialize() {
+	@Override
+	protected void initialize() {
 		ChessBoard chessBoard = new ChessBoard(grid);
 		chessBoard.initializeBoard();
 	}

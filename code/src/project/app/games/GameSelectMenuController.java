@@ -74,7 +74,8 @@ public class GameSelectMenuController extends AbstractController {
 //		selectedGame = "tictactoe";
 		// TODO WILL DELETE; FOR NOW
 
-		TicTacToeGameWindowController ticTacToeController = new TicTacToeGameWindowController(getStage(), null, null);
+		//TicTacToeGameWindowController ticTacToeController = new TicTacToeGameWindowController(getStage(), null, null);
+		TicTacToeController ticTacToeController = new TicTacToeController(getStage(), null, null);
 		ticTacToeController.start();
 	}
 

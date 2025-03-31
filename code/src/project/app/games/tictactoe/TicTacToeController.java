@@ -39,8 +39,8 @@ import java.util.stream.Collectors;
 
 
 
-public class TicTacToeController {
-    public GridPane tttGrid;
+public class TicTacToeController extends AbstractGameController {
+    @FXML public GridPane tttGrid;
     private Position swapPos1;
     private Position swapPos2;
     private StackPane swapGrid1;
@@ -50,6 +50,7 @@ public class TicTacToeController {
     public Button swapButton;
     private TicTacToeGameLogic game;
     private PieceType myPiece;
+    private TicTacToeGameWindowController mc;
 
     @FXML
     private Label errorLabel;
@@ -60,13 +61,25 @@ public class TicTacToeController {
     private ArrayList<Button> buttons;
     private ArrayList<Position> validMinis;
 
-    //	public TicTacToeController(User player, User opponent, Server server) {
+//    public TicTacToeController(User player, User opponent, Server server) {
 //		super(player, opponent, server, "");
 //        // Decide X and O players.
 //	}
 
 
-    public TicTacToeController() {
+//    public TicTacToeController() { //TicTacToeGameWindowController mc
+//        //TODO EDIT LATER
+//        myPiece = PieceType.O;
+//        game = new TicTacToeGameLogic();
+//        miniIdToPos = new HashMap<>();
+//        miniPosToGrid = new HashMap<>();
+//        buttons = new ArrayList<>();
+//        validMinis = new ArrayList<>();
+//        // this.mc = mc;
+//    }
+
+    public TicTacToeController(Stage stage, User player, User opponent) {
+        super(stage, null, player, opponent, "tictactoe.fxml");
         //TODO EDIT LATER
         myPiece = PieceType.O;
         game = new TicTacToeGameLogic();
@@ -74,14 +87,12 @@ public class TicTacToeController {
         miniPosToGrid = new HashMap<>();
         buttons = new ArrayList<>();
         validMinis = new ArrayList<>();
+        // this.mc = mc;
     }
 
 
-
-
-
-    @FXML
-    public void initialize() {
+    @Override
+    protected void initialize() {
 
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 3; j++) {
