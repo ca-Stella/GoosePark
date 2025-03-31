@@ -259,6 +259,7 @@ public class MatchManagerTest {
         String oppID = testMatchManager.getOpponentUserID("userID2");
         assertNull(oppID);
     }
+
     /**
      * @author Hayden Dusyk
      * test for the getOpponentUserID method, with an invalid input of no active Matches.
@@ -266,6 +267,20 @@ public class MatchManagerTest {
     @Test
     void getOpponentUserIDTest_invalid2() throws Match.GameIDExistsException {
         String oppID = testMatchManager.getOpponentUserID("userID0");
+        assertNull(oppID);
+    }
+
+    /**
+     * @author Hayden Dusyk
+     * test for the getOpponentUserID method, after match with target player has been removed, therefor input invalid.
+     */
+    @Test
+    void getOpponentUserIDTest_invalid3() throws Match.GameIDExistsException, Match.InvalidStateException {
+        Match testMatch = new Match("CHS1", players);
+        testMatch.setState(IN_PROGRESS);
+        testMatch.setState(COMPLETE);
+        testMatchManager.addMatch(testMatch);
+        String oppID = testMatchManager.getOpponentUserID("userID1");
         assertNull(oppID);
     }
 
