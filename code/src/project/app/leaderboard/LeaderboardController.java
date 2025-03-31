@@ -1,12 +1,13 @@
 package project.app.leaderboard;
 
+import javafx.stage.Stage;
 import project.app.AbstractController;
 
 import java.util.ArrayList;
 
 public class LeaderboardController extends AbstractController {
-	public LeaderboardController() {
-		super("");
+	public LeaderboardController(Stage stage) {
+		super(stage, "");
 	}
 
 	/**

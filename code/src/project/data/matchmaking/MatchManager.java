@@ -53,6 +53,25 @@ public class MatchManager {
 
             return null;
         }
+
+        /**
+         * Get a string representation of the game type
+         *
+         * @return a lowercase string name of the game type
+         */
+        @Override
+        public String toString() {
+            switch (this) {
+                case CHESS:
+                    return "chess";
+                case TIC_TAC_TOE:
+                    return "tictactoe";
+                case CONNECT4:
+                    return "connect4";
+                default:
+                    return "unknown";
+            }
+        }
     }
 
     final int PLAYERS = 2;
@@ -64,6 +83,78 @@ public class MatchManager {
     private ArrayList<Match> activeMatches = new ArrayList<Match>();
 
     public MatchManager() {
+    }
+
+    /**
+     * Set the chess game counter to a specific value
+     * Used to restore counter value from persistence
+     *
+     * @param counter The value to set the chess game counter to
+     */
+    public void setChessGameCounter(int counter) {
+        if (counter >= 0) {
+            this.chessGameCounter = counter;
+        } else {
+            throw new IllegalArgumentException("Counter value cannot be negative");
+        }
+    }
+
+    /**
+     * Set the tic-tac-toe game counter to a specific value
+     * Used to restore counter value from persistence
+     *
+     * @param counter The value to set the tic-tac-toe game counter to
+     */
+    public void setTicTacToeGameCounter(int counter) {
+        if (counter >= 0) {
+            this.ticTacToeGameCounter = counter;
+        } else {
+            throw new IllegalArgumentException("Counter value cannot be negative");
+        }
+    }
+
+    /**
+     * Set the connect4 game counter to a specific value
+     * Used to restore counter value from persistence
+     *
+     * @param counter The value to set the connect4 game counter to
+     */
+    public void setConnect4GameCounter(int counter) {
+        if (counter >= 0) {
+            this.connect4GameCounter = counter;
+        } else {
+            throw new IllegalArgumentException("Counter value cannot be negative");
+        }
+    }
+
+    /**
+     * Get the current chess game counter value
+     * Used for saving counter to persistence
+     *
+     * @return The current chess game counter value
+     */
+    public int getChessGameCounter() {
+        return this.chessGameCounter;
+    }
+
+    /**
+     * Get the current tic-tac-toe game counter value
+     * Used for saving counter to persistence
+     *
+     * @return The current tic-tac-toe game counter value
+     */
+    public int getTicTacToeGameCounter() {
+        return this.ticTacToeGameCounter;
+    }
+
+    /**
+     * Get the current connect4 game counter value
+     * Used for saving counter to persistence
+     *
+     * @return The current connect4 game counter value
+     */
+    public int getConnect4GameCounter() {
+        return this.connect4GameCounter;
     }
 
     /**
@@ -101,6 +192,44 @@ public class MatchManager {
     public void addMatch(Match newMatch) {
         if (newMatch != null) {
             activeMatches.add(newMatch);
+
+            // Update the appropriate counter if needed based on the match's game ID
+            // This ensures counter values stay in sync when matches are added directly
+            String gameID = newMatch.getGameID();
+            GameType gameType = GameType.fromGameID(gameID);
+
+            /*
+            if (gameType != null) {
+                try {
+                    // Extract the numeric part of the game ID and update the counter if necessary
+                    String numericPart = gameID.substring(gameType.getPrefix().length());
+                    int gameNumber = Integer.parseInt(numericPart);
+
+                    // If the extracted number is greater than or equal to our current counter,
+                    // update the counter to be one higher to avoid duplicates in future
+                    switch (gameType) {
+                        case CHESS:
+                            if (gameNumber >= chessGameCounter) {
+                                chessGameCounter = gameNumber + 1;
+                            }
+                            break;
+                        case TIC_TAC_TOE:
+                            if (gameNumber >= ticTacToeGameCounter) {
+                                ticTacToeGameCounter = gameNumber + 1;
+                            }
+                            break;
+                        case CONNECT4:
+                            if (gameNumber >= connect4GameCounter) {
+                                connect4GameCounter = gameNumber + 1;
+                            }
+                            break;
+                    }
+                } catch (NumberFormatException | IndexOutOfBoundsException e) {
+                    // Log but don't throw an exception as this is a secondary operation
+                    System.err.println("Warning: Could not parse game number from ID: " + gameID);
+                }
+            }
+        */
         } else throw new NullPointerException("Match cannot be null");
     }
 
@@ -207,6 +336,39 @@ public class MatchManager {
                 return match;
             }
         }
+        return null;
+    }
+
+    /**
+     * Gets the opponent's user ID for a specified player
+     *
+     * @param playerUserID the user ID of the player to find the opponent for
+     * @return the user ID of the opponent, or null if no match or opponent found
+     */
+    public String getOpponentUserID(String playerUserID) {
+        // Loop through all active matches
+        for (Match match : activeMatches) {
+            ArrayList<User> players = match.getPlayers();
+
+            // Find the player in the match
+            User playerUser = null;
+            User opponentUser = null;
+
+            for (User user : players) {
+                if (user.getUserID().equals(playerUserID)) {
+                    playerUser = user;
+                } else {
+                    opponentUser = user;
+                }
+            }
+
+            // If we found the player and an opponent in this match
+            if (playerUser != null && opponentUser != null) {
+                return opponentUser.getUserID();
+            }
+        }
+
+        // Player not found in any match, or no opponent found
         return null;
     }
 }
