@@ -5,10 +5,7 @@ import javafx.scene.image.Image;
 import javafx.scene.layout.StackPane;
 import project.app.games.AbstractGameController;
 import project.data.authentication.User;
-import project.data.games.connect_four.ChipType;
-import project.data.games.connect_four.Connect4Board;
-import project.data.games.connect_four.Connect4GameLogic;
-import project.data.games.connect_four.Connect4Tile;
+import project.data.games.connect_four.*;
 import project.net.Server;
 
 import javafx.fxml.FXML;
@@ -58,8 +55,15 @@ public class Connect4Controller extends AbstractGameController {
     public void buttPressed(){
 
         //board.dropChipAnimation(3,ChipType.YELLOW);
-        //board.loadBoard("[0,0,RED], [0,0,RED], [0,0,RED], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,YELLOW], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,NONE], [0,0,RED], [0,0,NONE], [0,0,RED], [0,0,RED], [0,0,RED], [0,0,NONE], [0,0,NONE], [0,0,NONE]");
-        System.out.println(board.packBoard());
+//        System.out.println(board.packedMove());
+//        board.packLastMove(Action.GRAVITY_CHIP,1,0);
+//        board.packLastMove(Action.DEFAULT,1,0);
+//        board.setGravity(Direction.LEFT);
+//        board.packLastMove(Action.GRAVITY_CHANGE,1,0);
+
+        board.unpackMove("DEFAULT,5");
+        board.packLastMove(Action.DEFAULT,0,0);
+        board.unpackMove(board.packedMove());
 
     }
 

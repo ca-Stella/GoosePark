@@ -22,26 +22,69 @@ public class Connect4Board extends AbstractBoard {
     private final int ROWS = size;
     private final int COLS = size;
 
-    private Image red_chip;
-    private Image yellow_chip;
+    private ArrayList<Image> playerChips = new ArrayList<>();
+    private ArrayList<Image> opponentChips = new ArrayList<>();
 
     private GridPane gripPane;
 
-    private Action recent_action;
+    private String recent_action;
+    private Direction gravity_dir;
+
+    public int getClk_row() {
+        return clk_x;
+    }
+
+    public int getClk_col() {
+        return clk_y;
+    }
+
+    //Mouse last click
+    private int clk_x,clk_y;
 
 
     public Connect4Board(GridPane gp,ChipType player_chip){
 
+        //load images
+        //player chip # = pc_#
+        Image pc_1 = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/project/app/games/connect_four/resources/GreenBombC4Chip.png")));
+        Image pc_2 = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/project/app/games/connect_four/resources/GreenBombC4Chip.png")));
+        Image pc_3 = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/project/app/games/connect_four/resources/GreenGravityC4Chip.png")));
+        Image pc_4 = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/project/app/games/connect_four/resources/GreenNopeC4Chip.png")));
+
+        playerChips.addAll(Arrays.asList(pc_1,pc_2,pc_3,pc_4));
+
+        //opponent chip # = oc_#
+        Image oc_1 = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/project/app/games/connect_four/resources/RedBombC4Chip.png")));
+        Image oc_2 = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/project/app/games/connect_four/resources/RedBombC4Chip.png")));
+        Image oc_3 = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/project/app/games/connect_four/resources/RedGravityC4Chip.png")));
+        Image oc_4 = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/project/app/games/connect_four/resources/RedNopeC4Chip.png")));
+
+        opponentChips.addAll(Arrays.asList(oc_1,oc_2,oc_3,oc_4));
+
         Image tile_img = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/project/app/games/connect_four/resources/tile.png")));
-        this.red_chip = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/project/app/games/connect_four/resources/RedBombC4Chip.png")));;
-        this.yellow_chip = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/project/app/games/connect_four/resources/chip_yellow.png")));;
+        //end img load
+
         this.gripPane = gp;
-        this.recent_action = Action.NONE;
+        this.gravity_dir = Direction.DOWN;
+        this.recent_action ="NONE";
         for (int i = 0; i < size ; i++) {
             for (int j = 0; j < size; j++) {
-                this.board[i][j] = new Connect4Tile(red_chip,yellow_chip,tile_img,player_chip);
+                this.board[i][j] = new Connect4Tile(i,j,playerChips,opponentChips,tile_img,player_chip);
+                int x = i;
+                int y = j;
+                this.board[i][j].getStackPane().setOnMouseClicked(event -> storeOnClickCoordinates(x,y));
             }
         }
+    }
+
+    /***
+     * Stores the coordinates of the oin click event
+     * @param row
+     * @param col
+     */
+    public void storeOnClickCoordinates(int row,int col){
+        this.clk_x = row;
+        this.clk_y = col;
     }
 
     /***
@@ -62,13 +105,13 @@ public class Connect4Board extends AbstractBoard {
     }
 
     /***
-     * Creates the string to be sent to the server it includes coordinates, chipType and type of action in the string
-     * @return
+     * Creates the string of the full board to be sent to the server it includes coordinates, chipType and type of action in the string
+     * @return string of the board
      */
-    public String packBoard(){
+    public String packFullBoard(){
         return this.toString() + "," + this.recent_action.toString();
     }
-    public void loadBoard(String board){
+    public void loadFullBoard(String board){
         //split by delimiter
         String[] tiles = board.split("],");
 
@@ -103,13 +146,88 @@ public class Connect4Board extends AbstractBoard {
 
     }
 
+    /***
+     * stores the latest move details. This is used to send the move to the server, and when we read from the server, we
+     * can play the move on the opponent's screen and then enable him to play.
+     * @param a  type of action, default chip drop, special chip drop, gravity, nothing
+     * @param row
+     * @param col
+     */
+    public void packLastMove(Action a,int row,int col){
+        switch (a){
+            case NONE -> {
+                this.recent_action = a.toString();
+            }
+            case DEFAULT -> {
+                this.recent_action = String.format("%s,%d", a.toString(),col);
+            }
+            case GRAVITY_CHANGE -> {
+                this.recent_action = String.format("%s,%s",a.toString(),this.gravity_dir);
+            }
+            case GRAVITY_CHIP -> {
+                this.recent_action = String.format("%s,%d,%d",a.toString(),row,col);
+            }
+            //TODO: UPDATE WITH OTHER SPECIAL MOVES... for now we will test this
+        }
+        System.out.println(recent_action);
+    }
+
+    /**
+     * retrieves packedMove: which is the latest move done by player
+     * @return latest move.
+     */
+    public String packedMove(){
+        return this.recent_action;
+    }
+
+    /***
+     * Interpretes different types of actions and triggers animations
+     * @param move string containing Action + respective parameters for each action (i.e Gravity,Left -> meaning gravity
+     * was changed to the left)
+     */
+    public void unpackMove(String move){
+        //move conditions
+        String[] move_con = move.split(",");
+        Action a = Action.valueOf(move_con[0]);
+        //possible parameters
+        Direction g;
+        int x;
+        int y;
+
+        switch (a){
+
+            case GRAVITY_CHIP -> {
+
+                x = Integer.parseInt(move_con[1]);//row
+                y = Integer.parseInt(move_con[2]);//col
+
+                handlePlacementGravityChip(x,y,ChipType.GRAVITY);
+            }
+            case DEFAULT -> {
+
+                y = Integer.parseInt(move_con[1]);//col
+                //TODO: we need a way to know the oponent player color: FOR NOW OPPONENT WILL BE RED
+                dropChipAnimation(y,ChipType.RED);
+
+            }
+            case NONE -> {}
+            case GRAVITY_CHANGE -> {
+                g = Direction.valueOf(move_con[1]);
+                //TODO: enable gravity
+            }
+
+        }
+
+
+    }
+
 
     //TODO: THIS IS PART OF DROP ANIMATION
     public void dropChipAnimation(int col, ChipType player) {
         int targetRow = getBottom(col);
         if (targetRow == -1) return;
 
-        ImageView fallingChip = new ImageView( player == ChipType.RED ? red_chip : yellow_chip );
+        ImageView fallingChip = new ImageView( player == ChipType.RED ? playerChips.getFirst() : opponentChips.getFirst() );
         fallingChip.toBack();
         fallingChip.setFitWidth(45);
         fallingChip.setFitHeight(45);
@@ -179,9 +297,8 @@ public class Connect4Board extends AbstractBoard {
         //TODO: Check if chosen column is full
     }
 
-    private void setGravity(){
-        //TODO:This method changes the gravity of the board ,meaning the ground of the board changes to any of the 4 edges.
-        //TODO:(we can discuss special features in a team meeting)
+    public void setGravity(Direction dir){
+        this.gravity_dir = dir;
     }
 
     protected boolean isValidMove(){
@@ -204,7 +321,7 @@ public class Connect4Board extends AbstractBoard {
     public Connect4Tile[][] getBoard(){
         return this.board;
     }
-    public Action getAction(){return this.recent_action;}
+    public String getAction(){return this.recent_action;}
 
     public void setCell(int row, int col,ChipType c) {
 

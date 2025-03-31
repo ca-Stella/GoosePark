@@ -8,6 +8,7 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
 import project.data.authentication.User;
 
+import java.util.ArrayList;
 import java.util.Objects;
 
 public class Connect4Tile {
@@ -28,8 +29,10 @@ public class Connect4Tile {
      */
     private ImageView chip_view;
     //assets
-    private Image red_chip_img;
-    private Image yellow_chip_img;
+    private ArrayList<Image> player_imgs;
+    private ArrayList<Image> opponent_imgs;
+
+    private Image[] chip_images;
     private Image tile_img;
     private int row;
     private int col;
@@ -38,10 +41,13 @@ public class Connect4Tile {
      */
     private ChipType chip;
 
-    public Connect4Tile(Image red_chip_img, Image yellow_chip_img, Image tile_img, ChipType player_chip){
+    public Connect4Tile(int row, int col, ArrayList<Image> player_images, ArrayList<Image> opponent_images, Image tile_img, ChipType player_chip){
+        this.row = row;
+        this.col = col;
 
-        this.red_chip_img = red_chip_img;
-        this.yellow_chip_img = yellow_chip_img;
+        this.player_imgs = player_images;
+        this.opponent_imgs = opponent_images;
+
         this.tile_img = tile_img;
 
         this.tile_view = new ImageView(tile_img);
@@ -56,17 +62,11 @@ public class Connect4Tile {
 
         this.chip = ChipType.NONE;
         this.stackPane = new StackPane(tile_view,chip_view);
-        stackPane.setOnMouseClicked(e -> onTileClicked(player_chip));
 
     }
     @Override
     public String toString(){
         return String.format("[%d,%d,%s]",this.row,this.col,this.getChip());
-    }
-
-    public void onTileClicked(ChipType color) {
-        setChip(color);
-
     }
 
     /**
@@ -87,8 +87,8 @@ public class Connect4Tile {
     public void setChip(ChipType chip) {
         this.chip = chip;
         switch (chip){
-            case RED-> chip_view.setImage(red_chip_img);
-            case YELLOW -> chip_view.setImage(yellow_chip_img);
+            case GREEN-> chip_view.setImage(player_imgs.getFirst());
+            case RED -> chip_view.setImage(opponent_imgs.getFirst());
             case NONE -> chip_view.setImage(null);
         }
     }
@@ -134,5 +134,6 @@ public class Connect4Tile {
             board.handlePlacementGravityChip(row, col, chip);
         }
     }
+
 
 }
