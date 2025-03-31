@@ -1,6 +1,7 @@
 package project.net;
 
 import project.data.authentication.User;
+import project.data.matchmaking.Match;
 import project.data.matchmaking.MatchManager;
 
 import java.util.ArrayList;
@@ -40,6 +41,7 @@ public final class Server {
     public static boolean handleRequest(Message request, String originUserID) {
         switch (request.type) {
             case JOIN_QUEUE: {
+                // MAKE SURE THE CLIENT IS PASSING AN OBJET STRUCTURED LIKE THIS
                 List<Object> requestData = (List) request.data;
                 User user = (User) requestData.get(0);
                 MatchManager.GameType gameType = (MatchManager.GameType) requestData.get(1);
@@ -60,7 +62,12 @@ public final class Server {
             case SEND_FRIEND_REQUEST:
                 return sendFriendRequest(request.data, originUserID);
             case END_GAME:
-                return endGame(originUserID);
+                // MAKE SURE CLIENT SIDE ENDGAME METHOD PASSES GAMEID, NOT GAMEDATA
+                // AND MAKE SURE THIS IS STRUCTURED CORRECTLY
+                ArrayList<Object> requestData = (ArrayList) request.data;
+                String gameID = (String) requestData.get(0);
+                Integer winner = (Integer) requestData.get(1);
+                return endGame(gameID, winner);
             default:
                 return false;
         }
@@ -145,7 +152,22 @@ public final class Server {
     private static boolean sendFriendRequest(Object friendRequestData, String originUserID) {
         return true;
     }
-    private static boolean endGame(String originUserID) {
+    private static boolean endGame(String gameID, int winner) {
+        Match match = matchManager.getMatch(gameID);
+        try {
+            match.completeMatch(winner);
+            ArrayList<User> players = match.getPlayers();
+            for (User player : players) {
+                ClientHandler playerClientHandler = getClientHandlerByID(player.getUserID());
+                if (playerClientHandler != null) {
+                    playerClientHandler.sendResponse(new Message(MessageType.END_GAME, null));
+                    playerClientHandler.sendResponse(new Message(MessageType.USER_INFORMATION_UPDATED, null));
+                }
+            }
+        } catch (Match.InvalidStateException e) {
+            System.out.println(e);
+            return false;
+        }
         return true;
     }
 

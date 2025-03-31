@@ -323,11 +323,15 @@ public class Client {
     }
 
     /**
-     * @param gameData
-     * @return true if end game  is successful and false if not
+     * @param gameID the gameID of the match to end
+     * @param winner the winner (player1 = 0, player2 = 1, draw = -1)
+     * @return true if end game is successful and false if not
      */
-    public static boolean endGame(GameData gameData){
-        Object req = sendRequestToServer(gameData,MessageType.END_GAME);
+    public static boolean endGame(String gameID, int winner){
+        ArrayList<Object> data = new ArrayList<>();
+        data.add(gameID);
+        data.add(winner);
+        Object req = sendRequestToServer(data, MessageType.END_GAME);
         return req != null;
     }
 
