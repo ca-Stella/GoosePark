@@ -68,7 +68,7 @@ public abstract class AbstractGameController extends AbstractController {
 	@Override
 	protected void connect() throws IOException {
 		FXMLLoader gameLoader = new FXMLLoader(gameResource);
-		gameLoader.setController(this);
+//		gameLoader.setController(this);
 		gamePane.getChildren().add(gameLoader.load());
 
 		ChatController chatController = new ChatController(getStage());

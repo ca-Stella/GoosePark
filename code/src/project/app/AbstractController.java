@@ -90,6 +90,7 @@ public abstract class AbstractController {
 		alert.setTitle("Failure");
 		alert.setHeaderText(headerText);
 		alert.setContentText("The following error was thrown:\n" + err.getMessage());
+		err.printStackTrace();
 		alert.showAndWait();
 	}
 

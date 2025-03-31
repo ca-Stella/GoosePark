@@ -1,6 +1,5 @@
 package project.app.games.tictactoe;
 
-import com.almasb.fxgl.core.collection.grid.Grid;
 import javafx.animation.FadeTransition;
 import javafx.animation.PauseTransition;
 import javafx.animation.SequentialTransition;
@@ -40,7 +39,7 @@ import java.util.stream.Collectors;
 
 
 
-public class TicTacToeController extends AbstractGameController {
+public class TicTacToeController {
     public GridPane tttGrid;
     private Position swapPos1;
     private Position swapPos2;
@@ -67,8 +66,7 @@ public class TicTacToeController extends AbstractGameController {
 //	}
 
 
-    public TicTacToeController(Stage stage, User player, User opponent) {
-        super(stage, null, player, opponent, "tictactoe.fxml");
+    public TicTacToeController() {
         //TODO EDIT LATER
         myPiece = PieceType.O;
         game = new TicTacToeGameLogic();
@@ -80,12 +78,11 @@ public class TicTacToeController extends AbstractGameController {
 
 
 
-        public void generateGame() {
 
-        }
 
     @FXML
     public void initialize() {
+
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 3; j++) {
 //                TicTacToeMiniBoard miniBoard = new TicTacToeMiniBoard();
