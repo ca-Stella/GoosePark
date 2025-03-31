@@ -100,7 +100,22 @@ public final class Server {
     }
 
 
+    /**
+     * Sends the given move update to the opponent of the user whose ID is given.
+     * @param moveUpdate the move update
+     * @param originUserID the ID of the player sending the update
+     * @return true if the opponent is found and sent the move, false if opponent cannot be found
+     */
     private static boolean sendMove(Object moveUpdate, String originUserID){
+        String opponentUserID = matchManager.getOpponentUserID(originUserID);
+        if (opponentUserID == null) {
+            return false;
+        }
+        ClientHandler opponentClientHandler = getClientHandlerByID(opponentUserID);
+        if (opponentClientHandler == null) {
+            return false;
+        }
+        opponentClientHandler.sendResponse(new Message(MessageType.RECEIVE_MOVE, moveUpdate));
         return true;
     }
     private static boolean joinQueue(User user, MatchManager.GameType gameType){
