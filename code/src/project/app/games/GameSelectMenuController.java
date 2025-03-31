@@ -58,23 +58,26 @@ public class GameSelectMenuController extends AbstractController {
 	 */
 	@FXML
 	protected void onJoinQueue() {
-		// TODO: join the queue
-		InQueueController inQueueController = new InQueueController(getStage());
+		if (selectedGame == null) {
+			return;
+		}
+//		Client.joinQueue(Client.getUser(), selectedGame);
+		InQueueController inQueueController = new InQueueController(getStage(), selectedGame);
 		inQueueController.start();
 	}
 
 	@FXML
 	protected void onSelectTicTacToe() {
-//		selectedGame = "tictactoe";
+		selectedGame = "tictactoe";
 	}
 
 	@FXML
 	protected void onSelectConnect4() {
-//		selectedGame = "connect4";
+		selectedGame = "connect4";
 	}
 
 	@FXML
 	protected void onSelectChess() {
-//		selectedGame = "chess";
+		selectedGame = "chess";
 	}
 }

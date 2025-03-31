@@ -4,6 +4,7 @@ module project.app {
 
 	requires com.almasb.fxgl.all;
 	requires java.desktop;
+	requires java.net.http;
 
 	exports project.app;
 	opens project.app to javafx.fxml;
