@@ -2,6 +2,7 @@ package project.data.authentication;
 
 import project.data.matchmaking.MatchManager;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 
@@ -13,7 +14,7 @@ import java.util.HashMap;
  * @author Nick Holt, Jason Duong
  */
 
-public class User {
+public class User implements Serializable {
     //--ATTRIBUTES FOR USER--
     private int numberOfLoginAttempts = 0;
     private boolean accountLocked = false;

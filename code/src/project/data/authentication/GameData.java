@@ -1,5 +1,7 @@
 package project.data.authentication;
 
+import java.io.Serializable;
+
 /**
  * GameData
  *
@@ -8,7 +10,7 @@ package project.data.authentication;
  * @author Nick Holt, Jason Duong
  */
 
-public class GameData {
+public class GameData implements Serializable {
     /**
      * Enum for possible game results
      */
@@ -35,7 +37,8 @@ public class GameData {
     public int getChangeInElo(){
         return this.changeInElo;
     }
-    public String getOpponent(){
+
+    public String getOpponentID(){
         return this.opponentID;
     }
     //---END OF CLASS GETTERS---

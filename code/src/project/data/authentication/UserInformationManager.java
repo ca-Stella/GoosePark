@@ -21,11 +21,17 @@ public class UserInformationManager {
      *
      * @param  player Player whose username will be changed
      * @param  newUsername New username for player
-     * @throws CannotUpdateUserInformationException If the new username does not follow proper formatting (specific violations mentioned in exception message)
+     * @throws CannotUpdateUserInformationException If the given parameters not follow proper formatting (specific violations mentioned in exception message)
      * @throws NotLoggedInException If player is not logged in but attempts to change their information
      * @author Jason Duong
      */
     static public void changeUsername(User player, String newUsername) throws CannotUpdateUserInformationException, NotLoggedInException {
+        //--Checks if the player is null--
+        if (player == null){
+            throw new CannotUpdateUserInformationException("Cannot change username. User is null");
+        }
+        //--------------------------------
+
         //--Checks if the player is logged in--
         if (!player.getAccountLockedStatus()){//Player is not logged in
             throw new NotLoggedInException("Cannot change username. User is not logged in");
@@ -57,7 +63,9 @@ public class UserInformationManager {
         }
         //--------------------------------------------------
 
+        //--Updates username--
         player.setUsername(newUsername);//Changes the player's username once all input checks have been passed
+        //--------------------
     }
 
     /**
@@ -65,12 +73,28 @@ public class UserInformationManager {
      *
      * @param  player Player whose username will be changed
      * @param  newEmail New email for player
-     * @throws CannotUpdateUserInformationException If updating is unsuccessful
+     * @throws CannotUpdateUserInformationException If the given parameters not follow proper formatting (specific violations mentioned in exception message)
      * @throws NotLoggedInException If player is not logged in but attempts to change their information
      * @author Person1
      */
     static public void changeEmail(User player, String newEmail) throws CannotUpdateUserInformationException, NotLoggedInException {
-        //check for valid email
+        //--Checks if the player is null--
+        if (player == null){
+            throw new CannotUpdateUserInformationException("Cannot change email. User is null");
+        }
+        //--------------------------------
+
+        //--Checks if the player is logged in--
+        if (!player.getAccountLockedStatus()){//Player is not logged in
+            throw new NotLoggedInException("Cannot change email. User is not logged in");
+        }
+        //-------------------------------------
+
+        //--Checks if the email is in the format of 'text@text.text'--
+        //------------------------------------------------------------
+
+        //--Updates email--
+        //-----------------
     }
 
     /**
@@ -78,12 +102,31 @@ public class UserInformationManager {
      *
      * @param  player Player whose username will be changed
      * @param  newPassword New password for player
-     * @throws CannotUpdateUserInformationException If updating is unsuccessful
+     * @throws CannotUpdateUserInformationException If the given parameters not follow proper formatting (specific violations mentioned in exception message)
      * @throws NotLoggedInException If player is not logged in but attempts to change their information
      * @author Person1
      */
     static public void changePassword(User player, String newPassword) throws CannotUpdateUserInformationException, NotLoggedInException {
-        //check for valid data (password must meet specific reqs, idk what they are at this time)
+        //--Checks if the player is null--
+        if (player == null){
+            throw new CannotUpdateUserInformationException("Cannot change password. User is null");
+        }
+        //--------------------------------
+
+        //--Checks if the player is logged in--
+        if (!player.getAccountLockedStatus()){//Player is not logged in
+            throw new NotLoggedInException("Cannot change password. User is not logged in");
+        }
+        //-------------------------------------
+
+        //--Checks if the password is <6--
+        //--------------------------------
+
+        //--Checks if the password contains no special characters--
+        //---------------------------------------------------------
+
+        //--Updates password--
+        //--------------------
     }
 
     /**
@@ -92,14 +135,20 @@ public class UserInformationManager {
      * @param  player Player whose username will be changed
      * @param  newElo New elo score for player
      * @param  gameType The game whose associated elo rank will change in
-     * @throws CannotUpdateUserInformationException If updating is unsuccessful
+     * @throws CannotUpdateUserInformationException If the given parameters not follow proper formatting (specific violations mentioned in exception message)
      * @throws NotLoggedInException If player is not logged in but attempts to change their information
      * @author Jason Duong
      */
     static public void changeElo(User player, int newElo, MatchManager.GameType gameType) throws CannotUpdateUserInformationException, NotLoggedInException {
+        //--Checks if the player is null--
+        if (player == null){
+            throw new CannotUpdateUserInformationException("Cannot change elo. User is null");
+        }
+        //--------------------------------
+
         //--Checks if the player is logged in--
         if (!player.getAccountLockedStatus()){//Player is not logged in
-            throw new NotLoggedInException("Cannot change username. User is not logged in");
+            throw new NotLoggedInException("Cannot change elo. User is not logged in");
         }
         //-------------------------------------
 
@@ -110,12 +159,12 @@ public class UserInformationManager {
         //------------------------------
 
         //--Check if the new elo is above the set maximum--
+        //may add depending on ldb team
         //-------------------------------------------------
 
         //--Update the player's elo rank--
         player.setElo(gameType, newElo);
         //--------------------------------
-        //check for valid data (newElo >= 0 or whatever the min elo is)
     }
 
     /**
@@ -123,11 +172,34 @@ public class UserInformationManager {
      *
      * @param  player Player whose username will be changed
      * @param  data Data to add onto existing game history
-     * @throws CannotUpdateUserInformationException If updating is unsuccessful
+     * @throws CannotUpdateUserInformationException If the given parameters not follow proper formatting (specific violations mentioned in exception message)
      * @throws NotLoggedInException If player is not logged in but attempts to change their information
      * @author Person1
      */
     static public void changeGameHistory(User player, GameData data) throws CannotUpdateUserInformationException, NotLoggedInException {
-        //double check for valid data (not null GameData for ex)
+        //--Checks if the player is null--
+        if (player == null){
+            throw new CannotUpdateUserInformationException("Cannot change game history. User is null");
+        }
+        //--------------------------------
+
+        //--Checks if the player is logged in--
+        if (!player.getAccountLockedStatus()){//Player is not logged in
+            throw new NotLoggedInException("Cannot change game history. User is not logged in");
+        }
+        //-------------------------------------
+
+        //--Checks if data.getGameID() returns a proper game ID--
+        //-------------------------------------------------------
+
+        //--Checks if data.getChangeInElo() will not reduce the player's elo past 0 if applicable--
+        //-----------------------------------------------------------------------------------------
+
+        //--Checks if data.getOpponentID() returns a valid ID that corresponds to a player in the database--
+        //--------------------------------------------------------------------------------------------------
+
+        //--Update user's game history--
+        player.setGameHistory(data);
+        //------------------------------
     }
 }
