@@ -75,27 +75,20 @@ public class ChessGameLogic {
         board.movePiece(oldX, oldY, piece);
         board.getBoard().get(x).get(y).setPiece(potentialCapturedPiece);
         board.flipBoard();
+        System.out.println("checkStatus: " + checkStatus);
         return checkStatus;
     }
-    public boolean checkForCheckmate(ChessBoard board, ArrayList<Piece> activePieces){
-        Piece king = null;
-        for (Piece piece : activePieces) {
-            if (piece.getType() == PieceType.KING) {
-                king = piece;
-                break;
-            }
-        }
-
-        for ( Piece piece : activePieces){
+    public boolean checkForCheckmate(ChessBoard board, ArrayList<Piece> activePieces, boolean white){
+        for ( Piece piece : new ArrayList<>(activePieces)){
             ArrayList<ChessTile> validMoves = piece.showValidMoves(board, piece);
             for(ChessTile validMove : validMoves){
                 int checkStatus1 = checkForCheck(board, piece, validMove.getXtile(), validMove.getYtile());
-                if (king.isWhite()) {
+                if (white) {
                     if (checkStatus1 == 0 || checkStatus1 == 2) {
                         return false;
                     }
                 } else {
-                    if (checkStatus1 == 0 || checkStatus1 == 2) {
+                    if (checkStatus1 == 0 || checkStatus1 == 1) {
                         return false;
                     }
                 }
