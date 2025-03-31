@@ -24,16 +24,16 @@ public class MatchManagerTest {
     @BeforeEach
     void setUp() {
         // Mock User creation (since User class is not fully implemented)
-        player1 = new User("player1", "player1@example.com", "pass1") {
-            @Override
-            public int getElo() { return 1500; }
+        player1 = new User("player1", "player1@example.com", "pass1","userID0") {
+//            @Override
+//            public String getElo() { return "1500"; }
             @Override
             public String getUsername() { return "player1"; }
         };
 
-        player2 = new User("player2", "player2@example.com", "pass2") {
-            @Override
-            public int getElo() { return 1500; }
+        player2 = new User("player2", "player2@example.com", "pass2", "userID1") {
+//            @Override
+//            public int getElo() { return 1500; }
             @Override
             public String getUsername() { return "player2"; }
         };
@@ -72,9 +72,9 @@ public class MatchManagerTest {
     void createMatchTest_validInput1() throws Match.GameIDExistsException {
         String gameID = testMatchManager.createMatch(CHESS, player1, player2);
         ArrayList<Match> testMatchList = testMatchManager.getActiveMatches();
-        assertNotNull(testMatchList.getFirst());
+        assertNotNull(testMatchList.get(0));
         assertEquals(gameID.substring(0, 3), "CHS");
-        assertEquals(testMatchList.getFirst().getPlayers(), players);
+        assertEquals(testMatchList.get(0).getPlayers(), players);
     }
 
     /**
@@ -86,7 +86,7 @@ public class MatchManagerTest {
     void addMatchTest_validInput() throws Match.GameIDExistsException {
         Match testMatch = new Match("CHS01test", players);
         testMatchManager.addMatch(testMatch);
-        assertEquals(testMatchManager.getActiveMatches().getFirst(), testMatch);
+        assertEquals(testMatchManager.getActiveMatches().get(0), testMatch);
     }
 
     /**
@@ -99,7 +99,7 @@ public class MatchManagerTest {
         testMatch.setState(IN_PROGRESS);
         testMatch.setState(COMPLETE);
         testMatchManager.addMatch(testMatch);
-        assertEquals(testMatchManager.getActiveMatches().getFirst(), testMatch);
+        assertEquals(testMatchManager.getActiveMatches().get(0), testMatch);
         testMatchManager.removeMatch(testMatch);
         assertTrue(testMatchManager.getActiveMatches().isEmpty());
     }
@@ -115,7 +115,7 @@ public class MatchManagerTest {
         testMatch.setState(IN_PROGRESS);
         testMatch.setState(COMPLETE);
         testMatchManager.addMatch(testMatch);
-        assertEquals(testMatchManager.getActiveMatches().getFirst(), testMatch);
+        assertEquals(testMatchManager.getActiveMatches().get(0), testMatch);
         testMatchManager.removeMatch("CHS01test");
         assertTrue(testMatchManager.getActiveMatches().isEmpty());
     }
@@ -128,7 +128,7 @@ public class MatchManagerTest {
     @Test
     void removeMatchTest_valid3() throws Match.GameIDExistsException, Match.InvalidStateException {
         String gameID = testMatchManager.createMatch(CHESS, player1, player2);
-        assertNotNull(testMatchManager.getActiveMatches().getFirst());
+        assertNotNull(testMatchManager.getActiveMatches().get(0));
         Match testMatch = testMatchManager.getMatch(gameID);
         testMatch.setState(IN_PROGRESS);
         testMatch.setState(COMPLETE);
