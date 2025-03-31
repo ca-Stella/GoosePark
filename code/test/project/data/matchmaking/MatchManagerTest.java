@@ -209,6 +209,22 @@ public class MatchManagerTest {
         assertEquals(gameID2, "TTT0");
         assertEquals(gameID3, "CT40");
     }
+
+    /** @author Hayden Dusyk
+     * test to make sure the benerateGame behaves corectly, when matches are removed from the active manager list
+     * @throws Match.GameIDExistsException idk
+     */
+    @Test
+    void generateGameIDTest_3() throws Match.GameIDExistsException {
+        String gameID1 = testMatchManager.createMatch(CHESS, player1, player2);
+        String gameID2 = testMatchManager.createMatch(CHESS, player1, player2);
+        String gameID3 = testMatchManager.createMatch(CHESS, player1, player2);
+        testMatchManager.removeMatch(gameID1);
+        testMatchManager.removeMatch(gameID3);
+        String gameID4 = testMatchManager.createMatch(CHESS, player1, player2);
+        assertEquals(gameID4, "CHS3");
+    }
+
 }
 
 
