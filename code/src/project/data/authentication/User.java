@@ -24,9 +24,9 @@ public class User implements Serializable {
     private HashMap<MatchManager.GameType, Integer> elo;//Stores elo rankings for each of the three games
     private ArrayList<GameData> gameHistory;
     private boolean isLoggedin;
-    private ArrayList<Integer> friendsList;
-    private ArrayList<Integer> pendingFriendRequests;
-    private final int USER_ID;
+    private ArrayList<String> friendsList;
+    private ArrayList<String> pendingFriendRequests;
+    private final String USER_ID;
     //---END OF ATTRIBUTES---
 
     /**
@@ -35,10 +35,9 @@ public class User implements Serializable {
      * @param  user Username
      * @param  email Email
      * @param  pass Password
-     * @param  userID Unique identifier for the user
      * @author Nick Holt
      */
-    protected User(String user, String email, String pass, int userID){
+    protected User(String user, String email, String pass){
         this.user = user;
         this.email = email;
         this.password = pass;
@@ -49,7 +48,7 @@ public class User implements Serializable {
         this.friendsList = new ArrayList<>();
         this.pendingFriendRequests = new ArrayList<>();
         this.isLoggedin = false;
-        this.USER_ID = userID;
+        //this.USER_ID = db.generateUserID();
     }
 
     /**
@@ -150,18 +149,19 @@ public class User implements Serializable {
      * @param  friendID ID of friend to remove
      * @author Nick Holt
      */
-    protected void removeFriend(int friendID){
+    protected void removeFriend(String friendID){
         this.friendsList.remove(friendID);
     }
 
     /**
-     * Removes a friend to the user's friends list. Should not be used to update it directly
+     * Adds a friend to the user's friends list. Should not be used to update it directly
      *
      * @param  playerID ID of player to add as a friend
-     * @author Nick Holt
+     * @author Nick Holt, Jason Duong
      */
-    protected void addFriend(int playerID){
+    protected void addFriend(String playerID){
         this.friendsList.add(playerID);
+        this.pendingFriendRequests.remove(playerID);
     }
 
     /**
@@ -170,7 +170,7 @@ public class User implements Serializable {
      * @param  playerID ID of player to remove from friend requests
      * @author Nick Holt
      */
-    protected void removeFriendRequest(int playerID){
+    protected void removeFriendRequest(String playerID){
         this.pendingFriendRequests.remove(playerID);
     }
 
@@ -180,7 +180,7 @@ public class User implements Serializable {
      * @param  playerID ID of player to add to friend requests
      * @author Nick Holt
      */
-    protected void addFriendRequest(int playerID){
+    protected void addFriendRequest(String playerID){
         pendingFriendRequests.add(playerID);
     }
     //----END OF CLASS SETTERS----
@@ -212,7 +212,7 @@ public class User implements Serializable {
      * @return Array list of type Integer
      * @author Nick Holt
      */
-    public ArrayList<Integer> getFriendsList(){
+    public ArrayList<String> getFriendsList(){
         return this.friendsList;
     }
 
@@ -222,7 +222,7 @@ public class User implements Serializable {
      * @return Array list of type Integer
      * @author Nick Holt
      */
-    public ArrayList<Integer> getFriendRequests(){
+    public ArrayList<String> getFriendRequests(){
         return this.pendingFriendRequests;
     }
 
@@ -290,10 +290,10 @@ public class User implements Serializable {
     /**
      * Returns the user's ID
      *
-     * @return userID as an Integer
+     * @return userID as a String
      * @author Nick Holt
      */
-    public int getUserID(){
+    public String getUserID(){
         return this.USER_ID;
     }
 
