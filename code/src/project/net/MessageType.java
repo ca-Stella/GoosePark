@@ -23,4 +23,5 @@ public enum MessageType implements Serializable {
     RECEIVE_FRIEND_REQUEST,
     SYNCHRONOUS_RESPONSE,
     ACKNOWLEDGEMENT,
+    USER_INFORMATION_UPDATED,
 }
