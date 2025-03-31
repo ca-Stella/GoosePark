@@ -12,7 +12,13 @@ module project.app {
     requires firebase.admin;
     requires com.google.api.apicommon;
 
-    exports project.app.games;
+	exports project.app;
+	opens project.app to javafx.fxml;
+
+	exports project.app.authentication;
+	opens project.app.authentication to javafx.fxml;
+
+	exports project.app.games;
 	opens project.app.games to javafx.fxml;
 
 	exports project.app.games.chess;

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<Scene xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+    <AnchorPane maxHeight="336.0" maxWidth="432.0" minHeight="336.0" minWidth="432.0" prefHeight="336.0" prefWidth="432.0" style="-fx-background-color: #ffffff;">
+      <children>
+         <HBox alignment="CENTER">
+            <children>
+               <VBox prefHeight="200.0" prefWidth="100.0">
+                  <children>
+                     <Label text="GAME NAME" />
+                     <Pane fx:id="gamePane" prefHeight="200.0" prefWidth="200.0" />
+                  </children>
+               </VBox>
+               <VBox prefHeight="200.0" prefWidth="100.0">
+                  <children>
+                     <AnchorPane prefHeight="200.0" prefWidth="200.0">
+                        <children>
+                           <Button mnemonicParsing="false" text="Button" />
+                        </children>
+                     </AnchorPane>
+                     <Pane fx:id="chatPane" prefHeight="200.0" prefWidth="200.0" />
+                     <AnchorPane prefHeight="200.0" prefWidth="200.0">
+                        <children>
+                           <Button fx:id="forfeitButton" maxHeight="32.0" maxWidth="64.0" minHeight="32.0" minWidth="64.0" mnemonicParsing="false" onAction="#onForfeit" prefHeight="32.0" prefWidth="64.0" style="-fx-border-radius: 100; -fx-background-radius: 100; -fx-background-color: #d1ebea; -fx-border-color: transparent;" text="FORFEIT">
+                              <font>
+                                 <Font name="Comic Sans MS" size="10.0" />
+                              </font>
+                           </Button>
+                        </children>
+                     </AnchorPane>
+                  </children>
+               </VBox>
+            </children>
+         </HBox>
+         <Label layoutX="181.0" layoutY="10.0" text="OPPONENT:" />
+      </children></AnchorPane>
+</Scene>
