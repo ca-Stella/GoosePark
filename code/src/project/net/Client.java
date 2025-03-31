@@ -95,7 +95,7 @@ public class Client {
     }
 
     public User getUser() {
-        return null;
+        return user;
     }
 
     /**
