@@ -32,8 +32,8 @@ public class RegisterUser {
     static public User registerAccount(String username, String email, String password) throws UsernameIsInDatabaseException, EmailIsTakenException, InvalidPasswordException, InvalidUsernameException, InvalidEmailException{
         Pattern p = Pattern.compile("^(?![_.-])[A-Za-z0-9._%+-]+(?:[A-Za-z0-9._%+-]*[A-Za-z0-9])?@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$");
 
-        if (Client.readAllUsersFromDB() != null) {
-            for(User u: Client.readAllUsersFromDB()) {
+        if (Database.readAllUsersFromDB() != null) {
+            for(User u: Database.readAllUsersFromDB()) {
                 if (u.getUsername().equals(username)) {
                     throw new UsernameIsInDatabaseException("Username is already taken!");
                 }

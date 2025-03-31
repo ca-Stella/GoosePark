@@ -1,22 +1,10 @@
 package project.net;
 
-import com.google.api.core.ApiFuture;
-import com.google.cloud.firestore.DocumentReference;
-import com.google.cloud.firestore.DocumentSnapshot;
 import project.data.authentication.GameData;
 import project.data.authentication.User;
 import project.data.authentication.exceptions.InvalidEmailException;
 
-import com.google.auth.oauth2.GoogleCredentials;
-import com.google.cloud.firestore.Firestore;
-
-import com.google.firebase.FirebaseApp;
-import com.google.firebase.FirebaseOptions;
-import com.google.firebase.cloud.FirestoreClient;
-
-import java.io.FileInputStream;
 import java.io.IOException;
-import java.io.InputStream;
 
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
@@ -109,98 +97,6 @@ public class Client {
         return null;
     }
 
-    private static Firestore initDB() {
-        // Use a service account
-        try {
-            InputStream serviceAccount = new FileInputStream("src/main/resources/seng300-w25-db-firebase-adminsdk-fbsvc-b24bed2551.json");
-            GoogleCredentials credentials = GoogleCredentials.fromStream(serviceAccount);
-            FirebaseOptions options = new FirebaseOptions.Builder()
-                    .setCredentials(credentials)
-                    .build();
-            FirebaseApp.initializeApp(options);
-
-            Firestore db = FirestoreClient.getFirestore();
-            System.out.println("Firestore initialized successfully!");
-
-            return db;
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    /**
-     * This method adds a new user to the database. Autheniaction's methods first have to make a user then
-     * call this method for it to be added to the database. It takes in the new user that was created as
-     * a parameter. Returns a boolean value, false if adding the user was unsuccessful.
-     *
-     * @param user The new user created by the authenication team's code
-     * @return Boolean value that signifies whether adding the user was successful
-     * */
-    public static boolean addUserToDB(User user) {
-        return false;
-    }
-
-    /**
-     * Looks up user in the database. Takes in a User object as param, it really only needs the username attribute
-     * when the method is called. The method then makes a request to the DB using the username and then the DB returns
-     * the rest of the attributes that the user should have. With the information from the DB the user object is editted
-     * and returned.
-     *
-     * @param userID The username of the user to read from the DB
-     * @return The user object with new information from the DB
-     * */
-    public static User readUserFromDB(String userID) {
-        try {
-            Firestore db = initDB();
-            DocumentReference docRef = db.collection("users").document(userID);
-            // asynchronously retrieve the document
-            ApiFuture<DocumentSnapshot> future = docRef.get();
-
-            // future.get() blocks on response
-            DocumentSnapshot document = future.get();
-
-
-            if (document.exists()) {
-                Map<String, Object> resp = document.getData();
-                System.out.println("Document data: " + resp);
-
-                User user = new User((String)resp.get("user_name"), (String)resp.get("email"), (String)resp.get("password"),
-                        (String)userID);
-
-
-                List<Object> objects2 = Arrays.asList(resp.get("gameHistory"));
-                System.out.println(objects2);
-
-            } else {
-                System.out.println("No such document!");
-            }
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
-        return null;
-    }
-
-    /**
-     * Returns an ArrayList of all users in the database.
-     *
-     * @return The ArrayList with User objects, contains all users in DB
-     * */
-    public static ArrayList<User> readAllUsersFromDB() {
-        return null;
-    }
-
-    /**
-     * Looks up user in the database. Takes in a User object as param, the user to be editted on the DB. The method then
-     * updates the user information on the DB. The method then returns a boolean value indicating whether the update
-     * was successful, false if unsuccessful.
-     *
-     * @param user The user object with new information that needs to be updated on the DB
-     * @return Boolean value indicating whether the update was successful, false if unsuccessful.
-     * */
-    public static boolean updateUserInfoDB(User user) {
-        return false;
-    }
-
     /**
      * Validates the recipients email address, sends an email to the recipient with the given subject and body.
      * @param recipient The recipient's email address
@@ -248,7 +144,7 @@ public class Client {
      *@return void
      *
      **/
-    public static  void addObserver(Observer observer) {
+    public static void addObserver(Observer observer) {
         if(observer != null && !observerList.contains(observer)){ // Check if the user account exist
             observerList.add(observer);                           // add observer to observer list
         }
