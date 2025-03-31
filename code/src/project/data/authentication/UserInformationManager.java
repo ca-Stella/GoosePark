@@ -1,14 +1,18 @@
 package project.data.authentication;
 
-import project.data.authentication.exceptions.CannotUpdateUserInformationException;
-import project.data.authentication.exceptions.NotLoggedInException;
+import project.data.authentication.exceptions.*;
+import project.data.matchmaking.MatchManager;
+
+import java.security.InvalidAlgorithmParameterException;
+import java.util.ArrayList;
+import java.util.regex.Pattern;
 
 /**
  * UserInformationManager
  *
  * Handles requests to update information about a user
  *
- * @author
+ * @author Jason Duong
  */
 
 public class UserInformationManager {
@@ -17,63 +21,234 @@ public class UserInformationManager {
      *
      * @param  player Player whose username will be changed
      * @param  newUsername New username for player
-     * @throws CannotUpdateUserInformationException If updating is unsuccessful
+     * @throws UserDoesNotExistException If the player is null
+     * @throws UsernameIsInDatabaseException If the new username is already taken
+     * @throws InvalidUsernameException If the new username violates formatting requirements. Specific details mentioned in message
      * @throws NotLoggedInException If player is not logged in but attempts to change their information
-     * @author Person1
+     * @author Jason Duong
      */
-    static public void changeUsername(User player, String newUsername) throws CannotUpdateUserInformationException, NotLoggedInException {
-        //check for valid username (make sure username conforms to req, idk what thatll be though)
+    static public void changeUsername(User player, String newUsername) throws InvalidUsernameException, UsernameIsInDatabaseException, UserDoesNotExistException, NotLoggedInException {
+        //--Checks if the player is null--
+        if (player == null){
+            throw new UserDoesNotExistException("User is null");
+        }
+        //--------------------------------
+
+        //--Checks if the player is logged in--
+        if (!player.getAccountLockedStatus()){//Player is not logged in
+            throw new NotLoggedInException("");
+        }
+        //-------------------------------------
+
+        //--Checks if the new username is taken--
+        ArrayList<User> listOfAllPlayers = Database.readAllUsersFromDB();//Gets the list of every player in the database
+
+        //For each loop that iterates through every player in the database
+        for (User nextPlayer : listOfAllPlayers) {//Gets the next player in the list
+            if (nextPlayer.getUsername().equals(newUsername)) {//If there's a player with the same username
+                throw new UsernameIsInDatabaseException("");
+            }
+        }
+        //---------------------------------------
+
+        //--Checks if the new username is too short (< 5) or too long (> 12)--
+        if (newUsername.length() < 5){//The new username is too short
+            throw new InvalidUsernameException("Username is too short");
+        } else if (newUsername.length() > 12){//The new username is too long
+            throw new InvalidUsernameException("Username is too long");
+        }
+        //--------------------------------------------------------------------
+
+        //--Checks if the new username contains any spaces--
+        if (newUsername.contains(" ")){//If the new username contains any spaces
+            throw new InvalidUsernameException("Username contains a space");
+        }
+        //--------------------------------------------------
+
+        //--Updates username--
+        player.setUsername(newUsername);//Changes the player's username once all input checks have been passed
+        //--------------------
     }
 
     /**
      * Change a player's email
      *
-     * @param  player Player whose username will be changed
+     * @param  player Player whose email will be changed
      * @param  newEmail New email for player
-     * @throws CannotUpdateUserInformationException If updating is unsuccessful
+     * @throws UserDoesNotExistException If the given user is null
+     * @throws EmailIsTakenException If the new email already exists in the database
+     * @throws InvalidEmailException If the new email violates formatting requirements ('text@text.text')
      * @throws NotLoggedInException If player is not logged in but attempts to change their information
-     * @author Person1
+     * @author Nick Holt, Jason Duong
      */
-    static public void changeEmail(User player, String newEmail) throws CannotUpdateUserInformationException, NotLoggedInException {
-        //check for valid email
+    static public void changeEmail(User player, String newEmail) throws UserDoesNotExistException, EmailIsTakenException, InvalidEmailException, NotLoggedInException {
+        //--Checks if the player is null--
+        if (player == null){
+            throw new UserDoesNotExistException("User is null");
+        }
+        //--------------------------------
+
+        //--Checks if the player is logged in--
+        if (!player.getAccountLockedStatus()){//Player is not logged in
+            throw new NotLoggedInException("");
+        }
+        //-------------------------------------
+
+        //--Checks if the new email is taken--
+        ArrayList<User> listOfAllPlayers = Database.readAllUsersFromDB();//Gets the list of every player in the database
+
+        //For each loop that iterates through every player in the database
+        for (User nextPlayer : listOfAllPlayers) {//Gets the next player in the list
+            if (nextPlayer.getEmail().equals(newEmail)) {//If there's a player with the same email
+                throw new EmailIsTakenException("");
+            }
+        }
+        //---------------------------------------
+
+        //--Checks if the email is in the format of 'text@text.text'--
+        Pattern p = Pattern.compile("^(?![_.-])[A-Za-z0-9._%+-]+(?:[A-Za-z0-9._%+-]*[A-Za-z0-9])?@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$");//Creates a regex expression in the form of 'text@text.text'
+        if (!p.matcher(newEmail).matches()){//If the new email does not match the above regex expression
+            throw new InvalidEmailException("");
+        }
+        //------------------------------------------------------------
+
+        //--Updates email--
+        player.setEmail(newEmail);
+        //-----------------
     }
 
     /**
      * Change a player's password
      *
-     * @param  player Player whose username will be changed
+     * @param  player Player whose password will be changed
      * @param  newPassword New password for player
-     * @throws CannotUpdateUserInformationException If updating is unsuccessful
+     * @throws UserDoesNotExistException If the user is null
+     * @throws InvalidPasswordException If the new password violates formatting requirements. See exception message for details
      * @throws NotLoggedInException If player is not logged in but attempts to change their information
-     * @author Person1
+     * @author Nick Holt, Jason Duong
      */
-    static public void changePassword(User player, String newPassword) throws CannotUpdateUserInformationException, NotLoggedInException {
-        //check for valid data (password must meet specific reqs, idk what they are at this time)
+    static public void changePassword(User player, String newPassword) throws UserDoesNotExistException, CannotUpdateUserInformationException, NotLoggedInException {
+        //--Checks if the player is null--
+        if (player == null){
+            throw new UserDoesNotExistException("User is null");
+        }
+        //--------------------------------
+
+        //--Checks if the player is logged in--
+        if (!player.getAccountLockedStatus()){//Player is not logged in
+            throw new NotLoggedInException("");
+        }
+        //-------------------------------------
+
+        //--Checks if the password is <6--
+        if (newPassword.length() < 6){
+            throw new InvalidPasswordException("Password is too short (< 6 characters)");
+        }
+        //--------------------------------
+
+        //--Checks if the password contains no special characters--
+        if (newPassword.matches("[A-Za-z0-9]+")){//The new password matches a regex expression of no special characters
+            throw new InvalidPasswordException("Password contains no special characters");
+        }
+        //---------------------------------------------------------
+
+        //--Updates password--
+        player.setPassword(newPassword);
+        //--------------------
     }
 
     /**
      * Change a player's elo score
      *
-     * @param  player Player whose username will be changed
+     * @param  player Player whose elo score will be changed
      * @param  newElo New elo score for player
-     * @throws CannotUpdateUserInformationException If updating is unsuccessful
+     * @param  gameType The game whose associated elo rank will change in
+     * @throws UserDoesNotExistException If the user is null
+     * @throws CannotUpdateUserInformationException If the new elo violates formatting requirements. See exception message for more details
      * @throws NotLoggedInException If player is not logged in but attempts to change their information
-     * @author Person1
+     * @author Jason Duong
      */
-    static public void changeElo(User player, int newElo) throws CannotUpdateUserInformationException, NotLoggedInException {
-        //check for valid data (newElo >= 0 or whatever the min elo is)
+    static public void changeElo(User player, int newElo, MatchManager.GameType gameType) throws UserDoesNotExistException, CannotUpdateUserInformationException, NotLoggedInException {
+        //--Checks if the player is null--
+        if (player == null){
+            throw new UserDoesNotExistException("User is null");
+        }
+        //--------------------------------
+
+        //--Checks if the player is logged in--
+        if (!player.getAccountLockedStatus()){//Player is not logged in
+            throw new NotLoggedInException("");
+        }
+        //-------------------------------------
+
+        //--Check if the new elo is <0--
+        if (newElo < 0){//Elo provided is negative
+            throw new CannotUpdateUserInformationException("Given elo rank is negative");
+        }
+        //------------------------------
+
+        //--Check if the new elo is above the set maximum--
+        //may add depending on ldb team
+        //-------------------------------------------------
+
+        //--Update the player's elo rank--
+        player.setElo(gameType, newElo);
+        //--------------------------------
     }
 
     /**
      * Change a player's game history
      *
-     * @param  player Player whose username will be changed
+     * @param  player Player whose game history will be changed
      * @param  data Data to add onto existing game history
-     * @throws CannotUpdateUserInformationException If updating is unsuccessful
+     * @throws UserDoesNotExistException If the player is null or the opponent does not exist. See exception message for more details
+     * @throws CannotUpdateUserInformationException If the given parameters not follow proper formatting (specific violations mentioned in exception message)
      * @throws NotLoggedInException If player is not logged in but attempts to change their information
-     * @author Person1
+     * @author Jason Duong
      */
-    static public void changeGameHistory(User player, GameData data) throws CannotUpdateUserInformationException, NotLoggedInException {
-        //double check for valid data (not null GameData for ex)
+    static public void changeGameHistory(User player, GameData data) throws CannotUpdateUserInformationException, NotLoggedInException, UserDoesNotExistException {
+        //--Checks if the player is null--
+        if (player == null){
+            throw new UserDoesNotExistException("User is null");
+        }
+        //--------------------------------
+
+        //--Checks if the player is logged in--
+        if (!player.getAccountLockedStatus()){//Player is not logged in
+            throw new NotLoggedInException("");
+        }
+        //-------------------------------------
+
+        //--Checks if data.getGameID() returns a proper game ID--
+        if (!(data.getGameID().substring(0,3).equalsIgnoreCase("CHS") || data.getGameID().substring(0,3).equalsIgnoreCase("TTT") || data.getGameID().substring(0,3).equalsIgnoreCase("CT4"))){//Checks if gameID does not pertain to an actual game
+            throw new CannotUpdateUserInformationException("Invalid game ID");
+        }
+        //-------------------------------------------------------
+
+        //--Checks if data.getChangeInElo() will not reduce the player's elo past 0 if applicable--
+        if (data.getGameID().substring(0,3).equalsIgnoreCase("CHS")){//Game ID is for chess
+            if ((player.getElo(MatchManager.GameType.CHESS) + data.getChangeInElo()) < 0){//If the user's elo will be negative after the elo changes (cannot have negative elo)
+                throw new CannotUpdateUserInformationException("Elo cannot be negative after game session");
+            }
+        } else if (data.getGameID().substring(0,3).equalsIgnoreCase("CT4")){//Game ID is for connect 4
+            if ((player.getElo(MatchManager.GameType.CONNECT4) + data.getChangeInElo()) < 0){//If the user's elo will be negative after the elo changes (cannot have negative elo)
+                throw new CannotUpdateUserInformationException("Elo cannot be negative after game session");
+            }
+        } else {//Game ID is for tic tac toe
+            if ((player.getElo(MatchManager.GameType.TIC_TAC_TOE) + data.getChangeInElo()) < 0){//If the user's elo will be negative after the elo changes (cannot have negative elo)
+                throw new CannotUpdateUserInformationException("Elo cannot be negative after game session");
+            }
+        }
+        //-----------------------------------------------------------------------------------------
+
+        //--Checks if data.getOpponentID() returns a valid ID that corresponds to a player in the database--
+        if (Database.readUserFromDBWithUID(data.getOpponentID()) == null){//If there is no user with this user ID in the database
+            throw new UserDoesNotExistException("Opponent ID cannot be found in the database");
+        }
+        //--------------------------------------------------------------------------------------------------
+
+        //--Update user's game history--
+        player.setGameHistory(data);
+        //------------------------------
     }
 }

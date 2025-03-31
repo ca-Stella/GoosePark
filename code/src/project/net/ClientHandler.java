@@ -1,0 +1,100 @@
+package project.net;
+
+import project.data.authentication.User;
+
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.net.Socket;
+import java.util.List;
+
+/**
+ * A class to handle individual client connections to the server.
+ * The server should create a new ClientHandler for each client
+ * that connects to the server, and start its run() process on a
+ * new thread.
+ */
+public class ClientHandler implements Runnable {
+    private Socket clientSocket;
+    private ObjectOutputStream oos;
+    private ObjectInputStream ois;
+    private User user = null;
+
+    /**
+     * Creates a ClientHandler for the client connected by the specified
+     * socket.
+     * @param clientSocket the socket to communicate with the client
+     */
+    public ClientHandler(Socket clientSocket) {
+        this.clientSocket = clientSocket;
+        try {
+            oos = new ObjectOutputStream(this.clientSocket.getOutputStream());
+            oos.flush();
+            ois = new ObjectInputStream(this.clientSocket.getInputStream());
+        } catch (IOException e) {
+            System.out.println("Error connecting client.");
+        }
+    }
+
+    /**
+     * Sends a response back to the client being handled.
+     * @param response the response message
+     */
+    public void sendResponse(Message response) {
+        try {
+            oos.writeObject(response);
+        } catch (IOException e) {
+            System.out.println("Error sending response to client.");
+        }
+    }
+
+    /**
+     * Gets the user logged into the client being handled.
+     * @return the user
+     */
+    public User getUser() {
+        return user;
+    }
+
+    /**
+     * Runs the client handling process. While the client in connected,
+     * requests from the client are constantly listened for and dealt
+     * with according to their purposes.
+     */
+    @Override
+    public void run() {
+        while (clientSocket.isConnected()) {
+            try {
+                Object object = ois.readObject();
+                if (object instanceof Message request) {
+                    handleRequest(request);
+                }
+            } catch (IOException | ClassNotFoundException e) {
+                System.out.println(e);
+            }
+        }
+    }
+
+    /**
+     * Handles a client request.
+     * @param request the request to handle
+     */
+    private void handleRequest(Message request) {
+        // TODO:
+        //  implement synchronous responses that confirm success/failure of requests
+        //  using return value from Server.handleRequest()
+        switch (request.type) {
+            case LOGIN:
+                if (request.data instanceof User userToLogin) {
+                    user = userToLogin;
+                }
+                break;
+            case LOGOUT:
+                user = null;
+                break;
+            default:
+                Server.handleRequest(request, user.getUserID());
+                break;
+        }
+    }
+}
