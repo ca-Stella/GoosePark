@@ -96,11 +96,6 @@ public class Database {
         return null;
     }
 
-    private static ArrayList<String> parseArr(String stringArr) {
-
-
-    }
-
     /**
      * Returns an ArrayList of all users in the database.
      *
