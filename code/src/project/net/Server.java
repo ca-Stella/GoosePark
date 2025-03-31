@@ -152,6 +152,13 @@ public final class Server {
     private static boolean sendFriendRequest(Object friendRequestData, String originUserID) {
         return true;
     }
+
+    /**
+     * Ends a match.
+     * @param gameID the gameID of the match to end
+     * @param winner the winner of the match (player1 = 0, player2 = 1, draw = -1)
+     * @return true if the match was ended successfully, false otherwise
+     */
     private static boolean endGame(String gameID, int winner) {
         Match match = matchManager.getMatch(gameID);
         try {
@@ -164,6 +171,7 @@ public final class Server {
                     playerClientHandler.sendResponse(new Message(MessageType.USER_INFORMATION_UPDATED, null));
                 }
             }
+            matchManager.removeMatch(gameID);
         } catch (Match.InvalidStateException e) {
             System.out.println(e);
             return false;
