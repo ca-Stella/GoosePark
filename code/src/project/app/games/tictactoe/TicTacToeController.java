@@ -68,7 +68,7 @@ public class TicTacToeController extends AbstractGameController {
 
 
     public TicTacToeController(Stage stage, User player, User opponent) {
-        super(stage, null, player, opponent, "");
+        super(stage, null, player, opponent, "tictactoe.fxml");
         //TODO EDIT LATER
         myPiece = PieceType.O;
         game = new TicTacToeGameLogic();
@@ -186,15 +186,6 @@ public class TicTacToeController extends AbstractGameController {
         }
     }
 
-
-    /**
-     * Takes input from the network in the form of a string and creates a MoveInfo object.
-     * @param object The input from the network.
-     */
-    @Override
-    public void update(Object object) {
-
-    }
 
     /**
      * Sends a message through the network.

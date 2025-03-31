@@ -5,6 +5,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
 import project.app.AbstractController;
+import project.app.games.tictactoe.TicTacToe;
+import project.app.games.tictactoe.TicTacToeController;
 import project.data.authentication.User;
 import project.net.Server;
 
@@ -69,6 +71,10 @@ public class GameSelectMenuController extends AbstractController {
 	@FXML
 	protected void onSelectTicTacToe() {
 //		selectedGame = "tictactoe";
+		// TODO WILL DELETE; FOR NOW
+
+		TicTacToeController ticTacToeController = new TicTacToeController(getStage(), null, null);
+		ticTacToeController.start();
 	}
 
 	@FXML

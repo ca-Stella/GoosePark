@@ -25,7 +25,7 @@
                </HBox>
                <VBox prefHeight="200.0" prefWidth="158.0" style="-fx-border-style: none;">
                   <children>
-                     <Button fx:id="playGameButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="PLAY GAME" />
+                     <Button fx:id="playGameButton" onAction="#onPlayGame" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="PLAY GAME" />
                      <Button fx:id="viewLeaderboardButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="VIEW LEADERBOARDS" />
                   </children>
                </VBox>
