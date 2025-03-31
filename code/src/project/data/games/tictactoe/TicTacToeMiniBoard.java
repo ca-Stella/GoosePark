@@ -205,10 +205,6 @@ public class TicTacToeMiniBoard extends AbstractBoard {
         return this.isFull;
     }
 
-    public ArrayList<ArrayList<TicTacToeTile>> getTiles(){
-        return this.tiles;
-    }
-
     /**
      * Converts MiniBoard to string for output. In the form:
      * ___

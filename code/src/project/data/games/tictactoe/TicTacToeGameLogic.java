@@ -21,12 +21,14 @@ import java.util.Random;
 
 public class TicTacToeGameLogic implements IGameLogic {
 
+    private final PieceType player;
     private String rulesPath;
     private TicTacToeBoard board;
 
 
-    public TicTacToeGameLogic() {
+    public TicTacToeGameLogic(PieceType player) {
         this.board = new TicTacToeBoard();
+        this.player = player;
     }
 
     /**
@@ -46,15 +48,19 @@ public class TicTacToeGameLogic implements IGameLogic {
     @Override
     public WinState getGameEndState() {
         if (!checkGameEnd()){                       //if the game has not ended, checks if there are any valid moves
-            if (board.getValidMinis().isEmpty()){   //if there are no valid mini, meaning a move can be made no where
-                return WinState.TIE;                //returns TIE as all boards are filled
+            for (int i = 0; i < 9; i++) {
+                Position pos = Position.indToPos(i);
+                if (!board.getMini(pos).getIsFull()){
+                    return WinState.NONE;
+                }
             }
-            else {
-                return WinState.NONE;       //else returns NONE as there are places where pieces can be placed
-            }
+            return WinState.TIE;       //else returns NONE as there are places where pieces can be placed
         }
-        else {                              //else returns false
+        else if (board.checkWin() == player){
             return WinState.WIN;
+        }
+        else {
+            return WinState.LOSE;
         }
     }
 

@@ -82,7 +82,7 @@ public class TicTacToeController extends AbstractGameController {
         super(stage, null, player, opponent, "tictactoe.fxml");
         //TODO EDIT LATER
         myPiece = PieceType.O;
-        game = new TicTacToeGameLogic();
+        game = new TicTacToeGameLogic(myPiece);
         miniIdToPos = new HashMap<>();
         miniPosToGrid = new HashMap<>();
         buttons = new ArrayList<>();

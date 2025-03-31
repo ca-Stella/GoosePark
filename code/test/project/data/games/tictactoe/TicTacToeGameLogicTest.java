@@ -2,6 +2,7 @@ package project.data.games.tictactoe;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import project.data.games.WinState;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -15,45 +16,99 @@ class TicTacToeGameLogicTest {
 
     @BeforeEach
     void BeforeEach() {
-        game = new TicTacToeGameLogic();
+        game = new TicTacToeGameLogic(pieceX);
         board = game.getBoard();
         pieceX = PieceType.X;
     }
 
     @Test
     void  testTTTGameLogicCheckGameEndOngoingGame() {
+        assertFalse(game.checkGameEnd());
     }
 
     @Test
     void  testTTTGameLogicCheckGameEndWinningGame() {
+        board.getMini(Position.TOPLEFT).placePiece(Position.TOPLEFT, PieceType.X);
+        board.getMini(Position.TOPLEFT).placePiece(Position.TOP, PieceType.X);
+        board.getMini(Position.TOPLEFT).placePiece(Position.TOPRIGHT, PieceType.X);
+        board.getMini(Position.MIDLEFT).placePiece(Position.TOPLEFT, PieceType.X);
+        board.getMini(Position.MIDLEFT).placePiece(Position.MID, PieceType.X);
+        board.getMini(Position.MIDLEFT).placePiece(Position.BOTRIGHT, PieceType.X);
+        board.getMini(Position.BOTLEFT).placePiece(Position.TOPRIGHT, PieceType.X);
+        board.getMini(Position.BOTLEFT).placePiece(Position.MID, PieceType.X);
+        board.getMini(Position.BOTLEFT).placePiece(Position.BOTLEFT, PieceType.X);
+        assertTrue(game.checkGameEnd());
     }
 
 
     @Test
     void  testTTTGameLogicCheckGameEndTiedGame() {
+        board.getMini(Position.TOPLEFT).setIsFull();
+        board.getMini(Position.TOP).setIsFull();
+        board.getMini(Position.TOPRIGHT).setIsFull();
+        board.getMini(Position.MIDLEFT).setIsFull();
+        board.getMini(Position.MID).setIsFull();
+        board.getMini(Position.MIDRIGHT).setIsFull();
+        board.getMini(Position.BOTLEFT).setIsFull();
+        board.getMini(Position.BOT).setIsFull();
+        board.getMini(Position.BOTRIGHT).setIsFull();
+        assertTrue(game.checkGameEnd());
     }
 
     @Test
     void  testTTTGameLogicGetGameEndStateOngoing() {
+        assertEquals(game.getGameEndState(), WinState.NONE);
     }
 
 
     @Test
     void  testTTTGameLogicGetGameEndStateWin() {
+        board.getMini(Position.TOPLEFT).placePiece(Position.TOPLEFT, PieceType.X);
+        board.getMini(Position.TOPLEFT).placePiece(Position.TOP, PieceType.X);
+        board.getMini(Position.TOPLEFT).placePiece(Position.TOPRIGHT, PieceType.X);
+        board.getMini(Position.MIDLEFT).placePiece(Position.TOPLEFT, PieceType.X);
+        board.getMini(Position.MIDLEFT).placePiece(Position.MID, PieceType.X);
+        board.getMini(Position.MIDLEFT).placePiece(Position.BOTRIGHT, PieceType.X);
+        board.getMini(Position.BOTLEFT).placePiece(Position.TOPRIGHT, PieceType.X);
+        board.getMini(Position.BOTLEFT).placePiece(Position.MID, PieceType.X);
+        board.getMini(Position.BOTLEFT).placePiece(Position.BOTLEFT, PieceType.X);
+        assertEquals(game.getGameEndState(), WinState.WIN);
     }
 
 
     @Test
     void  testTTTGameLogicGetGameEndStateLoss() {
+        board.getMini(Position.TOPLEFT).placePiece(Position.TOPLEFT, PieceType.O);
+        board.getMini(Position.TOPLEFT).placePiece(Position.TOP, PieceType.O);
+        board.getMini(Position.TOPLEFT).placePiece(Position.TOPRIGHT, PieceType.O);
+        board.getMini(Position.MIDLEFT).placePiece(Position.TOPLEFT, PieceType.O);
+        board.getMini(Position.MIDLEFT).placePiece(Position.MID, PieceType.O);
+        board.getMini(Position.MIDLEFT).placePiece(Position.BOTRIGHT, PieceType.O);
+        board.getMini(Position.BOTLEFT).placePiece(Position.TOPRIGHT, PieceType.O);
+        board.getMini(Position.BOTLEFT).placePiece(Position.MID, PieceType.O);
+        board.getMini(Position.BOTLEFT).placePiece(Position.BOTLEFT, PieceType.O);
+        assertEquals(game.getGameEndState(), WinState.LOSE);
     }
 
     @Test
     void  testTTTGameLogicGetGameEndStateTie() {
+        board.getMini(Position.TOPLEFT).setIsFull();
+        board.getMini(Position.TOP).setIsFull();
+        board.getMini(Position.TOPRIGHT).setIsFull();
+        board.getMini(Position.MIDLEFT).setIsFull();
+        board.getMini(Position.MID).setIsFull();
+        board.getMini(Position.MIDRIGHT).setIsFull();
+        board.getMini(Position.BOTLEFT).setIsFull();
+        board.getMini(Position.BOT).setIsFull();
+        board.getMini(Position.BOTRIGHT).setIsFull();
+        assertEquals(game.getGameEndState(), WinState.TIE);
     }
 
     @Test
     void  testTTTGameLogicUpdateBoardWithValidMove() {
-        //TODO IDK
+        TicTacToeMoveInfo moveInfo = new TicTacToeMoveInfo("4 4 1 4 4");
+        game.updateBoard(moveInfo);
+
     }
 
     @Test
