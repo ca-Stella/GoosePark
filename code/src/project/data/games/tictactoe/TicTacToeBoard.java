@@ -35,8 +35,9 @@ public class TicTacToeBoard extends AbstractBoard {
         //This is done as in the beginning, all the valid boards are valid.
         validMiniBoards.addAll(List.of(Position.values()));
 
-        for (int i = 0; i < 3; i++) {         //TODO this is needed right? we didn't have it and to me if felt like this
-            ArrayList<TicTacToeMiniBoard> row = new ArrayList<>();  //TODO is basic so maybe it is implemented somewhere else
+        //This adds a mini board at each position.
+        for (int i = 0; i < 3; i++) {
+            ArrayList<TicTacToeMiniBoard> row = new ArrayList<>();
             for (int j = 0; j < 3; j++) {
                 row.add(new TicTacToeMiniBoard());
             }
@@ -71,11 +72,15 @@ public class TicTacToeBoard extends AbstractBoard {
         Position first = miniIdToPos.get(firstId);
         Position second = miniIdToPos.get(secondId);
 
-        //TODO Maybe add comments for readability?
+        //This makes a temp board1 to store the first board to be swapped.
+        //Puts the second board in the first board's position.
+        //And then puts the first board in the second board's position.
         TicTacToeMiniBoard board1 = board.get(first.getRow()).get(first.getCol());
         board.get(first.getRow()).set(first.getCol(), board.get(second.getRow()).get(second.getCol()));
         board.get(second.getRow()).set(second.getCol(), board1);
 
+        //This replaces the id of both the boards in the hashmap that stores the initial and current pos
+        //of each board.
         miniIdToPos.replace(firstId, second);
         miniIdToPos.replace(secondId, first);
     }
@@ -89,12 +94,9 @@ public class TicTacToeBoard extends AbstractBoard {
     public void setValidMinis(ArrayList<Position> positions) {
         // Clear valid mini boards
         validMiniBoards.clear();
-        for (Position position : positions) {
-            validMiniBoards.add(position);
-        }
+        validMiniBoards.addAll(positions);
     }
 
-// TODO
     // TODO if board at position is full, then let every board that is not full be valid
     // TODO if board at position is not full, compute the valid position (ID) that the next player can play in
     /**
@@ -124,11 +126,12 @@ public class TicTacToeBoard extends AbstractBoard {
     }
 
 
-    //TODO JAVADOCS
+    /**
+     * This method is used to check for the win in big board.
+     * @return the piece that won on the big board, null if no piece has won yet.
+     */
     public PieceType checkWin(){
-        /**
-         * This for loop checks for all the rows and columns for win
-         */
+        //This for loop checks for all the rows and columns for win
         for (int i = 0; i < 3; i++) {
             if (board.get(i).get(0).getWinner() == board.get(i).get(1).getWinner() && board.get(i).get(1).getWinner() == board.get(i).get(2).getWinner()) {
                 return board.get(i).get(0).getWinner();
@@ -137,18 +140,15 @@ public class TicTacToeBoard extends AbstractBoard {
                 return board.get(0).get(i).getWinner();
             }
         }
-        /**
-         * This checks for the diagonals
-         */
+
+        //This checks win for the diagonals
         if (board.get(0).get(0).getWinner() == board.get(1).get(1).getWinner() && board.get(1).get(1).getWinner() == board.get(2).get(2).getWinner()) {
             return board.get(1).get(1).getWinner();
         }
         else if (board.get(2).get(0).getWinner() == board.get(1).get(1).getWinner() && board.get(1).get(1).getWinner() == board.get(0).get(2).getWinner()){
             return board.get(1).get(1).getWinner();
         }
-        /**
-         * If there are no wins for both the pieceType, returns null
-         */
+        //If there are no wins for both the pieceType, returns null
         return null;
     }
 

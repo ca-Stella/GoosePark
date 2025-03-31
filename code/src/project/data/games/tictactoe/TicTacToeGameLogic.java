@@ -155,11 +155,23 @@ public class TicTacToeGameLogic implements IGameLogic {
         return random.nextInt(0,9);
     }
 
-    //TODO i need a way to know if a move WILL lead to a board win from controller (without playing the move yet)
+    /**
+     * This method is used to simulate if a move on the board will win.
+     * @param miniIdPos is the position of the mini board on the big board.
+     * @param tilePos is the position of the tile on the mini board.
+     * @param piece is the piece that will be placed on the tile.
+     * @return returns true if the move done will win, else returns false.
+     */
     public boolean willMiniWin(Position miniIdPos, Position tilePos, PieceType piece) {
-        return true;
+        TicTacToeBoard dummy = getBoard();
+        dummy.getMini(miniIdPos).placePiece(tilePos, piece);
+        return dummy.getMini(miniIdPos).getWinner() == piece;
     }
 
+    /**
+     * This method is used to get the board.
+     * @return returns the board.
+     */
     public TicTacToeBoard getBoard() {
         return this.board;
     }
