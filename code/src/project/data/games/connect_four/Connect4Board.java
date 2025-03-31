@@ -41,12 +41,14 @@ public class Connect4Board extends AbstractBoard {
     //Mouse last click
     private int clk_x,clk_y;
 
+    private ChipType player_chip;
+
 
     public Connect4Board(GridPane gp,ChipType player_chip){
-
+        this.player_chip = player_chip;
         //load images
         //player chip # = pc_#
-        Image pc_1 = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/project/app/games/connect_four/resources/GreenBombC4Chip.png")));
+        Image pc_1 = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/project/app/games/connect_four/resources/GreenPlainC4Chip.png")));
         Image pc_2 = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/project/app/games/connect_four/resources/GreenBombC4Chip.png")));
         Image pc_3 = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/project/app/games/connect_four/resources/GreenGravityC4Chip.png")));
         Image pc_4 = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/project/app/games/connect_four/resources/GreenNopeC4Chip.png")));
@@ -54,7 +56,7 @@ public class Connect4Board extends AbstractBoard {
         playerChips.addAll(Arrays.asList(pc_1,pc_2,pc_3,pc_4));
 
         //opponent chip # = oc_#
-        Image oc_1 = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/project/app/games/connect_four/resources/RedBombC4Chip.png")));
+        Image oc_1 = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/project/app/games/connect_four/resources/RedPlainC4Chip.png")));
         Image oc_2 = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/project/app/games/connect_four/resources/RedBombC4Chip.png")));
         Image oc_3 = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/project/app/games/connect_four/resources/RedGravityC4Chip.png")));
         Image oc_4 = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/project/app/games/connect_four/resources/RedNopeC4Chip.png")));
@@ -352,6 +354,133 @@ public class Connect4Board extends AbstractBoard {
 
         drop.play();
     }
+
+    public void dropChipAnimation(int col, int row, ChipType player, Direction direction) {
+        int targetRow = row;
+        int targetCol = col;
+
+        // Calculate the target position based on the direction
+        if (direction == Direction.DOWN) {
+            targetRow = getBottom(col);
+        } else if (direction == Direction.UP) {
+            targetRow = getTop(col);
+        } else if (direction == Direction.LEFT) {
+            targetCol = getLeft(row);
+        } else if (direction == Direction.RIGHT) {
+            targetCol = getRight(row);
+        }
+
+        // If no valid target is found, return
+        if (targetRow == -1 || targetCol == -1) {
+            return;
+        }
+
+        // Create the falling chip image
+        ImageView fallingChip = new ImageView(player == ChipType.RED ? playerChips.getFirst() : opponentChips.getFirst());
+        fallingChip.toBack();
+        fallingChip.setFitWidth(45);
+        fallingChip.setFitHeight(45);
+
+        // Initial position of the chip
+        double startX = gripPane.getLayoutX() + (col * 45) + 10;
+        double startY = gripPane.getLayoutY() + (row * 45) + 10;
+
+        // Set the initial position based on the direction
+        switch (direction) {
+            case DOWN:
+                startY = 0; // Start from the top
+                break;
+            case UP:
+                startY = gripPane.getLayoutY() + 22.5 + (size - 2) * 45; // Start from the bottom
+                break;
+            case LEFT:
+                startX = gripPane.getLayoutX() + (size - 2) * 45; // Start from the right
+                break;
+            case RIGHT:
+                startX = 0; // Start from the left
+                break;
+        }
+
+        // Set the calculated position
+        fallingChip.setLayoutX(startX);
+        fallingChip.setLayoutY(startY);
+
+        // Add the chip to the parent container
+        AnchorPane parent = (AnchorPane) gripPane.getParent();
+        parent.getChildren().add(fallingChip);
+        fallingChip.toBack();
+
+        // Create the translation transition for the chip drop/move
+        TranslateTransition drop = new TranslateTransition(Duration.millis(2000), fallingChip);
+        switch (direction) {
+            case DOWN:
+                drop.setToY((targetRow * 45) + 8 + gripPane.getLayoutY());
+                break;
+            case UP:
+                drop.setToY(-(targetRow * 45) + 8 + gripPane.getLayoutY());
+                break;
+            case LEFT:
+                drop.setToX(-(45*6));
+                break;
+            case RIGHT:
+                drop.setToX((targetCol * 45) + 8 + gripPane.getLayoutX());
+                break;
+        }
+
+        int finalRow = targetRow;
+        int finalCol = targetCol;
+
+        // Handle the drop completion with a bounce effect
+        drop.setOnFinished(e -> {
+            // Create a bounce effect when the chip lands
+            ScaleTransition bounce = new ScaleTransition(Duration.millis(150), fallingChip);
+            bounce.setFromY(1.0);
+            bounce.setToY(1.2);
+            bounce.setAutoReverse(true);
+            bounce.setCycleCount(2);
+
+            bounce.setOnFinished(ev -> {
+                // Remove the animated chip and update the board state
+                parent.getChildren().remove(fallingChip);
+                board[finalRow][finalCol].setChip(player);
+            });
+
+            bounce.play();
+        });
+
+        // Play the drop animation
+        drop.play();
+    }
+    private int getTop(int col) {
+        for (int row = 0; row < size; row++) {
+            if (board[row][col].getChip() == ChipType.NONE) {
+                return row;
+            }
+        }
+        return -1;  // No available space at the top
+    }
+
+
+    private int getRight(int row) {
+        for (int col = size - 1; col >= 0; col--) {
+            if (board[row][col].getChip() == ChipType.NONE) {
+                return col;
+            }
+        }
+        return -1;
+    }
+
+    private int getLeft(int row) {
+        for (int col = 0; col < size; col++) {
+            if (board[row][col].getChip() == ChipType.NONE) {
+                return col;
+            }
+        }
+        return -1;  // No available space on the left
+    }
+
+
+
 
     /***
      * Used to determine the lowest available row in a column

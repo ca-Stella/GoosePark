@@ -70,7 +70,11 @@ public class Connect4Controller extends AbstractGameController {
     @FXML
     public void buttPressed1() {
 
-        board.applyGravity(Direction.LEFT);
+        //board.applyGravity(Direction.LEFT);
+        //board.dropChipAnimation(5,1,ChipType.RED,Direction.LEFT);
+
+        //board.dropChipAnimation(3,3,ChipType.RED,Direction.UP);
+
     }
 
 }
