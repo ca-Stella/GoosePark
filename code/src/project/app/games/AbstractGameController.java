@@ -12,6 +12,7 @@ import javafx.stage.Stage;
 import project.app.AbstractController;
 import project.app.ChatController;
 import project.app.MainMenuController;
+import project.app.profile.ProfileButton;
 import project.app.profile.ProfileController;
 import project.data.authentication.User;
 
@@ -66,6 +67,18 @@ public abstract class AbstractGameController extends AbstractController {
 
 		ChatController chatController = new ChatController(getStage());
 		chatPane.getChildren().add((Node) chatController.load());
+
+		playerProfileButton = (Button) new ProfileButton(getStage(), null).load();
+		playerProfileButton.setDisable(true);
+		opponentProfileButton = (Button) new ProfileButton(getStage(), opponent).load();
+		opponentProfileButton.setDisable(true);
+	}
+
+	/**
+	 * If the child class need to initialize components it should override this method.
+	 */
+	protected void initialize() {
+
 	}
 
 	protected void endGame(User winner) {
