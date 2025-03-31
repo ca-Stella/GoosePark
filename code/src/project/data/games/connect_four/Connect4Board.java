@@ -221,6 +221,88 @@ public class Connect4Board extends AbstractBoard {
 
     }
 
+    /***
+     * Clumps all chips depending on gravity(UP, DOWN, RIGHT, LEFT).
+     * @param dir Gravity Direction
+     */
+    public void applyGravity(Direction dir) {
+
+        switch (dir){
+
+            case UP -> {
+
+                for (int col = 0; col < size; col++) {
+                    int mtt = 0;  // Most top tile
+                    for (int row = 0; row < size; row++) {
+                        if (board[row][col].getChip() != ChipType.NONE) {
+                            // Swap
+                            if (mtt != row) {
+                                board[mtt][col].setChip(board[row][col].getChip());
+                                board[row][col].setChip(ChipType.NONE);
+                            }
+                            // Move mtt one position down after placing a chip
+                            mtt++;
+                        }
+                    }
+                }
+
+
+            }
+            case DOWN -> {
+
+                for (int col = 0; col < size; col++) {
+                    int mbt = size - 1;  // Most bottom tile
+                    for (int row = size - 1; row >= 0; row--) {
+                        if (board[row][col].getChip() != ChipType.NONE) {
+                            if (mbt != row) {
+                                board[mbt][col].setChip(board[row][col].getChip());
+                                board[row][col].setChip(ChipType.NONE);
+                            }
+                            mbt--;
+                        }
+                    }
+                }
+            }
+            case RIGHT -> {
+
+                //SET GRAVITY: RIGHT
+                for (int row = size-1; row >= 0; row--) {
+                    int mrt = size-1;
+                    for (int col= size-1; col >= 0 ; col--) {
+
+                        if(board[row][col].getChip() != ChipType.NONE){
+                            //swap
+                            board[row][mrt].setChip(board[row][col].getChip());
+                            board[row][col].setChip(ChipType.NONE);
+                        }
+                        mrt--;
+                    }
+
+                }
+
+            }
+            case LEFT -> {
+
+                //SET GRAVITY: LEFT
+                for (int row = size-1; row >= 0; row--) {
+                    int mlt = 0;
+                    for (int col= 0; col < size ; col++) {
+
+                        if(board[row][col].getChip() != ChipType.NONE){
+                            if(mlt != col){
+                                //swap
+                                board[row][mlt].setChip(board[row][col].getChip());
+                                board[row][col].setChip(ChipType.NONE);
+                            }
+                            mlt++;
+                        }
+                    }
+                }
+            }
+        }
+
+    }
+
 
     //TODO: THIS IS PART OF DROP ANIMATION
     public void dropChipAnimation(int col, ChipType player) {

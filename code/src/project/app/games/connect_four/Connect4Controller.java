@@ -23,6 +23,7 @@ public class Connect4Controller extends AbstractGameController {
 
     @FXML private GridPane c4_gridPane;
     @FXML private Button mybutt;
+    @FXML private Button mybutt1;
 
 
 	public Connect4Controller(User player, User opponent, Server server) {
@@ -48,7 +49,6 @@ public class Connect4Controller extends AbstractGameController {
                 c4_gridPane.add(t.getStackPane(), col, row);
             }
         }
-        board.setCell(1,1,ChipType.YELLOW);
 
     }
     @FXML
@@ -61,11 +61,16 @@ public class Connect4Controller extends AbstractGameController {
 //        board.setGravity(Direction.LEFT);
 //        board.packLastMove(Action.GRAVITY_CHANGE,1,0);
 
-        board.unpackMove("DEFAULT,5");
+        board.unpackMove("DEFAULT,4");
         board.packLastMove(Action.DEFAULT,0,0);
         board.unpackMove(board.packedMove());
+        board.getBoard()[1][6].setChip(ChipType.GREEN);
 
     }
+    @FXML
+    public void buttPressed1() {
 
+        board.applyGravity(Direction.LEFT);
+    }
 
 }
