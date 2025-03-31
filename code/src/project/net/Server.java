@@ -38,7 +38,32 @@ public final class Server {
 
 
     public static boolean handleRequest(Message request, String originUserID) {
-        return true;
+        switch (request.type) {
+            case JOIN_QUEUE: {
+                List<Object> requestData = (List) request.data;
+                User user = (User) requestData.get(0);
+                MatchManager.GameType gameType = (MatchManager.GameType) requestData.get(1);
+                return joinQueue(user, gameType);
+            }
+            case LEAVE_QUEUE: {
+                // THIS PROBABLY WILL NEED TO CHANGE BECAUSE I DON'T THINK THE
+                // LEAVE_QUEUE REQUEST WILL BE STRUCTURED THIS WAY
+                List<Object> requestData = (List) request.data;
+                User user = (User) requestData.get(0);
+                MatchManager.GameType gameType = (MatchManager.GameType) requestData.get(1);
+                return leaveQueue(user, gameType);
+            }
+            case SEND_MOVE:
+                return sendMove(request.data, originUserID);
+            case SEND_CHAT_MESSAGE:
+                return sendChatMessage(request.data, originUserID);
+            case SEND_FRIEND_REQUEST:
+                return sendFriendRequest(request.data, originUserID);
+            case END_GAME:
+                return endGame(originUserID);
+            default:
+                return false;
+        }
     }
 
     /**
@@ -87,6 +112,11 @@ public final class Server {
     private static boolean sendChatMessage(Object chatMessageData, String originUserID){
         return true;
     }
-
+    private static boolean sendFriendRequest(Object friendRequestData, String originUserID) {
+        return true;
+    }
+    private static boolean endGame(String originUserID) {
+        return true;
+    }
 
 }
