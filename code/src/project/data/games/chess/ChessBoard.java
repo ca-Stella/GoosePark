@@ -24,6 +24,7 @@ public class ChessBoard {
     public ArrayList<Piece> whitePieces = new ArrayList<>();
     public ArrayList<Piece> blackPieces = new ArrayList<>();
     public boolean flipSide = false;
+    private boolean checkmate;
 
     public ArrayList<ArrayList<ChessTile>> getBoard() {
         return board;
@@ -79,6 +80,10 @@ public class ChessBoard {
                                         movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
                                         // announce which king in check;
                                         System.out.println("Black king in check");
+                                        checkmate = chessGameLogic.checkForCheckmate(this, blackPieces, false);
+                                        if (checkmate) {
+                                            System.out.println("game over");
+                                        }
                                         //highlight the black king
                                         for(Piece blackPiece : blackPieces){
                                             if(blackPiece.getType() == PieceType.KING){
@@ -99,6 +104,10 @@ public class ChessBoard {
                                         movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
                                         // announce which king in check;
                                         System.out.println("White king in check");
+                                        checkmate = chessGameLogic.checkForCheckmate(this, whitePieces, true);
+                                        if (checkmate) {
+                                            System.out.println("game over");
+                                        }
                                         //highlight the white king
                                         for(Piece whitePiece : whitePieces){
                                             if(whitePiece.getType() == PieceType.KING){
