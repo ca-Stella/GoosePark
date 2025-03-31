@@ -13,6 +13,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  */
 
 public class TestResetPasswordSession {
+    String OTP = "101010";//Set the OTP to a known value
+
+
     /**
      * Tests if ResetPasswordSession.sendEmailOTP() correctly sends an OTP to the provided email
      *
