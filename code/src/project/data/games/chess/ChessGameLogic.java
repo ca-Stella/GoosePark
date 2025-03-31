@@ -18,7 +18,7 @@ public class ChessGameLogic {
         //then call checks
         int oldX = piece.getX();
         int oldY = piece.getY();
-
+        Piece potentialCapturedPiece = board.getBoard().get(x).get(y).getPiece();
         board.movePiece(x, y, piece);
 
         int checkStatus = 0;
@@ -73,29 +73,37 @@ public class ChessGameLogic {
         }
 
         board.movePiece(oldX, oldY, piece);
+        board.getBoard().get(x).get(y).setPiece(potentialCapturedPiece);
         board.flipBoard();
         return checkStatus;
-
-        // the king is then in check.
-        // to check for a valid move for the king we must see if the king has any legal moves to get out of check,
-        // this means checking all valid moves for the king and seeing if any are not in any of the valid moves of opponent pieces
-        // then we must also check our own pieces to see if we are able to block, or capture the piece placing us in check
-        // to do this we will call show valid moves on our pieces, do a "test move" where we move the piece,
-        // check if the king is still in check, if he is we revert the move and discard it as a potential move,
-        // if he is not we keep it as a valid move to get out of check.
-        // we also need to call checkForCheck before we move any of our own pieces to ensure we are not putting our self in check
-        // how we want to store all the opponents valid moves I am unsure of. We could store them so we can check them against the king's moves
-        // and then check them against our own pieces moves, or we can just re-loop through the board every time and when there is an overlap
-        // meaning one of our pieces show valid moves overlaps with one of the opponents show valid moves,
-        // we do a "test move" and check if we are still in check after that.
-        // biggest roadblock for checkForCheck and CheckForCheckmate will be checking our own moves,
-        // to check for capturing the piece/pieces placing us in check or any block we can perform.
-
-        // This is a rough layout of what we have to do and what we have to figure out on how we want to implement it,
-        // hopefully this will help you if you decide to start coding the logic for win conditions!
     }
-    public boolean checkForCheckmate(){
-        return false;
+    public boolean checkForCheckmate(ChessBoard board, ArrayList<Piece> activePieces){
+        Piece king = null;
+        for (Piece piece : activePieces) {
+            if (piece.getType() == PieceType.KING) {
+                king = piece;
+                break;
+            }
+        }
+
+        for ( Piece piece : activePieces){
+            ArrayList<ChessTile> validMoves = piece.showValidMoves(board, piece);
+            for(ChessTile validMove : validMoves){
+                int checkStatus1 = checkForCheck(board, piece, validMove.getXtile(), validMove.getYtile());
+                if (king.isWhite()) {
+                    if (checkStatus1 == 0 || checkStatus1 == 2) {
+                        return false;
+                    }
+                } else {
+                    if (checkStatus1 == 0 || checkStatus1 == 2) {
+                        return false;
+                    }
+                }
+            }
+        }
+
+        System.out.println("King is in Checkmate");
+        return true;
     }
     public boolean checkForForcedStalemate(){
         return false;

@@ -91,7 +91,13 @@ public class TestChessGameLogic {
     }
 
     @Test
-    public void checkForCheckmate() {
+    public void checkForWhiteKingCheckmate() throws Exception {
+        King king = new King(true, 7, 7);
+        Pawn pawn = new Pawn(false, 5, 5);
+        Queen queen = new Queen(false, 7, 4);
+        Queen queen2 = new Queen(false, 4, 7);
+        board = quickSetUp(king, pawn, queen2, queen);
+        assertTrue(chessGameLogic.checkForCheckmate(board, board.whitePieces));
     }
 
     @Test

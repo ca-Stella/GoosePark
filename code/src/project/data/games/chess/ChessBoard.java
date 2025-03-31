@@ -20,7 +20,7 @@ public class ChessBoard {
     public boolean whiteTurn = true;
     private ArrayList<ChessTile> validMoves = new ArrayList<>();
     private ArrayList<int[]> kingPositions = new ArrayList<>();
-    private ChessGameLogic chessGameLogic = new ChessGameLogic();
+    ChessGameLogic chessGameLogic = new ChessGameLogic();
     public ArrayList<Piece> whitePieces = new ArrayList<>();
     public ArrayList<Piece> blackPieces = new ArrayList<>();
     public boolean flipSide = false;
