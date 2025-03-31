@@ -5,6 +5,9 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
 import project.app.AbstractController;
+import project.app.authentication.LogInController;
+import project.app.matchmaking.ChallengePlayerController;
+import project.app.matchmaking.InQueueController;
 import project.data.authentication.User;
 import project.net.Server;
 
@@ -36,25 +39,17 @@ public class GameSelectMenuController extends AbstractController {
 	 */
 	@FXML
 	protected void onLogout() {
-
+		LogInController logInController = new LogInController(getStage());
+		logInController.start();
 	}
 
 	/**
-	 * Opens a players selection dialog and then sends a packet to the server containing the selected game
-	 * and a message to challenge the selected player
+	 * Sends the player to the challenge player window to select a player to challenge
 	 */
 	@FXML
 	protected void onChallengePlayer() {
-
-	}
-
-	/**
-	 * Create a dialog box that will show a list of online players.
-	 * The user can select one to challenge.
-	 * @return The selected player or null if no player is selected.
-	 */
-	private User selectUserDialog() {
-		return null;
+		ChallengePlayerController challengePlayerController = new ChallengePlayerController(getStage());
+		challengePlayerController.load();
 	}
 
 	/**
@@ -63,7 +58,9 @@ public class GameSelectMenuController extends AbstractController {
 	 */
 	@FXML
 	protected void onJoinQueue() {
-
+		// TODO: join the queue
+		InQueueController inQueueController = new InQueueController(getStage());
+		inQueueController.start();
 	}
 
 	@FXML
