@@ -8,6 +8,7 @@ import project.data.matchmaking.QueueManager;
 import java.util.ArrayList;
 import java.net.*;
 import java.io.*;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
 
@@ -18,9 +19,12 @@ public final class Server {
     private static final int PORT = 5000;
     private static ServerSocket serverSocket;
 
-
-
-
+    private static HashMap<MatchManager.GameType, QueueManager> queueManagers = new HashMap<>();
+    static {
+        for (MatchManager.GameType gameType : MatchManager.GameType.values()) {
+            queueManagers.put(gameType, new QueueManager());
+        }
+    }
     public static void main(String[] args) {
         try {
             serverSocket = new ServerSocket(PORT);
