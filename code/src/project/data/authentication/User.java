@@ -35,7 +35,6 @@ public class User implements Serializable {
      * @param  user Username
      * @param  email Email
      * @param  pass Password
-     * @param  userID Unique identifier for the user
      * @author Nick Holt
      */
     protected User(String user, String email, String pass, String userID){
@@ -150,18 +149,19 @@ public class User implements Serializable {
      * @param  friendID ID of friend to remove
      * @author Nick Holt
      */
-    protected void removeFriend(int friendID){
+    protected void removeFriend(String friendID){
         this.friendsList.remove(friendID);
     }
 
     /**
-     * Removes a friend to the user's friends list. Should not be used to update it directly
+     * Adds a friend to the user's friends list. Should not be used to update it directly
      *
      * @param  playerID ID of player to add as a friend
-     * @author Nick Holt
+     * @author Nick Holt, Jason Duong
      */
     protected void addFriend(String playerID){
         this.friendsList.add(playerID);
+        this.pendingFriendRequests.remove(playerID);
     }
 
     /**
@@ -170,7 +170,7 @@ public class User implements Serializable {
      * @param  playerID ID of player to remove from friend requests
      * @author Nick Holt
      */
-    protected void removeFriendRequest(int playerID){
+    protected void removeFriendRequest(String playerID){
         this.pendingFriendRequests.remove(playerID);
     }
 
@@ -290,7 +290,7 @@ public class User implements Serializable {
     /**
      * Returns the user's ID
      *
-     * @return userID as an Integer
+     * @return userID as a String
      * @author Nick Holt
      */
     public String getUserID(){
