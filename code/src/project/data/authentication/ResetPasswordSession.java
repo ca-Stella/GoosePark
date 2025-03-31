@@ -11,7 +11,7 @@ import project.net.Client;
  *
  * Handles password resetting via a one-time password
  *
- * @author
+ * @author Mohammad Hashmi
  */
 
 public class ResetPasswordSession {
@@ -23,14 +23,13 @@ public class ResetPasswordSession {
     /**
      * Creates an instance of the class (creates a new password resetting session)
      *
-     * @author Person1
+     * @author Mohammad Hashmi
      */
     public ResetPasswordSession(){
+        // Generate a random OTP for the session
         Random random = new Random();
         int OTP = random.nextInt(100000, 1000000);
         this.OTP = Integer.toString(OTP);
-
-        //Randomly generate a new OTP. this.OTP = new OTP
     }
 
     /**
@@ -64,14 +63,15 @@ public class ResetPasswordSession {
     public boolean validateOTP(String otp, String email) {
         // Check the otp provided by the user with the one generated at the beginning of the session
         if (Objects.equals(this.OTP, otp)) {
+
+            // Read the user and update their information
             User user = Database.readUserFromDBWithEmail(email);
             user.setAccountLockedStatus(false);
             user.setNumberOfLoginAttempts(0);
             return true;
         }
-        //  get User object based on email provided (database search)
-        //  user.setAccountLockedStatus(false) //Unlocks acc
-        //  user.setNumberOfLoginAttempts(0)  //reset number of login attempts
+
+        // Return false if the OTP provided is incorrect
         return false;
     }
 }
