@@ -17,8 +17,8 @@ public class ChessController extends AbstractGameController {
 	 * @param opponent     the opponent user
 	 * @param server       the server?
 	 */
-	public ChessController(Stage stage, User player, User opponent) {
-		super(stage, null, player, opponent,"chess-view.fxml");
+	public ChessController(Stage stage, String gameID, User initialPlayer, User opponent) {
+		super(stage, "chess-view.fxml", gameID, initialPlayer, opponent);
 	}
 
 	@FXML
