@@ -161,7 +161,7 @@ public class TicTacToeBoard extends AbstractBoard {
      */
     public TicTacToeMiniBoard getMini(Position position) {
         Position miniId = miniIdToPos.get(position);
-        return this.board.get(miniId.getCol()).get(miniId.getRow());
+        return this.board.get(miniId.getRow()).get(miniId.getCol());
     }
 
     /**

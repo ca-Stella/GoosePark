@@ -74,8 +74,6 @@ public class TicTacToeBoardTest {
         board.getMini(Position.MIDRIGHT).setIsFull();
         board.getMini(Position.BOTLEFT).setIsFull();
 
-        //TODO how the fuck does this not work, check the code for make Valid Mini
-
         assertEquals(someValid, board.makeValidMini(), "midright and botleft not excluded");
     }
 
