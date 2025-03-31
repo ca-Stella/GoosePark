@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.net.*;
 import java.io.*;
 import java.util.List;
+import java.util.Objects;
 
 public final class Server {
     private static ArrayList<ClientHandler> clients;
@@ -46,11 +47,11 @@ public final class Server {
      * @param userID
      * @return
      */
-    private static ClientHandler getClientHandlerByID(int userID){
+    private static ClientHandler getClientHandlerByID(String userID){
         for (int i = 0; i < clients.size(); i++){
             ClientHandler handler = clients.get(i);
             User user = handler.getUser();
-            if(user != null && user.getUserID() == userID){
+            if(user != null && user.getUserID().equals(userID)){
                 return handler;
             }
         }
