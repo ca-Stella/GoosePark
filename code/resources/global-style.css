@@ -1,3 +1,8 @@
+@font-face {
+    -fx-font-family: "Doctor Soos Bold";
+    src: url("assets/fonts/DoctorSoosBold.ttf");
+}
+
 .root {
     -fx-font-family: "Doctor Soos Bold";
 }
@@ -5,6 +10,11 @@
 .menuButtons {
     -fx-font: 24px "Doctor Soos Bold";
     -fx-background-color: rgb(200, 224, 223);
+}
+
+
+.selectableButtons:hover {
+    -fx-background-color: rgb(239, 230, 183) !important;
 }
 
 .profileName {
@@ -16,6 +26,43 @@
     -fx-background-color: rgb(194, 203, 204);
 }
 
-.selectableButtons:hover {
-    -fx-background-color: rgb(239, 230, 183)
+
+.gameSelectOptionButtons:selected {
+    -fx-background-color: red !important;
 }
+
+.gameSelectOptionButtons:hover{
+    -fx-background-color: red !important;
+}
+
+.playOptionButtons {
+    -fx-font: 24px "Doctor Soos Bold";
+    -fx-background-color: rgb(239, 242, 255);
+}
+
+.playOptionButtons:selected {
+    -fx-background-color: rgb(163, 170, 199);
+}
+
+.playOptionButtons:hover {
+    -fx-background-color: rgb(163, 170, 199);
+}
+
+#playChessButton {
+    -fx-background-color: rgb(245,212,198);
+}
+
+#playConnect4Button {
+    -fx-background-color: rgb(245, 198, 207);
+}
+
+#playTicTacToeButton {
+    -fx-background-color: rgb(196, 210, 188);
+}
+
+
+
+.backButton {
+    -fx-background-color: rgb(194, 203, 204);
+}
+
