@@ -10,8 +10,8 @@ import project.data.games.tictactoe.TicTacToeGameLogic;
 public class TicTacToeController extends AbstractGameController {
     private TicTacToeGameLogic Game;
 
-	public TicTacToeController(Stage stage, User player, User opponent) {
-		super(stage, null, player, opponent, "");
+	public TicTacToeController(Stage stage, String gameID, User intialPlayer, User opponent) {
+		super(stage, "", gameID, intialPlayer, opponent);
 	}
 
 
