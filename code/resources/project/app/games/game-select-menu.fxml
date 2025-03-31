@@ -1,17 +1,63 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.Scene?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.text.Font?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!--<Button layoutX="184.0" layoutY="152.0" maxHeight="32.0" maxWidth="64.0" minHeight="32.0" minWidth="64.0" mnemonicParsing="false" onAction="#onSelectTicTacToe" prefHeight="32.0" prefWidth="64.0" style="-fx-border-radius: 100; -fx-background-radius: 100; -fx-background-color: #d1ebea; -fx-border-color: transparent;" text="TICTACTOE">-->
+<!--                <font>-->
+<!--                    <Font name="Comic Sans MS" size="10.0" />-->
+<!--                </font>-->
+<!--            </Button>-->
 
 <Scene xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
-    <AnchorPane maxHeight="592.0" maxWidth="928.0" minHeight="592.0" minWidth="928.0" prefHeight="592.0" prefWidth="928.0" style="-fx-background-color: #ffffff;">
+    <AnchorPane maxHeight="592.0" maxWidth="928.0" minHeight="592.0" minWidth="928.0" prefHeight="592.0" prefWidth="928.0" style="-fx-background-color: #ffffff;" >
         <children>
-            <Button layoutX="184.0" layoutY="152.0" maxHeight="32.0" maxWidth="64.0" minHeight="32.0" minWidth="64.0" mnemonicParsing="false" onAction="#onSelectTicTacToe" prefHeight="32.0" prefWidth="64.0" style="-fx-border-radius: 100; -fx-background-radius: 100; -fx-background-color: #d1ebea; -fx-border-color: transparent;" text="TICTACTOE">
-                <font>
-                    <Font name="Comic Sans MS" size="10.0" />
-                </font>
-            </Button>
+            <VBox prefHeight="528.0" prefWidth="864.0" AnchorPane.bottomAnchor="32.0" AnchorPane.leftAnchor="32.0" AnchorPane.rightAnchor="32.0" AnchorPane.topAnchor="32.0">
+                <children>
+                    <HBox maxHeight="80.0" maxWidth="864.0" minHeight="80.0" minWidth="864.0" prefHeight="80.0" prefWidth="864.0" spacing="8.0">
+                        <children>
+                            <Button fx:id="profileButton" maxHeight="-Infinity" maxWidth="-Infinity" mnemonicParsing="false" prefHeight="96.0" prefWidth="96.0">
+                                <graphic>
+                                    <ImageView fx:id="profileImageView" fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true" />
+                                </graphic>
+                            </Button>
+                            <Label fx:id="profileLabel" maxHeight="128.0" minHeight="64.0" minWidth="128.0" prefHeight="128.0" text="Other Goose" />
+                            <AnchorPane prefHeight="200.0" prefWidth="536.0" />
+                            <Button fx:id="logOutButton" alignment="CENTER" mnemonicParsing="false" onAction="#onLogOut" prefHeight="32.0" prefWidth="128.0" text="Log out">
+                                <HBox.margin>
+                                    <Insets top="16.0" />
+                                </HBox.margin>
+                            </Button>
+                        </children>
+                    </HBox>
+                    <AnchorPane maxHeight="64.0" minHeight="64.0" prefHeight="64.0" prefWidth="200.0" />
+                    <VBox alignment="TOP_CENTER" maxHeight="1.7976931348623157E308" maxWidth="736.0" minHeight="-Infinity" minWidth="736.0" prefHeight="368.0" prefWidth="736.0" spacing="32.0" style="-fx-border-style: none;">
+                        <children>
+                     <HBox maxWidth="736.0" minWidth="736.0" prefWidth="736.0" spacing="80.0">
+                        <children>
+                                  <Button fx:id="playGameButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onSelectTicTacToe" prefHeight="192.0" prefWidth="192.0" text="TICTACTOE" />
+                                  <Button fx:id="viewLeaderboardButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="192.0" prefWidth="192.0" text="CHESS" />
+                                  <Button fx:id="viewLeaderboardButton1" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="192.0" prefWidth="192.0" text="CONNECT4" />
+                        </children>
+                     </HBox>
+                     <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="64.0">
+                        <children>
+                           <Button maxHeight="48.0" maxWidth="336.0" minHeight="48.0" minWidth="336.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="336.0" text="Challenge" />
+                           <Button maxHeight="48.0" maxWidth="336.0" minHeight="48.0" minWidth="336.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="336.0" text="Join queue" />
+                        </children>
+                     </HBox>
+                        </children>
+                        <VBox.margin>
+                            <Insets left="64.0" right="64.0" />
+                        </VBox.margin>
+                    </VBox>
+                </children>
+            </VBox>
         </children></AnchorPane>
 </Scene>

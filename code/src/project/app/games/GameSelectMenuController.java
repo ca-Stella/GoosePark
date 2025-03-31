@@ -35,7 +35,7 @@ public class GameSelectMenuController extends AbstractController {
 	 * Logs the player out of the application and returns them to the login page.
 	 */
 	@FXML
-	protected void onLogout() {
+	protected void onLogOut() {
 
 	}
 
