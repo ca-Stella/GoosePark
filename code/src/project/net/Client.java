@@ -77,7 +77,7 @@ public class Client {
      * @param request: the data of the request
      * @param type: the type of message being sent to the server
      */
-    public static Object sendRequestToServer(Object request, MessageType type){
+    public static Object sendRequestToServer(Serializable request, MessageType type){
         try {
             if (socket == null || socket.isClosed()) {
                 System.out.println("Unable to connect to server. Ensure the server has been started and try again.");
