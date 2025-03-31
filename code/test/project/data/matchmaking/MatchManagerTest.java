@@ -284,6 +284,35 @@ public class MatchManagerTest {
         assertNull(oppID);
     }
 
+    /**
+     * @author Hayden Dusyk
+     * test to see if the MatchManager can remove a match, by setting its state after creation useing gameID
+     */
+    @Test
+    void matchStateSetTest1() throws Match.GameIDExistsException, Match.InvalidStateException {
+        String gameID = testMatchManager.createMatch(CHESS, player1, player2);
+        Match testMatch = testMatchManager.getMatch(gameID);
+        testMatch.setState(IN_PROGRESS);
+        testMatch.setState(COMPLETE);
+        assertFalse(testMatchManager.getActiveMatches().isEmpty());
+        testMatchManager.removeMatch(gameID);
+        assertTrue(testMatchManager.getActiveMatches().isEmpty());
+    }
+
+    /**
+     * @author Hayden Dusyk
+     * test to see if the MatchManager can remove a via match obj, but by setting its state after creation useing gameID
+     */
+    @Test
+    void matchStateSetTest2() throws Match.GameIDExistsException, Match.InvalidStateException {
+        String gameID = testMatchManager.createMatch(CHESS, player1, player2);
+        Match testMatch = testMatchManager.getMatch(gameID);
+        testMatch.setState(IN_PROGRESS);
+        testMatch.setState(COMPLETE);
+        assertFalse(testMatchManager.getActiveMatches().isEmpty());
+        testMatchManager.removeMatch(testMatch);
+        assertTrue(testMatchManager.getActiveMatches().isEmpty());
+    }
 }
 
 
