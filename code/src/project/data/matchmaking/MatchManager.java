@@ -198,6 +198,7 @@ public class MatchManager {
             String gameID = newMatch.getGameID();
             GameType gameType = GameType.fromGameID(gameID);
 
+            /*
             if (gameType != null) {
                 try {
                     // Extract the numeric part of the game ID and update the counter if necessary
@@ -228,6 +229,7 @@ public class MatchManager {
                     System.err.println("Warning: Could not parse game number from ID: " + gameID);
                 }
             }
+        */
         } else throw new NullPointerException("Match cannot be null");
     }
 
@@ -285,57 +287,6 @@ public class MatchManager {
     }
 
     /**
-     * Gets the highest game ID number currently in use for a specific game type
-     * This can be used to verify or update counter values
-     *
-     * @param gameType the type of game to check
-     * @return the highest game number found, or -1 if no matches of that type exist
-     */
-    public int getHighestGameNumber(GameType gameType) {
-        String prefix = gameType.getPrefix();
-        int highestNumber = -1;
-
-        for (Match match : activeMatches) {
-            String gameID = match.getGameID();
-            if (gameID.startsWith(prefix)) {
-                try {
-                    int number = Integer.parseInt(gameID.substring(prefix.length()));
-                    if (number > highestNumber) {
-                        highestNumber = number;
-                    }
-                } catch (NumberFormatException | IndexOutOfBoundsException e) {
-                    // Skip game IDs that don't follow the expected format
-                    continue;
-                }
-            }
-        }
-
-        return highestNumber;
-    }
-
-    /**
-     * Synchronizes all game counters with the highest values currently in use
-     * This is useful when loading existing matches from persistence
-     */
-    public void synchronizeCounters() {
-        int highestChessNumber = getHighestGameNumber(GameType.CHESS);
-        int highestTTTNumber = getHighestGameNumber(GameType.TIC_TAC_TOE);
-        int highestC4Number = getHighestGameNumber(GameType.CONNECT4);
-
-        if (highestChessNumber >= 0 && highestChessNumber >= chessGameCounter) {
-            chessGameCounter = highestChessNumber + 1;
-        }
-
-        if (highestTTTNumber >= 0 && highestTTTNumber >= ticTacToeGameCounter) {
-            ticTacToeGameCounter = highestTTTNumber + 1;
-        }
-
-        if (highestC4Number >= 0 && highestC4Number >= connect4GameCounter) {
-            connect4GameCounter = highestC4Number + 1;
-        }
-    }
-
-    /**
      * @author Hayden Dusyk
      * Removes an ended match from the matches array
      *
@@ -385,6 +336,39 @@ public class MatchManager {
                 return match;
             }
         }
+        return null;
+    }
+
+    /**
+     * Gets the opponent's user ID for a specified player
+     *
+     * @param playerUserID the user ID of the player to find the opponent for
+     * @return the user ID of the opponent, or null if no match or opponent found
+     */
+    public String getOpponentUserID(String playerUserID) {
+        // Loop through all active matches
+        for (Match match : activeMatches) {
+            ArrayList<User> players = match.getPlayers();
+
+            // Find the player in the match
+            User playerUser = null;
+            User opponentUser = null;
+
+            for (User user : players) {
+                if (user.getUserID().equals(playerUserID)) {
+                    playerUser = user;
+                } else {
+                    opponentUser = user;
+                }
+            }
+
+            // If we found the player and an opponent in this match
+            if (playerUser != null && opponentUser != null) {
+                return opponentUser.getUserID();
+            }
+        }
+
+        // Player not found in any match, or no opponent found
         return null;
     }
 }
