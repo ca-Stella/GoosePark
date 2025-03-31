@@ -221,13 +221,13 @@ public class Client {
 
     /**
      * @param gameID the gameID of the match to end
-     * @param winner the winner (player1 = 0, player2 = 1, draw = -1)
+     * @param winnerID the userID of the winner, null if there is a tie
      * @return true if end game is successful and false if not
      */
-    public static boolean endGame(String gameID, int winner){
+    public static boolean endGame(String gameID, String winnerID){
         ArrayList<Object> data = new ArrayList<>();
         data.add(gameID);
-        data.add(winner);
+        data.add(winnerID);
         Object req = sendRequestToServer(data, MessageType.END_GAME);
         return req != null;
     }

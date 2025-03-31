@@ -72,7 +72,7 @@ public final class Server {
                 // AND MAKE SURE THIS IS STRUCTURED CORRECTLY
                 ArrayList<Object> requestData = (ArrayList) request.data;
                 String gameID = (String) requestData.get(0);
-                Integer winner = (Integer) requestData.get(1);
+                String winner = (String) requestData.get(1);
                 return endGame(gameID, winner);
             default:
                 return false;
@@ -162,13 +162,13 @@ public final class Server {
     /**
      * Ends a match.
      * @param gameID the gameID of the match to end
-     * @param winner the winner of the match (player1 = 0, player2 = 1, draw = -1)
+     * @param winnerID the userID of the winner of the match, null if there is a tie
      * @return true if the match was ended successfully, false otherwise
      */
-    private static boolean endGame(String gameID, int winner) {
+    private static boolean endGame(String gameID, String winnerID) {
         Match match = matchManager.getMatch(gameID);
         try {
-            match.completeMatch(winner);
+            match.completeMatch(winnerID);
             ArrayList<User> players = match.getPlayers();
             for (User player : players) {
                 ClientHandler playerClientHandler = getClientHandlerByID(player.getUserID());
