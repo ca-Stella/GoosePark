@@ -180,4 +180,21 @@ public class TicTacToeBoard extends AbstractBoard {
         return null;
     }
 
+    @Override
+    public String toString(){
+        StringBuilder result = new StringBuilder();
+        for (ArrayList<TicTacToeMiniBoard> row : board) {
+            for (int i = 0; i < 3; i++) {
+                for (TicTacToeMiniBoard miniBoard : row) {
+                    for (int j = 0; j < 3; j++){
+                        if (miniBoard.getTiles().get(i).get(j).isTaken()){
+                            result.append(miniBoard.getTiles().get(i).get(j).getTaker().toString());
+                        }
+                    }
+                }
+            }
+        }
+        return result.toString();
+    }
+
 }
