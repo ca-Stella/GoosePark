@@ -82,11 +82,11 @@ public abstract class AbstractGameController extends AbstractController {
 		GameData playerData;
 		GameData opponentData;
 		if (winner.equals(player)) {
-			playerData = new GameData(GameData.GameResult.WIN, gameID, 0, opponent.getUsername());
-			opponentData = new GameData(GameData.GameResult.DEFEAT, gameID, 0, player.getUsername());
+			playerData = new GameData(GameData.GameResult.WIN, gameID, 0, opponent.getUserID());
+			opponentData = new GameData(GameData.GameResult.DEFEAT, gameID, 0, player.getUserID());
 		} else {
-			playerData = new GameData(GameData.GameResult.DEFEAT, gameID, 0, opponent.getUsername());
-			opponentData = new GameData(GameData.GameResult.WIN, gameID, 0, player.getUsername());
+			playerData = new GameData(GameData.GameResult.DEFEAT, gameID, 0, opponent.getUserID());
+			opponentData = new GameData(GameData.GameResult.WIN, gameID, 0, player.getUserID());
 		}
 
 //		Client.addGameToUserHistory(player, playerData);
