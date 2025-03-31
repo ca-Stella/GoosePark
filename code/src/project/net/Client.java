@@ -16,6 +16,7 @@ import java.util.concurrent.SynchronousQueue;
 
 import jakarta.mail.*;
 import jakarta.mail.internet.*;
+import project.data.matchmaking.MatchManager;
 
 public class Client {
     private static User user;
@@ -236,8 +237,11 @@ public class Client {
      * @param gameType
      * @return
      */
-    public static boolean joinQueue(GameType gameType){
-        Object req = sendRequestToServer(gameType, MessageType.JOIN_QUEUE);
+    public static boolean joinQueue(User user, MatchManager.GameType gameType){
+        ArrayList<Object> objects = new ArrayList<>();
+        objects.add(user);
+        objects.add(gameType);
+        Object req = sendRequestToServer(objects, MessageType.JOIN_QUEUE);
         return req != null;
     }
 
@@ -246,8 +250,11 @@ public class Client {
      * @param gameType
      * @return
      */
-    public static boolean leaveQueue(GameType gameType){
-        Object req = sendRequestToServer(gameType, MessageType.LEAVE_QUEUE);
+    public static boolean leaveQueue(User user, MatchManager.GameType gameType){
+        ArrayList<Object> objects = new ArrayList<>();
+        objects.add(user);
+        objects.add(gameType);
+        Object req = sendRequestToServer(objects, MessageType.LEAVE_QUEUE);
         return req != null;
     }
 
