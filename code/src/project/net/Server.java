@@ -37,8 +37,8 @@ public final class Server {
     }
 
 
-    public static int handleRequest(Message request) {
-        return 1;
+    public static boolean handleRequest(Message request, String originUserID) {
+        return true;
     }
 
     /**
@@ -74,23 +74,17 @@ public final class Server {
         return onlineUsers;
     }
 
-    private static boolean Login(){
-        return true;
-    }
 
-    private static boolean Logout(){
+    private static boolean sendMove(Object moveUpdate, String originUserID){
         return true;
     }
-    private static boolean SendMove(){
+    private static boolean joinQueue(User user, MatchManager.GameType gameType){
         return true;
     }
-    private static boolean JoinQueue(){
+    private static boolean leaveQueue(User user, MatchManager.GameType gameType){
         return true;
     }
-    private static boolean LeaveQueue(){
-        return true;
-    }
-    private static boolean SendChatMessage(){
+    private static boolean sendChatMessage(Object chatMessageData, String originUserID){
         return true;
     }
 
