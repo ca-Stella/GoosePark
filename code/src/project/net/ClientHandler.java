@@ -88,8 +88,9 @@ public class ClientHandler implements Runnable {
                 break;
             case LOGOUT:
                 user = null;
+                break;
             default:
-                Server.handleRequest(request);
+                Server.handleRequest(request, user.getUserID());
                 break;
         }
     }
