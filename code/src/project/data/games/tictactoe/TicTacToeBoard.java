@@ -183,21 +183,13 @@ public class TicTacToeBoard extends AbstractBoard {
     @Override
     public String toString(){
         StringBuilder result = new StringBuilder();
+        int i = 0;
         for (ArrayList<TicTacToeMiniBoard> row : board) {
-            for (int i = 0; i < 3; i++) {
-                for (int j = 0; j < 3; j++){
-                    for (TicTacToeMiniBoard miniBoard : row) {
-                        if (miniBoard.getTiles().get(i).get(j).isTaken()){
-                            result.append(miniBoard.getTiles().get(i).get(j).getTaker().toString());
-                        } else {
-                            result.append("_");
-                        }
-                    }
-                    result.append("   ");
-                }
-                result.append("\n");
+            for (TicTacToeMiniBoard col : row) {
+                System.out.println(Position.indToPos(i).toString());
+                System.out.println(col);
+                i++;
             }
-            result.append("\n");
         }
         return result.toString();
     }
@@ -214,6 +206,5 @@ public class TicTacToeBoard extends AbstractBoard {
      * ___   ___   ___
      * ___   ___   ___
      * ___   ___   ___
-     *
      */
 }

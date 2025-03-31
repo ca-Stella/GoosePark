@@ -28,7 +28,7 @@ public class TicTacToeBoardTest {
         // Get specific mini
         board.getMini(Position.BOT).setIsFull();
         board.getMini(Position.TOP).placePiece(Position.MIDLEFT, pieceX);
-        board.getMini(Position.TOP).placePiece(Position.MIDRIGHT, pieceX);
+        board.getMini(Position.TOP).placePiece(Position.MIDRIGHT, PieceType.O);
         board.getMini(Position.TOP).placePiece(Position.BOTLEFT, pieceX);
         board.getMini(Position.TOP).placePiece(Position.TOP, pieceX);
 
