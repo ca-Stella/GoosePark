@@ -31,6 +31,9 @@ public class TicTacToeBoardTest {
         board.getMini(Position.TOP).placePiece(Position.MIDRIGHT, pieceX);
         board.getMini(Position.TOP).placePiece(Position.BOTLEFT, pieceX);
         board.getMini(Position.TOP).placePiece(Position.TOP, pieceX);
+
+        System.out.println(board);
+
         board.getMini(Position.TOP).placePiece(Position.TOPLEFT, pieceX);
 
         assertTrue(board.getMini(Position.BOT).getIsFull(), "mini we get for TOP is not full");
