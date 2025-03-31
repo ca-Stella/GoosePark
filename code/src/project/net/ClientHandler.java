@@ -80,6 +80,9 @@ public class ClientHandler implements Runnable {
      * @param request the request to handle
      */
     private void handleRequest(Message request) {
+        // TODO:
+        //  implement synchronous responses that confirm success/failure of requests
+        //  using return value from Server.handleRequest()
         switch (request.type) {
             case LOGIN:
                 if (request.data instanceof User userToLogin) {
