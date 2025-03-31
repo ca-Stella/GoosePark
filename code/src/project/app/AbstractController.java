@@ -45,6 +45,7 @@ public abstract class AbstractController {
 	 */
 	public void start() {
 		Scene node = (Scene) load();
+		node.getStylesheets().add("global-style.css");
 
 		if (node != null) {
 			stage.setScene(node);

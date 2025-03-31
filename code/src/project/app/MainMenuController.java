@@ -38,9 +38,9 @@ public class MainMenuController extends AbstractController {
 	 */
 	@FXML
 	private void onPlayGame() {
+		//TODO initialize anything needed
 		GameSelectMenuController gameSelectMenuController = new GameSelectMenuController(getStage());
 		gameSelectMenuController.start();
-
 	}
 
 	/**
@@ -48,6 +48,9 @@ public class MainMenuController extends AbstractController {
 	 */
 	@FXML
 	private void onLogOut() {
+		//TODO ANYTHING
+
+		// Load login controller
 		LogInController logInController = new LogInController(getStage());
 		logInController.start();
 	}

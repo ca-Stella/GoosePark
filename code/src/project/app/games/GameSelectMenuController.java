@@ -5,6 +5,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
 import project.app.AbstractController;
+import project.app.authentication.LogInController;
 import project.data.authentication.User;
 import project.net.Server;
 
@@ -36,7 +37,11 @@ public class GameSelectMenuController extends AbstractController {
 	 */
 	@FXML
 	protected void onLogOut() {
+		//TODO ANYTHING
 
+		// Load login controller
+		LogInController logInController = new LogInController(getStage());
+		logInController.start();
 	}
 
 	/**

@@ -1,0 +1,21 @@
+.root {
+    -fx-font-family: "Doctor Soos Bold";
+}
+
+.menuButtons {
+    -fx-font: 24px "Doctor Soos Bold";
+    -fx-background-color: rgb(200, 224, 223);
+}
+
+.profileName {
+    -fx-font: 30px "Doctor Soos Bold";
+}
+
+.logOutButton {
+    -fx-font: 24px "Doctor Soos Bold";
+    -fx-background-color: rgb(194, 203, 204);
+}
+
+.selectableButtons:hover {
+    -fx-background-color: rgb(239, 230, 183)
+}
