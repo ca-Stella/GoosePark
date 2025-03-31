@@ -124,7 +124,22 @@ public final class Server {
     private static boolean leaveQueue(User user, MatchManager.GameType gameType){
         return true;
     }
+    /**
+     * Sends the given chat message to the opponent of the user whose ID is given.
+     * @param chatMessageData the object containing the chat message data
+     * @param originUserID the ID of the player sending the update
+     * @return true if the opponent is found and sent the message, false if opponent cannot be found
+     */
     private static boolean sendChatMessage(Object chatMessageData, String originUserID){
+        String opponentUserID = matchManager.getOpponentUserID(originUserID);
+        if (opponentUserID == null) {
+            return false;
+        }
+        ClientHandler opponentClientHandler = getClientHandlerByID(opponentUserID);
+        if (opponentClientHandler == null) {
+            return false;
+        }
+        opponentClientHandler.sendResponse(new Message(MessageType.RECEIVE_CHAT_MESSAGE, chatMessageData));
         return true;
     }
     private static boolean sendFriendRequest(Object friendRequestData, String originUserID) {
