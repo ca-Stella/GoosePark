@@ -236,6 +236,17 @@ public class MatchManagerTest {
         String oppID = testMatchManager.getOpponentUserID("userID0");
         assertEquals(oppID, "userID1");
     }
+
+    /**
+     * @author Hayden Dusyk
+     * test for the getOpponentUserID method, with valid input, with diffrent setup.
+     */
+    @Test
+    void getOpponentUserIDTest_valid2() throws Match.GameIDExistsException {
+        Match testMatch = new Match("CHS1", players);
+        String oppID = testMatchManager.getOpponentUserID("userID1");
+        assertEquals(oppID, "userID0");
+    }
 }
 
 
