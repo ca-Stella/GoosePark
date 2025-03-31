@@ -70,7 +70,7 @@ public class Client {
         try {
             if (socket == null || socket.isClosed()) {
                 System.out.println("Unable to connect to server. Ensure the server has been started and try again.");
-                return -1;
+                return null;
             }
 
             // Send the request to server
