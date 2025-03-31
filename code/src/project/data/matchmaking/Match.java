@@ -4,6 +4,7 @@ import project.data.authentication.GameData;
 import project.data.authentication.User;
 import project.data.authentication.UserInformationManager;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 
 /**
@@ -13,7 +14,7 @@ import java.util.ArrayList;
  *
  * @author Yahya Asmara
  */
-public class Match {
+public class Match implements Serializable {
     // Instance variables
     private ArrayList<User> players;
     private final String gameID;
