@@ -39,7 +39,7 @@ public class UserInformationManager {
         //-------------------------------------
 
         //--Checks if the new username is taken--
-        ArrayList<User> listOfAllPlayers = Client.readAllUsersFromDB();//Gets the list of every player in the database
+        ArrayList<User> listOfAllPlayers = Database.readAllUsersFromDB();//Gets the list of every player in the database
 
         //For each loop that iterates through every player in the database
         for (User nextPlayer : listOfAllPlayers) {//Gets the next player in the list

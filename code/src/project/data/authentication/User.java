@@ -24,8 +24,8 @@ public class User implements Serializable {
     private HashMap<MatchManager.GameType, Integer> elo;//Stores elo rankings for each of the three games
     private ArrayList<GameData> gameHistory;
     private boolean isLoggedin;
-    private ArrayList<Integer> friendsList;
-    private ArrayList<Integer> pendingFriendRequests;
+    private ArrayList<String> friendsList;
+    private ArrayList<String> pendingFriendRequests;
     private final String USER_ID;
     //---END OF ATTRIBUTES---
 
@@ -38,7 +38,7 @@ public class User implements Serializable {
      * @param  userID Unique identifier for the user
      * @author Nick Holt
      */
-    public User(String user, String email, String pass, String userID){
+    protected User(String user, String email, String pass, String userID){
         this.user = user;
         this.email = email;
         this.password = pass;
@@ -160,7 +160,7 @@ public class User implements Serializable {
      * @param  playerID ID of player to add as a friend
      * @author Nick Holt
      */
-    protected void addFriend(int playerID){
+    protected void addFriend(String playerID){
         this.friendsList.add(playerID);
     }
 
@@ -180,7 +180,7 @@ public class User implements Serializable {
      * @param  playerID ID of player to add to friend requests
      * @author Nick Holt
      */
-    protected void addFriendRequest(int playerID){
+    protected void addFriendRequest(String playerID){
         pendingFriendRequests.add(playerID);
     }
     //----END OF CLASS SETTERS----
@@ -212,7 +212,7 @@ public class User implements Serializable {
      * @return Array list of type Integer
      * @author Nick Holt
      */
-    public ArrayList<Integer> getFriendsList(){
+    public ArrayList<String> getFriendsList(){
         return this.friendsList;
     }
 
@@ -222,7 +222,7 @@ public class User implements Serializable {
      * @return Array list of type Integer
      * @author Nick Holt
      */
-    public ArrayList<Integer> getFriendRequests(){
+    public ArrayList<String> getFriendRequests(){
         return this.pendingFriendRequests;
     }
 
