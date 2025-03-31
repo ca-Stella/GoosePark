@@ -1,10 +1,8 @@
 package project.data.authentication;
 
 import com.google.api.core.ApiFuture;
-import com.google.cloud.firestore.DocumentReference;
-import com.google.cloud.firestore.DocumentSnapshot;
+import com.google.cloud.firestore.*;
 import com.google.auth.oauth2.GoogleCredentials;
-import com.google.cloud.firestore.Firestore;
 
 import com.google.firebase.FirebaseApp;
 import com.google.firebase.FirebaseOptions;
@@ -15,6 +13,7 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 
 public class Database {
@@ -51,13 +50,12 @@ public class Database {
     }
 
     /**
-     * Looks up user in the database. Takes in a User object as param, it really only needs the username attribute
-     * when the method is called. The method then makes a request to the DB using the username and then the DB returns
-     * the rest of the attributes that the user should have. With the information from the DB the user object is editted
-     * and returned.
+     * Looks up user in the database. Takes in the userID as param. The method then makes a request to the DB using the
+     * username and then the DB returns the rest of the attributes that the user should have. With the information from
+     * the DB a new user object is made and returned.
      *
      * @param userID The username of the user to read from the DB
-     * @return The user object with new information from the DB
+     * @return A new user object with new information from the DB
      * */
     public static User readUserFromDBWithUID(String userID) {
         try {
@@ -81,11 +79,114 @@ public class Database {
                 user.setElo(MatchManager.GameType.CONNECT4, (int)resp.get("CT4_elo"));
                 user.setElo(MatchManager.GameType.TIC_TAC_TOE, (int)resp.get("TTT_elo"));
 
-                ArrayList<String> myList = document.get("myField", ArrayList.class);
+
+                ArrayList<String> historyList = (ArrayList<String>) resp.get("history");
+                for (String game : historyList) {
+                    String[] historySplit = game.split("|");
+
+                    GameData.GameResult gameResult = null;
+
+                    switch (historySplit[1]) {
+                        case "W":
+                            gameResult = GameData.GameResult.WIN;
+                        case "L":
+                            gameResult = GameData.GameResult.DEFEAT;
+                        case "D":
+                            gameResult = GameData.GameResult.DRAW;
+                    }
+
+                    GameData gameData = new GameData(gameResult, historySplit[0], Integer.parseInt(historySplit[2]),
+                            historySplit[3]);
+
+                    user.setGameHistory(gameData);
+                }
+
+                ArrayList<String> friendsList = (ArrayList<String>) resp.get("friends");
+                for (String friendID : friendsList) {
+                    user.addFriend(friendID);
+                }
+
+                ArrayList<String> pendingFriendsList = (ArrayList<String>) resp.get("pendingFriendRequests");
+                for (String friendID : pendingFriendsList) {
+                    user.addFriendRequest(friendID);
+                }
+
+                return user;
+
+            } else {
+                System.out.println("No such document!");
+            }
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+        return null;
+    }
+
+    /**
+     * Looks up user in the database. Takes in the email as param. The method then makes a request to the DB using the
+     * username and then the DB returns the rest of the attributes that the user should have. With the information from
+     * the DB a new user object is made and returned.
+     *
+     * @param email The email of the user to read from the DB
+     * @return A new user object with new information from the DB
+     * */
+    public static User readUserFromDBWithEmail(String email) {
+        try {
+            Firestore db = initDB();
+
+            ApiFuture<QuerySnapshot> future = db.collection("users").whereEqualTo("email", email).get();
+
+            // future.get() blocks on response
+            List<QueryDocumentSnapshot> documents = future.get().getDocuments();
+
+            DocumentSnapshot document = documents.get(0);
+
+            String userID = document.getId();
+
+            if (document.exists()) {
+                Map<String, Object> resp = document.getData();
+
+                User user = new User((String)resp.get("user_name"), (String)resp.get("email"), (String)resp.get("password"),
+                        (String)userID);
+
+                user.setAccountLockedStatus((boolean)resp.get("locked_out"));
+                user.setElo(MatchManager.GameType.CHESS, (int)resp.get("CHE_elo"));
+                user.setElo(MatchManager.GameType.CONNECT4, (int)resp.get("CT4_elo"));
+                user.setElo(MatchManager.GameType.TIC_TAC_TOE, (int)resp.get("TTT_elo"));
 
 
+                ArrayList<String> historyList = (ArrayList<String>) resp.get("history");
+                for (String game : historyList) {
+                    String[] historySplit = game.split("|");
 
-//                user.setGameHistory();
+                    GameData.GameResult gameResult = null;
+
+                    switch (historySplit[1]) {
+                        case "W":
+                            gameResult = GameData.GameResult.WIN;
+                        case "L":
+                            gameResult = GameData.GameResult.DEFEAT;
+                        case "D":
+                            gameResult = GameData.GameResult.DRAW;
+                    }
+
+                    GameData gameData = new GameData(gameResult, historySplit[0], Integer.parseInt(historySplit[2]),
+                            historySplit[3]);
+
+                    user.setGameHistory(gameData);
+                }
+
+                ArrayList<String> friendsList = (ArrayList<String>) resp.get("friends");
+                for (String friendID : friendsList) {
+                    user.addFriend(friendID);
+                }
+
+                ArrayList<String> pendingFriendsList = (ArrayList<String>) resp.get("pendingFriendRequests");
+                for (String friendID : pendingFriendsList) {
+                    user.addFriendRequest(friendID);
+                }
+
+                return user;
 
             } else {
                 System.out.println("No such document!");
