@@ -74,17 +74,17 @@ public class ChallengePlayerController extends AbstractController implements Obs
 //		}
 //		controller.start();
 	}
-}
+
 	/**
 	 * Initializes the challenge player view
 	 * Called when the challenge player scene is first loaded
 	 */
-	public void initialize() {
+	/*public void initialize() {
 		// TODO: Set up initial challenge player view
 		// - Load FXML
 		// - Set up UI components
 		// - Configure initial state
-	}
+	}*/
 
 	/**
 	 * Loads the player's friends list to display as potential opponents
@@ -110,33 +110,6 @@ public class ChallengePlayerController extends AbstractController implements Obs
 		// - Display result if found
 		// - Show appropriate message if not found
 		return false;
-	}
-
-	/**
-	 * Sends a challenge request to the selected player
-	 *
-	 * @param challengedPlayer User to challenge
-	 * @param gameType Type of game to play (chess, tictactoe, connect4)
-	 * @return True if challenge sent successfully, false otherwise
-	 */
-	public boolean sendChallenge(User challengedPlayer, String gameType) {
-		// TODO:
-		// - Create and send challenge request to selected player
-		// - Handle network communication
-		// - Wait for response or timeout
-		return false;
-	}
-
-	/**
-	 * Cancels a pending challenge request
-	 *
-	 * @param challengeId ID of the challenge to cancel
-	 */
-	public void cancelChallenge(String challengeId) {
-		// TODO:
-		// - Find challenge by ID
-		// - Send cancellation message
-		// - Update UI to reflect cancellation
 	}
 
 	/**
