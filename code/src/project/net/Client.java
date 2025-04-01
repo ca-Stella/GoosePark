@@ -269,7 +269,11 @@ public class Client {
         return req != null;
     }
     public static ArrayList<User> getOnlineUsers(){
-        return null ;
+        ArrayList<User> response = (ArrayList<User>) sendRequestToServer(null,MessageType.GET_ONLINE_USERS);
+        if(response != null){
+            return response;
+        }
+        return new ArrayList<>();
     }
 
 
