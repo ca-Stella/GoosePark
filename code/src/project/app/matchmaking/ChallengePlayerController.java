@@ -38,7 +38,7 @@ public class ChallengePlayerController extends AbstractController implements Obs
 
 	private void updatePlayerView() {
 		playersListView.getItems().clear();
-		playersListView.getItems().addAll(Client.readAllUsersFromDB());
+//		playersListView.getItems().addAll(Client.readAllUsersFromDB());
 	}
 
 	@FXML
