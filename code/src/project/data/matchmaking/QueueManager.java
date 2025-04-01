@@ -60,7 +60,7 @@ public class QueueManager {
    * @return A match--if making a match is possible (given t, and the size of the queue)
    */
   public ArrayList<User> popMatch(float t) throws MatchNotPossibleException {
-    ArrayList<User> players;
+    ArrayList<User> players = new ArrayList<>();
     
     // SCAN:
     User[] toAdd = scan();
@@ -69,8 +69,12 @@ public class QueueManager {
     if (diff(toAdd[0], toAdd[1]) < t) {
       players.add(toAdd[0]);
       players.add(toAdd[1]);
-      leaveQueue(toAdd[0]);
-      leaveQueue(toAdd[1]);
+      try {
+        leaveQueue(toAdd[0]);
+        leaveQueue(toAdd[1]);
+      } catch (NotInQueueException e) {
+        System.out.println(e);
+      }
     }
 
     // RETURN:
@@ -89,7 +93,7 @@ public class QueueManager {
   public boolean isMatchPossible(float t) {
     for (User u : matchQueue) {
       for (User v : matchQueue) {
-        if (diff(u, v) < t) {
+        if (u != v && diff(u, v) < t) {
           return true;
         }
       }
@@ -108,7 +112,7 @@ public class QueueManager {
   
   /**
    * Scans for two players with the lowest elo, and returns them.
-   * @param users A list of players.
+   * @return The two players with the lowest difference in elo.
    */
   private User[] scan() throws MatchNotPossibleException {
     // If the number of players is less than 2, return MatchNotPossibleException--there's too few users to do a scan.
@@ -141,7 +145,7 @@ public class QueueManager {
    * @param u2
    */
   private float diff(User u1, User u2) {
-    return Math.abs(u1.getElo(this.gameType) - u2.getElo(this.gameType));
+    return Math.abs(u1.getElo(this.type) - u2.getElo(this.type));
   }
 
   public class NotInQueueException extends Exception {
