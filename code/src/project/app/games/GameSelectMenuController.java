@@ -5,11 +5,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
 import project.app.AbstractController;
-import project.app.games.tictactoe.TicTacToe;
 import project.app.games.tictactoe.TicTacToeController;
-import project.app.games.tictactoe.TicTacToeGameWindowController;
 import project.data.authentication.User;
-import project.net.Server;
 
 /**
  * GameSelectMenuController

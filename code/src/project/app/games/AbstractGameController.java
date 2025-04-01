@@ -111,7 +111,7 @@ public abstract class AbstractGameController extends AbstractController {
 	/**
 	 * Switches the game state to the opposite players turn.
 	 */
-	private void switchTurn() {
+	protected void switchTurn() {
 		if (currentPlayer == player) {
 			currentPlayer = opponent;
 		} else {
