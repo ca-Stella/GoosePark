@@ -15,7 +15,7 @@ public enum ChipType {
     GRAVITY,    //Represents special gravity chip: chip that doesn't need a chip below to be at a particular spot
     RAINBOW,    //Represents special rainbow chip: chip that can be used by either player
 
-    HOLLOW;
+    HOLLOW;     //Represents highlight around a tile.
 
     //Helper method to check if it is a special chip
     public boolean isSpecial(){

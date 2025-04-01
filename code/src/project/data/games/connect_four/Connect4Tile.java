@@ -9,6 +9,7 @@ import javafx.scene.layout.StackPane;
 import project.data.authentication.User;
 
 import java.util.ArrayList;
+import java.util.Map;
 import java.util.Objects;
 
 public class Connect4Tile {
@@ -29,10 +30,8 @@ public class Connect4Tile {
      */
     private ImageView chip_view;
     //assets
-    private ArrayList<Image> player_imgs;
-    private ArrayList<Image> opponent_imgs;
-
-    private Image[] chip_images;
+    private Map<ChipType,Image> player_imgs;
+    private Map<ChipType,Image> opponent_imgs;
     private Image tile_img;
     private int row;
     private int col;
@@ -41,7 +40,7 @@ public class Connect4Tile {
      */
     private ChipType chip;
 
-    public Connect4Tile(int row, int col, ArrayList<Image> player_images, ArrayList<Image> opponent_images, Image tile_img, ChipType player_chip){
+    public Connect4Tile(int row, int col, Map<ChipType,Image> player_images, Map<ChipType,Image> opponent_images, Image tile_img, ChipType player_chip){
         this.row = row;
         this.col = col;
 
@@ -84,14 +83,15 @@ public class Connect4Tile {
     public ChipType getChip() {
         return chip;
     }
+
     public void setChip(ChipType chip) {
+
         this.chip = chip;
         switch (chip){
-            case GREEN-> chip_view.setImage(player_imgs.getFirst());
-            case RED -> chip_view.setImage(opponent_imgs.getFirst());
+            case GREEN-> chip_view.setImage(player_imgs.get(ChipType.GREEN));
+            case RED -> chip_view.setImage(opponent_imgs.get(ChipType.RED));
             case NONE -> chip_view.setImage(null);
-            //addign bomb image for testing
-            case BOMB -> chip_view.setImage(player_imgs.get(1));
+            case BOMB -> chip_view.setImage(player_imgs.get(ChipType.BOMB));
         }
     }
     /***
@@ -127,7 +127,7 @@ public class Connect4Tile {
         return chip_view;
     }
     //getter to get hollow png from array list that is private here
-    public ArrayList<Image> getPlayerImages() {
+    public Map<ChipType,Image> getPlayerImages() {
         return player_imgs;
     }
     /**

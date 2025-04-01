@@ -13,6 +13,8 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.image.ImageView;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Objects;
 
 public class Connect4Controller extends AbstractGameController {
@@ -100,10 +102,10 @@ public class Connect4Controller extends AbstractGameController {
                     //get tile that will have hollow chip
                     Connect4Tile targetTile = board.getTile(targetRow, finalCol);
 
-                    ArrayList<Image> playerImgs = targetTile.getPlayerImages();
+                    Map<ChipType,Image> playerImgs = targetTile.getPlayerImages();
                     //TODO: add test for this ... if buggy change to what is // below
                     //targetTile.setChip(ChipType.RED);
-                    targetTile.getChip_view().setImage(playerImgs.get(4)); //hollow img_5 ... index 4 in array
+                    targetTile.getChip_view().setImage(playerImgs.get(ChipType.HOLLOW)); //hollow img_5 ... index 4 in array
                 }
                     //whole column highlight
                     for (int i = 0; i < board.getBoardSize(); i++) {
@@ -147,10 +149,8 @@ public class Connect4Controller extends AbstractGameController {
 //        board.unpackMove(board.packedMove());
 //        board.getBoard()[1][6].setChip(ChipType.GREEN);
 
-        //testing bomb implememtation
-        board.handlePlacementNotGravityChip(3,ChipType.GREEN);
-        board.handlePlacementNotGravityChip(2,ChipType.GREEN);
-        board.handlePlacementNotGravityChip(4,ChipType.GREEN);
+        //testing bomb implementation
+        board.handlePlacementNotGravityChip(3,ChipType.GREEN,true);
 
 
 
@@ -164,7 +164,8 @@ public class Connect4Controller extends AbstractGameController {
         //board.dropChipAnimation(3,3,ChipType.RED,Direction.UP);
 
         //testing bomb implementation
-        board.handlePlacementNotGravityChip(3,ChipType.BOMB);
+        board.handlePlacementNotGravityChip(3,ChipType.BOMB,true);
+        //board.handlePlacementNotGravityChip(3,ChipType.RED,false);
     }
 
 }
