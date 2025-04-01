@@ -74,4 +74,15 @@ public class ChallengePlayerController extends AbstractController {
 		// - Send cancellation message
 		// - Update UI to reflect cancellation
 	}
+
+	/**
+	 * Filters the player list based on selected game type
+	 *
+	 * @param gameType Type of game to filter by (chess, tictactoe, connect4)
+	 */
+	public void filterByGameType(String gameType) {
+		// TODO:
+		// - Update displayed player list to show only players who play selected game
+		// - Highlight players with similar Elo ratings
+	}
 }
