@@ -547,7 +547,8 @@ public class Connect4Board extends AbstractBoard {
      * @return row index of bottom or -1 column full.
      */
     //TODO: This works for default connect for but wont work with gravity chip since it from bottom to top, gravity req top to bottom approach.
-    private int getBottom(int col) {
+    //TODO: made public so i could also use for the hover implementation TY ⸜(｡˃ ᵕ ˂ )⸝
+    public int getBottom(int col) {
         for (int i = size-1; i >= 0 ; i--) {
 
             if(board[i][col].getChip() == ChipType.NONE){

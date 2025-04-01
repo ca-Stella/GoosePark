@@ -12,6 +12,7 @@ import javafx.fxml.FXML;
 import javafx.scene.layout.GridPane;
 import javafx.scene.image.ImageView;
 
+import java.util.ArrayList;
 import java.util.Objects;
 
 public class Connect4Controller extends AbstractGameController {
@@ -42,15 +43,53 @@ public class Connect4Controller extends AbstractGameController {
     public void initialize() {
         //init internal game requirements
         generateGame();
+
+        //Creating an invisible hover panel above the game board for Hover Implementation
+        for (int col = 0; col < board.getBoardSize(); col++) {
+            StackPane hoverPane = new StackPane();
+            hoverPane.setPrefSize(50 , 50); //tile_siz = 50 defined in Connect4Board
+
+            //"-fx-background-color: transparent;" TODO: will be set to this to be invisible but for testign i set as random colour
+            hoverPane.setStyle("-fx-background-color: rgba(255,0,0,0.1);");
+
+            int finalCol = col;
+
+            //show the hollow chip when hovered
+            hoverPane.setOnMouseEntered(e -> {
+                int targetRow = board.getBottom(finalCol);
+                if (targetRow != -1) {
+
+                    //get tile that will have hollow chip
+                    Connect4Tile targetTile = board.getTile(targetRow, finalCol);
+
+                    ArrayList<Image> playerImgs = targetTile.getPlayerImages();
+                    targetTile.getChip_view().setImage(playerImgs.get(4)); //hollow img_5 ... index 4 in array
+                }
+            });
+
+            hoverPane.setOnMouseExited(e -> {
+                //remove the hover when leaving coloumn
+                for (int r = 0; r < board.getBoardSize(); r++){
+                    Connect4Tile tile = board.getTile(r, finalCol);
+                    if (tile.getChip() == ChipType.NONE) {
+                        tile.getChip_view().setImage(null);
+                    }
+                }
+            });
+
+            //add hoverPane above grid board
+            c4_gridPane.add(hoverPane, col, 0);
+        }
+
         //set up UI
         for (int row = 0; row < board.getBoardSize(); row++) {
             for (int col = 0; col < board.getBoardSize(); col++) {
                 Connect4Tile t = board.getTile(row,col);
-                c4_gridPane.add(t.getStackPane(), col, row);
+                c4_gridPane.add(t.getStackPane(), col, row + 1); //TODO had to add 1 to row since i added hover panel at row 0
             }
         }
-
     }
+
     @FXML
     public void buttPressed(){
 

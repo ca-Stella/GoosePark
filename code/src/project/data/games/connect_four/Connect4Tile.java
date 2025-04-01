@@ -120,6 +120,14 @@ public class Connect4Tile {
         return stackPane;
     }
 
+    //getter for chip view for hover function
+    public ImageView getChip_view() {
+        return chip_view;
+    }
+    //getter to get hollow png from array list that is private here
+    public ArrayList<Image> getPlayerImages() {
+        return player_imgs;
+    }
     /**
      * Handles the click event for placing a GRAVITY chip.
      * This method is called when the player clicks on a tile while holding a GRAVITY chip.
@@ -134,6 +142,13 @@ public class Connect4Tile {
             board.handlePlacementGravityChip(row, col, chip);
         }
     }
+
+    /**
+     * Hover functionality for tiles.
+     * When it is a players turn and they hover over a tile:
+     * - For grav
+     */
+
 
 
 }
