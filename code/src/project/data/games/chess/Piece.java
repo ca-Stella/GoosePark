@@ -17,7 +17,7 @@ public abstract class Piece {
         this.hasMoved = false;
     }
 
-    public abstract ArrayList<ChessTile> showValidMoves(ChessBoard board, Piece piece);
+    public abstract ArrayList<ChessTile> showValidMoves(ChessBoard board, Piece piece, ChessGameLogic logic);
 
 
     public int getX() {

@@ -13,19 +13,19 @@ import project.net.Server;
 import java.util.Arrays;
 import java.util.Optional;
 
-public class ChessController{
+public class ChessController extends AbstractGameController {
 	@FXML
 	GridPane grid;
 	private ChessBoard board;
 
-//	/**
-//	 * @param player       the client user
-//	 * @param opponent     the opponent user
-//	 * @param server       the server?
-//	 */
-//	public ChessController(User player, User opponent, Server server) {
-//		super(player, opponent, server, "chess-view.fxml");
-//	}
+	/**
+	 * @param player       the client user
+	 * @param opponent     the opponent user
+	 * @param stage       the server?
+	 */
+	public ChessController(Stage stage, User player, User opponent) {
+		super(stage, null, opponent, player, "chess-view.fxml");
+	}
 
 	@FXML
 	private void initialize() {

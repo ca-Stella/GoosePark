@@ -56,7 +56,7 @@ public class ChessTile extends StackPane {
     public void setValidMoveCheck() {
         if (overlay == null) {
             overlay = new Rectangle(tile.getWidth(), tile.getHeight());
-            overlay.setFill(Color.color(1, 0, 0, 0.36)); // 36% opaque yellow
+            overlay.setFill(Color.color(1, 0, 0, 0.36)); // 36% opaque red
             getChildren().add(overlay);
         }
     }

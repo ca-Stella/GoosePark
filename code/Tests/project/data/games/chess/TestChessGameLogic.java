@@ -57,7 +57,7 @@ public class TestChessGameLogic {
     public void setUp() throws Exception {
         grid = create8x8GridPane();
         new ChessBoard(grid);
-        chessGameLogic = new ChessGameLogic();
+        chessGameLogic = new ChessGameLogic(board);
     }
     @AfterEach
     public void tearDown() throws Exception {

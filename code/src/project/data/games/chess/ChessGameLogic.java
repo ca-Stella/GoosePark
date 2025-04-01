@@ -2,15 +2,22 @@ package project.data.games.chess;
 
 import javafx.scene.control.ChoiceDialog;
 import project.app.games.chess.ChessController;
+import project.data.games.AbstractBoard;
+import project.data.games.IGameLogic;
+import project.data.games.WinState;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Optional;
 
-public class ChessGameLogic {
-    ChessController chessController;
+public class ChessGameLogic implements IGameLogic {
+    ChessBoard board;
     //write java doc
     //main function to help us test
+    public ChessGameLogic(ChessBoard board) {
+        this.board = board;
+    }
+
     /**
      * This method checks for Check
      * int 1 is white king in check
@@ -31,7 +38,7 @@ public class ChessGameLogic {
 
         if(piece.isWhite()){
             for(Piece blackPiece : board.blackPieces){
-                for(ChessTile validMove : blackPiece.showValidMoves(board, blackPiece)){
+                for(ChessTile validMove : blackPiece.showValidMoves(board, blackPiece, this)){
                     if(validMove.getPiece() != null && validMove.getPiece().getType() == PieceType.KING && validMove.getPiece().isWhite()){
                         checkStatus = 1;
                     }
@@ -41,7 +48,7 @@ public class ChessGameLogic {
             board.flipBoard();
 
             for(Piece whitePiece : board.whitePieces){
-                for(ChessTile validMove : whitePiece.showValidMoves(board, whitePiece)){
+                for(ChessTile validMove : whitePiece.showValidMoves(board, whitePiece, this)){
                     if(validMove.getPiece() != null && validMove.getPiece().getType() == PieceType.KING && !validMove.getPiece().isWhite()){
                         if(checkStatus == 1){
                             checkStatus = 3;
@@ -54,7 +61,7 @@ public class ChessGameLogic {
             }
         }else{
             for(Piece whitePiece : board.whitePieces){
-                for(ChessTile validMove : whitePiece.showValidMoves(board, whitePiece)){
+                for(ChessTile validMove : whitePiece.showValidMoves(board, whitePiece, this)){
                     System.out.printf("We are checking the attacking piece moves: %d %d\n", validMove.getXtile(), validMove.getYtile());
                     if(validMove.getPiece() != null && validMove.getPiece().getType() == PieceType.KING && !validMove.getPiece().isWhite()){
                         checkStatus = 2;
@@ -65,7 +72,7 @@ public class ChessGameLogic {
             board.flipBoard();
 
             for(Piece blackPiece : board.blackPieces){
-                for(ChessTile validMove : blackPiece.showValidMoves(board, blackPiece)){
+                for(ChessTile validMove : blackPiece.showValidMoves(board, blackPiece, this)){
                     if(validMove.getPiece() != null && validMove.getPiece().getType() == PieceType.KING && validMove.getPiece().isWhite()){
                         if(checkStatus == 2){
                             checkStatus = 3;
@@ -87,7 +94,7 @@ public class ChessGameLogic {
     }
     public boolean checkForCheckmate(ChessBoard board, ArrayList<Piece> activePieces, boolean white){
         for ( Piece piece : new ArrayList<>(activePieces)){
-            ArrayList<ChessTile> validMoves = piece.showValidMoves(board, piece);
+            ArrayList<ChessTile> validMoves = piece.showValidMoves(board, piece, this);
             for(ChessTile validMove : validMoves){
                 int checkStatus1 = checkForCheck(board, piece, validMove.getXtile(), validMove.getYtile());
                 if (white) {
@@ -223,4 +230,40 @@ public class ChessGameLogic {
         return PieceType.QUEEN;
     }
 
+
+
+    @Override
+    public boolean checkGameEnd() {
+        return false;
+    }
+
+    @Override
+    public WinState getGameEndState() {
+        return null;
+    }
+
+    @Override
+    public void updateBoard() {
+
+    }
+
+    @Override
+    public void receiveMove(AbstractBoard board) {
+
+    }
+
+    @Override
+    public void showInvalidMove() {
+
+    }
+
+    @Override
+    public AbstractBoard toBoard() {
+        return null;
+    }
+
+    @Override
+    public boolean sendToNet(String string) {
+        return false;
+    }
 }

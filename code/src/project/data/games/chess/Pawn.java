@@ -8,7 +8,6 @@ public class Pawn extends Piece {
         super(PieceType.PAWN, white, x, y);
     }
 
-    ChessGameLogic chessGameLogic = new ChessGameLogic();
 
     private boolean enPassant = false;
 
@@ -18,7 +17,7 @@ public class Pawn extends Piece {
     }
 
     @Override
-    public ArrayList<ChessTile> showValidMoves(ChessBoard board, Piece piece) {
+    public ArrayList<ChessTile> showValidMoves(ChessBoard board, Piece piece, ChessGameLogic chessGameLogic) {
         //logic for pawn movement
         int x = piece.getX();
         int y = piece.getY();

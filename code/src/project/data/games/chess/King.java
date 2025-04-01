@@ -9,15 +9,13 @@ public class King extends Piece {
     public King(boolean white, int x, int y) {
         super(PieceType.KING, white, x, y);
     }
-    ChessGameLogic chessGameLogic = new ChessGameLogic();
-
     private static final int[][] KING_OFFSETS = {
             {1, 0}, {1, 1}, {0, 1}, {-1, 1},
             {-1, 0}, {-1, -1}, {0, -1}, {1, -1}
     };
 
     @Override
-    public ArrayList<ChessTile> showValidMoves(ChessBoard board, Piece piece) {
+    public ArrayList<ChessTile> showValidMoves(ChessBoard board, Piece piece, ChessGameLogic logic) {
         int x = piece.getX();
         int y = piece.getY();
         ArrayList<ChessTile> validMoves = new ArrayList<>();
@@ -25,11 +23,11 @@ public class King extends Piece {
         for(int[] move : potentialMoves){
             int targetX = move[0];
             int targetY = move[1];
-            if(chessGameLogic.isValidMove(targetX, targetY, piece, board) && board.getBoard().get(targetX).get(targetY).getPiece() == null){
+            if(logic.isValidMove(targetX, targetY, piece, board) && board.getBoard().get(targetX).get(targetY).getPiece() == null){
                 validMoves.add(board.getBoard().get(targetX).get(targetY));
             }
-            else if(chessGameLogic.isValidMove(targetX, targetY, piece, board) && board.getBoard().get(targetX).get(targetY).getPiece() != null){
-                if(chessGameLogic.checkForCapture(targetX, targetY, piece, board)){
+            else if(logic.isValidMove(targetX, targetY, piece, board) && board.getBoard().get(targetX).get(targetY).getPiece() != null){
+                if(logic.checkForCapture(targetX, targetY, piece, board)){
                     validMoves.add(board.getBoard().get(targetX).get(targetY));
                 }
             }

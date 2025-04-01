@@ -20,11 +20,11 @@ public class ChessBoard {
     public boolean whiteTurn = true;
     private ArrayList<ChessTile> validMoves = new ArrayList<>();
     private ArrayList<int[]> kingPositions = new ArrayList<>();
-    ChessGameLogic chessGameLogic = new ChessGameLogic();
+    ChessGameLogic chessGameLogic = new ChessGameLogic(this);
     public ArrayList<Piece> whitePieces = new ArrayList<>();
     public ArrayList<Piece> blackPieces = new ArrayList<>();
     public boolean flipSide = false;
-    private boolean checkmate;
+    private boolean endGame = false;
 
     public ArrayList<ArrayList<ChessTile>> getBoard() {
         return board;
@@ -46,17 +46,17 @@ public class ChessBoard {
                             if (tile.getPiece().isWhite() == whiteTurn) {
                                 selectedPiece = tile.getPiece();
                                 tile.resetOverlayTile();
-                                if(!validMoves.isEmpty()){
-                                    for(ChessTile validMove : validMoves){
-                                        if(!validMove.hasPiece()) {
-                                            validMove.setPiece(null);
-                                            validMove.resetOverlayTile();
-                                        }
-                                    }
-                                }
+//                                if(!validMoves.isEmpty()){
+//                                    for(ChessTile validMove : validMoves){
+//                                        if(!validMove.hasPiece()) {
+//                                            validMove.setPiece(null);
+//                                            validMove.resetOverlayTile();
+//                                        }
+//                                    }
+//                                }
                                 //check if the move puts us in check
                                 //int checks = chessGameLogic.checkForCheck(this, selectedPiece, tile.getXtile(), tile.getYtile());
-                                validMoves = selectedPiece.showValidMoves(this, selectedPiece);
+                                validMoves = selectedPiece.showValidMoves(this, selectedPiece, chessGameLogic);
                                 moveEnabled = true;
                                 System.out.println("Valid moves: ");
                                 for (ChessTile validMove : validMoves) {
@@ -80,8 +80,8 @@ public class ChessBoard {
                                         movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
                                         // announce which king in check;
                                         System.out.println("Black king in check");
-                                        checkmate = chessGameLogic.checkForCheckmate(this, blackPieces, false);
-                                        if (checkmate) {
+                                        endGame = chessGameLogic.checkForCheckmate(this, blackPieces, false);
+                                        if (endGame) {
                                             System.out.println("game over");
                                         }
                                         //highlight the black king
@@ -104,9 +104,9 @@ public class ChessBoard {
                                         movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
                                         // announce which king in check;
                                         System.out.println("White king in check");
-                                        checkmate = chessGameLogic.checkForCheckmate(this, whitePieces, true);
-                                        if (checkmate) {
-                                            System.out.println("game over");
+                                        endGame = chessGameLogic.checkGameEnd();
+                                        if (endGame) {
+
                                         }
                                         //highlight the white king
                                         for(Piece whitePiece : whitePieces){

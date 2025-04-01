@@ -10,22 +10,21 @@ public class Queen extends Piece{
         super(PieceType.QUEEN, white, x, y);
     }
     private static final int[][] QUEEN_DIRECTIONS = {{0, 1}, {1, 0}, {0, -1}, {-1, 0}, {-1, 1}, {1,-1}, {-1,-1}, {1,1}};
-    ChessGameLogic chessGamelogic = new ChessGameLogic();
 
 
     @Override
-    public ArrayList<ChessTile> showValidMoves(ChessBoard board, Piece piece) {
+    public ArrayList<ChessTile> showValidMoves(ChessBoard board, Piece piece, ChessGameLogic logic) {
         int x = piece.getX();
         int y = piece.getY();
         ArrayList<ChessTile> validMoves = new ArrayList<>();
         for (int [] direction : QUEEN_DIRECTIONS){
             int newX = x + direction[0];
             int newY = y + direction[1];
-            while (chessGamelogic.isValidMove(newX, newY, piece, board)){
-                if (board.getBoard().get(newX).get(newY).getPiece() != null && !chessGamelogic.checkForCapture(newX, newY, piece, board)){
+            while (logic.isValidMove(newX, newY, piece, board)){
+                if (board.getBoard().get(newX).get(newY).getPiece() != null && ! logic.checkForCapture(newX, newY, piece, board)){
                     break;
                 }
-                else if(board.getBoard().get(newX).get(newY).getPiece() != null && chessGamelogic.checkForCapture(newX, newY, piece, board)){
+                else if(board.getBoard().get(newX).get(newY).getPiece() != null && logic.checkForCapture(newX, newY, piece, board)){
                     validMoves.add(board.getBoard().get(newX).get(newY));
                     break;
                 }
