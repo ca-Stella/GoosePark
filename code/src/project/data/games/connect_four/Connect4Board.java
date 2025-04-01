@@ -560,7 +560,7 @@ public class Connect4Board extends AbstractBoard {
      * @param col column
      * @return row index of bottom or -1 column full.
      */
-    private int getBottom(int col) {
+    public int getBottom(int col) {
         for (int i = size-1; i >= 0 ; i--) {
 
             if(board[i][col].getChip() == ChipType.NONE){
@@ -644,6 +644,7 @@ public class Connect4Board extends AbstractBoard {
                 if((row - 1) >= 0 && board[row - 1][col].isEmpty()){
                     //add chip above gravity piece
                     dropChipAnimation(row - 1,col,chip);
+                    //TODO: reminder dropChipAni should work also for anti gravity chip
                 }
             }
         }
