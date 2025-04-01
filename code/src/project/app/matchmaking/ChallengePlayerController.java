@@ -33,4 +33,18 @@ public class ChallengePlayerController extends AbstractController {
 		// - Populate UI with friend entries
 		// - Show online status if available
 	}
+
+	/**
+	 * Searches for a player by username to challenge
+	 *
+	 * @param username Username to search for
+	 * @return True if player found, false otherwise
+	 */
+	public boolean searchPlayer(String username) {
+		// TODO:
+		// - Query database for user with matching username
+		// - Display result if found
+		// - Show appropriate message if not found
+		return false;
+	}
 }
