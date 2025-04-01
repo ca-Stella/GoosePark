@@ -1,24 +1,27 @@
 package project.net;
 
+import project.data.authentication.GameData;
 import project.data.authentication.User;
 import project.data.authentication.exceptions.InvalidEmailException;
 
 import java.io.IOException;
+
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.io.Serializable;
 import java.net.Socket;
-import java.util.ArrayList;
+import java.util.*;
 
-import java.util.Properties;
 import java.util.concurrent.SynchronousQueue;
 
 import jakarta.mail.*;
 import jakarta.mail.internet.*;
+import project.data.matchmaking.MatchManager;
 
 public class Client {
     private static User user;
     private static Socket socket;
-    private static ArrayList<project.net.Observer> observerList;
+    private static ArrayList<Observer> observerList;
     private static ObjectOutputStream oos;
     private static ObjectInputStream ois;
     private static SynchronousQueue<Object> responseQueue;
@@ -34,6 +37,7 @@ public class Client {
             oos = new ObjectOutputStream(socket.getOutputStream());
             oos.flush();
             ois = new ObjectInputStream(socket.getInputStream());
+            listenForResponses();
         } catch (IOException e) {
             System.out.println("Error connecting client.");
         }
@@ -58,60 +62,50 @@ public class Client {
         return false;
     }
 
-    public static  int sendRequestToServer(Object request, MessageType type){
-        return 1;
+    /**
+     * Sends a request to the server to be handled.
+     * @param request: the data of the request
+     * @param type: the type of message being sent to the server
+     */
+    public static Object sendRequestToServer(Serializable request, MessageType type){
+        try {
+            if (socket == null || socket.isClosed()) {
+                System.out.println("Unable to connect to server. Ensure the server has been started and try again.");
+                return null;
+            }
+
+            // Send the request to server
+            oos.writeObject(new Message(type, request));
+            oos.flush();
+
+            // Wait for response from server
+            Object response = responseQueue.take();
+
+            return response; // Successfully processed request
+
+        } catch (IOException | InterruptedException e) {
+            System.out.println("Error sending request to server: " + e.getMessage());
+            return null;
+        }
     }
 
-    public static  void handleResponse(Object response, MessageType type) {}
+    public static  void handleResponse(Message response) {
+        if (response.type == MessageType.SYNCHRONOUS_RESPONSE || response.type == MessageType.ACKNOWLEDGEMENT) {
+            try {
+                responseQueue.put(response.data);
+            } catch (InterruptedException e) {
+                System.out.println("Unable to receive synchronous response from server.");
+                System.out.println(e);
+            }
+        } else {
+            for (Observer observer : observerList) {
+                observer.update(response);
+            }
+        }
+    }
 
     public User getUser() {
-        return null;
-    }
-
-    /**
-     * This method adds a new user to the database. Autheniaction's methods first have to make a user then
-     * call this method for it to be added to the database. It takes in the new user that was created as
-     * a parameter. Returns a boolean value, false if adding the user was unsuccessful.
-     *
-     * @param user The new user created by the authenication team's code
-     * @return Boolean value that signifies whether adding the user was successful
-     * */
-    public static boolean addUserToDB(User user) {
-        return false;
-    }
-
-    /**
-     * Looks up user in the database. Takes in a User object as param, it really only needs the username attribute
-     * when the method is called. The method then makes a request to the DB using the username and then the DB returns
-     * the rest of the attributes that the user should have. With the information from the DB the user object is editted
-     * and returned.
-     *
-     * @param username The username of the user to read from the DB
-     * @return The user object with new information from the DB
-     * */
-    public static User readUserFromDB(String userID) {
-        return null;
-    }
-
-    /**
-     * Returns an ArrayList of all users in the database.
-     *
-     * @return The ArrayList with User objects, contains all users in DB
-     * */
-    public static ArrayList<User> readAllUsersFromDB() {
-        return null;
-    }
-
-    /**
-     * Looks up user in the database. Takes in a User object as param, the user to be editted on the DB. The method then
-     * updates the user information on the DB. The method then returns a boolean value indicating whether the update
-     * was successful, false if unsuccessful.
-     *
-     * @param user The user object with new information that needs to be updated on the DB
-     * @return Boolean value indicating whether the update was successful, false if unsuccessful.
-     * */
-    public static boolean updateUserInfoDB(User user) {
-        return false;
+        return user;
     }
 
     /**
@@ -161,11 +155,40 @@ public class Client {
      *@return void
      *
      **/
-    public static  void addObserver(Observer observer) {
+    public static void addObserver(Observer observer) {
         if(observer != null && !observerList.contains(observer)){ // Check if the user account exist
             observerList.add(observer);                           // add observer to observer list
         }
 
+    }
+
+    /**
+     * Continuously listens for responses from the server in a background thread.
+     * @return void
+     *
+     */
+    public static void listenForResponses() {
+        Thread listenerThread = new Thread(() -> {
+
+            while (true) {
+                Object obj = null;
+                try {
+                    obj = ois.readObject();
+                } catch (IOException | ClassNotFoundException e) {
+                    throw new RuntimeException(e);
+                }
+                if (obj instanceof Message) {
+                    // cast to Message
+                    Message response = (Message) obj;
+
+                    System.out.println("Received response: " + response);
+
+                    handleResponse(response);
+
+                }
+            }
+        });
+        listenerThread.start();
     }
 
     /**
@@ -178,4 +201,73 @@ public class Client {
     public static void removeObserver(Observer observer) {
         observerList.remove(observer);                          //Remove observer from the observer list
     }
+
+    /**
+     * Sends a login request to the server
+     * @param user to login
+     * @return true if login was successful, false otherwise
+     */
+    public static boolean loginUser(User user) {
+        Object req = sendRequestToServer(user, MessageType.LOGIN);
+        return req != null; // true if request was processed
+    }
+
+    /**
+     * Sends a logout request to the server
+     * @return true if logout of client was successful, false otherwise
+     */
+    public static boolean logoutUser() {
+        Object req = sendRequestToServer(user, MessageType.LOGOUT);
+        return req != null; // true if request was processed
+    }
+
+    /**
+     * @param friendRequestData
+     * @return true if friend request is successful and false if not
+     */
+    public static boolean sendFriendRequest(Serializable friendRequestData){
+        Object req = sendRequestToServer(friendRequestData, MessageType.SEND_FRIEND_REQUEST);
+        return req != null;
+    }
+
+    /**
+     * @param gameID the gameID of the match to end
+     * @param winnerID the userID of the winner, null if there is a tie
+     * @return true if end game is successful and false if not
+     */
+    public static boolean endGame(String gameID, String winnerID){
+        ArrayList<Object> data = new ArrayList<>();
+        data.add(gameID);
+        data.add(winnerID);
+        Object req = sendRequestToServer(data, MessageType.END_GAME);
+        return req != null;
+    }
+
+    /**
+     * sends request to join a queue of some game type
+     * @param gameType
+     * @return
+     */
+    public static boolean joinQueue(User user, MatchManager.GameType gameType){
+        ArrayList<Object> objects = new ArrayList<>();
+        objects.add(user);
+        objects.add(gameType);
+        Object req = sendRequestToServer(objects, MessageType.JOIN_QUEUE);
+        return req != null;
+    }
+
+    /**
+     * sends request to leave a queue of some game type
+     * @param gameType
+     * @return
+     */
+    public static boolean leaveQueue(User user, MatchManager.GameType gameType){
+        ArrayList<Object> objects = new ArrayList<>();
+        objects.add(user);
+        objects.add(gameType);
+        Object req = sendRequestToServer(objects, MessageType.LEAVE_QUEUE);
+        return req != null;
+    }
+
+
 }

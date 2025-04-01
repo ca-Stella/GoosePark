@@ -38,10 +38,9 @@ public class ClientHandler implements Runnable {
 
     /**
      * Sends a response back to the client being handled.
-     * @param response the data of the response
-     * @param type the type of message being sent back to the client
+     * @param response the response message
      */
-    public void sendResponse(Object response, MessageType type) {
+    public void sendResponse(Message response) {
         try {
             oos.writeObject(response);
         } catch (IOException e) {
@@ -58,12 +57,19 @@ public class ClientHandler implements Runnable {
     }
 
     /**
-     * Runs the client handling process. While the client in connected,
-     * requests from the client are constantly listened for and dealt
-     * with according to their purposes.
+     * Runs the client handling process by starting the listenForRequests method.
      */
     @Override
     public void run() {
+        listenForRequests();
+    }
+
+    /**
+     * Listens for incoming requests. While the client is connected,
+     * requests from the client are constantly listened for and dealt
+     * with according to their purposes.
+     */
+    private void listenForRequests() {
         while (clientSocket.isConnected()) {
             try {
                 Object object = ois.readObject();
@@ -81,16 +87,20 @@ public class ClientHandler implements Runnable {
      * @param request the request to handle
      */
     private void handleRequest(Message request) {
+        // TODO:
+        //  implement synchronous responses that confirm success/failure of requests
+        //  using return value from Server.handleRequest()
         switch (request.type) {
-            case MessageType.LOGIN:
+            case LOGIN:
                 if (request.data instanceof User userToLogin) {
                     user = userToLogin;
                 }
                 break;
-            case MessageType.LOGOUT:
+            case LOGOUT:
                 user = null;
+                break;
             default:
-                Server.handleRequest(request.data, request.type);
+                Server.handleRequest(request, user.getUserID());
                 break;
         }
     }
