@@ -62,4 +62,16 @@ public class ChallengePlayerController extends AbstractController {
 		// - Wait for response or timeout
 		return false;
 	}
+
+	/**
+	 * Cancels a pending challenge request
+	 *
+	 * @param challengeId ID of the challenge to cancel
+	 */
+	public void cancelChallenge(String challengeId) {
+		// TODO:
+		// - Find challenge by ID
+		// - Send cancellation message
+		// - Update UI to reflect cancellation
+	}
 }
