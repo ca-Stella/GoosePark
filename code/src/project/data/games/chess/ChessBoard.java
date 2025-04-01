@@ -80,7 +80,7 @@ public class ChessBoard {
                                         movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
                                         // announce which king in check;
                                         System.out.println("Black king in check");
-                                        endGame = chessGameLogic.checkForCheckmate(this, blackPieces, false);
+                                        endGame = chessGameLogic.checkGameEnd();
                                         if (endGame) {
                                             System.out.println("game over");
                                         }
@@ -106,7 +106,7 @@ public class ChessBoard {
                                         System.out.println("White king in check");
                                         endGame = chessGameLogic.checkGameEnd();
                                         if (endGame) {
-
+                                            chessGameLogic.getGameEndState();
                                         }
                                         //highlight the white king
                                         for(Piece whitePiece : whitePieces){

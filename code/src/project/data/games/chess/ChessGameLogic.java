@@ -12,6 +12,7 @@ import java.util.Optional;
 
 public class ChessGameLogic implements IGameLogic {
     ChessBoard board;
+    WinState winState = WinState.NONE;
     //write java doc
     //main function to help us test
     public ChessGameLogic(ChessBoard board) {
@@ -234,12 +235,25 @@ public class ChessGameLogic implements IGameLogic {
 
     @Override
     public boolean checkGameEnd() {
+        boolean playerTurn = board.whiteTurn;
+
+        // Get the active pieces
+        ArrayList<Piece> activePieces = playerTurn ? board.whitePieces : board.blackPieces;
+
+        // Check if that side is in checkmate
+        if (checkForCheckmate(board, activePieces, playerTurn)) {
+            // Possibly set winState to WIN or LOSS, etc.
+            this.winState = WinState.WIN;
+            return true;
+        }
+
+        // You could also check for stalemate or other conditions here.
         return false;
     }
 
     @Override
     public WinState getGameEndState() {
-        return null;
+        return winState;
     }
 
     @Override
