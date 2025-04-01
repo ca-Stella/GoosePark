@@ -20,17 +20,19 @@ public final class Server {
     private static ServerSocket serverSocket;
 
     private static HashMap<MatchManager.GameType, QueueManager> queueManagers = new HashMap<>();
+
     static {
         for (MatchManager.GameType gameType : MatchManager.GameType.values()) {
             queueManagers.put(gameType, new QueueManager());
         }
     }
+
     public static void main(String[] args) {
         try {
             serverSocket = new ServerSocket(PORT);
             System.out.println("Server started");
             System.out.println("Waiting for clients...");
-            while (true){
+            while (true) {
                 Socket client = serverSocket.accept();
                 ClientHandler clientHandler = new ClientHandler(client);
                 clients.add(clientHandler);
@@ -82,14 +84,15 @@ public final class Server {
     /**
      * Get the client handler by userID
      * if the userID is not found, returns null
+     *
      * @param userID
      * @return
      */
-    private static ClientHandler getClientHandlerByID(String userID){
-        for (int i = 0; i < clients.size(); i++){
+    private static ClientHandler getClientHandlerByID(String userID) {
+        for (int i = 0; i < clients.size(); i++) {
             ClientHandler handler = clients.get(i);
             User user = handler.getUser();
-            if(user != null && user.getUserID().equals(userID)){
+            if (user != null && user.getUserID().equals(userID)) {
                 return handler;
             }
         }
@@ -98,14 +101,15 @@ public final class Server {
 
     /**
      * returns a list of current online users
+     *
      * @return
      */
-    public static List getOnlineUsers(){
+    public static List getOnlineUsers() {
         List onlineUsers = new ArrayList<>();
-        for (int i = 0; i < clients.size(); i++){
+        for (int i = 0; i < clients.size(); i++) {
             ClientHandler clientHandler = clients.get(i);
             User user = clientHandler.getUser();
-            if (user != null && user.getUsername() != null){
+            if (user != null && user.getUsername() != null) {
                 onlineUsers.add(user.getUsername());
             }
         }
@@ -115,11 +119,12 @@ public final class Server {
 
     /**
      * Sends the given move update to the opponent of the user whose ID is given.
-     * @param moveUpdate the move update
+     *
+     * @param moveUpdate   the move update
      * @param originUserID the ID of the player sending the update
      * @return true if the opponent is found and sent the move, false if opponent cannot be found
      */
-    private static boolean sendMove(Object moveUpdate, String originUserID){
+    private static boolean sendMove(Object moveUpdate, String originUserID) {
         String opponentUserID = matchManager.getOpponentUserID(originUserID);
         if (opponentUserID == null) {
             return false;
@@ -131,19 +136,23 @@ public final class Server {
         opponentClientHandler.sendResponse(new Message(MessageType.RECEIVE_MOVE, moveUpdate));
         return true;
     }
-    private static boolean joinQueue(User user, MatchManager.GameType gameType){
+
+    private static boolean joinQueue(User user, MatchManager.GameType gameType) {
         return true;
     }
-    private static boolean leaveQueue(User user, MatchManager.GameType gameType){
+
+    private static boolean leaveQueue(User user, MatchManager.GameType gameType) {
         return true;
     }
+
     /**
      * Sends the given chat message to the opponent of the user whose ID is given.
+     *
      * @param chatMessageData the object containing the chat message data
-     * @param originUserID the ID of the player sending the update
+     * @param originUserID    the ID of the player sending the update
      * @return true if the opponent is found and sent the message, false if opponent cannot be found
      */
-    private static boolean sendChatMessage(Object chatMessageData, String originUserID){
+    private static boolean sendChatMessage(Object chatMessageData, String originUserID) {
         String opponentUserID = matchManager.getOpponentUserID(originUserID);
         if (opponentUserID == null) {
             return false;
@@ -155,13 +164,15 @@ public final class Server {
         opponentClientHandler.sendResponse(new Message(MessageType.RECEIVE_CHAT_MESSAGE, chatMessageData));
         return true;
     }
+
     private static boolean sendFriendRequest(Object friendRequestData, String originUserID) {
         return true;
     }
 
     /**
      * Ends a match.
-     * @param gameID the gameID of the match to end
+     *
+     * @param gameID   the gameID of the match to end
      * @param winnerID the userID of the winner of the match, null if there is a tie
      * @return true if the match was ended successfully, false otherwise
      */
@@ -180,6 +191,26 @@ public final class Server {
             matchManager.removeMatch(gameID);
         } catch (Match.InvalidStateException e) {
             System.out.println(e);
+            return false;
+        }
+        return true;
+    }
+
+    /**
+     * @param friendrequestData - This contains the ID of the user the client wants to send a friend request to.
+     * @param OriginUserID      - This contains the ID of the Client.
+     * @return Method returns true if the user accepts the Clients friend request and false otherwise.
+     **/
+    private static boolean sendFriendRequest(Serializable friendrequestData, String OriginUserID) {
+        try {
+            String recepientUserID = (String) friendrequestData;        // cast the ID of the user to a string
+            ClientHandler recipientHandler = getClientHandlerByID(recepientUserID); // get the client handler for the user
+
+            if (recipientHandler == null) {
+                return false // client not in server or not online
+            }
+            recipientHandler.sendresponse(new Message(MessageType.RECEIVE_FRIEND_REQUEST, null));
+        } catch (ClassCastException e) {
             return false;
         }
         return true;
