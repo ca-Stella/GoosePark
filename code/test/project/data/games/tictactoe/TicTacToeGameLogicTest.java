@@ -1,6 +1,5 @@
 package project.data.games.tictactoe;
 
-import javafx.geometry.Pos;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import project.data.games.WinState;
@@ -17,9 +16,9 @@ class TicTacToeGameLogicTest {
 
     @BeforeEach
     void BeforeEach() {
+        pieceX = PieceType.X;
         game = new TicTacToeGameLogic(pieceX);
         board = game.getBoard();
-        pieceX = PieceType.X;
     }
 
     @Test
@@ -53,6 +52,7 @@ class TicTacToeGameLogicTest {
         board.getMini(Position.BOTLEFT).setIsFull();
         board.getMini(Position.BOT).setIsFull();
         board.getMini(Position.BOTRIGHT).setIsFull();
+
         assertTrue(game.checkGameEnd());
     }
 
@@ -106,48 +106,32 @@ class TicTacToeGameLogicTest {
     }
 
     @Test
-    void  testTTTGameLogicUpdateBoardWithValidMove() {
+    void testTTTGameLogicUpdateBoard() {
         TicTacToeMoveInfo moveInfo = new TicTacToeMoveInfo("4 4 1 4 4");
         game.updateBoard(moveInfo);
-
-    }
-
-    @Test
-    void  testTTTGameLogicUpdateBoardWithInvalidMove() {
-        //TODO IDK
+        assertFalse(board.getMini(Position.MID).placePiece(Position.MID, pieceX));
     }
 
     @Test
     void  testTTTGameLogicIsValidMoveValid() {
+        assertTrue(board.isValidMove(Position.MID, Position.MID));
     }
 
     @Test
-    void  testTTTGameLogicIsValidMoveInvalid_reason1icantthinkof() {
-        // TODO CHANGE NAME WITH VALID REASON FOR INVALID
+    void  testTTTGameLogicIsValidMoveInvalid_PositionTaken() {
+        TicTacToeMoveInfo moveInfo = new TicTacToeMoveInfo("4 4 1 4 4");
+        game.updateBoard(moveInfo);
+        TicTacToeMiniBoard miniBoard = board.getMini(Position.MID);
+        assertFalse(game.isValidMove(Position.MID, miniBoard));
     }
 
     @Test
-    void  testTTTGameLogicIsValidMoveInvalid_reason2icantthinkof() {
-        // TODO CHANGE NAME WITH VALID REASON FOR INVALID #2
-    }
+    void testTTTGameLogicIsValidMoveInvalid_InvalidBoard() {
+        TicTacToeMoveInfo moveInfo1 = new TicTacToeMoveInfo("4 4 1 4 4");
+        game.updateBoard(moveInfo1);
+        TicTacToeMoveInfo moveInfo2 = new TicTacToeMoveInfo("4 2 1 4 4");
+        game.updateBoard(moveInfo2);    //this should not update the board as middle board is not a valid mini
 
-    @Test
-    void  testTTTGameLogicPlayTurnValidOwnMove() {
-    }
-
-    @Test
-    void  testTTTGameLogicPlayTurnValidOpponentMove() {
-    }
-
-    @Test
-    void  testTTTGameLogicPlayTurnInvalid() {
-    }
-
-    @Test
-    void testTTTGameLogicWillMiniWinDoesBoardUpdate(){
-        game.willMiniWin(Position.TOPLEFT, Position.TOPLEFT, PieceType.X);
-        System.out.println(board);
-        assertTrue(board.isValidMove(Position.TOPLEFT, Position.TOPLEFT));
     }
 
     @Test
@@ -193,8 +177,44 @@ class TicTacToeGameLogicTest {
         board.getMini(Position.TOP).placePiece(Position.TOPLEFT, pieceX);
         board.swapMinis(Position.TOP, Position.BOTLEFT);
 
-        assertTrue(board.getMini(Position.TOP).getIsFull(), "TOP is not full after swap with self");
-        assertFalse(board.getMini(Position.BOTLEFT).getIsFull(), "BOTLEFT is full even after swap");
-        assertEquals(board.getMini(Position.BOTLEFT).getEmptyPositions(), new ArrayList<>(Arrays.asList(Position.TOPRIGHT, Position.MID, Position.BOT, Position.BOTRIGHT)), "incorrect empty positions after swap");
+        assertTrue(board.getMiniByPos(Position.TOP).getIsFull(), "TOP is not full after swap with self");
+        assertFalse(board.getMiniByPos(Position.BOTLEFT).getIsFull(), "BOTLEFT is full even after swap");
+        assertEquals(board.getMiniByPos(Position.BOTLEFT).getEmptyPositions(), new ArrayList<>(Arrays.asList(Position.TOPRIGHT, Position.MID, Position.BOT, Position.BOTRIGHT)), "incorrect empty positions after swap");
+    }
+
+    @Test
+    void testTicTacToeGameLogicWillMiniWinTrue() {
+        board.getMini(Position.MID).placePiece(Position.TOP, PieceType.X);
+        board.getMini(Position.MID).placePiece(Position.MID, PieceType.X);
+        assertTrue(game.willMiniWin(Position.MID, Position.BOT, PieceType.X));
+    }
+
+    @Test
+    void testTicTacToeGameLogicWillMiniWinFalse() {
+        board.getMini(Position.MID).placePiece(Position.TOP, PieceType.X);
+        board.getMini(Position.MID).placePiece(Position.MID, PieceType.X);
+        assertFalse(game.willMiniWin(Position.MID, Position.BOT, PieceType.O));
+    }
+
+    @Test
+    void testTicTacToeGameLogicTestingNewValid(){
+        board.getMini(Position.MID).setIsFull();
+        board.getMini(Position.MIDRIGHT).setIsFull();
+        board.getMini(Position.MIDLEFT).setIsFull();
+        board.getMini(Position.BOTRIGHT).setIsFull();
+        board.getMini(Position.TOPRIGHT).setIsFull();
+        TicTacToeMoveInfo moveInfo = new TicTacToeMoveInfo("1 4 1 1 2");
+        game.updateBoard(moveInfo);
+        ArrayList<Position> validMini = new ArrayList<>(Arrays.asList(Position.TOPLEFT, Position.BOTLEFT,Position.BOT));
+        assertEquals(validMini, board.getValidMinis());
+    }
+
+    @Test
+    void testTicTacToeGameLogicUpdateBoardMoveInInvalidBoard(){
+        TicTacToeMoveInfo moveInfo1 = new TicTacToeMoveInfo("4 1 1 4 4");
+        game.updateBoard(moveInfo1);
+        assertTrue(board.isValidMove(Position.MID, Position.MID));
+        TicTacToeMoveInfo moveInfo2 = new TicTacToeMoveInfo("4 2 0 1 1");
+        game.updateBoard(moveInfo2);
     }
 }
