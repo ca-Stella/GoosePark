@@ -100,10 +100,12 @@ public class Connect4Controller extends AbstractGameController {
 //        board.setGravity(Direction.LEFT);
 //        board.packLastMove(Action.GRAVITY_CHANGE,1,0);
 
-        board.unpackMove("DEFAULT,4");
-        board.packLastMove(Action.DEFAULT,0,0);
-        board.unpackMove(board.packedMove());
-        board.getBoard()[1][6].setChip(ChipType.GREEN);
+//        board.unpackMove("DEFAULT,4");
+//        board.packLastMove(Action.DEFAULT,0,0);
+//        board.unpackMove(board.packedMove());
+//        board.getBoard()[1][6].setChip(ChipType.GREEN);
+
+        board.handlePlacementNotGravityChip(3,ChipType.GREEN);
 
     }
     @FXML

@@ -19,15 +19,11 @@ public class Connect4Board extends AbstractBoard {
     private final int tile_size = 50;
     private final int size = 7;
     private final Connect4Tile[][] board = new Connect4Tile[size][size];
-
     private final int ROWS = size;
     private final int COLS = size;
-
     private ArrayList<Image> playerChips = new ArrayList<>();
     private ArrayList<Image> opponentChips = new ArrayList<>();
-
     private GridPane gripPane;
-
     private String recent_action;
     private Direction gravity_dir;
 
@@ -41,6 +37,7 @@ public class Connect4Board extends AbstractBoard {
 
     //Mouse last click
     private int clk_x,clk_y;
+
 
     private ChipType player_chip;
 
@@ -80,6 +77,10 @@ public class Connect4Board extends AbstractBoard {
                 this.board[i][j].getStackPane().setOnMouseClicked(event -> storeOnClickCoordinates(x,y));
             }
         }
+    }
+
+    public ChipType getPlayer_chip() {
+        return player_chip;
     }
 
     /***
@@ -406,6 +407,8 @@ public class Connect4Board extends AbstractBoard {
             bounce.setOnFinished(ev -> {
                 // rmv animated chip
                 parent.getChildren().remove(fallingChip);
+                //set chip
+                board[end_row][end_col].setChip(player);
             });
 
             bounce.play();
@@ -510,6 +513,12 @@ public class Connect4Board extends AbstractBoard {
         // Play the drop animation
         drop.play();
     }
+
+    /**
+     * Used to determine the most-top row
+     * @param col
+     * @return row or -1 if column is full
+     */
     private int getTop(int col) {
         for (int row = 0; row < size; row++) {
             if (board[row][col].getChip() == ChipType.NONE) {
@@ -519,7 +528,11 @@ public class Connect4Board extends AbstractBoard {
         return -1;  // No available space at the top
     }
 
-
+    /**
+     * Used to determine the most-right column
+     * @param row
+     * @return column or -1 if column is full
+     */
     private int getRight(int row) {
         for (int col = size - 1; col >= 0; col--) {
             if (board[row][col].getChip() == ChipType.NONE) {
@@ -529,6 +542,11 @@ public class Connect4Board extends AbstractBoard {
         return -1;
     }
 
+    /***
+     * Used to determine the most-left column
+     * @param row
+     * @return column or -1 if column is full
+     */
     private int getLeft(int row) {
         for (int col = 0; col < size; col++) {
             if (board[row][col].getChip() == ChipType.NONE) {
@@ -537,18 +555,12 @@ public class Connect4Board extends AbstractBoard {
         }
         return -1;  // No available space on the left
     }
-
-
-
-
     /***
      * Used to determine the lowest available row in a column
      * @param col column
      * @return row index of bottom or -1 column full.
      */
-    //TODO: This works for default connect for but wont work with gravity chip since it from bottom to top, gravity req top to bottom approach.
-    //TODO: made public so i could also use for the hover implementation TY ⸜(｡˃ ᵕ ˂ )⸝
-    public int getBottom(int col) {
+    private int getBottom(int col) {
         for (int i = size-1; i >= 0 ; i--) {
 
             if(board[i][col].getChip() == ChipType.NONE){
@@ -564,7 +576,10 @@ public class Connect4Board extends AbstractBoard {
     }
 
     boolean isColumnFull(int col){
-        return false;
+        //TODO: this will determine if a column is full when it returns -1, but it will have issues with gravity chips
+        //TODO: IN CASE YOU WANT TO USE IT. ( ◐ o ◑ )
+        int result = getBottom(col);
+        return result == -1;
         //TODO: Check if chosen column is full
     }
 
@@ -573,6 +588,8 @@ public class Connect4Board extends AbstractBoard {
     }
 
     protected boolean isValidMove(){
+        //TODO: this could be shown with UI since you are already implementing it just dont highlight columns that
+        //TODO: are full.
         return true;
         //TODO: return true if move is allowed
     }
@@ -594,7 +611,7 @@ public class Connect4Board extends AbstractBoard {
     }
     public String getAction(){return this.recent_action;}
 
-    public void setCell(int row, int col,ChipType c) {
+    public void setTile(int row, int col,ChipType c) {
 
        Connect4Tile tile = getTile(row,col);
        tile.setChip(c);
@@ -610,24 +627,24 @@ public class Connect4Board extends AbstractBoard {
      * @param col  the column index where the chip is to be dropped
      * @param chip the chip type to be dropped (normal or special)
      */
-    private void handlePlacementNotGravityChip(int col, ChipType chip){
+    public void handlePlacementNotGravityChip(int col, ChipType chip){
         //start from bottom of row going up (row 6 to 0)
         for (int row = ROWS - 1; row >= 0 ; row--) {
+            //checks for empty tile
             if (board[row][col].isEmpty()) {
                 //case 1: Column contains NO gravity Chip
                 if (row == ROWS - 1 || board[row + 1][col].getChip() != ChipType.GRAVITY) {
-                    board[row][col].setChip(chip);
+                    dropChipAnimation(row,col,chip);
+                    break;
                 }
-                //TODO: do i update board here??? (Ծ_Ծ
             } else if (board[row][col].getChip() == ChipType.GRAVITY) {
                 //Case 2: gravity chip in column stack piece on top
                 //check within board dimensions (ie gravity chip isnt in top row)
                 //check piece above chip is empty
                 if((row - 1) >= 0 && board[row - 1][col].isEmpty()){
                     //add chip above gravity piece
-                    board[row - 1][col].setChip(chip);
+                    dropChipAnimation(row - 1,col,chip);
                 }
-                //TODO : Update board?????? (Ծ_Ծ
             }
         }
     }
