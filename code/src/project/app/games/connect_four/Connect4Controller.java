@@ -147,7 +147,12 @@ public class Connect4Controller extends AbstractGameController {
 //        board.unpackMove(board.packedMove());
 //        board.getBoard()[1][6].setChip(ChipType.GREEN);
 
+        //testing bomb implememtation
         board.handlePlacementNotGravityChip(3,ChipType.GREEN);
+        board.handlePlacementNotGravityChip(2,ChipType.GREEN);
+        board.handlePlacementNotGravityChip(4,ChipType.GREEN);
+
+
 
     }
     @FXML
@@ -158,6 +163,8 @@ public class Connect4Controller extends AbstractGameController {
 
         //board.dropChipAnimation(3,3,ChipType.RED,Direction.UP);
 
+        //testing bomb implementation
+        board.handlePlacementNotGravityChip(3,ChipType.BOMB);
     }
 
 }

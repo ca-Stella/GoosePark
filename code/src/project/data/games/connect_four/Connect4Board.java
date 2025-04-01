@@ -355,6 +355,8 @@ public class Connect4Board extends AbstractBoard {
                 // Place chip in tile
                 board[finalRow][col].setChip(player);
 
+                //TODO: WHERE DO WE WNAT TRIGGER EVENTS FOR SPECIAL CHIPS
+                triggerSpecialChip(finalRow, col, player);
             });
 
             bounce.play();
@@ -409,6 +411,9 @@ public class Connect4Board extends AbstractBoard {
                 parent.getChildren().remove(fallingChip);
                 //set chip
                 board[end_row][end_col].setChip(player);
+
+                //TODO: WHERE DO WE WNAT TRIGGER EVENTS FOR SPECIAL CHIPS
+                triggerSpecialChip(end_row, end_col, player);
             });
 
             bounce.play();
@@ -505,6 +510,9 @@ public class Connect4Board extends AbstractBoard {
                 // Remove the animated chip and update the board state
                 parent.getChildren().remove(fallingChip);
                 board[finalRow][finalCol].setChip(player);
+
+                //TODO: WHERE DO WE WNAT TRIGGER EVENTS FOR SPECIAL CHIPS
+                triggerSpecialChip(finalRow, finalCol, player);
             });
 
             bounce.play();
@@ -683,5 +691,64 @@ public class Connect4Board extends AbstractBoard {
         }
         //TODO: add special chip triggers here ???
         return false;
+    }
+
+    //TODO: Special chip EVENTS HERE
+
+    /**
+     * Triggers the Bomb Chip's special effect.
+     *
+     * When a Bomb chip is placed, it will:
+     * 1. Remove (clear) all surrounding chips within a 1-tile radius,
+     *    including diagonals (up to 8 tiles).
+     * 2. After clearing, the Bomb chip will attempt to drop down by exactly
+     *    one row if the tile directly below it is empty.
+     *
+     * @param bombRow the row index where the bomb chip is currently placed
+     * @param bombCol the column index where the bomb chip is currently placed
+     */
+
+    public void triggerBomb(int bombRow, int bombCol){
+        //1. handle explosion --> remove/clear chips in radius around bomb 3x3 area
+        /*
+        C N C       [-1 , -1] [-1, 0] [-1, 1]
+        C B C       [0 , -1]  [0, 0]  [0, 1]
+        C C C       [1 , -1]  [1, 0]  [1, 1]
+         */
+
+        //start from 1 row above bombRow go for 3 itertation -1 0 1
+        for (int diffRow = -1; diffRow <= 1; diffRow++) {
+            //start from 1 column left of bombCol
+            for (int diffCol = -1; diffCol <= 1; diffCol++) {
+                //get rows surrounding the bomb
+                int row = bombRow + diffRow;
+                //get columns surrounding bomb
+                int col = bombCol + diffCol;
+
+                //check with board dimensions
+                if (row >= 0 && row < ROWS && col >= 0 && col < COLS ) {
+                    //skip itself ie dont remove bomb
+                    if (!(row == bombRow && col == bombCol)){
+                        //replace with empty chip
+                        board[row][col].setChip(ChipType.NONE);
+                    }
+                }
+            }
+        }
+
+        //2. If possible move bomb chip down 1
+        if (bombRow + 1 < ROWS) {
+            if (board[bombRow + 1][bombCol].getChip() == ChipType.NONE) {
+                //move bomb down
+                board[bombRow][bombCol].setChip(ChipType.NONE);
+                board[bombRow + 1][bombCol].setChip(ChipType.BOMB);
+            }
+        }
+    }
+
+    private void triggerSpecialChip(int row, int col, ChipType chip){
+        switch (chip) {
+            case BOMB-> triggerBomb(row, col);
+        }
     }
 }

@@ -90,6 +90,8 @@ public class Connect4Tile {
             case GREEN-> chip_view.setImage(player_imgs.getFirst());
             case RED -> chip_view.setImage(opponent_imgs.getFirst());
             case NONE -> chip_view.setImage(null);
+            //addign bomb image for testing
+            case BOMB -> chip_view.setImage(player_imgs.get(1));
         }
     }
     /***
