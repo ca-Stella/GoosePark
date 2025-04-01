@@ -45,7 +45,7 @@ public class LeaderboardManagerTest {
      */
     @Test
     void setupLeaderboardTest() {
-        testLeaderboardManager.setupLeaderboard(players, player1, "NORMAL");
+        testLeaderboardManager.setupLeaderboard(players, player1, false);
     }
 
     /**
@@ -54,7 +54,7 @@ public class LeaderboardManagerTest {
      */
     @Test
     void setupLeaderboardFriendsTest() {
-        testLeaderboardManager.setupLeaderboard(players, player1, "FRIEND");
+        testLeaderboardManager.setupLeaderboard(players, player1, true);
     }
 
     /**
