@@ -83,4 +83,17 @@ class PositionTest {
         assertNull(Position.indToPos(9), "null indToPos");
 
     }
+
+    @Test
+    void PosToStr(){
+        assertEquals("top left", topleft.toString());
+        assertEquals("top middle", top.toString());
+        assertEquals("top right", topright.toString());
+        assertEquals("middle left", midleft.toString());
+        assertEquals("middle middle", mid.toString());
+        assertEquals("middle right", midright.toString());
+        assertEquals("bottom left", botleft.toString());
+        assertEquals("bottom middle", bot.toString());
+        assertEquals("bottom right", botright.toString());
+    }
 }
