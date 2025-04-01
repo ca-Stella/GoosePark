@@ -157,7 +157,7 @@ public class TicTacToeBoardTest {
     }
 
     @Test
-    void testTTTBoardCheckWinDiagonal(){
+    void testTTTBoardCheckWinDiagonal1(){
         board.getMini(Position.TOPLEFT).placePiece(Position.TOPLEFT, PieceType.X);
         board.getMini(Position.TOPLEFT).placePiece(Position.TOP, PieceType.X);
         board.getMini(Position.TOPLEFT).placePiece(Position.TOPRIGHT, PieceType.X);
@@ -171,7 +171,24 @@ public class TicTacToeBoardTest {
     }
 
     @Test
-    void testTTTBoardCheckWinOtherDiagonal(){
+    void testTTTBoardCheckWinDiagonal2(){
+        board.getMini(Position.TOPLEFT).placePiece(Position.TOPLEFT, PieceType.X);
+        board.getMini(Position.TOPLEFT).placePiece(Position.TOP, PieceType.X);
+        board.getMini(Position.TOPLEFT).placePiece(Position.TOPRIGHT, PieceType.X);
+        board.getMini(Position.MID).placePiece(Position.TOPLEFT, PieceType.X);
+        board.getMini(Position.MID).placePiece(Position.MID, PieceType.X);
+        board.getMini(Position.MID).placePiece(Position.BOTRIGHT, PieceType.X);
+        board.getMini(Position.TOPRIGHT).placePiece(Position.TOPRIGHT, PieceType.O);
+        board.getMini(Position.TOPRIGHT).placePiece(Position.MID, PieceType.O);
+        board.getMini(Position.TOPRIGHT).placePiece(Position.BOTLEFT, PieceType.O);
+        board.getMini(Position.BOTLEFT).placePiece(Position.TOPLEFT, PieceType.X);
+        board.getMini(Position.BOTLEFT).placePiece(Position.MID, PieceType.X);
+        board.getMini(Position.BOTLEFT).placePiece(Position.BOTRIGHT, PieceType.X);
+        assertNull(board.checkWin());
+    }
+
+    @Test
+    void testTTTBoardCheckWinDiagonal4(){
         board.getMini(Position.TOPRIGHT).placePiece(Position.TOPLEFT, PieceType.X);
         board.getMini(Position.TOPRIGHT).placePiece(Position.TOP, PieceType.X);
         board.getMini(Position.TOPRIGHT).placePiece(Position.TOPRIGHT, PieceType.X);
@@ -184,4 +201,17 @@ public class TicTacToeBoardTest {
         assertEquals(board.checkWin(), PieceType.X);
     }
 
+    @Test
+    void testTTTBoardCheckWinDiagonal5() {
+        board.getMini(Position.TOPRIGHT).placePiece(Position.TOPLEFT, PieceType.X);
+        board.getMini(Position.TOPRIGHT).placePiece(Position.TOP, PieceType.X);
+        board.getMini(Position.TOPRIGHT).placePiece(Position.TOPRIGHT, PieceType.X);
+        board.getMini(Position.MID).placePiece(Position.TOPLEFT, PieceType.X);
+        board.getMini(Position.MID).placePiece(Position.MID, PieceType.X);
+        board.getMini(Position.MID).placePiece(Position.BOTRIGHT, PieceType.X);
+        board.getMini(Position.TOPLEFT).placePiece(Position.TOPRIGHT, PieceType.X);
+        board.getMini(Position.TOPLEFT).placePiece(Position.MID, PieceType.X);
+        board.getMini(Position.TOPLEFT).placePiece(Position.BOTLEFT, PieceType.X);
+        assertNull(board.checkWin());
+    }
 }

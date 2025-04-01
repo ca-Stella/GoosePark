@@ -261,26 +261,6 @@ class TicTacToeMiniBoardTest {
         assertTrue(topMini.getIsFull(), "isFull is false despite board being filled.");
     }
 
-
-//    @Test
-//    void testTTTMiniBoardAllEmptyIndices() {
-//        // getEmptyIndices
-//    }
-//
-//
-//    @Test
-//    void testTTTMiniBoardSomeEmptyIndices() {
-//        // getEmptyIndices
-//    }
-//
-//
-//
-//    @Test
-//    void testTTTMiniBoardNoEmptyIndices() {
-//        // getEmptyIndices
-//    }
-
-
     @Test
     void testTTTMiniBoardPlacePieceValid() {
         assertTrue(topMini.placePiece(Position.TOPLEFT, PieceType.X), "Did not place X.");
@@ -293,4 +273,30 @@ class TicTacToeMiniBoardTest {
         assertFalse(topMini.placePiece(Position.TOP, PieceType.O), "Placed O on existing piece.");
         assertFalse(topMini.placePiece(Position.TOP, PieceType.X), "Placed X on existing piece.");
     }
+
+    @Test
+    void testTTTSimulatePiecesWin(){
+        topMini.placePiece(Position.TOPLEFT, PieceType.X);
+        topMini.placePiece(Position.MID, PieceType.X);
+        assertTrue(topMini.simulatePlacePiece(Position.BOTRIGHT, PieceType.X));
+    }
+
+    @Test
+    void testTTTSimulatePiecesNotWin(){
+        topMini.placePiece(Position.TOPLEFT, PieceType.X);
+        topMini.placePiece(Position.MID, PieceType.X);
+        assertFalse(topMini.simulatePlacePiece(Position.BOTRIGHT, PieceType.O));
+    }
+
+    @Test
+    void testTTTtoString(){
+        topMini.placePiece(Position.MID, PieceType.X);
+        String board = """
+                ___
+                _X_
+                ___
+                """;
+        assertEquals(board, topMini.toString());
+    }
+
 }

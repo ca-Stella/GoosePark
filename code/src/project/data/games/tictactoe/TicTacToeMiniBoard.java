@@ -145,24 +145,6 @@ public class TicTacToeMiniBoard extends AbstractBoard {
      * @return true if piece has a win in the board. false if it does not.
      */
     private boolean checkPieceWon(PieceType piece){
-        for (int i = 0; i < 3; i++){
-            // Check for horizontal wins
-            if (this.tiles.get(i).get(0).getTaker() == piece &&
-                    this.tiles.get(i).get(1).getTaker() == piece &&
-                        this.tiles.get(i).get(2).getTaker() == piece) {
-
-                return true;
-            }
-
-            // Check for vertical wins
-            if (this.tiles.get(0).get(i).getTaker() == piece &&
-                    this.tiles.get(1).get(i).getTaker() == piece &&
-                        this.tiles.get(2).get(i).getTaker() == piece){
-
-                return true;
-            }
-        }
-
         // Check / diagonal
         if (this.tiles.get(2).get(0).getTaker() == piece &&
                 this.tiles.get(1).get(1).getTaker() == piece &&
@@ -177,6 +159,23 @@ public class TicTacToeMiniBoard extends AbstractBoard {
                     this.tiles.get(2).get(2).getTaker() == piece){
 
             return true;
+        }
+        for (int i = 0; i < 3; i++){
+            // Check for horizontal wins
+            if (this.tiles.get(i).get(0).getTaker() == piece &&
+                    this.tiles.get(i).get(1).getTaker() == piece &&
+                    this.tiles.get(i).get(2).getTaker() == piece) {
+
+                return true;
+            }
+
+            // Check for vertical wins
+            if (this.tiles.get(0).get(i).getTaker() == piece &&
+                    this.tiles.get(1).get(i).getTaker() == piece &&
+                    this.tiles.get(2).get(i).getTaker() == piece){
+
+                return true;
+            }
         }
 
         // If a winning position has not been found, return false.

@@ -25,11 +25,11 @@ public class TicTacToeMoveInfo {
     private Position board2;
 
     public TicTacToeMoveInfo() {
-        this.boardIndex = null;
-        this.miniBoardIndex = null;
-        this.piece = null;
-        this.board1 = null;
-        this.board2 = null;
+//        this.boardIndex = null;
+//        this.miniBoardIndex = null;
+//        this.piece = null;
+//        this.board1 = null;
+//        this.board2 = null;
 
     }
     public TicTacToeMoveInfo(Position boardInd, Position miniInd, PieceType piece, Position board1, Position board2) {
@@ -37,7 +37,7 @@ public class TicTacToeMoveInfo {
         this.miniBoardIndex = miniInd;
         this.piece = piece;
         this.board1 = board1;
-        this.board2 = board1;
+        this.board2 = board2;
 
     }
 
@@ -58,7 +58,16 @@ public class TicTacToeMoveInfo {
     public String toString() {
         return String.format("%d %d %d %d %d", this.getBoardIndex().getInd(), this.getMiniBoardIndex().getInd(),
                 this.getPiece().getValue(), this.getBoard1().getInd(), this.getBoard2().getInd());
-    };
+    }
+
+    public boolean equals(TicTacToeMoveInfo moveInfo){
+        return this.getBoardIndex() == moveInfo.getBoardIndex() &&
+                this.getMiniBoardIndex() == moveInfo.getMiniBoardIndex() &&
+                this.getPiece() == moveInfo.getPiece() &&
+                this.getBoard1() == moveInfo.getBoard1() &&
+                this.getBoard2() == moveInfo.getBoard2();
+    }
+
 
     public Position getBoardIndex() {
         return boardIndex;
