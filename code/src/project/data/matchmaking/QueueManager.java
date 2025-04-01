@@ -144,12 +144,12 @@ public class QueueManager {
     return Math.abs(u1.getElo(this.gameType) - u2.getElo(this.gameType));
   }
 
-  private class NotInQueueException extends Exception {
+  public class NotInQueueException extends Exception {
   }
 
-  private class InQueueException extends Exception {
+  public class InQueueException extends Exception {
   }
 
-  private class MatchNotPossibleException extends Exception {
+  public class MatchNotPossibleException extends Exception {
   }
 }
