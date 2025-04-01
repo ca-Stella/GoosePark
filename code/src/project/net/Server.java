@@ -76,6 +76,8 @@ public final class Server {
                 String gameID = (String) requestData.get(0);
                 String winner = (String) requestData.get(1);
                 return endGame(gameID, winner);
+            case GET_ONLINE_PLAYERS:
+                return getOnlineUsers();
             default:
                 return false;
         }
@@ -104,8 +106,8 @@ public final class Server {
      *
      * @return
      */
-    public static List getOnlineUsers() {
-        List onlineUsers = new ArrayList<>();
+    public static ArrayList<User> getOnlineUsers() {
+        ArrayList<User> onlineUsers = new ArrayList<>();
         for (int i = 0; i < clients.size(); i++) {
             ClientHandler clientHandler = clients.get(i);
             User user = clientHandler.getUser();
@@ -209,7 +211,7 @@ public final class Server {
             if (recipientHandler == null) {
                 return false // client not in server or not online
             }
-            recipientHandler.sendresponse(new Message(MessageType.RECEIVE_FRIEND_REQUEST, null));
+            recipientHandler.sendresponse(new Message(MessageType.RECEIVE_FRIEND_REQUEST, OriginUserID));
         } catch (ClassCastException e) {
             return false;
         }

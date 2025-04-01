@@ -268,6 +268,9 @@ public class Client {
         Object req = sendRequestToServer(objects, MessageType.LEAVE_QUEUE);
         return req != null;
     }
+    public static ArrayList<User> getOnlineUsers(){
+        return null ;
+    }
 
 
 }

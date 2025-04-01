@@ -99,6 +99,10 @@ public class ClientHandler implements Runnable {
             case LOGOUT:
                 user = null;
                 break;
+            case GET_ONLINE_USERS:
+                ArrayList<User> onlineUsers = Server.getOnlineUsers();
+                sendResponse(new Message(MessageType.GET_ONLINE_USERS, onlineUsers));
+                break;
             default:
                 Server.handleRequest(request, user.getUserID());
                 break;
