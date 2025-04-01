@@ -68,9 +68,10 @@ public abstract class AbstractGameController extends AbstractController {
 		ChatController chatController = new ChatController(getStage());
 		chatPane.getChildren().add((Node) chatController.load());
 
-		playerProfileButton = (Button) new ProfileButton(getStage(), null).load();
-		playerProfileButton.setDisable(true);
-		opponentProfileButton = (Button) new ProfileButton(getStage(), opponent).load();
+		//TODO delete maybe? check
+//		playerProfileButton = (Button) new ProfileButton(getStage(), null).load();
+//		playerProfileButton.setDisable(true);
+//		opponentProfileButton = (Button) new ProfileButton(getStage(), opponent).load();
 		opponentProfileButton.setDisable(true);
 	}
 

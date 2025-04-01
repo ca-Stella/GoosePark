@@ -11,7 +11,7 @@ public class TicTacToeController extends AbstractGameController {
     private TicTacToeGameLogic Game;
 
 	public TicTacToeController(Stage stage, String gameID, User intialPlayer, User opponent) {
-		super(stage, "", gameID, intialPlayer, opponent);
+		super(stage, "tictactoe.fxml", gameID, intialPlayer, opponent);
 	}
 
 

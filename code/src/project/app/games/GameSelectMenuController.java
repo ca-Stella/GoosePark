@@ -9,6 +9,7 @@ import javafx.stage.Stage;
 import project.app.AbstractController;
 import project.app.MainMenuController;
 import project.app.authentication.LogInController;
+import project.app.games.tictactoe.TicTacToeController;
 import project.data.authentication.User;
 import project.net.Server;
 
@@ -82,30 +83,22 @@ public class GameSelectMenuController extends AbstractController {
 	protected void onSelectTicTacToe() {
 //		selectedGame = "tictactoe";
 		System.out.println("TicTacToe");
-		playOptionGroup.getToggles().forEach(toggle -> {
-			Node node = (Node) toggle ;
-			node.setDisable(false);
-		});
+		// TODO I wrote this just for now to test
+		TicTacToeController tttC = new TicTacToeController(getStage(), null, null, null);
+		tttC.start();
 	}
 
 	@FXML
 	protected void onSelectConnect4() {
 //		selectedGame = "connect4";
 		System.out.println("C4");
-		playOptionGroup.getToggles().forEach(toggle -> {
-			Node node = (Node) toggle ;
-			node.setDisable(false);
-		});
+
 	}
 
 	@FXML
 	protected void onSelectChess() {
 //		selectedGame = "chess";
 		System.out.println("Chess");
-		playOptionGroup.getToggles().forEach(toggle -> {
-			Node node = (Node) toggle ;
-			node.setDisable(false);
-		});
 	}
 
 	@FXML

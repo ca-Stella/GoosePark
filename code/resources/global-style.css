@@ -7,14 +7,19 @@
     -fx-font-family: "Doctor Soos Bold";
 }
 
+
+/* main-menu */
 .menuButtons {
     -fx-font: 24px "Doctor Soos Bold";
-    -fx-background-color: rgb(200, 224, 223);
+    -fx-background-color: rgba(200, 224, 223, 0.5);
 }
 
+.menuButtons:hover {
+    -fx-background-color: rgba(200, 224, 223, 1) !important;
+}
 
 .selectableButtons:hover {
-    -fx-background-color: rgb(239, 230, 183) !important;
+    -fx-background-color: rgb(239, 230, 183);
 }
 
 .profileName {
@@ -26,7 +31,13 @@
     -fx-background-color: rgb(194, 203, 204);
 }
 
+.logOutButton:hover {
+    -fx-background-color: rgb(96, 102, 103);
+    -fx-text-fill: white;
+}
 
+
+/* game-select */
 .playOptionButtons {
     -fx-font: 24px "Doctor Soos Bold";
     -fx-background-color: rgb(239, 242, 255);
@@ -49,11 +60,11 @@
 }
 
 #playTicTacToeButton {
-    -fx-background-color: rgba(153, 189, 132, 0.3);
+    -fx-background-color: rgba(229, 214, 137, 0.3);
 }
 
 #playTicTacToeButton:selected, #playConnect4Button:selected, #playChessButton:selected {
-    -fx-effect: dropshadow(three-pass-box, rgba(253, 248, 225, 0.8), 30, 0.8, 0, 0);
+    -fx-effect: dropshadow(three-pass-box, rgba(220, 255, 251, 100), 30, 0.3, 0, 0);
 }
 
 
@@ -66,9 +77,8 @@
 }
 
 #playTicTacToeButton:hover, #playTicTacToeButton:selected {
-    -fx-background-color: rgba(153, 189, 132, 1);
+    -fx-background-color: rgb(241, 220, 113);
 }
-
 
 
 .backButton {
@@ -82,4 +92,25 @@
 
 .loginChoicesButtons {
     -fx-font-size: 20px;
+}
+
+
+
+/* chat */
+#chatAnchorPane {
+
+}
+
+
+/* game-view */
+#forfeitButton {
+    -fx-background-color: rgba(209, 235, 235, 1);
+    -fx-background-radius: 100;
+    -fx-border-radius: 100;
+    fx-border-color: transparent;
+}
+
+#forfeitButton:hover {
+    -fx-background-color: rgb(70, 147, 147);
+    -fx-text-fill: white;
 }

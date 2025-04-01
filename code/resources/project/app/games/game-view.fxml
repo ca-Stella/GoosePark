@@ -31,7 +31,7 @@
                                     </padding></Label>
                                  <HBox maxHeight="80.0" minHeight="80.0" prefHeight="80.0" prefWidth="200.0" spacing="16.0">
                                     <children>
-                                       <Button mnemonicParsing="false" prefHeight="80.0" prefWidth="80.0" text="Button" />
+                                       <Button fx:id="opponentProfileButton" mnemonicParsing="false" prefHeight="80.0" prefWidth="80.0" text="Button" />
                                        <Label maxHeight="80.0" maxWidth="230.0" minHeight="80.0" minWidth="320.0" prefHeight="80.0" prefWidth="320.0" text="Label">
                                           <font>
                                              <Font name="Doctor Soos Bold" size="32.0" />
@@ -45,7 +45,7 @@
                      <Pane fx:id="chatPane" maxHeight="336.0" maxWidth="432.0" minHeight="336.0" minWidth="432.0" prefHeight="336.0" prefWidth="432.0" style="-fx-background-color: lightgray;" />
                      <HBox alignment="CENTER" maxHeight="64.0" maxWidth="432.0" minHeight="64.0" minWidth="432.0" prefHeight="64.0" prefWidth="432.0" spacing="16.0">
                         <children>
-                           <Button fx:id="forfeitButton" maxHeight="48.0" maxWidth="196.0" minHeight="48.0" minWidth="196.0" mnemonicParsing="false" onAction="#onForfeit" prefHeight="48.0" prefWidth="196.0" style="-fx-border-radius: 100; -fx-background-radius: 100; -fx-background-color: #d1ebea; -fx-border-color: transparent;" styleClass="selectableButtons" text="FORFEIT">
+                           <Button fx:id="forfeitButton" maxHeight="48.0" maxWidth="196.0" minHeight="48.0" minWidth="196.0" mnemonicParsing="false" onAction="#onForfeit" prefHeight="48.0" prefWidth="196.0" styleClass="selectableButtons" text="FORFEIT">
                               <font>
                                  <Font name="Doctor Soos Bold" size="24.0" />
                               </font>
