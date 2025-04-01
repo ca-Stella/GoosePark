@@ -79,8 +79,9 @@ public class ChessGameLogic {
         }
 
         board.movePiece(oldX, oldY, piece);
-        board.getBoard().get(x).get(y).setPiece(potentialCapturedPiece);
         board.flipBoard();
+        board.getBoard().get(x).get(y).setPiece(potentialCapturedPiece);
+
         System.out.println("checkStatus: " + checkStatus);
         return checkStatus;
     }
