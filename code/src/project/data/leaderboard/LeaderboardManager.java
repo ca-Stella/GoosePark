@@ -10,8 +10,15 @@ import java.util.ArrayList;
  *
  * @author Linus Yang, Mekyah Stephenson
  */
+
 public class LeaderboardManager {
+
+    boolean friends = false; // if true, only friends will be sorted. if false, all users will be sorted.
+    String sortMethod = "elo";
+    String gameType = "all";
+
     ArrayList<User> leaderboard;
+
     // We have two options: either reload this single list by calling setup every display
     // Or we can call it once when the user accesses the leaderboard menu and have three different elo list loaded
 
@@ -19,14 +26,56 @@ public class LeaderboardManager {
         leaderboard = new ArrayList<>(users);
     }
 
-    /**
-     * The certain leaderboard will be chosen upon using the dropdown menu choosing the specific "Game"
-     */
+    public String returnDefaultLeaderboard() {
+        // for each player, do the following: Calculate the player's combined elo
+        // 1: Get elo of Chess, add it to some variable with the value 0 (var = var + chess elo)
+        // 2: Get elo of Tic-Tac-Toe, add it to that variable (var = var + ttt elo = chess elo + ttt elo)
+        // 3: Get elo of Connect4, add it to that variable (var = var + cn4 elo = chess elo + ttt elo + cn4 elo)
+        // 4: Store var into an array list.
 
-    public void setupLeaderboard(ArrayList<User> users, User self, String attributes) {
+        // then, sort the arraylist (either double pointer or comparator) by descending order (most elo = top)
+
+        // return the resulting string that is printed.
+
+        return null;
+    }
+
+    public String getGameType() {
+        return gameType;
+    }
+
+    public void setGameTypeChess(String gameType) {
+        this.gameType = "Chess";
+    }
+
+    public void setGameTypeConnect4(String gameType) {
+        this.gameType = "Connect4";
+    }
+
+    public void setGameTypeTicTacToe(String gameType) {
+        this.gameType = "TicTacToe";
+    }
+
+    public String getSortMethod() {
+        return sortMethod;
+    }
+
+    public void setSortMethod(String sortMethod) {
+        this.sortMethod = sortMethod;
+    }
+
+    public void setFriendsFalse(boolean friends) {
+        friends = false;
+    }
+
+    public void setFriendsTrue(boolean friends) {
+        friends = true;
+    }
+
+    public void setupLeaderboard(ArrayList<User> users, User self, boolean friends) {
         //eloList = new ArrayList<User>(users);
 
-        if (attributes.equals("FRIENDS")) {
+        if (friends) {
             // GET THE FRIENDS OF THE CURRENT USER
             // Something like self.getFriendsList(); which returns a list of Users
             // We would then go through this and use the for loop for this list instead
@@ -39,18 +88,8 @@ public class LeaderboardManager {
             leaderboard = new ArrayList<>(users);
         }
 
-        // We may not even need this 'for' loop if we are getting a list of users anyway
-        // As long as they call set up leaderboard once, it will retain the entire time I think
 
     }
-        // eloList is now an arrayList of HashMaps (Dictionaries)
-        // depending on the game we want, we collect all elo of that game
-        // to figure out: how exactly are we sorting.
-
-            // if we are using comparator, there is no need for bubble sort, and we can start changing that.
-
-            // otherwise, bubble sort would require putting all elo of (GAME) into a separate array list
-            // then, we use bubble sort and use double pointers to swap elos and players.
 
     /**
      * Sorts the leaderboard in ascending order.
@@ -66,9 +105,6 @@ public class LeaderboardManager {
                 }
         );
 
-        // The comparator does the following: it will take the two users, and gets the Integer object (should allow
-        // for greater integers)
-        // It will compare to the other one. (From below, multiplying it by -1 should allow for reversal.)
         // Please note, add .get(GameType) after the .getElo() in actual implementation.
     }
 
@@ -85,27 +121,16 @@ public class LeaderboardManager {
             }
         );
     }
-
-    /**
-     * Displays the leaderboard to the GUI.
-     * NOTE: May have to overhaul this current setup depending on how/where we are storing our sorted eloList.
-     * @param users -
-     * @author Mekyah Stephenson
-     */
-    public void displayLeaderboard(ArrayList<User> users) {
-        ArrayList<Integer> eloList = new ArrayList<>();
-        for (int i = 0; i < users.size(); i++) {
-            System.out.println(users.get(i) + " " + eloList.get(i) + '\n');
-            // may need to figure out how to print if this is not the format we want.
-        }
-    }
+    // note that we will combine the sort into
 
     /**
      * Returns the modified leaderboard.
      * @return leaderboardUsers
      * @author Linus Yang
      */
-    public ArrayList<User> returnLeaderboard() {
-        return leaderboard;
+    public String returnLeaderboard() {
+        StringBuilder leaderboardString = new StringBuilder();
+        // to do
+        return leaderboardString.toString();
     }
 }

@@ -5,34 +5,33 @@ import project.data.matchmaking.Match;
 import project.data.matchmaking.MatchManager;
 import project.data.matchmaking.QueueManager;
 
-import java.util.ArrayList;
+import java.util.*;
 import java.net.*;
 import java.io.*;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Objects;
 
 public final class Server {
     private static ArrayList<ClientHandler> clients;
-    private static MatchManager matchManager;
+    private static MatchManager matchManager = new MatchManager();
     private static final String IP_ADDRESS = "127.0.0.1";
     private static final int PORT = 5000;
     private static ServerSocket serverSocket;
-
     private static HashMap<MatchManager.GameType, QueueManager> queueManagers = new HashMap<>();
 
     static {
         for (MatchManager.GameType gameType : MatchManager.GameType.values()) {
-            queueManagers.put(gameType, new QueueManager());
+            queueManagers.put(gameType, new QueueManager(gameType));
         }
     }
+
 
     public static void main(String[] args) {
         try {
             serverSocket = new ServerSocket(PORT);
             System.out.println("Server started");
             System.out.println("Waiting for clients...");
-            while (true) {
+
+            new Thread(Server::makeMatch); //start thread to make matches
+            while (true){
                 Socket client = serverSocket.accept();
                 ClientHandler clientHandler = new ClientHandler(client);
                 clients.add(clientHandler);
@@ -46,6 +45,41 @@ public final class Server {
     }
 
 
+    /**
+     * constantly makes matches for all three game types
+     * @return
+     */
+    private static ArrayList<User> makeMatch(){
+        while (true){
+            for (Map.Entry<MatchManager.GameType, QueueManager> entry : queueManagers.entrySet()){
+                MatchManager.GameType gameType = entry.getKey();
+                QueueManager queueManager = entry.getValue();
+                try{
+                    ArrayList<User> users = queueManager.popMatch(100);
+                    String matchID = matchManager.createMatch(gameType, users.get(0), users.get(1));
+                    Match match = matchManager.getMatch(matchID);
+                    match.startMatch();
+                    ClientHandler user1 =getClientHandlerByID(users.get(0).getUserID());
+                    ClientHandler user2 =getClientHandlerByID(users.get(1).getUserID());
+                    //send response
+                    user1.sendResponse(new Message(MessageType.MATCH_CREATED, match));
+                    user2.sendResponse(new Message(MessageType.MATCH_CREATED, match));
+
+                }catch (Exception e){
+
+                }
+
+            }
+        }
+    }
+
+
+    /**
+     *
+     * @param request request to the server
+     * @param originUserID the ID of the player sending the request
+     * @return true if the request was processed and handled, false otherwise
+     */
     public static boolean handleRequest(Message request, String originUserID) {
         switch (request.type) {
             case JOIN_QUEUE: {
@@ -70,7 +104,7 @@ public final class Server {
             case SEND_FRIEND_REQUEST:
                 return sendFriendRequest(request.data, originUserID);
             case END_GAME:
-                // MAKE SURE CLIENT SIDE ENDGAME METHOD PASSES GAMEID, NOT GAMEDATA
+                // MAKE SURE CLIENT SIDE ENDGAME METHOD PASSES GAMEID, NOT GAMEDATA: it does
                 // AND MAKE SURE THIS IS STRUCTURED CORRECTLY
                 ArrayList<Object> requestData = (ArrayList) request.data;
                 String gameID = (String) requestData.get(0);
@@ -82,6 +116,7 @@ public final class Server {
                 return false;
         }
     }
+
 
     /**
      * Get the client handler by userID
@@ -100,6 +135,7 @@ public final class Server {
         }
         return null;
     }
+
 
     /**
      * returns a list of current online users
@@ -139,11 +175,38 @@ public final class Server {
         return true;
     }
 
-    private static boolean joinQueue(User user, MatchManager.GameType gameType) {
+
+
+    /**
+     * Adds the player to the game queue.
+     * @param user the player
+     * @param gameType the type of game the user is playing
+     * @return true if the user joins game queue, false otherwise
+     */
+    private static boolean joinQueue(User user, MatchManager.GameType gameType){
+        try{
+            QueueManager queue = queueManagers.get(gameType);
+            queue.joinQueue(user);
+        }catch (Exception e) {
+            return false;
+        }
         return true;
     }
 
-    private static boolean leaveQueue(User user, MatchManager.GameType gameType) {
+
+    /**
+     * Removes the player from the game queue.
+     * @param user the player
+     * @param gameType the type of game the user is playing
+     * @return true if the user is removed from the game queue, false otherwise
+     */
+    private static boolean leaveQueue(User user, MatchManager.GameType gameType){
+        try{
+            QueueManager queue = queueManagers.get(gameType);
+            queue.leaveQueue(user);
+        }catch (Exception e) {
+            return false;
+        }
         return true;
     }
 
@@ -170,6 +233,7 @@ public final class Server {
     private static boolean sendFriendRequest(Object friendRequestData, String originUserID) {
         return true;
     }
+
 
     /**
      * Ends a match.

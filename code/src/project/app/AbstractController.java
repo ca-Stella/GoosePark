@@ -1,7 +1,6 @@
 package project.app;
 
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.stage.Stage;
@@ -45,6 +44,7 @@ public abstract class AbstractController {
 	 */
 	public void start() {
 		Scene node = (Scene) load();
+		node.getStylesheets().add("global-style.css");
 
 		if (node != null) {
 			stage.setScene(node);
