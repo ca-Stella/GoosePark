@@ -57,12 +57,19 @@ public class ClientHandler implements Runnable {
     }
 
     /**
-     * Runs the client handling process. While the client in connected,
-     * requests from the client are constantly listened for and dealt
-     * with according to their purposes.
+     * Runs the client handling process by starting the listenForRequests method.
      */
     @Override
     public void run() {
+        listenForRequests();
+    }
+
+    /**
+     * Listens for incoming requests. While the client is connected,
+     * requests from the client are constantly listened for and dealt
+     * with according to their purposes.
+     */
+    private void listenForRequests() {
         while (clientSocket.isConnected()) {
             try {
                 Object object = ois.readObject();
