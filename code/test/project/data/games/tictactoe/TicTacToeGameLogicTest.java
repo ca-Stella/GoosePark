@@ -1,5 +1,6 @@
 package project.data.games.tictactoe;
 
+import javafx.geometry.Pos;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import project.data.games.WinState;
@@ -142,6 +143,12 @@ class TicTacToeGameLogicTest {
     void  testTTTGameLogicPlayTurnInvalid() {
     }
 
+    @Test
+    void testTTTGameLogicWillMiniWinDoesBoardUpdate(){
+        game.willMiniWin(Position.TOPLEFT, Position.TOPLEFT, PieceType.X);
+        System.out.println(board);
+        assertTrue(board.isValidMove(Position.TOPLEFT, Position.TOPLEFT));
+    }
 
     @Test
     void testTTTBoardGetRandMini() {

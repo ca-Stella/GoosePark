@@ -22,7 +22,12 @@ public class TicTacToeTile {
         return taker;
     }
 
-    public void setTaker(PieceType taker) {
+    public void clear() {
+        taken = false;
+        taker = null;
+    }
+
+    protected void setTaker(PieceType taker) {
         this.taken = true;
         this.taker = taker;
     }

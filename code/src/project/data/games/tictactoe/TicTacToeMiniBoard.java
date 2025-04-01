@@ -78,6 +78,14 @@ public class TicTacToeMiniBoard extends AbstractBoard {
         return emptyPositions;
     }
 
+    public boolean simulatePlacePiece(Position pos, PieceType piece) {
+        this.tiles.get(pos.getRow()).get(pos.getCol()).setTaker(piece);
+        boolean winResult = checkPieceWon(piece);
+
+        tiles.get(pos.getRow()).get(pos.getCol()).clear();
+        return winResult;
+    }
+
     /**
      * Places a piece in the MiniBoard if valid. Does not modify visuals in GUI.
      * @param pos The Position of the piece to be placed.
