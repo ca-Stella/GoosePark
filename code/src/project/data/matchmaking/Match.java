@@ -261,7 +261,7 @@ public class Match implements Serializable {
      * - Each player's Elo rating is updated
      * - Returns true if match was successfully completed
      *
-     * @param winner The index of the winning player (0 for player 1, 1 for player 2), -1 for a draw
+     * @param winnerID The userID of the winning player
      * @return true if the match was successfully completed
      * @throws InvalidStateException if the match is not in progress
      */
