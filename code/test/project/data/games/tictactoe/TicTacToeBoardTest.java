@@ -4,6 +4,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import shaded_package.org.bouncycastle.asn1.cmp.OOBCertHash;
 
+import java.sql.SQLOutput;
 import java.util.ArrayList;
 import java.util.Arrays;
 
@@ -202,16 +203,33 @@ public class TicTacToeBoardTest {
     }
 
     @Test
-    void testTTTBoardCheckWinDiagonal5() {
+    void testTTTBoardCheckWin1(){
         board.getMini(Position.TOPRIGHT).placePiece(Position.TOPLEFT, PieceType.X);
-        board.getMini(Position.TOPRIGHT).placePiece(Position.TOP, PieceType.X);
-        board.getMini(Position.TOPRIGHT).placePiece(Position.TOPRIGHT, PieceType.X);
-        board.getMini(Position.MID).placePiece(Position.TOPLEFT, PieceType.X);
-        board.getMini(Position.MID).placePiece(Position.MID, PieceType.X);
-        board.getMini(Position.MID).placePiece(Position.BOTRIGHT, PieceType.X);
-        board.getMini(Position.TOPLEFT).placePiece(Position.TOPRIGHT, PieceType.X);
+        board.getMini(Position.TOPRIGHT).placePiece(Position.MID, PieceType.X);
+        board.getMini(Position.TOPRIGHT).placePiece(Position.BOTRIGHT, PieceType.X);
+        board.getMini(Position.TOPLEFT).placePiece(Position.MIDLEFT, PieceType.X);
         board.getMini(Position.TOPLEFT).placePiece(Position.MID, PieceType.X);
-        board.getMini(Position.TOPLEFT).placePiece(Position.BOTLEFT, PieceType.X);
+        board.getMini(Position.TOPLEFT).placePiece(Position.MIDRIGHT, PieceType.X);
+        board.getMini(Position.TOP).placePiece(Position.TOPRIGHT, PieceType.X);
+        board.getMini(Position.TOP).placePiece(Position.MIDRIGHT, PieceType.X);
+        board.getMini(Position.TOP).placePiece(Position.BOTRIGHT, PieceType.X);
+        assertEquals(board.checkWin(), pieceX);
+    }
+
+    @Test
+    void testTTTBoardCheckWin2(){
+        board.getMini(Position.TOPLEFT).placePiece(Position.TOPRIGHT, PieceType.X);
+        board.getMini(Position.TOPLEFT).placePiece(Position.MIDRIGHT, PieceType.X);
+        board.getMini(Position.TOPLEFT).placePiece(Position.BOTRIGHT, PieceType.X);
+
+        board.getMini(Position.BOT).placePiece(Position.TOPRIGHT, PieceType.X);
+        board.getMini(Position.BOT).placePiece(Position.MIDRIGHT, PieceType.X);
+        board.getMini(Position.BOT).placePiece(Position.BOTRIGHT, PieceType.X);
+
+        board.getMini(Position.MIDLEFT).placePiece(Position.TOPRIGHT, PieceType.X);
+        board.getMini(Position.MIDLEFT).placePiece(Position.MIDRIGHT, PieceType.X);
+        board.getMini(Position.MIDLEFT).placePiece(Position.BOTRIGHT, PieceType.X);
+
         assertNull(board.checkWin());
     }
 }

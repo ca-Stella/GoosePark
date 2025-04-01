@@ -133,19 +133,27 @@ public class TicTacToeBoard extends AbstractBoard {
         //This for loop checks for all the rows and columns for win
         for (int i = 0; i < 3; i++) {
             if (board.get(i).get(0).getWinner() == board.get(i).get(1).getWinner() && board.get(i).get(1).getWinner() == board.get(i).get(2).getWinner()) {
-                return board.get(i).get(0).getWinner();
+                if (board.get(i).getFirst().getWinner() != null) {
+                    return board.get(i).getFirst().getWinner();
+                }
             }
             if (board.get(0).get(i).getWinner() == board.get(1).get(i).getWinner() && board.get(1).get(i).getWinner() == board.get(2).get(i).getWinner()) {
-                return board.get(0).get(i).getWinner();
+                if (board.get(0).get(i).getWinner()!= null) {
+                    return board.getFirst().get(i).getWinner();
+                }
             }
         }
 
         //This checks win for the diagonals
         if (board.get(0).get(0).getWinner() == board.get(1).get(1).getWinner() && board.get(1).get(1).getWinner() == board.get(2).get(2).getWinner()) {
-            return board.get(1).get(1).getWinner();
+            if (board.get(1).get(1).getWinner() != null) {
+                return board.get(1).get(1).getWinner();
+            }
         }
         else if (board.get(2).get(0).getWinner() == board.get(1).get(1).getWinner() && board.get(1).get(1).getWinner() == board.get(0).get(2).getWinner()){
-            return board.get(1).get(1).getWinner();
+            if (board.get(1).get(1).getWinner() != null) {
+                return board.get(1).get(1).getWinner();
+            }
         }
         //If there are no wins for both the pieceType, returns null
         return null;
