@@ -1,11 +1,16 @@
 package project.app.games.chess;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.ChoiceDialog;
 import javafx.scene.layout.GridPane;
 import project.app.games.AbstractGameController;
 import project.data.authentication.User;
 import project.data.games.chess.ChessBoard;
+import project.data.games.chess.PieceType;
 import project.net.Server;
+
+import java.util.Arrays;
+import java.util.Optional;
 
 public class ChessController{
 	@FXML

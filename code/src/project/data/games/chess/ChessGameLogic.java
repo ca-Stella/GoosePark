@@ -1,8 +1,14 @@
 package project.data.games.chess;
 
+import javafx.scene.control.ChoiceDialog;
+import project.app.games.chess.ChessController;
+
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Optional;
 
 public class ChessGameLogic {
+    ChessController chessController;
     //write java doc
     //main function to help us test
     /**
@@ -123,6 +129,97 @@ public class ChessGameLogic {
     }
     public boolean checkForCapture(int x, int y, Piece piece, ChessBoard board){
         return board.getBoard().get(x).get(y).getPiece().isWhite() != piece.isWhite();
+    }
+
+    public Piece promotePiece(Piece piece, ChessBoard board){
+        if (board.whiteTurn && piece.getType() == PieceType.PAWN){
+            if(piece.getX() == 0 && piece.isWhite()){
+               PieceType chosenType = piecePromotionChoice();
+                return replacePawn(board,piece, chosenType);
+
+            } else if (piece.getX() == 7 && !piece.isWhite()){
+                PieceType chosenType = piecePromotionChoice();
+                return replacePawn(board,piece, chosenType);
+
+
+            }
+        } else if (!board.whiteTurn && piece.getType() == PieceType.PAWN){
+            if(piece.getX() == 7 && piece.isWhite()){
+                PieceType chosenType = piecePromotionChoice();
+                return replacePawn(board,piece, chosenType);
+
+            } else if (piece.getX() == 0 && !piece.isWhite()){
+                PieceType chosenType = piecePromotionChoice();
+                return replacePawn(board,piece, chosenType);
+            }
+        }
+        return piece;
+    }
+
+    private Piece replacePawn(ChessBoard board, Piece piece, PieceType chosenType) {
+        int x = piece.getX();
+        int y = piece.getY();
+        boolean isWhite = piece.isWhite();
+        board.getBoard().get(x).get(y).setPiece(null);
+
+        if (isWhite) {
+            board.whitePieces.remove(piece);
+        } else {
+            board.blackPieces.remove(piece);
+        }
+        Piece newPiece;
+        switch (chosenType){
+            case QUEEN:
+                newPiece = new Queen(isWhite, x, y);
+                break;
+            case ROOK:
+                newPiece = new Rook(isWhite, x, y);
+                break;
+            case BISHOP:
+                newPiece = new Bishop(isWhite, x, y);
+                break;
+            case KNIGHT:
+                newPiece = new Knight(isWhite, x, y);
+                break;
+            default:
+                // Fallback to queen
+                newPiece = new Queen(isWhite, x, y);
+                break;
+        }
+        board.getBoard().get(x).get(y).setPiece(newPiece);
+        // Add to the appropriate list
+        if (isWhite) {
+            board.whitePieces.add(newPiece);
+        } else {
+            board.blackPieces.add(newPiece);
+        }
+
+        return newPiece;
+    }
+
+    public PieceType piecePromotionChoice(){
+        ChoiceDialog<String> dialog = new ChoiceDialog<>("Queen", Arrays.asList("Queen", "Rook", "Bishop", "Knight"));
+        dialog.setTitle("Pawn Promotion");
+        dialog.setHeaderText("Choose a piece for promotion");
+        dialog.setContentText("Select piece:");
+
+        Optional<String> result = dialog.showAndWait();
+        if(result.isPresent()){
+            String piece = result.get();
+            switch (piece) {
+                case "Queen":
+                    return PieceType.QUEEN;
+                case "Rook":
+                    return PieceType.ROOK;
+                case "Bishop":
+                    return PieceType.BISHOP;
+                case "Knight":
+                    return PieceType.KNIGHT;
+                default:
+                    return PieceType.QUEEN;
+            }
+        }
+        return PieceType.QUEEN;
     }
 
 }

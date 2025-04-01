@@ -27,7 +27,7 @@ public class Pawn extends Piece {
             System.out.println("Pawn has not moved");
             if (board.getBoard().get(x - 1).get(y).getPiece() == null) {
                 validMoves.add(board.getBoard().get(x - 1).get(y));
-                if (board.getBoard().get(x - 2).get(y).getPiece() == null) {
+                if ( chessGameLogic.isValidMove(x-2, y, piece, board) && board.getBoard().get(x - 2).get(y).getPiece() == null) {
                     validMoves.add(board.getBoard().get(x - 2).get(y));
                     //set en passant
                     this.enPassant = true;

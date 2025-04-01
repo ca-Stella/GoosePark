@@ -233,6 +233,7 @@ public class ChessBoard {
         System.out.println("Piece is now in " + board.get(targetx).get(targety).getXtile() + " " + board.get(targetx).get(targety).getYtile());
 
         //call flip board for second player
+        chessGameLogic.promotePiece(piece, this);
         if(!isCastleMove){
             flipBoard();
             whiteTurn =! whiteTurn;
