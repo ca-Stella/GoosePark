@@ -169,9 +169,7 @@ public class TicTacToeGameLogic implements IGameLogic {
      * @return returns true if the move done will win, else returns false.
      */
     public boolean willMiniWin(Position miniIdPos, Position tilePos, PieceType piece) {
-        TicTacToeBoard dummy = getBoard();
-        dummy.getMini(miniIdPos).placePiece(tilePos, piece);
-        return dummy.getMini(miniIdPos).getWinner() == piece;
+        return board.getMini(miniIdPos).simulatePlacePiece(tilePos, piece);
     }
 
     /**
