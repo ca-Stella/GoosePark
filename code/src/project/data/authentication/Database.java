@@ -62,7 +62,7 @@ public class Database {
      * @param user The new user created by the authenication team's code
      * @return Boolean value that signifies whether adding the user was successful
      * */
-    public static boolean addUserToDB(User user) {
+    protected static boolean addUserToDB(User user) {
         try {
             Firestore db = initDB();
 
@@ -171,7 +171,7 @@ public class Database {
                 return user;
 
             } else {
-                System.out.println("No such document!");
+                System.out.println("That user does not exist!");
                 return null;
             }
         } catch (Exception e) {
