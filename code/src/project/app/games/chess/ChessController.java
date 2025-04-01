@@ -3,6 +3,7 @@ package project.app.games.chess;
 import javafx.fxml.FXML;
 import javafx.scene.control.ChoiceDialog;
 import javafx.scene.layout.GridPane;
+import javafx.stage.Stage;
 import project.app.games.AbstractGameController;
 import project.data.authentication.User;
 import project.data.games.chess.ChessBoard;

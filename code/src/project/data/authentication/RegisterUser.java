@@ -31,6 +31,6 @@ public class RegisterUser {
         //Check if the given password meets formatting requirements. If no then throw InvalidPasswordException
         //Check if the given username meets formatting requirements. If no then throw InvalidUsernameException
         //Check if the given email exists. If no then throw InvalidEmailException
-        return new User(username, email, password);
+        return new User(username, email, password, -1);
     }
 }

@@ -20,7 +20,7 @@ public class GameData {
     private GameResult gameResult;
     private String gameID;
     private int elo;
-    private User opponent;
+    private int opponent;
     //---END OF CLASS ATTRIBUTES---
 
     /**
@@ -28,10 +28,10 @@ public class GameData {
      *
      * @param  gameResult Result of the game
      * @param  gameID The ID of the game
-     * @param  opponent The username of the opponent
+     * @param  opponentID The user ID of the opponent
      * @author Person1
      */
-    public GameData(GameResult gameResult, String gameID, int elo, String opponent) {
-        //using opponent (it's a username), find the User object for that opponent via database
+    public GameData(GameResult gameResult, String gameID, int elo, int opponentID) {
+        //code
     }
 }
