@@ -202,8 +202,10 @@ public class TicTacToeController extends AbstractGameController {
             if (mustSwap) {
                 // If mini board is now won (i.e., this is the wining move for the mini board), add styling
                 label.getStyleClass().add("won-" + myPiece.toString());
+                //TODO CHECK GAME WIN
                 // Trigger swap
                 triggerSwapOnWon(miniIdPos);
+                // TODO CHECK GAME WIN
                 /// Update TTTMoveInfo's board swap ID
                 moveInfo.setBoard2(swapId2);
             }

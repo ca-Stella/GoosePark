@@ -46,7 +46,7 @@
 
 .grid-2 {
     /*-fx-background-color: blue;*/
-    -fx-effect: dropshadow(three-pass-box, rgba(186, 104, 200, 0.8), 2, 2, 0, 0);
+    -fx-effect: dropshadow(three-pass-box, rgba(209, 10, 243, 0.8), 2, 2, 0, 0);
     transition: -fx-effect, 10;
 }
 
