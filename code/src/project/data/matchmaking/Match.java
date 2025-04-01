@@ -265,7 +265,7 @@ public class Match implements Serializable {
      * @return true if the match was successfully completed
      * @throws InvalidStateException if the match is not in progress
      */
-    public boolean completeMatch(int winner) throws InvalidStateException {
+    public boolean completeMatch(String winnerID) throws InvalidStateException {
         if (this.state != State.IN_PROGRESS) {
             throw new InvalidStateException("Match must be in progress to complete it");
         }
@@ -276,6 +276,14 @@ public class Match implements Serializable {
         try {
             User player1 = players.get(0);
             User player2 = players.get(1);
+
+            // get the index of the winner
+            int winner = -1; // default to a tie
+            if (player1.getUserID().equals(winnerID)) {
+                winner = 0;
+            } else if (player2.getUserID().equals(winnerID)) {
+                winner = 1;
+            }
 
             // Get current Elo ratings
             MatchManager.GameType gameType = convertGameTypeString(getGameType());
