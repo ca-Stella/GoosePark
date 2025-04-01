@@ -93,7 +93,7 @@ public class QueueManager {
   public boolean isMatchPossible(float t) {
     for (User u : matchQueue) {
       for (User v : matchQueue) {
-        if (diff(u, v) < t) {
+        if (u != v && diff(u, v) < t) {
           return true;
         }
       }
