@@ -66,7 +66,7 @@ public class QueueManager {
     User[] toAdd = scan();
     
     // APPEND:
-    if (Math.abs(toAdd[0].getElo() - toAdd[1].getElo()) < t) {
+    if (diff(toAdd[0], toAdd[1]) < t) {
       players.add(toAdd[0]);
       players.add(toAdd[1]);
       leaveQueue(toAdd[0]);
@@ -89,8 +89,7 @@ public class QueueManager {
   public boolean isMatchPossible(float t) {
     for (User u : matchQueue) {
       for (User v : matchQueue) {
-        float uvElo = Math.abs(u.getElo() - v.getElo());
-        if (uvElo < t) {
+        if (diff(u, v) < t) {
           return true;
         }
       }
@@ -125,9 +124,7 @@ public class QueueManager {
     for (User u : matchQueue) {
       for (User v : matchQueue) {
         // Calculate difference between elo for u, v and p1, p2
-        float uvElo = Math.abs(u.getElo() - v.getElo());
-        float p12Elo = Math.abs(p1.getElo() - p2.getElo());
-        if (u != v && p1 != null && p2 != null && uvElo < p12Elo) {
+        if (u != v && p1 != null && p2 != null && diff(u, v) < diff(p1, p2)) {
           p1 = u;
           p2 = v;
         }
@@ -136,6 +133,15 @@ public class QueueManager {
     
     // Return the users with the lowest elo.
     return new User[] {p1, p2};
+  }
+
+  /**
+   * Gets the elo difference between two users.
+   * @param u1
+   * @param u2
+   */
+  private float diff(User u1, User u2) {
+    return Math.abs(u1.getElo(this.gameType) - u2.getElo(this.gameType));
   }
 
   private class NotInQueueException extends Exception {
