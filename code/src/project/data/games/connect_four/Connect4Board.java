@@ -746,9 +746,19 @@ public class Connect4Board extends AbstractBoard {
         }
     }
 
+    //TODO: BUGGGGGGG aftter bomb goes off...it doesnt allow placement of more chips on top(╥﹏╥) in the bomb radius
+    //TODO : sides are okay BUT NOT TOP TT
+
     private void triggerSpecialChip(int row, int col, ChipType chip){
-        switch (chip) {
-            case BOMB-> triggerBomb(row, col);
+        //trigger bomb if placed chip was bomb
+        if (chip == ChipType.BOMB) {
+            triggerBomb(row, col);
+        //if a bomb is placed ontop of another bomb ... make sure it removes the bomb AND they do not stack
+        } else if (board[row + 1][col].getChip() == ChipType.BOMB) {
+            triggerBomb(row, col);
         }
+
+        //pull pieces down that mightve been affetced by bomb
+        applyGravity(Direction.DOWN);
     }
 }
