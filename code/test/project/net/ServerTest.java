@@ -67,7 +67,6 @@ public class ServerTest {
 
     @Test
     public void testOnlineUsersListContainsLoggedInUser() {
-        // i think this oly works if getOnlineUsers() is public or exposed for test
         List<String> onlineUsers = Server.getOnlineUsers();
         assertTrue(onlineUsers.contains("Test"));
     }
