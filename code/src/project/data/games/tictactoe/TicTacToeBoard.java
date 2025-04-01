@@ -121,7 +121,6 @@ public class TicTacToeBoard extends AbstractBoard {
      * @return ArrayList of valid mini boards' positions that the player can choose from.
      */
     public ArrayList<Position> getValidMinis() {
-        System.out.println(validMiniBoards);
         return this.validMiniBoards;
     }
 
