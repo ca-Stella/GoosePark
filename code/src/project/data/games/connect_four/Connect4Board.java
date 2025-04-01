@@ -212,7 +212,8 @@ public class Connect4Board extends AbstractBoard {
 
                 y = Integer.parseInt(move_con[1]);//col
                 //TODO: we need a way to know the oponent player color: FOR NOW OPPONENT WILL BE RED
-                dropChipAnimation(y,ChipType.RED);
+                //dropChipAnimation(y,ChipType.RED);
+                dropChipAnimation(6,1,ChipType.RED);
 
             }
             case NONE -> {}
@@ -353,6 +354,58 @@ public class Connect4Board extends AbstractBoard {
                 // Place chip in tile
                 board[finalRow][col].setChip(player);
 
+            });
+
+            bounce.play();
+        });
+
+        drop.play();
+    }
+
+    /***
+     * This function creates an animation for any chip.
+     * @param end_row   end row for the chip.
+     * @param end_col   end col for the chip.
+     * @param player    player chip type, this matters when animating opponent moves.
+     */
+    public void dropChipAnimation(int end_row,int end_col, ChipType player) {
+
+        //create a container for the image and pass player img we assume red will always be player
+        ImageView fallingChip = new ImageView( player == ChipType.RED ? playerChips.getFirst() : opponentChips.getFirst());
+
+        fallingChip.toBack();
+        fallingChip.setFitWidth(tile_size);
+        fallingChip.setFitHeight(tile_size);
+
+        //round to have perfect line up
+        double startX = Math.round(gripPane.getLayoutX()) + (long) tile_size * end_col;
+        //starting height same for all
+        double startY = Math.round(gripPane.getLayoutY()) - tile_size;
+
+        fallingChip.setLayoutX(startX);//25
+        fallingChip.setLayoutY(startY);//-50
+        //get parent container
+        AnchorPane parent = (AnchorPane) gripPane.getParent();
+        parent.getChildren().add(fallingChip);
+        fallingChip.toBack();
+        //init transition
+        TranslateTransition drop = new TranslateTransition(Duration.millis(800), fallingChip);
+        drop.setToY( tile_size + (end_row * tile_size) );
+        System.out.println(String.format("%f",gripPane.getLayoutY()));
+
+        drop.setOnFinished(e -> {
+            // lil bounce
+            ScaleTransition bounce = new ScaleTransition(Duration.millis(150), fallingChip);
+            bounce.setFromY(1.0);
+            bounce.setToY(1.2);
+            //resets scale to initial value so: 1.0 -> 1.2 -> 1.0
+            bounce.setAutoReverse(true);
+            //repeat animation twice
+            bounce.setCycleCount(2);
+
+            bounce.setOnFinished(ev -> {
+                // rmv animated chip
+                parent.getChildren().remove(fallingChip);
             });
 
             bounce.play();
