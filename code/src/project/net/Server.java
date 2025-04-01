@@ -30,6 +30,7 @@ public final class Server {
             serverSocket = new ServerSocket(PORT);
             System.out.println("Server started");
             System.out.println("Waiting for clients...");
+            new Thread(Server::makeMatch); //start thread to make matches
             while (true){
                 Socket client = serverSocket.accept();
                 ClientHandler clientHandler = new ClientHandler(client);
@@ -41,6 +42,25 @@ public final class Server {
             System.out.println(e);
         }
 
+    }
+
+    /**
+     * constantly makes matches for all three game types
+     * @return
+     */
+    private static ArrayList<User> makeMatch(){
+        while (true){
+            for (var i=0; i<queueManagers.size(); i++){
+                QueueManager queueManager = queueManagers.get(i);
+                try{
+                    ArrayList<User> users = queueManager.popMatch(100);
+                    return users;
+                }catch (Exception e){
+                    return null;
+                }
+
+            }
+        }
     }
 
 
@@ -132,9 +152,21 @@ public final class Server {
         return true;
     }
     private static boolean joinQueue(User user, MatchManager.GameType gameType){
+        try{
+            QueueManager queue = queueManagers.get(gameType);
+            queue.joinQueue(user);
+        }catch (Exception e) {
+            return false;
+        }
         return true;
     }
     private static boolean leaveQueue(User user, MatchManager.GameType gameType){
+        try{
+            QueueManager queue = queueManagers.get(gameType);
+            queue.leaveQueue(user);
+        }catch (Exception e) {
+            return false;
+        }
         return true;
     }
     /**
