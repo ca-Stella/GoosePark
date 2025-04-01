@@ -80,11 +80,6 @@ public class TicTacToeGameLogic implements IGameLogic {
 
         ArrayList<Position> validMinis = board.getValidMinis();     //TODO added this condition for tests
 
-        //if the position to put board is not in validMini, it does not update board.
-        if (!validMinis.contains(miniBoardPos)){
-            return;
-        }
-
         // This places the piece on the miniBoard
         board.getMini(miniBoardPos).placePiece(buttonPos, pieceType);
 
@@ -107,16 +102,14 @@ public class TicTacToeGameLogic implements IGameLogic {
                     int ind = (i*3) + j;                            //gets the index which will be from 0 to 8
                     Position pos = Position.indToPos(ind);          //the index is used to be converted to Position
 
-                    if (!board.getMini(pos).getIsFull() && pos != miniBoardPos){           //if the board on the position is not full
+                    if (!board.getMini(pos).getIsFull()){ // && pos != miniBoardPos){           //if the board on the position is not full
                         validMini.add(pos);                         //adds it to valid mini
                     }
-
                 }
             }
             board.setValidMinis(validMini);  //sets the valid mini to the positions of all the non-full boards
         }
         else {
-
             validMini.add(buttonPos);                   //else, if the board to go to is not full
             board.setValidMinis(validMini);             //just goes to that one board
         }

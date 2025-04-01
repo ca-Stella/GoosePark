@@ -134,6 +134,8 @@ public class TicTacToeMiniBoard extends AbstractBoard {
         if (this.winner != null) {
             this.winstate = WinState.WIN;
         }
+        //TODO WIN LOSS
+
         else if (this.isFull){
             this.winstate = WinState.TIE;
         }
