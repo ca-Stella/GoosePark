@@ -47,4 +47,8 @@ public class LogInController extends AbstractController {
 		SignUpController signUpController = new SignUpController(getStage());
 		signUpController.start();
 	}
+	@FXML
+	private void onForgotPassword() {
+		//TODO
+	}
 }
