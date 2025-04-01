@@ -12,11 +12,12 @@ import project.data.matchmaking.MatchManager;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
+import java.util.concurrent.ExecutionException;
 
 public class Database {
+
+    private static final String DB_NAME = "users";
 
     private static Firestore initDB() {
         // Use a service account
@@ -37,6 +38,15 @@ public class Database {
         }
     }
 
+
+    protected static String generateUserID() {
+        Firestore db = initDB();
+
+        DocumentReference addedDocRef = db.collection(DB_NAME).document();
+
+        return addedDocRef.getId();
+    }
+
     /**
      * This method adds a new user to the database. Autheniaction's methods first have to make a user then
      * call this method for it to be added to the database. It takes in the new user that was created as
@@ -46,7 +56,55 @@ public class Database {
      * @return Boolean value that signifies whether adding the user was successful
      * */
     public static boolean addUserToDB(User user) {
-        return false;
+        try {
+            Firestore db = initDB();
+
+            // Create a Map to store the data we want to set
+            Map<String, Object> docData = new HashMap<>();
+            docData.put("user_name", user.getUsername());
+            docData.put("email", user.getEmail());
+            docData.put("password", user.getPassword());
+            docData.put("locked_out", user.getAccountLockedStatus());
+            docData.put("CHE_elo", user.getElo(MatchManager.GameType.CHESS));
+            docData.put("CT4_elo", user.getElo(MatchManager.GameType.CONNECT4));
+            docData.put("TTT_elo", user.getElo(MatchManager.GameType.TIC_TAC_TOE));
+
+            ArrayList<String> gameStringArr = new ArrayList<>();
+
+            for (int i = 0; i < user.getGameHistory().size(); i++) {
+                GameData gameDataObj = user.getGameHistory().get(i);
+                String strToAdd = "";
+                switch (gameDataObj.getGameResult()){
+                    case WIN ->  strToAdd = gameDataObj.getGameID() + "|W|" +
+                            Integer.toString(gameDataObj.getChangeInElo()) + gameDataObj.getOpponentID();
+                    case DEFEAT -> strToAdd = gameDataObj.getGameID() + "|L|" +
+                            Integer.toString(gameDataObj.getChangeInElo()) + gameDataObj.getOpponentID();
+                    case DRAW -> strToAdd = gameDataObj.getGameID() + "|D|" +
+                            Integer.toString(gameDataObj.getChangeInElo()) + gameDataObj.getOpponentID();
+                }
+
+                gameStringArr.add(strToAdd);
+
+            }
+
+            docData.put("history", gameStringArr);
+            docData.put("friends", user.getFriendsList());
+            docData.put("pendingFriendRequests", user.getFriendRequests());
+
+
+
+            // Add a new document (asynchronously) in collection "cities" with id "LA"
+            ApiFuture<WriteResult> future = db.collection(DB_NAME).document(user.getUserID()).set(docData);
+
+            return true;
+
+
+        } catch (Exception e) {
+            System.out.println(e);
+            return false;
+        }
+
+
     }
 
     /**
@@ -60,7 +118,7 @@ public class Database {
     public static User readUserFromDBWithUID(String userID) {
         try {
             Firestore db = initDB();
-            DocumentReference docRef = db.collection("users").document(userID);
+            DocumentReference docRef = db.collection(DB_NAME).document(userID);
             // asynchronously retrieve the document
             ApiFuture<DocumentSnapshot> future = docRef.get();
 
@@ -87,12 +145,9 @@ public class Database {
                     GameData.GameResult gameResult = null;
 
                     switch (historySplit[1]) {
-                        case "W":
-                            gameResult = GameData.GameResult.WIN;
-                        case "L":
-                            gameResult = GameData.GameResult.DEFEAT;
-                        case "D":
-                            gameResult = GameData.GameResult.DRAW;
+                        case "W"-> gameResult = GameData.GameResult.WIN;
+                        case "L"-> gameResult = GameData.GameResult.DEFEAT;
+                        case "D"-> gameResult = GameData.GameResult.DRAW;
                     }
 
                     GameData gameData = new GameData(gameResult, historySplit[0], Integer.parseInt(historySplit[2]),
@@ -134,7 +189,7 @@ public class Database {
         try {
             Firestore db = initDB();
 
-            ApiFuture<QuerySnapshot> future = db.collection("users").whereEqualTo("email", email).get();
+            ApiFuture<QuerySnapshot> future = db.collection(DB_NAME).whereEqualTo("email", email).get();
 
             // future.get() blocks on response
             List<QueryDocumentSnapshot> documents = future.get().getDocuments();
