@@ -15,13 +15,16 @@ public final class Server {
     private static final String IP_ADDRESS = "127.0.0.1";
     private static final int PORT = 5000;
     private static ServerSocket serverSocket;
-
     private static HashMap<MatchManager.GameType, QueueManager> queueManagers = new HashMap<>();
+
+
     static {
         for (MatchManager.GameType gameType : MatchManager.GameType.values()) {
             queueManagers.put(gameType, new QueueManager(gameType));
         }
     }
+
+
     public static void main(String[] args) {
         try {
             serverSocket = new ServerSocket(PORT);
@@ -40,6 +43,7 @@ public final class Server {
         }
 
     }
+
 
     /**
      * constantly makes matches for all three game types
@@ -70,6 +74,12 @@ public final class Server {
     }
 
 
+    /**
+     *
+     * @param request request to the server
+     * @param originUserID the ID of the player sending the request
+     * @return true if the request was processed and handled, false otherwise
+     */
     public static boolean handleRequest(Message request, String originUserID) {
         switch (request.type) {
             case JOIN_QUEUE: {
@@ -94,7 +104,7 @@ public final class Server {
             case SEND_FRIEND_REQUEST:
                 return sendFriendRequest(request.data, originUserID);
             case END_GAME:
-                // MAKE SURE CLIENT SIDE ENDGAME METHOD PASSES GAMEID, NOT GAMEDATA
+                // MAKE SURE CLIENT SIDE ENDGAME METHOD PASSES GAMEID, NOT GAMEDATA: it does
                 // AND MAKE SURE THIS IS STRUCTURED CORRECTLY
                 ArrayList<Object> requestData = (ArrayList) request.data;
                 String gameID = (String) requestData.get(0);
@@ -104,6 +114,7 @@ public final class Server {
                 return false;
         }
     }
+
 
     /**
      * Get the client handler by userID
@@ -121,6 +132,7 @@ public final class Server {
         }
         return null;
     }
+
 
     /**
      * returns a list of current online users
@@ -157,6 +169,14 @@ public final class Server {
         opponentClientHandler.sendResponse(new Message(MessageType.RECEIVE_MOVE, moveUpdate));
         return true;
     }
+
+
+    /**
+     * Adds the player to the game queue.
+     * @param user the player
+     * @param gameType the type of game the user is playing
+     * @return true if the user joins game queue, false otherwise
+     */
     private static boolean joinQueue(User user, MatchManager.GameType gameType){
         try{
             QueueManager queue = queueManagers.get(gameType);
@@ -166,6 +186,14 @@ public final class Server {
         }
         return true;
     }
+
+
+    /**
+     * Removes the player from the game queue.
+     * @param user the player
+     * @param gameType the type of game the user is playing
+     * @return true if the user is removed from the game queue, false otherwise
+     */
     private static boolean leaveQueue(User user, MatchManager.GameType gameType){
         try{
             QueueManager queue = queueManagers.get(gameType);
@@ -175,6 +203,8 @@ public final class Server {
         }
         return true;
     }
+
+
     /**
      * Sends the given chat message to the opponent of the user whose ID is given.
      * @param chatMessageData the object containing the chat message data
@@ -196,6 +226,7 @@ public final class Server {
     private static boolean sendFriendRequest(Object friendRequestData, String originUserID) {
         return true;
     }
+
 
     /**
      * Ends a match.
