@@ -4,10 +4,11 @@ import javafx.fxml.FXML;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
 import javafx.scene.paint.Color;
+import project.data.games.AbstractBoard;
 
 import java.util.ArrayList;
 
-public class ChessBoard {
+public class ChessBoard extends AbstractBoard {
     private GridPane grid;
     private static final int BOARD_SIZE = 8;
     private ArrayList<ArrayList<ChessTile>> board = new ArrayList<>();
@@ -25,6 +26,7 @@ public class ChessBoard {
     public ArrayList<Piece> blackPieces = new ArrayList<>();
     public boolean flipSide = false;
     private boolean endGame = false;
+    public Piece lastMovedPiece = null;
 
     public ArrayList<ArrayList<ChessTile>> getBoard() {
         return board;
@@ -46,14 +48,13 @@ public class ChessBoard {
                             if (tile.getPiece().isWhite() == whiteTurn) {
                                 selectedPiece = tile.getPiece();
                                 tile.resetOverlayTile();
-//                                if(!validMoves.isEmpty()){
-//                                    for(ChessTile validMove : validMoves){
-//                                        if(!validMove.hasPiece()) {
-//                                            validMove.setPiece(null);
-//                                            validMove.resetOverlayTile();
-//                                        }
-//                                    }
-//                                }
+                                if(!validMoves.isEmpty()){
+                                    for(ChessTile validMove : validMoves){
+                                        if(!validMove.hasPiece()) {
+                                            validMove.resetOverlayTile();
+                                        }
+                                    }
+                                }
                                 //check if the move puts us in check
                                 //int checks = chessGameLogic.checkForCheck(this, selectedPiece, tile.getXtile(), tile.getYtile());
                                 validMoves = selectedPiece.showValidMoves(this, selectedPiece, chessGameLogic);
@@ -78,6 +79,7 @@ public class ChessBoard {
                                     else if (checks == 2) {
                                         //move is ok
                                         movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
+                                        tile.resetOverlayTile();
                                         // announce which king in check;
                                         System.out.println("Black king in check");
                                         endGame = chessGameLogic.checkGameEnd();
@@ -93,6 +95,7 @@ public class ChessBoard {
                                     }else{
                                         //move is ok
                                         movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
+                                        tile.resetOverlayTile();
                                     }
                                 }else{
                                     if (checks == 2 || checks == 3) {
@@ -102,6 +105,7 @@ public class ChessBoard {
                                     else if (checks == 1) {
                                         //move is ok
                                         movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
+                                        tile.resetOverlayTile();
                                         // announce which king in check;
                                         System.out.println("White king in check");
                                         endGame = chessGameLogic.checkGameEnd();
@@ -214,13 +218,29 @@ public class ChessBoard {
         // remove old piece
 
         board.get(piece.getX()).get(piece.getY()).setPiece(null);
+        if (piece.getType() == PieceType.PAWN && targety - piece.getY() == 1) {
+            board.get(piece.getX()).get(piece.getY()+1).setPiece(null);
+        }else if (piece.getType() == PieceType.PAWN && targety - piece.getY() == -1) {
+            board.get(piece.getX()).get(piece.getY()-1).setPiece(null);
+        }
         //remove piece from white or black pieces list
 
-
         // set new piece location
+        if (piece.getType() == PieceType.PAWN && piece.isWhite() && piece.getX() - targetx == 2 || piece.getX() - targetx == -2){
+            ((Pawn) piece).setEnPassant(true);
+        }else {
+            ((Pawn) piece).setEnPassant(false);
+        }
+
+        if (piece.getType() == PieceType.PAWN && !piece.isWhite() && targetx - piece.getX() == 2 || targetx - piece.getX() == -2){
+            ((Pawn) piece).setEnPassant(true);
+        } else{
+            ((Pawn) piece).setEnPassant(false);
+        }
         piece.setX(targetx);
         piece.setY(targety);
         piece.setHasMoved(true);
+        lastMovedPiece = piece;
 
         // add piece to white or black pieces list
         if(piece.isWhite()){
