@@ -80,11 +80,11 @@ public class TicTacToeGameLogic implements IGameLogic {
         // This places the piece on the miniBoard
         board.getMini(miniBoardPos).placePiece(buttonPos, pieceType);
 
-        // This sees that if the position of boards to be swapped are different.
-        // If they are, it does the swap, else it ignores the swap.
-        if (board1Id != board2Id){                    //if the positions of board to be swapped are different
-            board.swapMinis(board1Id, board2Id);      //board swaps them
-        }
+//        // This sees that if the position of boards to be swapped are different.
+//        // If they are, it does the swap, else it ignores the swap.
+//        if (board1Id != board2Id){                    //if the positions of board to be swapped are different
+//            board.swapMinis(board1Id, board2Id);      //board swaps them
+//        }
 
         /*
          * This gets the appropriate valid Mini.
