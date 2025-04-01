@@ -16,6 +16,7 @@ import java.util.List;
 import java.util.Objects;
 
 public class Connect4Board extends AbstractBoard {
+    private final int tile_size = 50;
     private final int size = 7;
     private final Connect4Tile[][] board = new Connect4Tile[size][size];
 
@@ -313,10 +314,10 @@ public class Connect4Board extends AbstractBoard {
 
         ImageView fallingChip = new ImageView( player == ChipType.RED ? playerChips.getFirst() : opponentChips.getFirst() );
         fallingChip.toBack();
-        fallingChip.setFitWidth(45);
-        fallingChip.setFitHeight(45);
+        fallingChip.setFitWidth(tile_size);
+        fallingChip.setFitHeight(tile_size);
 
-        double startX = gripPane.getLayoutX() + (col * 45)+10;
+        double startX = gripPane.getLayoutX() + (col * tile_size)+10;
         double startY = 0;
 
         fallingChip.setLayoutX(startX);
@@ -327,7 +328,7 @@ public class Connect4Board extends AbstractBoard {
         fallingChip.toBack();
 
         TranslateTransition drop = new TranslateTransition(Duration.millis(800), fallingChip);
-        drop.setToY((targetRow * 45)+8 + gripPane.getLayoutY());
+        drop.setToY((targetRow * tile_size)+8 + gripPane.getLayoutY());
 
         int finalRow = targetRow;
 
@@ -378,12 +379,12 @@ public class Connect4Board extends AbstractBoard {
         // Create the falling chip image
         ImageView fallingChip = new ImageView(player == ChipType.RED ? playerChips.getFirst() : opponentChips.getFirst());
         fallingChip.toBack();
-        fallingChip.setFitWidth(45);
-        fallingChip.setFitHeight(45);
+        fallingChip.setFitWidth(tile_size);
+        fallingChip.setFitHeight(tile_size);
 
         // Initial position of the chip
-        double startX = gripPane.getLayoutX() + (col * 45) + 10;
-        double startY = gripPane.getLayoutY() + (row * 45) + 10;
+        double startX = gripPane.getLayoutX() + (col * tile_size) + 10;
+        double startY = gripPane.getLayoutY() + (row * tile_size) + 10;
 
         // Set the initial position based on the direction
         switch (direction) {
@@ -391,10 +392,10 @@ public class Connect4Board extends AbstractBoard {
                 startY = 0; // Start from the top
                 break;
             case UP:
-                startY = gripPane.getLayoutY() + 22.5 + (size - 2) * 45; // Start from the bottom
+                startY = gripPane.getLayoutY() + 22.5 + (size - 2) * tile_size; // Start from the bottom
                 break;
             case LEFT:
-                startX = gripPane.getLayoutX() + (size - 2) * 45; // Start from the right
+                startX = gripPane.getLayoutX() + (size - 2) * tile_size; // Start from the right
                 break;
             case RIGHT:
                 startX = 0; // Start from the left
@@ -414,16 +415,16 @@ public class Connect4Board extends AbstractBoard {
         TranslateTransition drop = new TranslateTransition(Duration.millis(2000), fallingChip);
         switch (direction) {
             case DOWN:
-                drop.setToY((targetRow * 45) + 8 + gripPane.getLayoutY());
+                drop.setToY((targetRow * tile_size) + 8 + gripPane.getLayoutY());
                 break;
             case UP:
-                drop.setToY(-(targetRow * 45) + 8 + gripPane.getLayoutY());
+                drop.setToY(-(targetRow * tile_size) + 8 + gripPane.getLayoutY());
                 break;
             case LEFT:
-                drop.setToX(-(45*6));
+                drop.setToX(-(tile_size*6));
                 break;
             case RIGHT:
-                drop.setToX((targetCol * 45) + 8 + gripPane.getLayoutX());
+                drop.setToX((targetCol * tile_size) + 8 + gripPane.getLayoutX());
                 break;
         }
 
