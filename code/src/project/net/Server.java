@@ -5,16 +5,13 @@ import project.data.matchmaking.Match;
 import project.data.matchmaking.MatchManager;
 import project.data.matchmaking.QueueManager;
 
-import java.util.ArrayList;
+import java.util.*;
 import java.net.*;
 import java.io.*;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Objects;
 
 public final class Server {
     private static ArrayList<ClientHandler> clients;
-    private static MatchManager matchManager;
+    private static MatchManager matchManager = new MatchManager();
     private static final String IP_ADDRESS = "127.0.0.1";
     private static final int PORT = 5000;
     private static ServerSocket serverSocket;
@@ -22,7 +19,7 @@ public final class Server {
     private static HashMap<MatchManager.GameType, QueueManager> queueManagers = new HashMap<>();
     static {
         for (MatchManager.GameType gameType : MatchManager.GameType.values()) {
-            queueManagers.put(gameType, new QueueManager());
+            queueManagers.put(gameType, new QueueManager(gameType));
         }
     }
     public static void main(String[] args) {
@@ -50,13 +47,22 @@ public final class Server {
      */
     private static ArrayList<User> makeMatch(){
         while (true){
-            for (var i=0; i<queueManagers.size(); i++){
-                QueueManager queueManager = queueManagers.get(i);
+            for (Map.Entry<MatchManager.GameType, QueueManager> entry : queueManagers.entrySet()){
+                MatchManager.GameType gameType = entry.getKey();
+                QueueManager queueManager = entry.getValue();
                 try{
                     ArrayList<User> users = queueManager.popMatch(100);
-                    return users;
+                    String matchID = matchManager.createMatch(gameType, users.get(0), users.get(1));
+                    Match match = matchManager.getMatch(matchID);
+                    match.startMatch();
+                    ClientHandler user1 =getClientHandlerByID(users.get(0).getUserID());
+                    ClientHandler user2 =getClientHandlerByID(users.get(1).getUserID());
+                    //send response
+                    user1.sendResponse(new Message(MessageType.MATCH_CREATED, match));
+                    user2.sendResponse(new Message(MessageType.MATCH_CREATED, match));
+
                 }catch (Exception e){
-                    return null;
+
                 }
 
             }
