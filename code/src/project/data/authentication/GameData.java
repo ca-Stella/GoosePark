@@ -31,7 +31,7 @@ public class GameData {
      * @param  opponentID The user ID of the opponent
      * @author Person1
      */
-    public GameData(GameResult gameResult, String gameID, int elo, int opponentID) {
+    public GameData(GameResult gameResult, String gameID, int elo, String opponentID) {
         //code
     }
 }
