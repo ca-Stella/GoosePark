@@ -40,6 +40,8 @@ public class Client {
         } catch (IOException e) {
             System.out.println("Error connecting client.");
         }
+
+        listenForResponses();
     }
 
     /**
@@ -89,8 +91,17 @@ public class Client {
     }
 
     public static  void handleResponse(Message response) {
-        for(Observer observer : observerList){
-            observer.update(response);
+        if (response.type == MessageType.SYNCHRONOUS_RESPONSE || response.type == MessageType.ACKNOWLEDGEMENT) {
+            try {
+                responseQueue.put(response.data);
+            } catch (InterruptedException e) {
+                System.out.println("Unable to receive synchronous response from server.");
+                System.out.println(e);
+            }
+        } else {
+            for (Observer observer : observerList) {
+                observer.update(response);
+            }
         }
     }
 
@@ -171,8 +182,9 @@ public class Client {
                     // cast to Message
                     Message response = (Message) obj;
 
-                    // for knathan: currently just printing, other stuff implement here!
                     System.out.println("Received response: " + response);
+
+                    handleResponse(response);
 
                 }
             }
