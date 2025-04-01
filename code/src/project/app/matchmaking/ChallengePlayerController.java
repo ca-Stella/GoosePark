@@ -21,4 +21,16 @@ public class ChallengePlayerController extends AbstractController {
 		// - Set up UI components
 		// - Configure initial state
 	}
+
+	/**
+	 * Loads the player's friends list to display as potential opponents
+	 *
+	 * @param user Current user whose friends list should be loaded
+	 */
+	public void loadFriendsList(User user) {
+		// TODO:
+		// - Retrieve friends list from user profile
+		// - Populate UI with friend entries
+		// - Show online status if available
+	}
 }
