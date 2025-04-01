@@ -12,6 +12,15 @@ import java.util.ArrayList;
  */
 public class QueueManager {
   private ArrayList<User> matchQueue = new ArrayList<>();
+  private MatchManager.GameType type;
+
+  /**
+   * Public constructor for QueueManager.
+   * @param type The game type, for the game that the QueueManager manages.
+   */
+  public QueueManager(MatchManager.GameType type) {
+    this.type = type;
+  }
 
   /*
    * Adds a user to the queue.
