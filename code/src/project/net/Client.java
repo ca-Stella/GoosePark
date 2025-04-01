@@ -37,11 +37,10 @@ public class Client {
             oos = new ObjectOutputStream(socket.getOutputStream());
             oos.flush();
             ois = new ObjectInputStream(socket.getInputStream());
+            listenForResponses();
         } catch (IOException e) {
             System.out.println("Error connecting client.");
         }
-
-        listenForResponses();
     }
 
     /**
