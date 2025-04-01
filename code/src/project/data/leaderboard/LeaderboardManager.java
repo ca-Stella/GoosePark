@@ -44,15 +44,15 @@ public class LeaderboardManager {
         return gameType;
     }
 
-    public void setGameTypeChess(String gameType) {
+    public void setGameTypeChess() {
         this.gameType = "Chess";
     }
 
-    public void setGameTypeConnect4(String gameType) {
+    public void setGameTypeConnect4() {
         this.gameType = "Connect4";
     }
 
-    public void setGameTypeTicTacToe(String gameType) {
+    public void setGameTypeTicTacToe() {
         this.gameType = "TicTacToe";
     }
 
@@ -60,8 +60,16 @@ public class LeaderboardManager {
         return sortMethod;
     }
 
-    public void setSortMethod(String sortMethod) {
-        this.sortMethod = sortMethod;
+    public void setSortMethodElo() {
+        this.sortMethod = "elo";
+    }
+
+    public void setSortMethodWins() {
+        this.sortMethod = "wins";
+    }
+
+    public void setSortMethodWR() {
+        this.sortMethod = "WR";
     }
 
     public void setFriendsFalse(boolean friends) {
