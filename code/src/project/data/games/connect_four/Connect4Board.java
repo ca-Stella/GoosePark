@@ -48,13 +48,15 @@ public class Connect4Board extends AbstractBoard {
     public Connect4Board(GridPane gp,ChipType player_chip){
         this.player_chip = player_chip;
         //load images
+        //images follow same order for player and opponent plus the hollow chip.
         //player chip # = pc_#
         Image pc_1 = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/project/app/games/connect_four/resources/GreenPlainC4Chip.png")));
         Image pc_2 = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/project/app/games/connect_four/resources/GreenBombC4Chip.png")));
         Image pc_3 = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/project/app/games/connect_four/resources/GreenGravityC4Chip.png")));
         Image pc_4 = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/project/app/games/connect_four/resources/GreenNopeC4Chip.png")));
+        Image pc_5 = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/project/app/games/connect_four/resources/HollowC4Chip.png")));
 
-        playerChips.addAll(Arrays.asList(pc_1,pc_2,pc_3,pc_4));
+        playerChips.addAll(Arrays.asList(pc_1,pc_2,pc_3,pc_4,pc_5));
 
         //opponent chip # = oc_#
         Image oc_1 = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/project/app/games/connect_four/resources/RedPlainC4Chip.png")));
@@ -62,7 +64,7 @@ public class Connect4Board extends AbstractBoard {
         Image oc_3 = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/project/app/games/connect_four/resources/RedGravityC4Chip.png")));
         Image oc_4 = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/project/app/games/connect_four/resources/RedNopeC4Chip.png")));
 
-        opponentChips.addAll(Arrays.asList(oc_1,oc_2,oc_3,oc_4));
+        opponentChips.addAll(Arrays.asList(oc_1,oc_2,oc_3,oc_4,pc_5));
 
         Image tile_img = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/project/app/games/connect_four/resources/tile.png")));
         //end img load
@@ -309,6 +311,9 @@ public class Connect4Board extends AbstractBoard {
 
     //TODO: THIS IS PART OF DROP ANIMATION
     public void dropChipAnimation(int col, ChipType player) {
+        //get starting location for the drop chip
+
+
         int targetRow = getBottom(col);
         if (targetRow == -1) return;
 
