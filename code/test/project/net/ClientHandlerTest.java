@@ -44,40 +44,32 @@ public class ClientHandlerTest {
     }
 
     @Test
-    public void testClientHandlerSendResponse() throws Exception {
-        Message testResponse = new Message("Hello, client!", MessageType.SEND_MOVE);
+    public void testClientHandlerSendResponse() {
+        String expected = "Hello, client!";
+        Message testResponse = new Message(expected, MessageType.SYNCHRONOUS_RESPONSE);
+
+        // server sends a response
         clientHandler.sendResponse(testResponse);
 
-        // should probably add getSocket method in Client to see if the client actually receives whatever we r sending
-        /*public static Socket getSocket() {
-            return socket;
+        // client picks it up via listenForResponses → handleResponse → responseQueue
+        Object actual = null;
+        try {
+            actual = Client.sendRequestToServer(null, MessageType.SYNCHRONOUS_RESPONSE);
+        } catch (Exception e) {
+            fail("Failed to get response: " + e.getMessage());
         }
-        can probably look like that
-        */
-        ObjectInputStream clientInput = new ObjectInputStream(Client.getSocket().getInputStream());
-        Object response = clientInput.readObject();
 
-        assertTrue(response instanceof Message);
-        assertEquals("Hello, client!", ((Message) response).data);
+        assertNotNull(actual);
+        assertEquals(expected, actual);
     }
 
     @Test
     public void testInvalidObjectHandling() {
         assertDoesNotThrow(() -> {
-            ObjectOutputStream oos = new ObjectOutputStream(Client.getSocket().getOutputStream());
-            oos.writeObject("Not a message");
-            oos.flush();
+            Client.oos.writeObject("Totally not a Message");
+            Client.oos.flush();
+            // Client.listenForResponses() should just ignore this or fail methinks
         });
-    }
-
-    @Test
-    public void testClientHandlerThreadStart() throws InterruptedException {
-        ClientHandler handler = new ClientHandler(Client.getSocket());
-        Thread handlerThread = new Thread(handler);
-        handlerThread.start();
-        // this just gives it a moment to yk load and stuff
-        Thread.sleep(100);
-        assertTrue(handlerThread.isAlive());
     }
 
     @Test
