@@ -1,10 +1,28 @@
 package project.app.profile;
 
+import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
+import javafx.scene.image.ImageView;
+import javafx.scene.shape.Circle;
 import javafx.stage.Stage;
 import project.app.AbstractController;
+import project.app.authentication.EditProfileController;
+import project.app.authentication.LogInController;
+import project.data.authentication.GameData;
 import project.data.authentication.User;
 
 public class ProfileController extends AbstractController {
+	@FXML private Label statusLabel;
+	@FXML private Circle statusCircle;
+	@FXML private Label usernameLabel;
+	@FXML private ImageView profileImageView;
+	@FXML private Button logOutButton;
+	@FXML private Button profileButton;
+	@FXML private ListView<GameData> gameHistoryListView;
+	@FXML private ListView<User> friendsListView;
+
 	private final User user; // doesn't have to be the client so this is required
 
 	public ProfileController(Stage stage, User user) {
@@ -12,5 +30,55 @@ public class ProfileController extends AbstractController {
 		this.user = user;
 	}
 
-	// up to the authentication team to fill out ? maybe
+	@Override
+	protected void connect() {
+		/* TODO:
+		 * set the username
+		 * set the status // this will have to be checked periodically to be up to date
+		 * set the profile picture // rn the user doesn't have this so don't worry about it rn
+		 * set the game history view
+		 * set the friends list view
+		 */
+//		if (user.equals(Client.getUser())) {
+//			profileButton.setText("Edit Profile");
+//			profileButton.setOnAction(event -> onEditProfile());
+//		} else {
+//			if (Client.getUser().getFriendsList().contains(user)) {
+//				profileButton.setText("Remove Friend");
+//				profileButton.setOnAction(event -> onRemoveFriend());
+//			} else {
+//				profileButton.setText("Add Friend");
+//				profileButton.setOnAction(event -> onAddFriend());
+//			}
+//		}
+	}
+
+	@FXML
+	private void onEditProfile() {
+		EditProfileController editProfileController = new EditProfileController(getStage());
+		editProfileController.start();
+	}
+
+	@FXML
+	private void onAddFriend() {
+		profileButton.setText("Remove Friend");
+		profileButton.setOnAction(event -> onRemoveFriend());
+		// TODO: add the friend to friends list and update the database and refresh the friendsListView
+	}
+
+	@FXML
+	private void onRemoveFriend() {
+		profileButton.setText("Add Friend");
+		profileButton.setOnAction(event -> onAddFriend());
+		// TODO: remove the friend from friends list and update the database and refresh the friendsListView
+	}
+
+	@FXML
+	private void onLogOut() {
+		// TODO: log the player out
+		// TODO: set the player status to offline
+
+		LogInController logInController = new LogInController(getStage());
+		logInController.start();
+	}
 }

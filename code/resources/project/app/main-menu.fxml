@@ -1,36 +1,66 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.lang.String?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.Scene?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
 <Scene xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
-    <AnchorPane maxHeight="336.0" maxWidth="432.0" minHeight="336.0" minWidth="432.0" prefHeight="336.0" prefWidth="432.0" style="-fx-background-color: #ffffff;">
+   <AnchorPane maxHeight="592.0" maxWidth="928.0" minHeight="592.0" minWidth="928.0" prefHeight="592.0" prefWidth="928.0" style="-fx-background-color: #ffffff;">
       <children>
-         <HBox>
+         <VBox prefHeight="528.0" prefWidth="864.0" AnchorPane.bottomAnchor="32.0" AnchorPane.leftAnchor="32.0" AnchorPane.rightAnchor="32.0" AnchorPane.topAnchor="32.0">
             <children>
-               <HBox prefHeight="200.0" prefWidth="117.0">
+               <HBox alignment="CENTER_LEFT" maxHeight="80.0" maxWidth="864.0" minHeight="80.0" minWidth="864.0" prefHeight="80.0" prefWidth="864.0" spacing="8.0">
                   <children>
-                     <Button fx:id="profileButton" maxHeight="-Infinity" maxWidth="-Infinity" mnemonicParsing="false" prefHeight="32.0" prefWidth="32.0">
-                        <graphic>
-                           <ImageView fx:id="profileImageView" fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true" />
-                        </graphic>
+                      <Button fx:id="profileButton" maxHeight="80.0" maxWidth="80.0" minHeight="80.0" minWidth="80.0" mnemonicParsing="false" prefHeight="80.0" prefWidth="80.0" text="USERNAME" />
+                      <Label fx:id="profileLabel" maxHeight="128.0" maxWidth="320.0" minHeight="64.0" minWidth="320.0" prefHeight="128.0" prefWidth="320.0" styleClass="profileName" text="Other Goose" />
+                     <AnchorPane maxWidth="312.0" minWidth="312.0" prefHeight="200.0" prefWidth="312.0" />
+                     <Button fx:id="logOutButton" maxWidth="128.0" minWidth="128.0" mnemonicParsing="false" onAction="#onLogOut" prefHeight="36.0" prefWidth="128.0" text="Log out">
+                        <HBox.margin>
+                           <Insets />
+                        </HBox.margin>
+                        <styleClass>
+                           <String fx:value="logOutButton" />
+                           <String fx:value="selectableButtons" />
+                        </styleClass>
                      </Button>
-                     <Label fx:id="profileLabel" text="Other Goose" />
                   </children>
                </HBox>
-               <VBox prefHeight="200.0" prefWidth="158.0" style="-fx-border-style: none;">
+               <AnchorPane maxHeight="80.0" minHeight="80.0" prefHeight="80.0" prefWidth="200.0" />
+               <VBox alignment="TOP_CENTER" maxHeight="1.7976931348623157E308" maxWidth="400.0" minHeight="-Infinity" minWidth="400.0" prefHeight="368.0" prefWidth="400.0" spacing="32.0" style="-fx-border-style: none;">
                   <children>
-                     <Button fx:id="playGameButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="PLAY GAME" />
-                     <Button fx:id="viewLeaderboardButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="VIEW LEADERBOARDS" />
+                     <Button fx:id="playGameButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onPlayGame" prefHeight="64.0" prefWidth="256.0" text="PLAY GAME">
+                        <font>
+                           <Font name="Doctor Soos Bold" size="18.0" />
+                        </font>
+                        <styleClass>
+                           <String fx:value="menuButtons" />
+                           <String fx:value="selectableButtons" />
+                        </styleClass></Button>
+                     <Button fx:id="viewLeaderboardButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false"  onAction="#onViewLeaderboard" prefHeight="64.0" prefWidth="256.0" text="VIEW LEADERBOARDS">
+                        <font>
+                           <Font size="21.0" />
+                        </font>
+                        <styleClass>
+                           <String fx:value="menuButtons" />
+                           <String fx:value="selectableButtons" />
+                        </styleClass></Button>
+                     <Button fx:id="viewProfileButton" layoutX="10.0" layoutY="68.0" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="64.0" prefWidth="256.0" text="VIEW/EDIT PROFILE">
+                        <styleClass>
+                           <String fx:value="menuButtons" />
+                           <String fx:value="selectableButtons" />
+                        </styleClass></Button>
                   </children>
+                  <VBox.margin>
+                     <Insets left="232.0" right="232.0" />
+                  </VBox.margin>
                </VBox>
-               <Button fx:id="logOutButton" mnemonicParsing="false" text="LOG OUT" />
             </children>
-         </HBox>
+         </VBox>
       </children></AnchorPane>
 </Scene>

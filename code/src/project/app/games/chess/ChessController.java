@@ -14,19 +14,24 @@ import java.util.Arrays;
 import java.util.Optional;
 
 public class ChessController extends AbstractGameController {
-	@FXML
-	GridPane grid;
+	@FXML private GridPane grid;
 	private ChessBoard board;
 
 	/**
-	 * @param player       the client user
-	 * @param opponent     the opponent user
-	 * @param stage       the server?
+	 * Create a chess controller.
+	 * @param stage The stage the application is running on.
+	 * @param gameID The gameID of this game.
+	 * @param initialPlayer The player who is starting this game.
+	 * @param opponent The opponent of the player on the client.
 	 */
-	public ChessController(Stage stage, User player, User opponent) {
-		super(stage, null, opponent, player, "chess-view.fxml");
+	public ChessController(Stage stage, String gameID, User initialPlayer, User opponent) {
+		super(stage, "chess-view.fxml", gameID, initialPlayer, opponent);
 	}
 
+	@Override
+	protected void initialize() {
+		ChessBoard chessBoard = new ChessBoard(grid);
+		chessBoard.initializeBoard();
 	@FXML
 	private void initialize() {
 		board = new ChessBoard(grid);
