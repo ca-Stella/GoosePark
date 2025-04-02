@@ -202,7 +202,7 @@ public class UserInformationManager {
      * @param  player Player whose game history will be changed
      * @param  data Data to add onto existing game history
      * @throws UserDoesNotExistException If the player is null or the opponent does not exist. See exception message for more details
-     * @throws CannotUpdateUserInformationException If the given parameters not follow proper formatting (specific violations mentioned in exception message)
+     * @throws CannotUpdateUserInformationException If the given parameters do not follow proper formatting (specific violations mentioned in exception message)
      * @throws NotLoggedInException If player is not logged in but attempts to change their information
      * @author Jason Duong
      */
@@ -250,5 +250,32 @@ public class UserInformationManager {
         //--Update user's game history--
         player.setGameHistory(data);
         //------------------------------
+    }
+
+    /**
+     * Change a player's avatar
+     *
+     * @param  player Player whose avatar will be changed
+     * @param  newAvatar Enum that represents the new avatar that replaces the current one
+     * @throws UserDoesNotExistException If the player is null
+     * @throws NotLoggedInException If player is not logged in but attempts to change their avatar
+     * @author Jason Duong
+     */
+    static public void changeAvatar(User player, ProfileAvatar newAvatar) throws NotLoggedInException, UserDoesNotExistException {
+        //--Checks if the player is null--
+        if (player == null){
+            throw new UserDoesNotExistException("User is null");
+        }
+        //--------------------------------
+
+        //--Checks if the player is logged in--
+        if (!player.getAccountLockedStatus()){//Player is not logged in
+            throw new NotLoggedInException("");
+        }
+        //-------------------------------------
+
+        //--Updates the player's avatar--
+        player.setProfileAvatar(newAvatar);
+        //-------------------------------
     }
 }

@@ -27,7 +27,7 @@ public class RegisterUser {
      * @throws InvalidUsernameException Throws when the username does not meet formatting requirements
      * @throws InvalidEmailException Throws when the email does not exist
      * @return An instance of User based on given information
-     * @author Person1
+     * @author Nick Holt
      */
     static public User registerAccount(String username, String email, String password) throws UsernameIsInDatabaseException, EmailIsTakenException, InvalidPasswordException, InvalidUsernameException, InvalidEmailException{
         Pattern p = Pattern.compile("^(?![_.-])[A-Za-z0-9._%+-]+(?:[A-Za-z0-9._%+-]*[A-Za-z0-9])?@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$");
