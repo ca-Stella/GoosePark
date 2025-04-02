@@ -88,7 +88,7 @@ public class Connect4Board extends AbstractBoard {
     }
 
     /***
-     * Stores the coordinates of the oin click event
+     * Stores the coordinates of the on click event
      * @param row
      * @param col
      */
@@ -115,7 +115,7 @@ public class Connect4Board extends AbstractBoard {
     }
 
     /***
-     * Creates the string of the full board to be sent to the server it includes coordinates, chipType and type of action in the string
+     * Creates the string of the "full board" to be sent to the server it includes coordinates, chipType and type of action in the string
      * @return string of the board
      */
     public String packFullBoard(){
@@ -177,6 +177,7 @@ public class Connect4Board extends AbstractBoard {
             case GRAVITY_CHIP -> {
                 this.recent_action = String.format("%s,%d,%d",a.toString(),row,col);
             }
+
             //TODO: UPDATE WITH OTHER SPECIAL MOVES... for now we will test this
         }
         System.out.println(recent_action);

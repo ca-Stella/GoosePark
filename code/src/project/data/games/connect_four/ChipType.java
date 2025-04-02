@@ -1,21 +1,18 @@
 package project.data.games.connect_four;
 
 /**
- * Chips used in the connect 4 game, potentially more than 2 kinds.
+ * Chips used in the connect 4 game:
+ * 1. RED: Opponent piece.
+ * 2. GREEN: Player piece.
+ * 3. NONE: empty tile.
+ * 4. BOMB: explosive piece.
+ * 5. GRAVITY: antigravity.
+ * 6. RAINBOW: can be used by either player for win condition.
+ * 7. HOLLOW: used for UI to indicate possible move.
  */
 public enum ChipType {
-    //TODO we need to discuss tile colours as the bomb one cant be yellow due to the design (,,>﹏<,,)
-    RED,
-    YELLOW,
-    BLUE,
-    GREEN,
-    NONE,       //Represents an empty tile: empty tile
-    BOMB,       //Represents special bomb chip: chip that destroys all chips around bomb.
-    NOPE,       //Represents special nope chip: chip that undo the other player last move
-    GRAVITY,    //Represents special gravity chip: chip that doesn't need a chip below to be at a particular spot
-    RAINBOW,    //Represents special rainbow chip: chip that can be used by either player
 
-    HOLLOW;     //Represents highlight around a tile.
+    RED, GREEN, NONE, BOMB, NOPE, GRAVITY, RAINBOW, HOLLOW;
 
     //Helper method to check if it is a special chip
     public boolean isSpecial(){
@@ -25,7 +22,7 @@ public enum ChipType {
     //Helper method to check if its a regular/player chip
     //TODO: once we decide on final colour remove extra ones
     public boolean isRegular(){
-        return (this == RED) || (this == YELLOW) || (this == BLUE) || (this == GREEN);
+        return (this == RED) || (this == GREEN);
     }
 
     //Helper method to check if it's an empty tile
