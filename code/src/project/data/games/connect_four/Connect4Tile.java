@@ -13,33 +13,28 @@ import java.util.ArrayList;
 import java.util.Map;
 import java.util.Objects;
 
+/***
+ * This class will handle all of the information required by a tile;
+ * 1. Coordinates of "this" tile
+ * 2. Image View
+ * 3. Tile View
+ * 4. Chip: current chip on the tile.
+ * 5. Player: player or opponent;
+ */
 public class Connect4Tile {
 
     private Connect4Board board;
-    /***
-     * container for overlapping images (helps with management of images)
-     */
     private StackPane stackPane;
-    /**
-     * current tile img: this makes more sense to make flexible in case of special features implemented like special
-     * chips which can change the color of the tile.
-     */
     private ImageView tile_view;
-
-    /**
-     * current chip image for this tile.
-     */
     private ImageView chip_view;
     //assets
     private Map<ChipType,Image> player_imgs;
     private Map<ChipType,Image> opponent_imgs;
-    private Image tile_img;
+    private Image tile_img; //in case we are changing tile images
     private int row;
     private int col;
-    /***
-     * Keeps track color of the chip.
-     */
-    private ChipType chip;
+    private ChipType chip; //current chip on this tile
+    private boolean isPlayer; //player or opponent?
 
     public Connect4Tile(int row, int col, Map<ChipType,Image> player_images, Map<ChipType,Image> opponent_images, Image tile_img, ChipType player_chip){
         this.row = row;
@@ -67,36 +62,63 @@ public class Connect4Tile {
         this.stackPane.setPadding(new Insets(0));
 
     }
+
+    /**
+     *
+     * @return true for this is player, false for is opponent;
+     */
+    public boolean getPlayer() {
+        return isPlayer;
+    }
+
+    /***
+     * gets most important info from tile and presents it as a string
+     * @return String "[row,col,ChipType]"
+     */
     @Override
     public String toString(){
         return String.format("[%d,%d,%s]",this.row,this.col,this.getChip());
     }
 
-    /**
-     *  Updates the board, render for player.
-     * @param chip takes a chip color to update board with the respective chip.
-     */
-    public void updateBoard(ChipType chip){
-        this.chip = chip;
-    }
-
     /***
-     * Return chip in a tile.
+     * Return chip in this tile.
      * @return chip
      */
     public ChipType getChip() {
         return chip;
     }
 
-    public void setChip(ChipType chip) {
-
+    /**
+     * Assigns a chip to this tile.
+     * @param chip Chip kind.
+     * @param isPlayer determines if we access player assets or opponent assets.
+     */
+    public void setChip(ChipType chip,boolean isPlayer) {
+        //keep player updated whenever you set a piece
+        this.isPlayer = isPlayer;
+        //select the collection of images to be used.
+        Map<ChipType, Image> catalog = isPlayer == true ? catalog = player_imgs : opponent_imgs;
         this.chip = chip;
-        switch (chip){
-            case GREEN-> chip_view.setImage(player_imgs.get(ChipType.GREEN));
-            case RED -> chip_view.setImage(opponent_imgs.get(ChipType.RED));
-            case NONE -> chip_view.setImage(null);
-            case BOMB -> chip_view.setImage(player_imgs.get(ChipType.BOMB));
+        if(isPlayer) {
+            switch (chip) {
+                case GREEN -> chip_view.setImage(catalog.get(ChipType.GREEN));
+                case BOMB -> chip_view.setImage(catalog.get(ChipType.BOMB));
+                case GRAVITY -> chip_view.setImage(catalog.get(ChipType.GRAVITY));
+                case NOPE -> chip_view.setImage(catalog.get(ChipType.NOPE));
+                case HOLLOW -> chip_view.setImage(catalog.get(ChipType.HOLLOW));
+                case NONE -> this.chip_view.setImage(null);
+            }
+        } else {
+            switch (chip) {
+                case RED -> chip_view.setImage(catalog.get(ChipType.RED));
+                case BOMB -> chip_view.setImage(catalog.get(ChipType.BOMB));
+                case GRAVITY -> chip_view.setImage(catalog.get(ChipType.GRAVITY));
+                case NOPE -> chip_view.setImage(catalog.get(ChipType.NOPE));
+                case HOLLOW -> chip_view.setImage(catalog.get(ChipType.HOLLOW));
+                case NONE -> this.chip_view.setImage(null);
+            }
         }
+
     }
     /***
      * Check for empty tile
@@ -106,22 +128,26 @@ public class Connect4Tile {
         return chip == ChipType.NONE;
     }
 
-
+    /***
+     *
+     * @return row of this tile
+     */
     public int getRow() {
         return row;
     }
 
-    public void setRow(int row) {
-        this.row = row;
-    }
-
+    /***
+     *
+     * @return column of this tile
+     */
     public int getCol() {
         return col;
     }
 
-    public void setCol(int col) {
-        this.col = col;
-    }
+    /****
+     *
+     * @return Stackpane that holds tile and chip;
+     */
     public StackPane getStackPane() {
         return stackPane;
     }
@@ -134,26 +160,6 @@ public class Connect4Tile {
     public Map<ChipType,Image> getPlayerImages() {
         return player_imgs;
     }
-    /**
-     * Handles the click event for placing a GRAVITY chip.
-     * This method is called when the player clicks on a tile while holding a GRAVITY chip.
-     * The gravity chip will be placed exactly on the clicked tile if it is empty.
-     *
-     * @param mouseEvent The mouse click event
-     * @param chip The chip to place (must be GRAVITY)
-     */
-    //TODO: rough need the game board created first for this work and to expand on lol (ｏ´_｀ｏ)
-    public void onTileClickedGravity(MouseEvent mouseEvent, ChipType chip) {
-        if (chip == ChipType.GRAVITY) {
-            board.handlePlacementGravityChip(row, col, chip);
-        }
-    }
-
-    /**
-     * Hover functionality for tiles.
-     * When it is a players turn and they hover over a tile:
-     * - For grav
-     */
 
 
 

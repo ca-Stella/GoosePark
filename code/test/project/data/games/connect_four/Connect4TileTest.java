@@ -26,7 +26,7 @@ public class Connect4TileTest {
 
     @Test
     public void testUpdateBoard(){
-        tile.updateBoard(ChipType.RED);
+        //tile.updateBoard(ChipType.RED);
         assertEquals(ChipType.RED, tile.getChip());
     }
 

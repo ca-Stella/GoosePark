@@ -54,6 +54,7 @@ public class Connect4Board extends AbstractBoard {
         playerChips.put(ChipType.GRAVITY,pc_3);
         playerChips.put(ChipType.NOPE,pc_4);
         playerChips.put(ChipType.HOLLOW,pc_5);
+        playerChips.put(ChipType.NONE,null);
 
         //opponent chip # = oc_#
         Image oc_1 = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/project/app/games/connect_four/resources/RedPlainC4Chip.png")));
@@ -66,6 +67,7 @@ public class Connect4Board extends AbstractBoard {
         opponentChips.put(ChipType.GRAVITY,oc_3);
         opponentChips.put(ChipType.NOPE,oc_4);
         opponentChips.put(ChipType.HOLLOW,pc_5);
+        opponentChips.put(ChipType.NONE,null);
 
         Image tile_img = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/project/app/games/connect_four/resources/tile_2.png")));
         //end img load
@@ -121,6 +123,8 @@ public class Connect4Board extends AbstractBoard {
     public String packFullBoard(){
         return this.toString() + "," + this.recent_action.toString();
     }
+    //TODO: this function is not meant to be used!!
+    //TODO: issues: it currently does not properly handle loading both player chips (I marked below where to update)
     public void loadFullBoard(String board){
         //split by delimiter
         String[] tiles = board.split("],");
@@ -146,9 +150,9 @@ public class Connect4Board extends AbstractBoard {
                 int y = Integer.parseInt(tiles[item_no].substring(2,3));
                 ChipType c = ChipType.valueOf(tiles[item_no].substring(4));
 
-                this.board[row][col].setRow(x);
-                this.board[row][col].setCol(y);
-                this.board[row][col].setChip(c);
+                //TODO: probably when packing also add whos chip is this.
+                //TODO: for now is set to player which is green
+                this.board[row][col].setChip(c,true);
 
                 item_no++;
             }
@@ -196,6 +200,7 @@ public class Connect4Board extends AbstractBoard {
      * @param move string containing Action + respective parameters for each action (i.e Gravity,Left -> meaning gravity
      * was changed to the left)
      */
+    //TODO: still needs testing and review
     public void unpackMove(String move){
         //move conditions
         String[] move_con = move.split(",");
@@ -212,20 +217,19 @@ public class Connect4Board extends AbstractBoard {
                 x = Integer.parseInt(move_con[1]);//row
                 y = Integer.parseInt(move_con[2]);//col
 
-                handlePlacementGravityChip(x,y,ChipType.GRAVITY);
+                handlePlacementGravityChip(x,y,ChipType.GRAVITY,false);
             }
             case DEFAULT -> {
 
                 y = Integer.parseInt(move_con[1]);//col
-                //TODO: we need a way to know the oponent player color: FOR NOW OPPONENT WILL BE RED
+                //TODO: drop chip animation for when we dont know end_row
                 //dropChipAnimation(y,ChipType.RED);
-                dropChipAnimation(6,1,ChipType.RED,true);
+                dropChipAnimation(6,1,ChipType.RED,false);
 
             }
             case NONE -> {}
             case GRAVITY_CHANGE -> {
                 g = Direction.valueOf(move_con[1]);
-                //TODO: enable gravity
                 setGravity(g);
             }
 
@@ -250,8 +254,11 @@ public class Connect4Board extends AbstractBoard {
                         if (board[row][col].getChip() != ChipType.NONE) {
                             // Swap
                             if (mtt != row) {
-                                board[mtt][col].setChip(board[row][col].getChip());
-                                board[row][col].setChip(ChipType.NONE);
+                                //getPlayer
+
+                                //swap
+                                board[mtt][col].setChip(board[row][col].getChip(),board[row][col].getPlayer());
+                                board[row][col].setChip(ChipType.NONE,true);
                             }
                             // Move mtt one position down after placing a chip
                             mtt++;
@@ -268,8 +275,8 @@ public class Connect4Board extends AbstractBoard {
                     for (int row = size - 1; row >= 0; row--) {
                         if (board[row][col].getChip() != ChipType.NONE) {
                             if (mbt != row) {
-                                board[mbt][col].setChip(board[row][col].getChip());
-                                board[row][col].setChip(ChipType.NONE);
+                                board[mbt][col].setChip(board[row][col].getChip(),board[row][col].getPlayer());
+                                board[row][col].setChip(ChipType.NONE,true);
                             }
                             mbt--;
                         }
@@ -285,8 +292,8 @@ public class Connect4Board extends AbstractBoard {
 
                         if(board[row][col].getChip() != ChipType.NONE){
                             //swap
-                            board[row][mrt].setChip(board[row][col].getChip());
-                            board[row][col].setChip(ChipType.NONE);
+                            board[row][mrt].setChip(board[row][col].getChip(),board[row][col].getPlayer());
+                            board[row][col].setChip(ChipType.NONE,true);
                         }
                         mrt--;
                     }
@@ -304,8 +311,8 @@ public class Connect4Board extends AbstractBoard {
                         if(board[row][col].getChip() != ChipType.NONE){
                             if(mlt != col){
                                 //swap
-                                board[row][mlt].setChip(board[row][col].getChip());
-                                board[row][col].setChip(ChipType.NONE);
+                                board[row][mlt].setChip(board[row][col].getChip(),board[row][col].getPlayer());
+                                board[row][col].setChip(ChipType.NONE,true);
                             }
                             mlt++;
                         }
@@ -318,7 +325,7 @@ public class Connect4Board extends AbstractBoard {
     }
 
     /***
-     * This function creates an animation for any chip.
+     * Animate Chip for placing chips: meaning the chip first spawn outside the bopard.
      * @param end_row   end row for the chip.
      * @param end_col   end col for the chip.
      * @param chipType  type of chip.(if chip is not special, then chip type must match the color of player)
@@ -368,10 +375,10 @@ public class Connect4Board extends AbstractBoard {
                 // rmv animated chip
                 parent.getChildren().remove(fallingChip);
                 //set chip
-                board[end_row][end_col].setChip(chipType);
+                board[end_row][end_col].setChip(chipType,isPlayer);
 
                 //TODO: WHERE DO WE WNAT TRIGGER EVENTS FOR SPECIAL CHIPS
-                triggerSpecialChip(end_row, end_col, chipType);
+                triggerSpecialChip(end_row, end_col, chipType,isPlayer);
             });
 
             bounce.play();
@@ -379,8 +386,16 @@ public class Connect4Board extends AbstractBoard {
 
         drop.play();
     }
-
-    public void dropChipAnimation(int col, int row, ChipType player, Direction direction) {
+    //TODO: IMPLEMENT THIS
+    /*** Animate chip from within the board.
+     * Animate
+     * @param col
+     * @param row
+     * @param chip
+     * @param direction
+     * @param isPlayer
+     */
+    public void dropChipAnimation(int col, int row, ChipType chip, Direction direction,boolean isPlayer) {
         int targetRow = row;
         int targetCol = col;
 
@@ -401,7 +416,7 @@ public class Connect4Board extends AbstractBoard {
         }
         //TODO: fix this with new implementtation
         // Create the falling chip image
-        ImageView fallingChip = new ImageView(playerChips.get(player));
+        ImageView fallingChip = new ImageView(playerChips.get(chip));
         fallingChip.toBack();
         fallingChip.setFitWidth(tile_size);
         fallingChip.setFitHeight(tile_size);
@@ -467,10 +482,10 @@ public class Connect4Board extends AbstractBoard {
             bounce.setOnFinished(ev -> {
                 // Remove the animated chip and update the board state
                 parent.getChildren().remove(fallingChip);
-                board[finalRow][finalCol].setChip(player);
+                board[finalRow][finalCol].setChip(chip,isPlayer);
 
                 //TODO: WHERE DO WE WNAT TRIGGER EVENTS FOR SPECIAL CHIPS
-                triggerSpecialChip(finalRow, finalCol, player);
+                triggerSpecialChip(finalRow, finalCol, chip,isPlayer);
             });
 
             bounce.play();
@@ -529,7 +544,7 @@ public class Connect4Board extends AbstractBoard {
     public int getBottom(int col) {
         for (int i = size-1; i >= 0 ; i--) {
 
-            if(board[i][col].getChip() == ChipType.NONE){
+            if(board[i][col].getChip() == ChipType.NONE || board[i][col].getChip() == ChipType.HOLLOW){
                 return i;
             }
         }
@@ -560,15 +575,7 @@ public class Connect4Board extends AbstractBoard {
         //TODO: return true if move is allowed
     }
 
-    /***
-     *
-     * @param col board column
-     * @param row board row
-     * @return Tile
-     */
-    public Connect4Tile getTile(int row, int col){
-        return board[row][col];
-    }
+
     public int getBoardSize(){
         return this.size;
     }
@@ -576,11 +583,26 @@ public class Connect4Board extends AbstractBoard {
         return this.board;
     }
     public String getAction(){return this.recent_action;}
-
-    public void setTile(int row, int col,ChipType c) {
+    /***
+     * Helper function for setTile();
+     * @param col board column
+     * @param row board row
+     * @return Tile
+     */
+    public Connect4Tile getTile(int row, int col){
+        return board[row][col];
+    }
+    /***
+     * sets the value of the tile.
+     * @param row
+     * @param col
+     * @param c chipType
+     * @param isPlayer  player or opponent?
+     */
+    public void setTile(int row, int col,ChipType c,boolean isPlayer) {
 
        Connect4Tile tile = getTile(row,col);
-       tile.setChip(c);
+       tile.setChip(c,isPlayer);
 
     }
 
@@ -625,9 +647,9 @@ public class Connect4Board extends AbstractBoard {
      * @param col  the column index where the chip is to be placed
      * @param chip Anti-Gravity Chip
      */
-    public void handlePlacementGravityChip(int row, int col, ChipType chip){
+    public void handlePlacementGravityChip(int row, int col, ChipType chip,boolean isPlayer){
         if (board[row][col].isEmpty()) {
-            board[row][col].setChip(ChipType.GRAVITY);
+            board[row][col].setChip(ChipType.GRAVITY,isPlayer);
         }
     }
 
@@ -666,7 +688,7 @@ public class Connect4Board extends AbstractBoard {
      * @param bombCol the column index where the bomb chip is currently placed
      */
 
-    public void triggerBomb(int bombRow, int bombCol){
+    public void triggerBomb(int bombRow, int bombCol,boolean isPlayer){
         //1. handle explosion --> remove/clear chips in radius around bomb 3x3 area
         /*
         C N C       [-1 , -1] [-1, 0] [-1, 1]
@@ -688,7 +710,7 @@ public class Connect4Board extends AbstractBoard {
                     //skip itself ie dont remove bomb
                     if (!(row == bombRow && col == bombCol)){
                         //replace with empty chip
-                        board[row][col].setChip(ChipType.NONE);
+                        board[row][col].setChip(ChipType.NONE,isPlayer);
                     }
                 }
             }
@@ -707,13 +729,13 @@ public class Connect4Board extends AbstractBoard {
     //TODO: BUGGGGGGG aftter bomb goes off...it doesnt allow placement of more chips on top(╥﹏╥) in the bomb radius
     //TODO : sides are okay BUT NOT TOP TT
 
-    private void triggerSpecialChip(int row, int col, ChipType chip){
+    private void triggerSpecialChip(int row, int col, ChipType chip, boolean isPlayer){
         //trigger bomb if placed chip was bomb
         if (chip == ChipType.BOMB) {
-            triggerBomb(row, col);
+            triggerBomb(row, col,isPlayer);
         //if a bomb is placed on top of another bomb ... make sure it removes the bomb AND they do not stack
         } else if (board[row + 1][col].getChip() == ChipType.BOMB) {
-            triggerBomb(row, col);
+            triggerBomb(row, col,isPlayer);
         }
 
         //pull pieces down that mightve been affetced by bomb

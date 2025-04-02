@@ -16,6 +16,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 public class Connect4Controller extends AbstractGameController {
     private Connect4GameLogic game;
@@ -96,34 +97,39 @@ public class Connect4Controller extends AbstractGameController {
                 int finalCol = col;
 
                 //implementing hover function AND column highlight
+                final boolean[] mouseIn = {false};
                 t.getStackPane().setOnMouseEntered(e -> {
-                    int targetRow = board.getBottom(finalCol);
-                    if (targetRow != -1) {
+                    if(!mouseIn[0]) {
+                        mouseIn[0] = true;
+                        int targetRow = board.getBottom(finalCol);
+                        if (targetRow != -1) {
 
-                    //get tile that will have hollow chip
-                    Connect4Tile targetTile = board.getTile(targetRow, finalCol);
+                            //get tile that will have hollow chip
+                            Connect4Tile targetTile = board.getTile(targetRow, finalCol);
 
-                    Map<ChipType,Image> playerImgs = targetTile.getPlayerImages();
-                    //TODO: add test for this ... if buggy change to what is // below
-                    //targetTile.setChip(ChipType.RED);
-                    targetTile.getChip_view().setImage(playerImgs.get(ChipType.HOLLOW)); //hollow img_5 ... index 4 in array
-                }
-                    //whole column highlight
-                    for (int i = 0; i < board.getBoardSize(); i++) {
-                        Connect4Tile tile = board.getTile(i, finalCol);
-                        //TODO: decide colour and design shiz
-                        tile.getStackPane().setStyle("-fx-background-color: rgba(0,0,255,0.3);");
+                            Map<ChipType, Image> playerImgs = targetTile.getPlayerImages();
+                            //TODO: add test for this ... if buggy change to what is // below
+                            //TODO: I UPDATED IT
+                            targetTile.setChip(ChipType.HOLLOW, true);
+                        }
+                        //whole column highlight
+                        for (int i = 0; i < board.getBoardSize(); i++) {
+                            Connect4Tile tile = board.getTile(i, finalCol);
+                            //TODO: decide colour and design shiz
+                            tile.getStackPane().setStyle("-fx-background-color: rgba(0,0,255,0.3);");
 
+                        }
                     }
 
                 });
 
                 t.getStackPane().setOnMouseExited(e -> {
-                //remove the hover when leaving coloumn
+                    mouseIn[0] = false;
+                //remove the hover when leaving column
                 for (int r = 0; r < board.getBoardSize(); r++){
                     Connect4Tile tile = board.getTile(r, finalCol);
-                    if (tile.getChip() == ChipType.NONE) {
-                        tile.getChip_view().setImage(null);
+                    if (tile.getChip() == ChipType.HOLLOW) {
+                        tile.setChip(ChipType.NONE,true);
                     }
                     //remove the highlight
                     tile.getStackPane().setStyle("-fx-background-color: transparent;");
