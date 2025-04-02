@@ -31,7 +31,7 @@
                         <children>
                             <Pane prefHeight="80.0" prefWidth="408.0" />
                             <AnchorPane maxWidth="312.0" minWidth="312.0" prefHeight="200.0" prefWidth="312.0" />
-                            <Button fx:id="logOutButton" alignment="CENTER" maxWidth="128.0" minWidth="128.0" mnemonicParsing="false" onAction="#onLogOut" prefHeight="36.0" prefWidth="128.0" text="Log out">
+                            <Button fx:id="logOutButton" alignment="CENTER" maxHeight="36.0" maxWidth="128.0" minHeight="36.0" minWidth="128.0" mnemonicParsing="false" onAction="#onLogOut" prefHeight="36.0" prefWidth="128.0" text="Log out">
                                 <HBox.margin>
                                     <Insets />
                                 </HBox.margin>
@@ -39,6 +39,9 @@
                                     <String fx:value="logOutButton" />
                                     <String fx:value="selectableButtons" />
                                 </styleClass>
+                        <font>
+                           <Font name="Doctor Soos Bold" size="18.0" />
+                        </font>
                             </Button>
                         </children>
                     </HBox>

@@ -57,6 +57,7 @@ public class MainMenuController extends AbstractController {
 	 */
 	@FXML
 	private void onLogOut() {
+		//TODO insert logout-button
 		//TODO ANYTHING
 
         // do log out things? clientManager stuff idk

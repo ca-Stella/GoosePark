@@ -56,6 +56,7 @@ public class LeaderboardController extends AbstractController {
 
 	@FXML
 	void onLogOut() {
+		//TODO insert logout-button
 
 	}
 

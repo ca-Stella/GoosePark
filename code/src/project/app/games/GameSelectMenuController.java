@@ -46,6 +46,7 @@ public class GameSelectMenuController extends AbstractController {
 	@FXML
 	protected void onLogOut() {
 		//TODO ANYTHING
+		//TODO insert logout-button
 
 		// Load login controller
 		LogInController logInController = new LogInController(getStage());
