@@ -30,5 +30,6 @@
       </GridPane>
       <Button fx:id="mybutt" layoutX="68.0" layoutY="27.0" mnemonicParsing="false" onAction="#buttPressed" text="Button" />
       <Button fx:id="mybutt1" layoutX="142.0" layoutY="27.0" mnemonicParsing="false" onAction="#buttPressed1" text="hola" />
+       <Button fx:id="gravityChipButton" layoutX="100" layoutY="27.0" mnemonicParsing="false" onAction="#gravityChipButtonPressed" text="grav" />
    </children>
 </AnchorPane>

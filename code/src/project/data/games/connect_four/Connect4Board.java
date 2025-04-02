@@ -645,16 +645,21 @@ public class Connect4Board extends AbstractBoard {
     }
 
     /**
-     * Handles placement of a GRAVITY chip (anti-gravity chip) in the specified column.
-     * The gravity chip stays exactly on the tile the user clicks without falling.
-     * If the selected tile is already occupied, the move is considered invalid.
+     * Handles placement of a GRAVITY chip (anti-gravity chip) in the specified position.
+     * The gravity chip stays exactly where the user clicks without falling.
+     * It will only place if the tile is empty.
      *
-     * @param col  the column index where the chip is to be placed
-     * @param chip Anti-Gravity Chip
+     * @param row  the row of the clicked tile
+     * @param col  the column of the clicked tile
+     * @param isPlayer  true if it's the player's chip, false for opponent
      */
-    public void handlePlacementGravityChip(int row, int col, ChipType chip,boolean isPlayer){
-        if (board[row][col].isEmpty()) {
-            board[row][col].setChip(ChipType.GRAVITY,isPlayer);
+    public void handlePlacementGravityChip(int row, int col, ChipType chip, boolean isPlayer){
+        storeOnClickCoordinates(row, col);
+
+        //only place piece if tile is empty or hollow chip (from hover feature)
+        if(board[row][col].isEmpty() || board[row][col].getChip() == ChipType.HOLLOW){
+            //place gravity chip
+            board[row][col].setChip(chip, isPlayer);
         }
     }
 
@@ -701,7 +706,7 @@ public class Connect4Board extends AbstractBoard {
         C C C       [1 , -1]  [1, 0]  [1, 1]
          */
 
-        //start from 1 row above bombRow go for 3 itertation -1 0 1
+        //start from 1 row above bombRow go for 3 itertations -1 0 1
         for (int diffRow = -1; diffRow <= 1; diffRow++) {
             //start from 1 column left of bombCol
             for (int diffCol = -1; diffCol <= 1; diffCol++) {
@@ -715,7 +720,7 @@ public class Connect4Board extends AbstractBoard {
                     //skip itself ie dont remove bomb
                     if (!(row == bombRow && col == bombCol)){
                         //replace with empty chip
-                        board[row][col].setChip(ChipType.NONE,isPlayer);
+                        board[row][col].setChip(ChipType.NONE, isPlayer);
                     }
                 }
             }
@@ -732,20 +737,21 @@ public class Connect4Board extends AbstractBoard {
     }
 
     //TODO: BUGGGGGGG aftter bomb goes off...it doesnt allow placement of more chips on top(╥﹏╥) in the bomb radius
-    //TODO : sides are okay BUT NOT TOP TT
+    //TODO: sides are okay BUT NOT TOP TT
 
     private void triggerSpecialChip(int row, int col, ChipType chip, boolean isPlayer){
         //trigger bomb if placed chip was bomb
         if (chip == ChipType.BOMB) {
-            triggerBomb(row, col,isPlayer);
+            triggerBomb(row, col, isPlayer);
         //if a bomb is placed on top of another bomb ... make sure it removes the bomb AND they do not stack
             //TODO:this triggers an error when landing at teh bottom row.
         } else if (board[row + 1][col].getChip() == ChipType.BOMB) {
-            triggerBomb(row, col,isPlayer);
+            triggerBomb(row, col, isPlayer);
         }
 
         //pull pieces down that mightve been affetced by bomb
-
-        applyGravity(Direction.DOWN);
+        if (chip != ChipType.GRAVITY) {
+            applyGravity(Direction.DOWN);
+        }
     }
 }
