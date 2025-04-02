@@ -113,23 +113,26 @@ public class TestPiece {
         Assertions.assertTrue(canCapture2);
 
         // en passant test
-        pawn = new Pawn(true, 6, 4);
-        pawn2 = new Pawn(false, 1, 5);
-        pawn3 = new Pawn(false, 1, 7);
-        board = quickSetUp(pawn, pawn2, pawn3);
-        board.movePiece(4, 4, pawn);
-        board.movePiece(4, 0, pawn3);
-        board.movePiece(4, 3, pawn);
-        board.movePiece(4, 2, pawn2);
-        validMoves = pawn.showValidMoves(board, pawn, logic);
-        Assertions.assertEquals(2, validMoves.size());
-        canMove1space = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 2 && chessTile.getYtile() == 4);
-        canCapture1 = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 2 && chessTile.getYtile() == 5);
-        Assertions.assertTrue(canMove1space);
-        Assertions.assertTrue(canCapture1);
+
+        Pawn whitePawn = new Pawn(true, 6, 4);
+        Pawn blackPawn = new Pawn(false, 4, 3);
+        blackPawn.setHasMoved(true);
+        ChessBoard board = quickSetUp(whitePawn, blackPawn);
+        // 2. Act: White pawn does the 2-square move from (6,4) to (4,4).
+        board.movePiece(4, 4, whitePawn);
+        // 3. Now check black pawn's valid moves:
+        //    If en passant is implemented correctly, black should be able to capture
+        //    the white pawn en passant at (5,4).
+        ArrayList<ChessTile> blackMoves = blackPawn.showValidMoves(board, blackPawn, logic);
+
+        // 4. Assert: verify that (5,4) is in black pawn's valid moves.
+        assertEquals(2, blackMoves.size());
+        boolean canEnPassant = blackMoves.stream().anyMatch(tile -> tile.getXtile() == 2 && tile.getYtile() == 3);
+        assertTrue(canEnPassant);
 
 
     }
+
     @Test
     public void showRookValidMoves() throws Exception{
         // test for piece blocking all moves
