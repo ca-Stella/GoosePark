@@ -31,7 +31,7 @@ public class ProfileController extends ListeningWindowController {
 	}
 
 	@Override
-	protected void connect() {
+	protected void initialize() {
 		/* TODO:
 		 * set the username
 		 * set the status // this will have to be checked periodically to be up to date

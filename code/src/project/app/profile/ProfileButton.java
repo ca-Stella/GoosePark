@@ -21,7 +21,7 @@ public class ProfileButton extends AbstractController {
 	}
 
 	@Override
-	protected void connect() {
+	protected void initialize() {
 		profileButton.setText(user.getUsername());
 //		if (user.getProfilePicture() != null) {
 //			profileImageView.setImage(user.getProfilePicture());

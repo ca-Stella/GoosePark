@@ -65,7 +65,7 @@ public abstract class AbstractGameController extends ListeningWindowController i
 	 * @throws IOException if there is an error loading any FXML file.
 	 */
 	@Override
-	protected void connect() throws IOException {
+	protected void initialize() throws IOException {
 		FXMLLoader gameLoader = new FXMLLoader(gameResource);
 		gameLoader.setController(this);
 		gamePane.getChildren().add(gameLoader.load());
@@ -77,13 +77,6 @@ public abstract class AbstractGameController extends ListeningWindowController i
 		playerProfileButton.setDisable(true);
 		opponentProfileButton = (Button) new ProfileButton(getStage(), opponent).load();
 		opponentProfileButton.setDisable(true);
-	}
-
-	/**
-	 * If the child class need to initialize components it should override this method.
-	 */
-	protected void initialize() {
-
 	}
 
 	/**
