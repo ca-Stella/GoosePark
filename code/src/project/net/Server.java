@@ -102,7 +102,8 @@ public final class Server {
             case SEND_CHAT_MESSAGE:
                 return sendChatMessage(request.data, originUserID);
             case SEND_FRIEND_REQUEST:
-                return sendFriendRequest(request.data, originUserID);
+                Client.FriendRequest friendRequest = (Client.FriendRequest) request.data;
+                return sendFriendRequest(friendRequest);
             case END_GAME:
                 // MAKE SURE CLIENT SIDE ENDGAME METHOD PASSES GAMEID, NOT GAMEDATA: it does
                 // AND MAKE SURE THIS IS STRUCTURED CORRECTLY
@@ -237,11 +238,6 @@ public final class Server {
         return true;
     }
 
-    private static boolean sendFriendRequest(Object friendRequestData, String originUserID) {
-        return true;
-    }
-
-
     /**
      * Ends a match.
      *
@@ -270,22 +266,15 @@ public final class Server {
     }
 
     /**
-     * @param friendrequestData - This contains the ID of the user the client wants to send a friend request to.
-     * @param OriginUserID      - This contains the ID of the Client.
+     * @param friendRequest - This contains the ID of the user the client wants to send a friend request to.
      * @return Method returns true if the user accepts the Clients friend request and false otherwise.
      **/
-    private static boolean sendFriendRequest(Serializable friendrequestData, String OriginUserID) {
-        try {
-            String recepientUserID = (String) friendrequestData;        // cast the ID of the user to a string
-            ClientHandler recipientHandler = getClientHandlerByID(recepientUserID); // get the client handler for the user
-
-            if (recipientHandler == null) {
-                return false; // client not in server or not online
-            }
-            recipientHandler.sendResponse(new Message(MessageType.RECEIVE_FRIEND_REQUEST, OriginUserID));
-        } catch (ClassCastException e) {
-            return false;
+    private static boolean sendFriendRequest(Client.FriendRequest friendRequest) {
+        ClientHandler recipientHandler = getClientHandlerByID(friendRequest.targetID()); // get the client handler for the recipient
+        if (recipientHandler == null) {
+            return false; // client not in server or not online
         }
+        recipientHandler.sendResponse(new Message(MessageType.RECEIVE_FRIEND_REQUEST, friendRequest));
         return true;
     }
 

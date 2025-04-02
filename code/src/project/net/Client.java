@@ -221,12 +221,14 @@ public class Client {
         return req != null; // true if request was processed
     }
 
+    public record FriendRequest(String senderID, String targetID) implements Serializable {}
+
     /**
-     * @param friendRequestData
+     * @param friendRequest the friend request to send
      * @return true if friend request is successful and false if not
      */
-    public static boolean sendFriendRequest(Serializable friendRequestData){
-        Object req = sendRequestToServer(friendRequestData, MessageType.SEND_FRIEND_REQUEST);
+    public static boolean sendFriendRequest(FriendRequest friendRequest){
+        Object req = sendRequestToServer(friendRequest, MessageType.SEND_FRIEND_REQUEST);
         return req != null;
     }
 
