@@ -276,5 +276,12 @@ public class Client {
         return new ArrayList<>();
     }
 
+    public record ChallengeRequest(String senderID, String targetID, MatchManager.GameType gameType) implements Serializable {}
+
+    public static boolean challengePlayer(ChallengeRequest challengeRequest) {
+        Object req = sendRequestToServer(challengeRequest, MessageType.CHALLENGE_PLAYER);
+        return req != null;
+    }
+
 
 }

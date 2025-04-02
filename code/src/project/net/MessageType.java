@@ -24,5 +24,6 @@ public enum MessageType implements Serializable {
     SYNCHRONOUS_RESPONSE,
     ACKNOWLEDGEMENT,
     USER_INFORMATION_UPDATED,
-    GET_ONLINE_USERS
+    GET_ONLINE_USERS,
+    CHALLENGE_PLAYER,
 }
