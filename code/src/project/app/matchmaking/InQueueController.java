@@ -64,7 +64,21 @@ public class InQueueController extends AbstractController implements Observer {
 		cancelQueueButton.setOnAction(e -> onCancel());
 	}
 
-	private void updateQueueTime(int queueTimeSeconds) {
+	/**
+	 * Updates the displayed queue time
+	 *
+	 * @param seconds Time spent in queue in seconds
+	 */
+	public void updateQueueTime(int seconds) {
+		int minutes = seconds / 60;
+		int remainingSeconds = seconds % 60;
+		queueTimeLabel.setText(String.format("Queue Time: %02d:%02d", minutes, remainingSeconds));
+
+		// Update progress bar if we have an estimated wait time
+		if (estimatedWaitTime > 0) {
+			double progress = Math.min(1.0, (double)seconds / estimatedWaitTime);
+			queueProgressBar.setProgress(progress);
+		}
 	}
 
 	@FXML
