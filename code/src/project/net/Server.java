@@ -118,8 +118,10 @@ public final class Server {
                     clientHandler.sendResponse(new Message(MessageType.SYNCHRONOUS_RESPONSE,onlineUsers));
                     return true;
                 }
+                return false;
             case CHALLENGE_PLAYER:
-
+                Client.ChallengeRequest challengeRequest = (Client.ChallengeRequest) request.data;
+                return challengePlayer(challengeRequest);
             default:
                 return false;
         }
