@@ -13,6 +13,8 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.image.ImageView;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Objects;
 
 public class Connect4Controller extends AbstractGameController {
@@ -44,48 +46,90 @@ public class Connect4Controller extends AbstractGameController {
         //init internal game requirements
         generateGame();
 
-        //Creating an invisible hover panel above the game board for Hover Implementation
-        for (int col = 0; col < board.getBoardSize(); col++) {
-            StackPane hoverPane = new StackPane();
-            hoverPane.setPrefSize(50 , 50); //tile_siz = 50 defined in Connect4Board
+//        //Creating an invisible hover panel above the game board for Hover Implementation
+//        for (int col = 0; col < board.getBoardSize(); col++) {
+//            StackPane hoverPane = new StackPane();
+//            hoverPane.setPrefSize(50 , 50); //tile_siz = 50 defined in Connect4Board
+//
+//            //"-fx-background-color: transparent;" TODO: will be set to this to be invisible but for testign i set as random colour
+//            hoverPane.setStyle("-fx-background-color: rgba(255,0,0,0.1);");
+//
+//            int finalCol = col;
+//
+//            //show the hollow chip when hovered
+//            hoverPane.setOnMouseEntered(e -> {
+//                int targetRow = board.getBottom(finalCol);
+//                if (targetRow != -1) {
+//
+//                    //get tile that will have hollow chip
+//                    Connect4Tile targetTile = board.getTile(targetRow, finalCol);
+//
+//                    ArrayList<Image> playerImgs = targetTile.getPlayerImages();
+//                    //TODO: add test for this ... if buggy change to what is // below
+//                    //targetTile.setChip(ChipType.RED);
+//                    targetTile.getChip_view().setImage(playerImgs.get(4)); //hollow img_5 ... index 4 in array
+//                }
+//            });
+//
+//            hoverPane.setOnMouseExited(e -> {
+//                //remove the hover when leaving coloumn
+//                for (int r = 0; r < board.getBoardSize(); r++){
+//                    Connect4Tile tile = board.getTile(r, finalCol);
+//                    if (tile.getChip() == ChipType.NONE) {
+//                        tile.getChip_view().setImage(null);
+//                    }
+//                }
+//            });
+//
+//            //add hoverPane above grid board
+//            c4_gridPane.add(hoverPane, col, 0);
+//        }
 
-            //"-fx-background-color: transparent;" TODO: will be set to this to be invisible but for testign i set as random colour
-            hoverPane.setStyle("-fx-background-color: rgba(255,0,0,0.1);");
+        //TODO: Making the entire board the a hover pane and add highlight
+        //TODO: implement when gravity chip selected (╥﹏╥)
+        //set up UI
+        for (int row = 0; row < board.getBoardSize(); row++) {
+            for (int col = 0; col < board.getBoardSize(); col++) {
+                Connect4Tile t = board.getTile(row,col);
 
-            int finalCol = col;
+                int finalCol = col;
 
-            //show the hollow chip when hovered
-            hoverPane.setOnMouseEntered(e -> {
-                int targetRow = board.getBottom(finalCol);
-                if (targetRow != -1) {
+                //implementing hover function AND column highlight
+                t.getStackPane().setOnMouseEntered(e -> {
+                    int targetRow = board.getBottom(finalCol);
+                    if (targetRow != -1) {
 
                     //get tile that will have hollow chip
                     Connect4Tile targetTile = board.getTile(targetRow, finalCol);
 
-                    ArrayList<Image> playerImgs = targetTile.getPlayerImages();
-                    targetTile.getChip_view().setImage(playerImgs.get(4)); //hollow img_5 ... index 4 in array
+                    Map<ChipType,Image> playerImgs = targetTile.getPlayerImages();
+                    //TODO: add test for this ... if buggy change to what is // below
+                    //targetTile.setChip(ChipType.RED);
+                    targetTile.getChip_view().setImage(playerImgs.get(ChipType.HOLLOW)); //hollow img_5 ... index 4 in array
                 }
-            });
+                    //whole column highlight
+                    for (int i = 0; i < board.getBoardSize(); i++) {
+                        Connect4Tile tile = board.getTile(i, finalCol);
+                        //TODO: decide colour and design shiz
+                        tile.getStackPane().setStyle("-fx-background-color: rgba(0,0,255,0.3);");
 
-            hoverPane.setOnMouseExited(e -> {
+                    }
+
+                });
+
+                t.getStackPane().setOnMouseExited(e -> {
                 //remove the hover when leaving coloumn
                 for (int r = 0; r < board.getBoardSize(); r++){
                     Connect4Tile tile = board.getTile(r, finalCol);
                     if (tile.getChip() == ChipType.NONE) {
                         tile.getChip_view().setImage(null);
                     }
+                    //remove the highlight
+                    tile.getStackPane().setStyle("-fx-background-color: transparent;");
                 }
             });
 
-            //add hoverPane above grid board
-            c4_gridPane.add(hoverPane, col, 0);
-        }
-
-        //set up UI
-        for (int row = 0; row < board.getBoardSize(); row++) {
-            for (int col = 0; col < board.getBoardSize(); col++) {
-                Connect4Tile t = board.getTile(row,col);
-                c4_gridPane.add(t.getStackPane(), col, row + 1); //TODO had to add 1 to row since i added hover panel at row 0
+                c4_gridPane.add(t.getStackPane(), col, row);
             }
         }
     }
@@ -105,7 +149,10 @@ public class Connect4Controller extends AbstractGameController {
 //        board.unpackMove(board.packedMove());
 //        board.getBoard()[1][6].setChip(ChipType.GREEN);
 
-        board.handlePlacementNotGravityChip(3,ChipType.GREEN);
+        //testing bomb implementation
+        board.handlePlacementNotGravityChip(3,ChipType.GREEN,true);
+
+
 
     }
     @FXML
@@ -116,6 +163,9 @@ public class Connect4Controller extends AbstractGameController {
 
         //board.dropChipAnimation(3,3,ChipType.RED,Direction.UP);
 
+        //testing bomb implementation
+        board.handlePlacementNotGravityChip(3,ChipType.BOMB,true);
+        //board.handlePlacementNotGravityChip(3,ChipType.RED,false);
     }
 
 }
