@@ -63,7 +63,7 @@ public class TestResetPasswordSession {
         try {
             session.sendEmailOTP("omgverify300@gmail.com");
             //insert code to find what OTP code was sent (requires database or something idk)
-            assertTrue(session.validateOTP(INSERT_VALID_OTP));//validateOTP() should return true because the OTP sent is the one it's looking for
+            assertTrue(session.validateOTP("101010", "omgverify300@gmail.com"));//validateOTP() should return true because the OTP sent is the one it's looking for
         } catch (RuntimeException e){
             assert false;//Not expected to catch an exception
         }
@@ -77,6 +77,6 @@ public class TestResetPasswordSession {
     @Test
     public void validateOTPReturnsFalse() {
         ResetPasswordSession session = new ResetPasswordSession();
-        assertFalse(session.validateOTP("gibbyyyyy"));//Threw in some input that is NOT supposed to be a valid OTP. validate.OTP() expected to return false
+        assertFalse(session.validateOTP("gibbyyyyy", "omgverify300@gmail.com"));//Threw in some input that is NOT supposed to be a valid OTP. validate.OTP() expected to return false
     }
 }

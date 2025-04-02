@@ -16,7 +16,6 @@ import project.app.profile.ProfileController;
 import project.data.authentication.GameData;
 import project.data.authentication.User;
 import project.net.Client;
-import project.net.RequestType;
 import project.net.Server;
 
 import java.io.IOException;
