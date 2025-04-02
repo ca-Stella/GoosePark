@@ -269,15 +269,15 @@ public class ChessBoard extends AbstractBoard {
         //remove piece from white or black pieces list
 
         // set new piece location
-        if (piece.getType() == PieceType.PAWN && piece.isWhite() && piece.getX() - targetx == 2 || piece.getX() - targetx == -2){
+        if (piece.getType() == PieceType.PAWN && piece.isWhite() && (piece.getX() - targetx == 2 || piece.getX() - targetx == -2)){
             ((Pawn) piece).setEnPassant(true);
-        }else {
+        } else if (piece.getType() == PieceType.PAWN && piece.isWhite() && (targetx - piece.getX() != 2 || targetx - piece.getX() != -2)){
             ((Pawn) piece).setEnPassant(false);
         }
 
-        if (piece.getType() == PieceType.PAWN && !piece.isWhite() && targetx - piece.getX() == 2 || targetx - piece.getX() == -2){
+        if (piece.getType() == PieceType.PAWN && !piece.isWhite() && (targetx - piece.getX() == 2 || targetx - piece.getX() == -2)){
             ((Pawn) piece).setEnPassant(true);
-        } else{
+        } else if (piece.getType() == PieceType.PAWN && !piece.isWhite() && (targetx - piece.getX() != 2 || targetx - piece.getX() != -2)){
             ((Pawn) piece).setEnPassant(false);
         }
         piece.setX(targetx);

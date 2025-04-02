@@ -9,6 +9,7 @@ import javafx.stage.Stage;
 import project.app.AbstractController;
 import project.app.MainMenuController;
 import project.app.authentication.LogInController;
+import project.app.games.chess.ChessController;
 import project.app.games.tictactoe.TicTacToeController;
 import project.data.authentication.User;
 import project.net.Server;
@@ -98,6 +99,8 @@ public class GameSelectMenuController extends AbstractController {
 	@FXML
 	protected void onSelectChess() {
 //		selectedGame = "chess";
+		ChessController cc = new ChessController(getStage(), null, null, null);
+		cc.start();
 		System.out.println("Chess");
 	}
 
