@@ -1,6 +1,7 @@
 package project.data.games.connect_four;
 
 import javafx.event.EventHandler;
+import javafx.geometry.Insets;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -51,16 +52,19 @@ public class Connect4Tile {
 
         this.tile_view = new ImageView(tile_img);
 
-        tile_view.setFitHeight(45);
-        tile_view.setFitWidth(45);
+        tile_view.setFitHeight(50);
+        tile_view.setFitWidth(50);
+        tile_view.setPreserveRatio(false);
 
         this.chip_view  = new ImageView();
 
-        chip_view.setFitWidth(45);
-        chip_view.setFitHeight(45);
+        chip_view.setFitWidth(50);
+        chip_view.setFitHeight(50);
+        chip_view.setPreserveRatio(false);
 
         this.chip = ChipType.NONE;
         this.stackPane = new StackPane(tile_view,chip_view);
+        this.stackPane.setPadding(new Insets(0));
 
     }
     @Override

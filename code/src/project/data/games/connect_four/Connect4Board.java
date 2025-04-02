@@ -312,7 +312,7 @@ public class Connect4Board extends AbstractBoard {
                 }
             }
         }
-        System.out.println(packFullBoard());
+
 
     }
 
@@ -655,7 +655,6 @@ public class Connect4Board extends AbstractBoard {
 
     /**
      * Triggers the Bomb Chip's special effect.
-     *
      * When a Bomb chip is placed, it will:
      * 1. Remove (clear) all surrounding chips within a 1-tile radius,
      *    including diagonals (up to 8 tiles).
@@ -693,7 +692,7 @@ public class Connect4Board extends AbstractBoard {
                 }
             }
         }
-        System.out.println(packFullBoard());
+
         //2. If possible move bomb chip down 1
 //        if (bombRow + 1 < ROWS) {
 //            if (board[bombRow + 1][bombCol].getChip() == ChipType.NONE) {

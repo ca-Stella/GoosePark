@@ -35,7 +35,8 @@ public class Connect4Controller extends AbstractGameController {
 	}
 
     public void generateGame() {
-
+        c4_gridPane.setHgap(0);
+        c4_gridPane.setVgap(0);
         board = new Connect4Board(c4_gridPane,ChipType.RED);
         String rulezz = "connect 4 rulezz";
         this.game = new Connect4GameLogic(board,rulezz);
