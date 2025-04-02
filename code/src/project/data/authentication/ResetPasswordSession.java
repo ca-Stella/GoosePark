@@ -20,6 +20,11 @@ public class ResetPasswordSession {
     private String email;
     //--END OF CLASS ATTRIBUTES--
 
+
+    public String getOTP() {
+        return OTP;
+    }
+
     /**
      * Creates an instance of the class (creates a new password resetting session)
      *
