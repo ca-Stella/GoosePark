@@ -2,8 +2,23 @@ package project.data.games.chess;
 
 import java.util.ArrayList;
 
-
+/**
+ * The Pawn class represents a pawn piece in a chess game.
+ * It extends the Piece class and provides the implementation for showing valid moves for a pawn.
+ *
+ * @Author
+ * Eric Moore
+ * Tysen Meroniuk
+ */
 public class Pawn extends Piece {
+
+    /**
+     * Constructs a Pawn piece with the specified color and position.
+     *
+     * @param white true if the pawn is white, false if black
+     * @param x the x-coordinate of the pawn's position
+     * @param y the y-coordinate of the pawn's position
+     */
     public Pawn(boolean white, int x, int y) {
         super(PieceType.PAWN, white, x, y);
     }
@@ -20,6 +35,15 @@ public class Pawn extends Piece {
         this.enPassant = enPassant;
     }
 
+
+    /**
+     * Returns a list of valid moves for a pawn piece.
+     *
+     * @param board the chess board
+     * @param piece the pawn piece
+     * @param chessGameLogic the chess game logic
+     * @return a list of valid moves for the pawn piece
+     */
     @Override
     public ArrayList<ChessTile> showValidMoves(ChessBoard board, Piece piece, ChessGameLogic chessGameLogic) {
         //logic for pawn movement

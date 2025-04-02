@@ -3,17 +3,41 @@ package project.data.games.chess;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * The Knight class represents a knight piece in a chess game.
+ * It extends the Piece class and provides the implementation for showing valid moves for a knight.
+ *
+ * @Author
+ * Eric Moore
+ * Tysen Meroniuk
+ */
 public class Knight extends Piece {
+
+    /**
+     * Constructs a Knight piece with the specified color and position.
+     *
+     * @param white true if the knight is white, false if black
+     * @param x the x-coordinate of the knight's position
+     * @param y the y-coordinate of the knight's position
+     */
     public Knight(boolean white, int x, int y) {
         super(PieceType.KNIGHT, white, x, y);
     }
+
 
     private static final int[][] KNIGHT_OFFSETS = {
             {2, 1}, {2, -1}, {-2, 1}, {-2, -1},
             {1, 2}, {1, -2}, {-1, 2}, {-1, -2}
     };
 
-
+    /**
+     * Returns a list of valid moves for a knight piece.
+     *
+     * @param board the chess board
+     * @param piece the knight piece
+     * @param logic the chess game logic
+     * @return a list of valid moves for the knight piece
+     */
     @Override
     public ArrayList<ChessTile> showValidMoves(ChessBoard board, Piece piece, ChessGameLogic logic) {
         int x = piece.getX();
@@ -36,6 +60,12 @@ public class Knight extends Piece {
         return validMoves;
     }
 
+    /**
+     * Returns a list of potential moves for a knight piece.
+     *
+     * @param piece the knight piece
+     * @return a list of potential moves for the knight piece
+     */
     private List<int[]> potentialKnightMoves(Piece piece) {
         int x = piece.getX();
         int y = piece.getY();
