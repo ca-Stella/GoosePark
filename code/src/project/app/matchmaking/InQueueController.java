@@ -152,4 +152,48 @@ public class InQueueController extends AbstractController implements Observer {
 //		}
 //		controller.start();
 	}
+
+	/**
+	 * Shows estimated wait time based on current queue conditions
+	 *
+	 * @param gameType Type of game queue
+	 * @param userElo User's Elo rating for the selected game
+	 * @return Estimated wait time in seconds
+	 */
+	public int showEstimatedWaitTime(MatchManager.GameType gameType, int userElo) {
+		// Mock calculation for estimated wait time
+		// TODO: Replace with actual estimate from MatchManager
+		int estimatedWait = 60 + (Math.abs(userElo - 1500) / 10);
+
+		// code here...
+        return estimatedWait;
+    }
+
+	/**
+	 * Displays current queue statistics
+	 *
+	 * @param gameType Type of game queue to show stats for
+	 */
+	@FXML
+	public void showQueueStats(MatchManager.GameType gameType) {
+		// TODO: Implement actual queue statistics from MatchManager
+		// Would populate additional UI elements with queue size, etc.
+	}
+
+	/**
+	 * Handles match found event
+	 *
+	 * @param gameId ID of the created match
+	 * @param opponent Matched opponent
+	 */
+	public void matchFound(String gameId, User opponent) {
+		// Stop the queue timer
+		queueTimer.stop();
+
+		// Update UI to show match found
+		queueStatusLabel.setText("Match Found!");
+
+		// TODO: Display match found dialog with opponent info
+		// TODO: Add buttons for accepting or declining match
+	}
 }
