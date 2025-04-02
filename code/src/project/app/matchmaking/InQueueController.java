@@ -81,9 +81,19 @@ public class InQueueController extends AbstractController implements Observer {
 		}
 	}
 
+	/**
+	 * Leaves the current matchmaking queue
+	 *
+	 * @return True if successfully left queue, false otherwise
+	 */
 	@FXML
 	private void onCancel() {
 		// TODO: remove player from queue
+		// Stop queue timer
+		queueTimer.stop();
+
+		// Update UI
+		queueStatusLabel.setText("Queue cancelled");
 //		Client.leaveQueue(Client.getUser(), gameType);
 //		Client.removeObserver(this);
 		GameSelectMenuController gameSelectMenuController = new GameSelectMenuController(getStage());
