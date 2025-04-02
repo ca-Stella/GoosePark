@@ -157,8 +157,15 @@ public class Connect4Controller extends AbstractGameController {
 //        board.getBoard()[1][6].setChip(ChipType.GREEN);
 
         //testing bomb implementation
-        board.handlePlacementNotGravityChip(3,ChipType.GREEN,true);
-
+        board.setTile(6,3,ChipType.RED,false);
+        board.setTile(6,2,ChipType.GREEN,true);
+        board.setTile(6,4,ChipType.GREEN,true);
+        board.setTile(5,4,ChipType.RED,false);
+        board.setTile(4,4,ChipType.RED,false);
+        board.setTile(5,2,ChipType.RED,false);
+        board.setTile(4,2,ChipType.RED,false);
+        //board.handlePlacementNotGravityChip(3,ChipType.GREEN,true);
+        board.handlePlacementNotGravityChip(3,ChipType.BOMB,true);
 
 
     }
@@ -171,8 +178,8 @@ public class Connect4Controller extends AbstractGameController {
         //board.dropChipAnimation(3,3,ChipType.RED,Direction.UP);
 
         //testing bomb implementation
-        board.handlePlacementNotGravityChip(3,ChipType.BOMB,true);
-        //board.handlePlacementNotGravityChip(3,ChipType.RED,false);
+
+        board.handlePlacementNotGravityChip(3,ChipType.RED,false);
     }
 
 }

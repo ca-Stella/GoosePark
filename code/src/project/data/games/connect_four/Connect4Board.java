@@ -62,7 +62,7 @@ public class Connect4Board extends AbstractBoard {
         Image oc_3 = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/project/app/games/connect_four/resources/RedGravityC4Chip.png")));
         Image oc_4 = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/project/app/games/connect_four/resources/RedNopeC4Chip.png")));
 
-        opponentChips.put(ChipType.GREEN,oc_1);
+        opponentChips.put(ChipType.RED,oc_1);
         opponentChips.put(ChipType.BOMB,oc_2);
         opponentChips.put(ChipType.GRAVITY,oc_3);
         opponentChips.put(ChipType.NOPE,oc_4);
@@ -377,8 +377,13 @@ public class Connect4Board extends AbstractBoard {
                 //set chip
                 board[end_row][end_col].setChip(chipType,isPlayer);
 
-                //TODO: WHERE DO WE WNAT TRIGGER EVENTS FOR SPECIAL CHIPS
-                triggerSpecialChip(end_row, end_col, chipType,isPlayer);
+                //ALL SPECIAL CHIPS CAN GO HERE
+                switch(chipType){
+                    case BOMB -> {
+                        triggerSpecialChip(end_row, end_col, chipType, isPlayer);
+                    }
+                }
+
             });
 
             bounce.play();
@@ -734,6 +739,7 @@ public class Connect4Board extends AbstractBoard {
         if (chip == ChipType.BOMB) {
             triggerBomb(row, col,isPlayer);
         //if a bomb is placed on top of another bomb ... make sure it removes the bomb AND they do not stack
+            //TODO:this triggers an error when landing at teh bottom row.
         } else if (board[row + 1][col].getChip() == ChipType.BOMB) {
             triggerBomb(row, col,isPlayer);
         }
