@@ -79,8 +79,8 @@ public class RegisterUser {
             throw new InvalidEmailException("Email is not recognized!");
         }
         // Hashes password before storing in database
-        String encrypted_password = PasswordUtility.hashPassword(password);
+        String hashed_password = PasswordUtility.hashPassword(password);
         // Returns new constructed User
-        return new User(username, email, encrypted_password, Database.generateUserID());
+        return new User(username, email, hashed_password, Database.generateUserID());
     }
 }
