@@ -7,14 +7,19 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.image.ImageView;
 import javafx.scene.shape.Circle;
+import javafx.fxml.FXML;
 import javafx.stage.Stage;
 import project.app.AbstractController;
+import project.app.ListeningWindowController;
+import project.app.authentication.EditProfileController;
+import project.app.authentication.LogInController;
+import project.data.authentication.GameData;
 import project.app.authentication.EditProfileController;
 import project.app.authentication.LogInController;
 import project.data.authentication.GameData;
 import project.data.authentication.User;
 
-public class ProfileController extends AbstractController {
+public class ProfileController extends ListeningWindowController {
 
 	@FXML private Button backButton; //TODO - GUI (will insert and change later)
 
@@ -42,7 +47,7 @@ public class ProfileController extends AbstractController {
 	}
 
 	@Override
-	protected void connect() {
+	protected void initialize() {
 		/* TODO:
 		 * set the username
 		 * set the status // this will have to be checked periodically to be up to date
@@ -66,8 +71,7 @@ public class ProfileController extends AbstractController {
 
 	@FXML
 	private void onEditProfile() {
-		EditProfileController editProfileController = new EditProfileController(getStage());
-		editProfileController.start();
+		switchWindow(new EditProfileController(getStage()));
 	}
 
 	@FXML
@@ -89,8 +93,7 @@ public class ProfileController extends AbstractController {
 		// TODO: log the player out
 		// TODO: set the player status to offline
 
-		LogInController logInController = new LogInController(getStage());
-		logInController.start();
+		switchWindow(new LogInController(getStage()));
 	}
 
 	//TODO GUI - will delete later
@@ -98,5 +101,4 @@ public class ProfileController extends AbstractController {
 	void onBackButton() {
 
 	}
-
 }
