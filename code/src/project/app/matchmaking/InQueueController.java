@@ -1,9 +1,15 @@
 package project.app.matchmaking;
 
+import javafx.animation.Animation;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.ProgressBar;
 import javafx.scene.image.ImageView;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 import project.app.AbstractController;
 import project.app.games.GameSelectMenuController;
 import project.app.games.chess.ChessController;
@@ -11,18 +17,54 @@ import project.app.games.connect_four.Connect4Controller;
 import project.app.games.tictactoe.TicTacToeController;
 import project.data.authentication.User;
 import project.data.matchmaking.Match;
+import project.data.matchmaking.MatchManager;
 import project.net.Observer;
+
+import java.io.IOException;
 
 public class InQueueController extends AbstractController implements Observer {
 	@FXML private Button cancelButton;
 	@FXML private ImageView connectButton;
 
+	@FXML private Label queueTimeLabel;
+	@FXML private Label estimatedWaitLabel;
+	@FXML private Label queueStatusLabel;
+	@FXML private Button cancelQueueButton;
+	@FXML private ProgressBar queueProgressBar;
+
 	private final String gameType;
+	private User currentUser;
+	private MatchManager.GameType currentGameType;
+	private Timeline queueTimer;
+	private int queueTimeSeconds = 0;
+	private int estimatedWaitTime = 0;
 
 	public InQueueController(Stage stage, String gameType) {
 		super(stage, "in-queue-view.fxml");
 //		Client.addObserver(this);
 		this.gameType = gameType;
+	}
+
+	/**
+	 * Connects and initializes UI components after FXML loading
+	 * Overrides parent connect method instead of using initialize
+	 */
+	@Override
+	protected void connect() throws IOException {
+		// Initialize queue timer
+		queueTimer = new Timeline(
+				new KeyFrame(Duration.seconds(1), e -> {
+					queueTimeSeconds++;
+					updateQueueTime(queueTimeSeconds);
+				})
+		);
+		queueTimer.setCycleCount(Animation.INDEFINITE);
+
+		// Set up cancel button action
+		cancelQueueButton.setOnAction(e -> onCancel());
+	}
+
+	private void updateQueueTime(int queueTimeSeconds) {
 	}
 
 	@FXML
