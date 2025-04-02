@@ -80,6 +80,10 @@ public abstract class AbstractController {
 	 */
 	protected void connect() throws IOException {}
 
+	protected void switchWindow(AbstractController controller) {
+		controller.start();
+	}
+
 	/**
 	 * Creates an alert dialog when an error occurs so that the user knows when something has gone wrong.
 	 * @param err The error that is the cause of this alert.

@@ -42,7 +42,6 @@ public abstract class AbstractGameController extends AbstractController {
 	private URL gameResource;
 
 	/**
-	 * @param player the client user
 	 * @param opponent the opponent user
 	 * @param gameFXMLPath the name of the FXML file for the game GUI
 	 */
@@ -90,8 +89,7 @@ public abstract class AbstractGameController extends AbstractController {
 	 * Closes the game window and returns the Player to the GameMenu
 	 */
 	public void closeGame() {
-		MainMenuController mainMenuController = new MainMenuController(getStage());
-		mainMenuController.start();
+		switchWindow(new MainMenuController(getStage()));
 	}
 
 	@FXML
@@ -108,29 +106,6 @@ public abstract class AbstractGameController extends AbstractController {
 		} else {
 			currentPlayer = opponent;
 		}
-	}
-
-	/**
-	 * Open a new profile window for the chosen player.
-	 *
-	 * @param player The selected player, this can either be yourself or your opponent
-	 */
-	private void viewProfile(User player) {
-		ProfileController profileController = new ProfileController(getStage(), player);
-		StackPane profilePane = new StackPane((Node) profileController.load());
-
-		chatPane.getChildren().add(profilePane);
-		chatPane.addEventHandler(MouseEvent.MOUSE_CLICKED, event -> chatPane.getChildren().remove(profilePane));
-	}
-
-	@FXML
-	protected void onViewPlayerProfile() {
-//		viewProfile(Client.getUser());
-	}
-
-	@FXML
-	protected void onViewOpponentProfile() {
-		viewProfile(opponent);
 	}
 
 	public boolean isPlayersTurn() {

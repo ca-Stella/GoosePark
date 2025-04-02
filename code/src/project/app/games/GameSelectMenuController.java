@@ -4,12 +4,10 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
-import project.app.AbstractController;
+import project.app.ListeningWindowController;
 import project.app.authentication.LogInController;
 import project.app.matchmaking.ChallengePlayerController;
 import project.app.matchmaking.InQueueController;
-import project.data.authentication.User;
-import project.net.Server;
 
 /**
  * GameSelectMenuController
@@ -17,9 +15,12 @@ import project.net.Server;
  * This class is the controller for the GUI that appears after a player selects "play game" and allows the player to
  * choose one of the available games and to either join queue or challenge another player for the selected game.
  *
+ * Very important to call changeWindow() whenever another controller is started so that this observer is removed from
+ * client's list of observers
+ *
  * @author Fred Dilger
  */
-public class GameSelectMenuController extends AbstractController {
+public class GameSelectMenuController extends ListeningWindowController {
 	@FXML private Button logoutButton;
 	@FXML private Button challengePlayerButton;
 	@FXML private Button joinQueueButton;
@@ -39,8 +40,7 @@ public class GameSelectMenuController extends AbstractController {
 	 */
 	@FXML
 	protected void onLogout() {
-		LogInController logInController = new LogInController(getStage());
-		logInController.start();
+		switchWindow(new LogInController(getStage()));
 	}
 
 	/**
@@ -48,8 +48,7 @@ public class GameSelectMenuController extends AbstractController {
 	 */
 	@FXML
 	protected void onChallengePlayer() {
-		ChallengePlayerController challengePlayerController = new ChallengePlayerController(getStage());
-		challengePlayerController.load();
+		switchWindow(new ChallengePlayerController(getStage(), selectedGame));
 	}
 
 	/**
@@ -62,8 +61,7 @@ public class GameSelectMenuController extends AbstractController {
 			return;
 		}
 //		Client.joinQueue(Client.getUser(), selectedGame);
-		InQueueController inQueueController = new InQueueController(getStage(), selectedGame);
-		inQueueController.start();
+		switchWindow(new InQueueController(getStage(), selectedGame));
 	}
 
 	@FXML

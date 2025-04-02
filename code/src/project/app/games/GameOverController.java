@@ -3,10 +3,9 @@ package project.app.games;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.stage.Stage;
-import project.app.AbstractController;
+import project.app.ListeningWindowController;
 import project.data.authentication.GameData;
 import project.data.authentication.User;
-import project.net.Server;
 
 /**
  * GameOverController
@@ -16,7 +15,7 @@ import project.net.Server;
  *
  * @author Fred Dilger
  */
-public class GameOverController extends AbstractController {
+public class GameOverController extends ListeningWindowController {
 	@FXML private Button continueButton;
 	@FXML private Button payerProfileButton;
 	@FXML private Button opponentProfileButton;
@@ -46,7 +45,7 @@ public class GameOverController extends AbstractController {
 	 */
 	@FXML
 	private void onContinue() {
-
+		// MAKE SURE TO USE switchWindow() !!!!!
 	}
 
 	/**

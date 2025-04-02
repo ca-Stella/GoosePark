@@ -7,13 +7,13 @@ import javafx.scene.control.ListView;
 import javafx.scene.image.ImageView;
 import javafx.scene.shape.Circle;
 import javafx.stage.Stage;
-import project.app.AbstractController;
+import project.app.ListeningWindowController;
 import project.app.authentication.EditProfileController;
 import project.app.authentication.LogInController;
 import project.data.authentication.GameData;
 import project.data.authentication.User;
 
-public class ProfileController extends AbstractController {
+public class ProfileController extends ListeningWindowController {
 	@FXML private Label statusLabel;
 	@FXML private Circle statusCircle;
 	@FXML private Label usernameLabel;
@@ -55,8 +55,7 @@ public class ProfileController extends AbstractController {
 
 	@FXML
 	private void onEditProfile() {
-		EditProfileController editProfileController = new EditProfileController(getStage());
-		editProfileController.start();
+		switchWindow(new EditProfileController(getStage()));
 	}
 
 	@FXML
@@ -78,7 +77,6 @@ public class ProfileController extends AbstractController {
 		// TODO: log the player out
 		// TODO: set the player status to offline
 
-		LogInController logInController = new LogInController(getStage());
-		logInController.start();
+		switchWindow(new LogInController(getStage()));
 	}
 }

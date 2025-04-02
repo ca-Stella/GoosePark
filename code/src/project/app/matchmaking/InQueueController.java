@@ -30,8 +30,7 @@ public class InQueueController extends AbstractController implements Observer {
 		// TODO: remove player from queue
 //		Client.leaveQueue(Client.getUser(), gameType);
 //		Client.removeObserver(this);
-		GameSelectMenuController gameSelectMenuController = new GameSelectMenuController(getStage());
-		gameSelectMenuController.start();
+		switchWindow(new GameSelectMenuController(getStage()));
 	}
 
 	@Override
