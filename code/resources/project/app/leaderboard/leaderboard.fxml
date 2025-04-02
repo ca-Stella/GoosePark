@@ -9,9 +9,10 @@
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.ToggleButton?>
-<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.control.ToggleGroup?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
@@ -28,12 +29,7 @@
                 <children>
                     <HBox alignment="CENTER_LEFT" maxHeight="80.0" maxWidth="864.0" minHeight="80.0" minWidth="864.0" prefHeight="80.0" prefWidth="864.0" spacing="8.0">
                         <children>
-                            <Button fx:id="profileButton" maxHeight="80.0" maxWidth="80.0" minHeight="80.0" minWidth="80.0" mnemonicParsing="false" prefHeight="80.0" prefWidth="80.0">
-                                <graphic>
-                                    <ImageView fx:id="profileImageView" fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true" />
-                                </graphic>
-                            </Button>
-                            <Label fx:id="profileLabel" maxHeight="128.0" maxWidth="320.0" minHeight="64.0" minWidth="320.0" prefHeight="128.0" prefWidth="320.0" styleClass="profileName" text="Other Goose" />
+                            <Pane prefHeight="80.0" prefWidth="408.0" />
                             <AnchorPane maxWidth="312.0" minWidth="312.0" prefHeight="200.0" prefWidth="312.0" />
                             <Button fx:id="logOutButton" alignment="CENTER" maxWidth="128.0" minWidth="128.0" mnemonicParsing="false" onAction="#onLogOut" prefHeight="36.0" prefWidth="128.0" text="Log out">
                                 <HBox.margin>
@@ -46,7 +42,7 @@
                             </Button>
                         </children>
                     </HBox>
-                    <AnchorPane maxHeight="344.0" maxWidth="864.0" minHeight="344.0" minWidth="864.0" prefHeight="344.0" prefWidth="864.0">
+                <AnchorPane maxHeight="344.0" maxWidth="864.0" minHeight="344.0" minWidth="864.0" prefHeight="344.0" prefWidth="864.0">
                   <children>
                      <SplitPane dividerPositions="0.29797979797979796" prefHeight="344.0" prefWidth="864.0">
                        <items>
@@ -63,8 +59,11 @@
                                              </Label>
                                              <HBox maxHeight="64.0" minHeight="64.0" prefHeight="64.0" prefWidth="256.0" spacing="8.0">
                                                 <children>
-                                                   <ToggleButton fx:id="globalButton" minHeight="56.0" minWidth="56.0" mnemonicParsing="false" text="Global" />
-                                                   <ToggleButton fx:id="friendsButton" minHeight="56.0" minWidth="56.0" mnemonicParsing="false" text="Friends" />
+                                                   <ToggleButton fx:id="globalButton" minHeight="56.0" minWidth="56.0" mnemonicParsing="false" selected="true" text="Global">
+                                                      <toggleGroup>
+                                                         <ToggleGroup fx:id="regionFilterGroup" />
+                                                      </toggleGroup></ToggleButton>
+                                                   <ToggleButton fx:id="friendsButton" minHeight="56.0" minWidth="56.0" mnemonicParsing="false" text="Friends" toggleGroup="$regionFilterGroup" />
                                                 </children>
                                              </HBox>
                                           </children>
@@ -78,19 +77,22 @@
                                              </Label>
                                              <HBox maxHeight="64.0" minHeight="64.0" prefHeight="64.0" prefWidth="256.0" spacing="8.0">
                                                 <children>
-                                                   <ToggleButton fx:id="allGamesButton" minHeight="56.0" minWidth="56.0" mnemonicParsing="false" text="ALL">
+                                                   <ToggleButton fx:id="allGamesButton" minHeight="56.0" minWidth="56.0" mnemonicParsing="false" selected="true" text="ALL">
                                                       <font>
                                                          <Font name="Doctor Soos Bold" size="18.0" />
                                                       </font>
+                                                      <toggleGroup>
+                                                         <ToggleGroup fx:id="gamesFilterGroup" />
+                                                      </toggleGroup>
                                                    </ToggleButton>
-                                                   <ToggleButton fx:id="ticTacToeButton" minHeight="56.0" minWidth="56.0" mnemonicParsing="false" text="TTT" />
-                                                   <ToggleButton fx:id="connect4Button" layoutX="10.0" layoutY="10.0" minHeight="56.0" minWidth="56.0" mnemonicParsing="false" text="C4" />
-                                                   <ToggleButton fx:id="chessButton" layoutX="82.0" layoutY="10.0" minHeight="56.0" minWidth="56.0" mnemonicParsing="false" text="CHESS" />
+                                                   <ToggleButton fx:id="ticTacToeButton" minHeight="56.0" minWidth="56.0" mnemonicParsing="false" text="TTT" toggleGroup="$gamesFilterGroup" />
+                                                   <ToggleButton fx:id="connect4Button" layoutX="10.0" layoutY="10.0" minHeight="56.0" minWidth="56.0" mnemonicParsing="false" text="C4" toggleGroup="$gamesFilterGroup" />
+                                                   <ToggleButton fx:id="chessButton" layoutX="82.0" layoutY="10.0" minHeight="56.0" minWidth="56.0" mnemonicParsing="false" text="CHESS" toggleGroup="$gamesFilterGroup" />
                                                 </children>
                                              </HBox>
                                           </children>
                                        </VBox>
-                                       <Button fx:id="refreshButton" alignment="CENTER" mnemonicParsing="false" prefHeight="36.0" prefWidth="96.0" text="REFRESH">
+                                       <Button fx:id="refreshButton" alignment="CENTER" mnemonicParsing="false" prefHeight="36.0" prefWidth="96.0" text="REFRESH [may delete]">
                                           <VBox.margin>
                                              <Insets top="32.0" />
                                           </VBox.margin>
