@@ -63,7 +63,7 @@ public class Connect4Board extends AbstractBoard {
 
         opponentChips.addAll(Arrays.asList(oc_1,oc_2,oc_3,oc_4,pc_5));
 
-        Image tile_img = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/project/app/games/connect_four/resources/tile.png")));
+        Image tile_img = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/project/app/games/connect_four/resources/tile_2.png")));
         //end img load
 
         this.gripPane = gp;
@@ -372,7 +372,7 @@ public class Connect4Board extends AbstractBoard {
     public void dropChipAnimation(int end_row,int end_col, ChipType player) {
 
         //create a container for the image and pass player img we assume red will always be player
-        ImageView fallingChip = new ImageView( player == ChipType.RED ? playerChips.getFirst() : opponentChips.getFirst());
+        ImageView fallingChip = new ImageView( player == ChipType.GREEN ? playerChips.getFirst() : opponentChips.getFirst());
 
         fallingChip.toBack();
         fallingChip.setFitWidth(tile_size);
@@ -391,7 +391,8 @@ public class Connect4Board extends AbstractBoard {
         fallingChip.toBack();
         //init transition
         TranslateTransition drop = new TranslateTransition(Duration.millis(800), fallingChip);
-        drop.setToY( tile_size + (end_row * tile_size) );
+        //TODO: UPDATE THIS SO CHANGES ON TEH BOARD WONT AFFECT IT.
+        drop.setToY( 2 * tile_size  + (end_row * tile_size));
         System.out.println(String.format("%f",gripPane.getLayoutY()));
 
         drop.setOnFinished(e -> {
@@ -560,7 +561,7 @@ public class Connect4Board extends AbstractBoard {
      * @param col column
      * @return row index of bottom or -1 column full.
      */
-    private int getBottom(int col) {
+    public int getBottom(int col) {
         for (int i = size-1; i >= 0 ; i--) {
 
             if(board[i][col].getChip() == ChipType.NONE){
