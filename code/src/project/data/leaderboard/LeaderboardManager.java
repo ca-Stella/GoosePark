@@ -1,5 +1,6 @@
 package project.data.leaderboard;
 import project.data.authentication.User;
+import project.data.matchmaking.MatchManager;
 
 import java.util.ArrayList;
 
@@ -17,14 +18,14 @@ public class LeaderboardManager {
 
     String sortMethod = "elo"; // can be either elo, win rate, or # of wins.
 
-    String gameType = "all"; // can be either all games, or individual games: chess, ttt, cn4
+    MatchManager.GameType gameType = null; // can be either all games, or individual games: chess, ttt, cn4
 
     boolean descending = true; // if true, users with the highest (sortMethod) will be at the top of the leaderboard.
 
-    ArrayList<String> leaderboard;
+    ArrayList<User> leaderboard;
 
     public LeaderboardManager(ArrayList<User> users) {
-        leaderboard = new ArrayList<String>(users);
+        leaderboard = new ArrayList<User>(users);
     }
 
     public String returnDefaultLeaderboard() {
@@ -49,15 +50,19 @@ public class LeaderboardManager {
     }
 
     public void setGameTypeChess() {
-        this.gameType = "Chess";
+        gameType = MatchManager.GameType.CHESS;
     }
 
     public void setGameTypeConnect4() {
-        this.gameType = "Connect4";
+        gameType = MatchManager.GameType.CONNECT4;
     }
 
     public void setGameTypeTicTacToe() {
-        this.gameType = "TicTacToe";
+        gameType = MatchManager.GameType.TIC_TAC_TOE;
+    }
+
+    public void setGameTypeDefault() {
+        gameType = null;
     }
 
     public void setSortMethodElo() {
@@ -98,26 +103,34 @@ public class LeaderboardManager {
             // GET THE FRIENDS OF THE CURRENT USER
             // Something like self.getFriendsList(); which returns a list of Users
             // We would then go through this and use the for loop for this list instead
+            leaderboard.clear();
+
             ArrayList<String> friendsList = self.getFriendsList();
-            for (String user : friendsList) {
-                leaderboard.add(user);
+            for (String friend : friendsList) {
+                for (User user : users) {
+                    if (user.getUsername().equals(friend)) {
+                        leaderboard.add(user);
+                    }
+                }
             }
         }
         else {
-            leaderboard = new ArrayList<String>(users); // !! fix, need to get all users into the array list.
+            leaderboard = new ArrayList<User>(users); // !! fix, need to get all users into the array list.
         }
 
 
     }
 
+    // This is useless now because sortLeaderboard can get a GameType
     public void setupLeaderboard() {
         switch (gameType) {
-            case "Chess":
+            case CHESS:
                 // get
-            case "TicTacToe":
+            case TIC_TAC_TOE:
                 //
-            case "Connect4":
+            case CONNECT4:
                 //
+            default:
         }
     }
     /**
@@ -125,14 +138,31 @@ public class LeaderboardManager {
      * @param GameType - The type of game that we are developing the leaderboard for.
      * @author - Linus Yang, Mekyah Stephenson
      */
-
-    public void sortLeaderboard (String GameType) {
+    // Rename this leaderboard into setting up a leaderboard in ascending order
+    public void sortLeaderboard (MatchManager.GameType GameType) {
         ArrayList<User> users = new ArrayList<>(leaderboard);
-        users.sort((o1, o2) -> {
-                    return Integer.valueOf(o1.getElo()).compareTo(Integer.valueOf(o2.getElo()));
+        if (GameType == null) {
+            users.sort((o1, o2) -> {
+                    int o1TotalElo = o1.getElo(MatchManager.GameType.CHESS) +
+                                o1.getElo(MatchManager.GameType.CONNECT4) +
+                                o1.getElo(MatchManager.GameType.TIC_TAC_TOE);
 
+                    int o2TotalElo = o2.getElo(MatchManager.GameType.CHESS) +
+                            o2.getElo(MatchManager.GameType.CONNECT4) +
+                            o2.getElo(MatchManager.GameType.TIC_TAC_TOE);
+
+                    return Integer.compare(o1TotalElo, o2TotalElo);
                 }
-        );
+            );
+        }
+        else {
+            users.sort((o1, o2) -> {
+                        int o1Elo = o1.getElo(GameType);
+                        int o2Elo = o2.getElo(GameType);
+                        return Integer.compare(o1Elo, o2Elo);
+                    }
+            );
+        }
 
         // Please note, add .get(GameType) after the .getElo() in actual implementation.
         // !! fix, logic above needs to work.
@@ -147,7 +177,10 @@ public class LeaderboardManager {
         StringBuilder leaderboardString = new StringBuilder();
         if (descending) {
             // means that we need to assemble the string in the order from [n - 1] to [0] inclusive
-
+            for (int i = leaderboard.size() - 1; i >= 0; i--) {
+                User user = leaderboard.get(i);
+                leaderboardString.append(user.getUsername()); // NOT FINISHED
+            }
             return leaderboardString.toString();
 
         } else {
