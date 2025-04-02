@@ -10,12 +10,14 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleButton;
 import javafx.stage.Stage;
+import project.app.ListeningWindowController;
 import project.app.AbstractController;
 import project.data.authentication.User;
 
 import java.io.IOException;
 import java.util.ArrayList;
 
+public class LeaderboardController extends ListeningWindowController {
 public class LeaderboardController extends AbstractController {
 	@FXML private TableView<User> leaderboardTable;
 	@FXML private TableColumn<User, String> usernameColumn;
@@ -162,6 +164,8 @@ public class LeaderboardController extends AbstractController {
 		// - Update UI with latest rankings
 	}
 
+	// up to the leaderboard team to fill out
+	// use switchWindow() !
 	/**
 	 * Handles user interaction to change leaderboard sorting
 	 *

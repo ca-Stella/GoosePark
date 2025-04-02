@@ -126,8 +126,7 @@ public class InQueueController extends AbstractController implements Observer {
 		queueStatusLabel.setText("Queue cancelled");
 //		Client.leaveQueue(Client.getUser(), gameType);
 //		Client.removeObserver(this);
-		GameSelectMenuController gameSelectMenuController = new GameSelectMenuController(getStage());
-		gameSelectMenuController.start();
+		switchWindow(new GameSelectMenuController(getStage()));
 	}
 
 	@Override
