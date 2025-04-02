@@ -1,4 +1,5 @@
 module project.app {
+	requires jbcrypt;
 	requires org.eclipse.angus.mail;
 	requires jakarta.mail;
 
