@@ -69,28 +69,7 @@ public class Match implements Serializable {
      * @throws IllegalArgumentException if the number of players is not exactly 2
      */
     public Match(String gameID, ArrayList<User> players) throws GameIDExistsException, NullPointerException, IllegalArgumentException {
-        if (gameID == null) {
-            throw new NullPointerException("Game ID cannot be null");
-        }
-
-        if (players == null) {
-            throw new NullPointerException("Players list cannot be null");
-        }
-
-        if (players.size() != 2) {
-            throw new IllegalArgumentException("Match must have exactly 2 players");
-        }
-
-        // Here you would check if gameID already exists in some repository
-        // For example: if (GameRepository.exists(gameID)) throw new GameIDExistsException("Game ID " + gameID + " already exists");
-
-        this.gameID = gameID;
-        this.players = new ArrayList<>(players);
-        this.state = State.NOT_STARTED; // Initial state is NOT_STARTED
-
-        // Randomly select starting player (0 or 1)
-        Random random = new Random();
-        this.startingPlayerIndex = random.nextInt(2);
+        this(gameID, players, new Random().nextInt(2));
     }
 
     /**
