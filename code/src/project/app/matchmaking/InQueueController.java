@@ -82,6 +82,36 @@ public class InQueueController extends AbstractController implements Observer {
 	}
 
 	/**
+	 * Joins the matchmaking queue for the selected game type
+	 *
+	 * @param user Current user joining the queue
+	 * @param gameType Type of game to queue for
+	 * @return True if successfully joined queue, false otherwise
+	 */
+	public boolean joinQueue(User user, MatchManager.GameType gameType) {
+		// ---- PENDING REVIEW ----
+		this.currentUser = user;
+		this.currentGameType = gameType;
+
+		// Update UI to show active queue status
+		queueStatusLabel.setText("Searching for " + gameType.toString() + " match...");
+
+		// Reset and start queue timer
+		queueTimeSeconds = 0;
+		updateQueueTime(0);
+		queueTimer.play();
+
+		// Calculate and show estimated wait time
+		// estimatedWaitTime = showEstimatedWaitTime(gameType, user.getElo(gameType));
+
+		// Show queue statistics periodically
+		// showQueueStats(gameType);
+
+		// TODO: Add actual queue logic with MatchManager
+		return true;
+	}
+
+	/**
 	 * Leaves the current matchmaking queue
 	 *
 	 * @return True if successfully left queue, false otherwise
