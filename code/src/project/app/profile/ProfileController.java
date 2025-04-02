@@ -1,5 +1,6 @@
 package project.app.profile;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -14,6 +15,16 @@ import project.data.authentication.GameData;
 import project.data.authentication.User;
 
 public class ProfileController extends AbstractController {
+
+	@FXML private Button backButton; //TODO - GUI (will insert and change later)
+
+	@FXML private Label numLossLabel; // TODO label to edit with number of losses
+
+	@FXML private Label numRankLabel; // TODO label to edit with rank number
+
+	@FXML private Label numWinsLabel; // TODO label to edit with number of wins
+
+
 	@FXML private Label statusLabel;
 	@FXML private Circle statusCircle;
 	@FXML private Label usernameLabel;
@@ -81,4 +92,11 @@ public class ProfileController extends AbstractController {
 		LogInController logInController = new LogInController(getStage());
 		logInController.start();
 	}
+
+	//TODO GUI - will delete later
+	@FXML
+	void onBackButton() {
+
+	}
+
 }

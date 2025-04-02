@@ -25,4 +25,7 @@ module project.app {
 
 	exports project.app.leaderboard;
 	opens project.app.leaderboard to javafx.fxml;
+
+	exports project.app.profile;
+	opens project.app.profile to javafx.fxml;
 }

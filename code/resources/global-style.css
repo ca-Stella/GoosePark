@@ -124,10 +124,11 @@
     -fx-padding: 6px;
     -fx-border-radius: 20px;
     -fx-background-radius: 20px;
+    -fx-border-color: white;
 }
 
 #captchaCheckBox:selected > .box {
-    -fx-background-color: #8aef6a;
+    -fx-background-color: #b2f69a;
 }
 
 #captchaCheckBox > .box > .mark {

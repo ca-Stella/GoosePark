@@ -11,6 +11,8 @@ import project.app.authentication.LogInController;
 import project.app.games.GameSelectMenuController;
 import project.app.leaderboard.LeaderboardController;
 import project.app.profile.ProfileButton;
+import project.app.profile.ProfileController;
+import project.data.authentication.RegisterUser;
 import project.data.authentication.User;
 import project.net.Server;
 
@@ -70,6 +72,9 @@ public class MainMenuController extends AbstractController {
 	 */
 	@FXML
 	private void onViewProfile() {
+		User dummyUser = RegisterUser.registerAccount("HONK", "honk@honk.ca", "honk honk");
+		ProfileController profileController = new ProfileController(getStage(), dummyUser);
+		profileController.start();
 
 	}
 
