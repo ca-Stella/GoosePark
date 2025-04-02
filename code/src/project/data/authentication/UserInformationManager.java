@@ -16,6 +16,7 @@ import java.util.regex.Pattern;
  */
 
 public class UserInformationManager {
+    static EmailVerificationSession session = new EmailVerificationSession();
     /**
      * Change a player's username
      *
@@ -40,6 +41,9 @@ public class UserInformationManager {
         }
         //-------------------------------------
 
+        //--Send the user an OTP before they are able to change the username--
+        session.sendEmailOTP(player.getEmail());
+        //session.validateOTP(, player.getEmail());
         //--Checks if the new username is taken--
         ArrayList<User> listOfAllPlayers = Database.readAllUsersFromDB();//Gets the list of every player in the database
 
@@ -145,6 +149,11 @@ public class UserInformationManager {
             throw new InvalidPasswordException("Password is too short (< 6 characters)");
         }
         //--------------------------------
+        //--Checks if the password is <6--
+        if (newPassword.length() > 12){
+            throw new InvalidPasswordException("Password is too long (< 12 characters)");
+        }
+        //--------------------------------
 
         //--Checks if the password contains no special characters--
         if (newPassword.matches("[A-Za-z0-9]+")){//The new password matches a regex expression of no special characters
@@ -153,7 +162,7 @@ public class UserInformationManager {
         //---------------------------------------------------------
 
         //--Updates password--
-        player.setPassword(newPassword);
+        player.setPassword(PasswordUtility.hashPassword(newPassword));
         //--------------------
     }
 
@@ -202,7 +211,7 @@ public class UserInformationManager {
      * @param  player Player whose game history will be changed
      * @param  data Data to add onto existing game history
      * @throws UserDoesNotExistException If the player is null or the opponent does not exist. See exception message for more details
-     * @throws CannotUpdateUserInformationException If the given parameters not follow proper formatting (specific violations mentioned in exception message)
+     * @throws CannotUpdateUserInformationException If the given parameters do not follow proper formatting (specific violations mentioned in exception message)
      * @throws NotLoggedInException If player is not logged in but attempts to change their information
      * @author Jason Duong
      */
@@ -250,5 +259,32 @@ public class UserInformationManager {
         //--Update user's game history--
         player.setGameHistory(data);
         //------------------------------
+    }
+
+    /**
+     * Change a player's avatar
+     *
+     * @param  player Player whose avatar will be changed
+     * @param  newAvatar Enum that represents the new avatar that replaces the current one
+     * @throws UserDoesNotExistException If the player is null
+     * @throws NotLoggedInException If player is not logged in but attempts to change their avatar
+     * @author Jason Duong
+     */
+    static public void changeAvatar(User player, ProfileAvatar newAvatar) throws NotLoggedInException, UserDoesNotExistException {
+        //--Checks if the player is null--
+        if (player == null){
+            throw new UserDoesNotExistException("User is null");
+        }
+        //--------------------------------
+
+        //--Checks if the player is logged in--
+        if (!player.getAccountLockedStatus()){//Player is not logged in
+            throw new NotLoggedInException("");
+        }
+        //-------------------------------------
+
+        //--Updates the player's avatar--
+        player.setProfileAvatar(newAvatar);
+        //-------------------------------
     }
 }

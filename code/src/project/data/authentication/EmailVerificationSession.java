@@ -7,14 +7,14 @@ import java.util.Random;
 import project.net.Client;
 
 /**
- * ResetPasswordSession
+ * EmailVerificationSession
  *
- * Handles password resetting via a one-time password
+ * Handles all situations where an email sends a one-time password
  *
  * @author Mohammad Hashmi
  */
 
-public class ResetPasswordSession {
+public class EmailVerificationSession {
     //------CLASS ATTRIBUTES-----
     private String OTP;
     private String email;
@@ -30,7 +30,7 @@ public class ResetPasswordSession {
      *
      * @author Mohammad Hashmi
      */
-    public ResetPasswordSession(){
+    public EmailVerificationSession(){
         // Generate a random OTP for the session
         Random random = new Random();
         int OTP = random.nextInt(100000, 1000000);
@@ -51,7 +51,7 @@ public class ResetPasswordSession {
             throw new InvalidEmailException("Email is not recognized");
         } else {
             //send email to user.getEmail() with the OTP
-            Client.sendEmail(email, "Password Reset OTP", "Your OTP is: " + this.OTP);
+            Client.sendEmail(email, "Your OTP", "Your OTP is: " + this.OTP);
         }
         //make this.email = email
         this.email = email;

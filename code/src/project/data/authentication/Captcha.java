@@ -1,5 +1,7 @@
 package project.data.authentication;
 
+import project.data.authentication.exceptions.CaptchaIncorrectException;
+
 import java.io.File;
 import java.util.*;
 
@@ -43,7 +45,7 @@ public class Captcha {
 
         Random random = new Random();
         int randomIndex = random.nextInt(imageFiles.size());
-        return captchaFile = imageFiles.get(randomIndex);
+        return imageFiles.get(randomIndex);
     }
     /**
      * gets the code associated with the random CAPTCHA image selected
@@ -53,6 +55,19 @@ public class Captcha {
      */
     public String getCode() {
         return codeMap.get(captchaFile.toString());
+    }
+
+    public boolean verify_input(String input){
+        if (input.equals(code)){
+            return true;
+        }
+        else{
+            attempts ++;
+        }
+        if (attempts>2){
+            throw new CaptchaIncorrectException("CAPTCHA failed, aborting account creation");
+        }
+        return false;
     }
 }
 
