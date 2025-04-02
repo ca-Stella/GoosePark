@@ -18,7 +18,6 @@ import project.app.profile.ProfileController;
 import project.data.authentication.GameData;
 import project.data.authentication.User;
 import project.data.matchmaking.Match;
-import project.net.Observer;
 import project.net.Client;
 
 import java.io.IOException;
@@ -32,7 +31,7 @@ import java.net.URL;
  *
  * @author Fred Dilger
  */
-public abstract class AbstractGameController extends ListeningWindowController implements Observer {
+public abstract class AbstractGameController extends ListeningWindowController {
 	@FXML private Pane gamePane;
 	@FXML private Pane chatPane;
 	@FXML private Button playerProfileButton;
@@ -42,21 +41,21 @@ public abstract class AbstractGameController extends ListeningWindowController i
 
 //	private final User player; get client player from the client
 	private final User opponent;
-	private final String gameID;
+	private final Match match;
 	private User currentPlayer;
 	private URL gameResource;
 
 	/**
-	 * @param opponent the opponent user
+	 * @param match The game match
 	 * @param gameFXMLPath the name of the FXML file for the game GUI
 	 */
-	public AbstractGameController(Stage stage, String gameFXMLPath, String gameID, User initialPlayer, User opponent) {
+	public AbstractGameController(Stage stage, String gameFXMLPath, Match match) {
 		super(stage, "game-view.fxml", AbstractGameController.class);
-		this.gameID = gameID;
-		this.opponent = opponent;
-		this.currentPlayer = initialPlayer;
+		this.match = match;
+//		this.currentPlayer = match.getStartingPlayerIndex();
+//		this.opponent = match.getPlayer(0).equals(Client.getUser()) ? match.getPlayer(1) : match.getPlayer(0);
+		this.opponent = null;
 		setGameResource(gameFXMLPath);
-//		Client.addObserver(this);
 	}
 
 	/**
@@ -128,6 +127,10 @@ public abstract class AbstractGameController extends ListeningWindowController i
 	}
 
 	public String getGameID() {
-		return gameID;
+		return match.getGameID();
+	}
+
+	public Match getMatch() {
+		return match;
 	}
 }
