@@ -95,6 +95,11 @@ public class ChessBoard extends AbstractBoard {
                                     }else{
                                         //move is ok
                                         movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
+                                        //check if you force stalemated the other player
+                                        endGame = chessGameLogic.checkGameEnd();
+                                        if(endGame) {
+                                            System.out.println("game over");
+                                        }
                                         tile.resetOverlayTile();
                                     }
                                 }else{
@@ -123,6 +128,12 @@ public class ChessBoard extends AbstractBoard {
                                     else{
                                         //move is ok
                                         movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
+
+                                        //check if you force stalemated the other player
+                                        endGame = chessGameLogic.checkGameEnd();
+                                        if(endGame) {
+                                            System.out.println("game over");
+                                        }
                                     }
                                 }
                                 tile.resetOverlayTile();

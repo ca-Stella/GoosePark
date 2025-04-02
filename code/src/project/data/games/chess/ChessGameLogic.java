@@ -113,8 +113,26 @@ public class ChessGameLogic implements IGameLogic {
         System.out.println("King is in Checkmate");
         return true;
     }
-    public boolean checkForForcedStalemate(){
-        return false;
+    public boolean checkForForcedStalemate(ChessBoard board, ArrayList<Piece> activePieces, boolean white){
+        // check if the king is not in check but every move puts the king in check
+        for ( Piece piece : new ArrayList<>(activePieces)){
+            ArrayList<ChessTile> validMoves = piece.showValidMoves(board, piece, this);
+            for(ChessTile validMove : validMoves){
+                int checkStatus1 = checkForCheck(board, piece, validMove.getXtile(), validMove.getYtile());
+                if (white) {
+                    if (checkStatus1 == 0 || checkStatus1 == 2) {
+                        return false;
+                    }
+                } else {
+                    if (checkStatus1 == 0 || checkStatus1 == 1) {
+                        return false;
+                    }
+                }
+            }
+        }
+
+        System.out.println("King is in Stalemate");
+        return true;
     }
     public boolean gambleSuccess(){
         return false;
@@ -245,7 +263,11 @@ public class ChessGameLogic implements IGameLogic {
             // Possibly set winState to WIN or LOSS, etc.
             this.winState = WinState.WIN;
             return true;
+        } else if(checkForForcedStalemate(board, activePieces, playerTurn)){
+            this.winState = WinState.TIE;
+            return true;
         }
+
 
         // You could also check for stalemate or other conditions here.
         return false;
