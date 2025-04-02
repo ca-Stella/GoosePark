@@ -45,9 +45,7 @@ public class GameOverController extends AbstractController {
 	 * Return the player to the game select menu (maybe the main menu)
 	 */
 	@FXML
-	private void onContinue() {
-
-	}
+	private void onContinue() {}
 
 	/**
 	 * Open a new profile window for the chosen player.
