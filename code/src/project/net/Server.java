@@ -117,6 +117,8 @@ public final class Server {
                     clientHandler.sendResponse(new Message(MessageType.SYNCHRONOUS_RESPONSE,onlineUsers));
                     return true;
                 }
+            case CHALLENGE_PLAYER:
+
             default:
                 return false;
         }
@@ -284,6 +286,20 @@ public final class Server {
         } catch (ClassCastException e) {
             return false;
         }
+        return true;
+    }
+
+    /**
+     * Handles a request to challenge a player
+     * @param challengeRequest the challenge request data
+     * @return true if the challenge request is sent, false otherwise
+     */
+    private static boolean challengePlayer(Client.ChallengeRequest challengeRequest) {
+        ClientHandler recipientHandler = getClientHandlerByID(challengeRequest.targetID());
+        if (recipientHandler == null) {
+            return false;
+        }
+        recipientHandler.sendResponse(new Message(MessageType.CHALLENGE_PLAYER, challengeRequest));
         return true;
     }
 
