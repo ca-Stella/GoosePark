@@ -9,12 +9,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /**
  * Contains tests designed to check if methods in ResetPasswordSession perform as expected
  *
- * @author Jason Duong
+ * @author Jason Duong, Mohammad Hashmi
  */
 
-public class TestResetPasswordSession {
-    String OTP = "101010";//Set the OTP to a known value
-
+public class TestEmailVerificationSession {
 
     /**
      * Tests if ResetPasswordSession.sendEmailOTP() correctly sends an OTP to the provided email
@@ -24,7 +22,7 @@ public class TestResetPasswordSession {
     @Test
     public void sendEmailOTPSuccess() {
         User user = RegisterUser.registerAccount("VALIDUSER", "omgverify300@gmail.com", "i_love_water");
-        ResetPasswordSession session = new ResetPasswordSession();
+        EmailVerificationSession session = new EmailVerificationSession();
         try{
             session.sendEmailOTP("omgverify300@gmail.com");
             assert true;//Expected to not throw an exception
@@ -40,7 +38,7 @@ public class TestResetPasswordSession {
      */
     @Test
     public void sendEmailOTPInvalidEmail() {
-        ResetPasswordSession session = new ResetPasswordSession();
+        EmailVerificationSession session = new EmailVerificationSession();
         try {
             session.sendEmailOTP("water.drinker2@gmail.com");
             assert false;//Expected to throw exception
@@ -59,7 +57,7 @@ public class TestResetPasswordSession {
     @Test
     public void validateOTPReturnsTrue() {
         User user = RegisterUser.registerAccount("germanjoe", "omgverify300@gmail.com", "joe isn't really german");
-        ResetPasswordSession session = new ResetPasswordSession();
+        EmailVerificationSession session = new EmailVerificationSession();
         try {
             session.sendEmailOTP("omgverify300@gmail.com");
             //insert code to find what OTP code was sent (requires database or something idk)
@@ -76,7 +74,7 @@ public class TestResetPasswordSession {
      */
     @Test
     public void validateOTPReturnsFalse() {
-        ResetPasswordSession session = new ResetPasswordSession();
+        EmailVerificationSession session = new EmailVerificationSession();
         assertFalse(session.validateOTP("gibbyyyyy", "omgverify300@gmail.com"));//Threw in some input that is NOT supposed to be a valid OTP. validate.OTP() expected to return false
     }
 }
