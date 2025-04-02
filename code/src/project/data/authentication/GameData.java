@@ -49,7 +49,7 @@ public class GameData implements Serializable {
      * @param  gameResult Result of the game
      * @param  gameID The ID of the game
      * @param  opponentID The user ID of the opponent
-     * @param  changeInElo The change in a player's elo as a result of the game session
+     * @param  changeInElo The change in a player's elo as a result of the game session (Pass negative if elo is reduced)
      * @author Jason Duong
      */
     public GameData(GameResult gameResult, String gameID, int changeInElo, String opponentID) {
