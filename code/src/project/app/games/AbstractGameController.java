@@ -11,10 +11,15 @@ import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import project.app.AbstractController;
 import project.app.ChatController;
+import project.app.ListeningWindowController;
 import project.app.MainMenuController;
 import project.app.profile.ProfileButton;
 import project.app.profile.ProfileController;
+import project.data.authentication.GameData;
 import project.data.authentication.User;
+import project.data.matchmaking.Match;
+import project.net.Observer;
+import project.net.Client;
 
 import java.io.IOException;
 import java.net.URL;
@@ -27,7 +32,7 @@ import java.net.URL;
  *
  * @author Fred Dilger
  */
-public abstract class AbstractGameController extends AbstractController {
+public abstract class AbstractGameController extends ListeningWindowController implements Observer {
 	@FXML private Pane gamePane;
 	@FXML private Pane chatPane;
 	@FXML private Button playerProfileButton;
@@ -42,7 +47,6 @@ public abstract class AbstractGameController extends AbstractController {
 	private URL gameResource;
 
 	/**
-	 * @param player the client user
 	 * @param opponent the opponent user
 	 * @param gameFXMLPath the name of the FXML file for the game GUI
 	 */
@@ -52,6 +56,7 @@ public abstract class AbstractGameController extends AbstractController {
 		this.opponent = opponent;
 		this.currentPlayer = initialPlayer;
 		setGameResource(gameFXMLPath);
+//		Client.addObserver(this);
 	}
 
 	/**
@@ -60,7 +65,7 @@ public abstract class AbstractGameController extends AbstractController {
 	 * @throws IOException if there is an error loading any FXML file.
 	 */
 	@Override
-	protected void connect() throws IOException {
+	protected void initialize() throws IOException {
 		FXMLLoader gameLoader = new FXMLLoader(gameResource);
 		gameLoader.setController(this);
 		gamePane.getChildren().add(gameLoader.load());
@@ -76,27 +81,26 @@ public abstract class AbstractGameController extends AbstractController {
 	}
 
 	/**
-	 * If the child class need to initialize components it should override this method.
+	 * Listening for a GameData object indicating that the match has ended.
+	 * Children overriding this method MUST call super.update() as they need to know if the
+	 * game has ended.
+	 *
+	 * @param object The message data object
 	 */
-	protected void initialize() {
-
+	@Override
+	public void update(Object object) {
+		// DO NOT call super.update() here as this will listen for challenge requests which would be bad.
+		if (object instanceof GameData data) {
+			switchWindow(new GameOverController(getStage(), data));
+		}
 	}
 
 	protected void endGame(User winner) {
 //		Client.endGame(winner, gameID);
-		closeGame();
-	}
-
-	/**
-	 * Closes the game window and returns the Player to the GameMenu
-	 */
-	public void closeGame() {
-		MainMenuController mainMenuController = new MainMenuController(getStage());
-		mainMenuController.start();
 	}
 
 	@FXML
-	protected void onForfeit() {
+	private void onForfeit() {
 		endGame(opponent);
 	}
 
@@ -109,29 +113,6 @@ public abstract class AbstractGameController extends AbstractController {
 		} else {
 			currentPlayer = opponent;
 		}
-	}
-
-	/**
-	 * Open a new profile window for the chosen player.
-	 *
-	 * @param player The selected player, this can either be yourself or your opponent
-	 */
-	private void viewProfile(User player) {
-		ProfileController profileController = new ProfileController(getStage(), player);
-		StackPane profilePane = new StackPane((Node) profileController.load());
-
-		chatPane.getChildren().add(profilePane);
-		chatPane.addEventHandler(MouseEvent.MOUSE_CLICKED, event -> chatPane.getChildren().remove(profilePane));
-	}
-
-	@FXML
-	protected void onViewPlayerProfile() {
-//		viewProfile(Client.getUser());
-	}
-
-	@FXML
-	protected void onViewOpponentProfile() {
-		viewProfile(opponent);
 	}
 
 	public boolean isPlayersTurn() {

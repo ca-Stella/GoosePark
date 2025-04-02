@@ -10,13 +10,13 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleButton;
 import javafx.stage.Stage;
-import project.app.AbstractController;
+import project.app.ListeningWindowController;
 import project.data.authentication.User;
 
 import java.io.IOException;
 import java.util.ArrayList;
 
-public class LeaderboardController extends AbstractController {
+public class LeaderboardController extends ListeningWindowController {
 	@FXML private TableView<User> leaderboardTable;
 	@FXML private TableColumn<User, String> usernameColumn;
 	@FXML private TableColumn<User, Integer> eloColumn;
@@ -46,7 +46,6 @@ public class LeaderboardController extends AbstractController {
 	 * Connects and initializes UI components after FXML loading
 	 * Overrides parent connect method instead of using initialize
 	 */
-	@Override
 	protected void connect() throws IOException {
 		// Set up table columns
 		// usernameColumn.setCellValueFactory(new PropertyValueFactory<>("username"));
@@ -162,6 +161,8 @@ public class LeaderboardController extends AbstractController {
 		// - Update UI with latest rankings
 	}
 
+	// up to the leaderboard team to fill out
+	// use switchWindow() !
 	/**
 	 * Handles user interaction to change leaderboard sorting
 	 *
