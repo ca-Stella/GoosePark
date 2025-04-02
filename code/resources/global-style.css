@@ -53,12 +53,12 @@
     -fx-font: 30px "Doctor Soos Bold";
 }
 
-.logOutButton {
-    -fx-font: 24px "Doctor Soos Bold";
+#logoutButton {
+    -fx-font: 18px "Doctor Soos Bold";
     -fx-background-color: -fx-logout-button-color;
 }
 
-.logOutButton:hover {
+#logoutButton:hover {
     -fx-background-color: -fx-logout-button-color-hover;
     -fx-text-fill: -fx-logout-button-text-color-hover;
 }

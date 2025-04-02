@@ -11,6 +11,7 @@
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.text.Font?>
@@ -18,19 +19,15 @@
 <Scene xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
     <AnchorPane maxHeight="592.0" maxWidth="928.0" minHeight="592.0" minWidth="928.0" prefHeight="592.0" prefWidth="928.0" style="-fx-background-color: #ffffff;">
         <children>
-         <VBox alignment="TOP_CENTER" layoutX="-5.0" layoutY="18.0" maxHeight="528.0" maxWidth="864.0" minHeight="528.0" minWidth="864.0" prefHeight="528.0" prefWidth="864.0" spacing="32.0" AnchorPane.bottomAnchor="32.0" AnchorPane.leftAnchor="32.0" AnchorPane.rightAnchor="32.0" AnchorPane.topAnchor="32.0">
+         <VBox alignment="TOP_CENTER" layoutX="-5.0" layoutY="18.0" maxHeight="528.0" maxWidth="864.0" minHeight="528.0" minWidth="864.0" prefHeight="528.0" prefWidth="864.0" spacing="20.0" AnchorPane.bottomAnchor="32.0" AnchorPane.leftAnchor="32.0" AnchorPane.rightAnchor="32.0" AnchorPane.topAnchor="32.0">
             <children>
-               <HBox maxHeight="36.0" minHeight="36.0" prefHeight="36.0">
+               <HBox alignment="CENTER_LEFT" maxHeight="80.0" minHeight="80.0" prefHeight="80.0">
                   <children>
-                     <AnchorPane maxHeight="736.0" maxWidth="736.0" minWidth="736.0" prefHeight="200.0" prefWidth="736.0" />
-                     <Button fx:id="logOutButton" maxHeight="36.0" maxWidth="128.0" minHeight="36.0" minWidth="128.0" mnemonicParsing="false" onAction="#onLogOut" prefHeight="36.0" prefWidth="128.0" style="-fx-border-radius: 100; -fx-background-radius: 100; -fx-background-color: #d1ebea; -fx-border-color: transparent;" text="LOG OUT">
-                        <font>
-                           <Font name="Comic Sans MS" size="10.0" />
-                        </font>
-                     </Button>
+                     <AnchorPane maxHeight="80.0" maxWidth="736.0" minHeight="80.0" minWidth="736.0" prefHeight="80.0" prefWidth="736.0" />
+                     <Pane fx:id="logoutPane" maxHeight="36.0" maxWidth="128.0" minHeight="36.0" minWidth="128.0" prefHeight="36.0" prefWidth="128.0" />
                   </children>
                </HBox>
-               <HBox maxHeight="372.0" minHeight="372.0" prefHeight="372.0" spacing="24.0">
+               <HBox maxHeight="348.0" minHeight="348.0" prefHeight="348.0" spacing="24.0">
                   <children>
                      <VBox alignment="TOP_CENTER" minWidth="208.0" spacing="32.0">
                         <children>
@@ -45,17 +42,20 @@
                                         </font>
                                     </Button>
                         </children>
+                        <HBox.margin>
+                           <Insets top="-36.0" />
+                        </HBox.margin>
                      </VBox>
-                     <VBox maxHeight="372.0" maxWidth="624.0" minHeight="372.0" minWidth="624.0" prefHeight="372.0" prefWidth="624.0" spacing="4.0">
+                     <VBox maxHeight="348.0" maxWidth="624.0" minHeight="348.0" minWidth="624.0" prefHeight="348.0" prefWidth="624.0" spacing="4.0">
                         <children>
-                           <HBox alignment="BOTTOM_LEFT" maxHeight="80.0" maxWidth="1.7976931348623157E308" minHeight="80.0" prefHeight="80.0">
+                           <HBox maxHeight="60.0" maxWidth="1.7976931348623157E308" minHeight="60.0" prefHeight="60.0">
                               <children>
-                                 <Label fx:id="usernameLabel" maxWidth="496.0" minWidth="496.0" prefWidth="496.0" text="USERNAME">
+                                 <Label fx:id="usernameLabel" maxHeight="60.0" maxWidth="496.0" minHeight="60.0" minWidth="496.0" prefHeight="60.0" prefWidth="496.0" text="USERNAME">
                                     <font>
                                        <Font name="Doctor Soos Bold" size="54.0" />
                                     </font>
                                  </Label>
-                                 <HBox alignment="CENTER_RIGHT" prefHeight="18.0" prefWidth="128.0" spacing="8.0">
+                                 <HBox alignment="CENTER_RIGHT" maxHeight="60.0" minHeight="60.0" prefHeight="60.0" prefWidth="128.0" spacing="8.0">
                                     <children>
                                        <Label fx:id="statusLabel" text="STATUS">
                                           <font>
@@ -76,7 +76,7 @@
                                  <Insets bottom="-16.0" />
                               </padding>
                            </HBox>
-                           <VBox maxHeight="260.0" minHeight="288.0" prefHeight="260.0" spacing="16.0">
+                           <VBox maxHeight="260.0" minHeight="288.0" prefHeight="260.0" spacing="8.0">
                               <children>
                                  <HBox maxHeight="64.0" minHeight="64.0" prefHeight="64.0" spacing="128.0">
                                     <children>

@@ -1,6 +1,7 @@
 package project.app.leaderboard;
 
 import javafx.scene.control.ToggleGroup;
+import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 import project.app.ListeningWindowController;
 import project.app.AbstractController;
@@ -10,6 +11,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.image.ImageView;
+import project.app.LogoutButton;
 import project.app.MainMenuController;
 import project.app.profile.ProfileButton;
 
@@ -29,7 +31,9 @@ public class LeaderboardController extends ListeningWindowController {
 	@FXML private ToggleGroup gamesFilterGroup;
 
 	@FXML private ToggleGroup regionFilterGroup;
-	@FXML private Button logOutButton;
+	@FXML private Pane profilePane;
+	@FXML private Button logoutButton;
+	@FXML private Pane logoutPane;
 	@FXML private Button profileButton;
 
 	@FXML private ImageView profileImageView;
@@ -41,8 +45,15 @@ public class LeaderboardController extends ListeningWindowController {
 	@FXML private ToggleButton ticTacToeButton;
 
 	public LeaderboardController(Stage stage) {
-		super(stage, "");
-		//TODO IMPORT PROFILE BUTTON
+		super(stage, "leaderboard.fxml");
+	}
+
+	@Override
+	protected void initialize() {
+		profileButton = (Button) new ProfileButton(getStage(), null).load();
+		profilePane.getChildren().add(profileButton);
+		logoutButton = (Button) new LogoutButton(getStage()).load();
+		logoutPane.getChildren().add(logoutButton);
 	}
 
 	@FXML
@@ -50,12 +61,6 @@ public class LeaderboardController extends ListeningWindowController {
 		// Load main menu controller
 		MainMenuController mainMenuController = new MainMenuController(getStage());
 		mainMenuController.start();
-	}
-
-	@FXML
-	void onLogOut() {
-		//TODO insert logout-button
-
 	}
 
 }
