@@ -98,13 +98,12 @@ public class LeaderboardManager {
      * @param users
      * @param self
      */
-    public void initializeLeaderboard(ArrayList<User> users, User self) {
+    public void setupLeaderboard(ArrayList<User> users, User self) {
         if (friends) {
             // GET THE FRIENDS OF THE CURRENT USER
             // Something like self.getFriendsList(); which returns a list of Users
             // We would then go through this and use the for loop for this list instead
             leaderboard.clear();
-
             ArrayList<String> friendsList = self.getFriendsList();
             for (String friend : friendsList) {
                 for (User user : users) {
@@ -113,6 +112,7 @@ public class LeaderboardManager {
                     }
                 }
             }
+            leaderboard.add(self);
         }
         else {
             leaderboard = new ArrayList<User>(users); // !! fix, need to get all users into the array list.
@@ -121,18 +121,8 @@ public class LeaderboardManager {
 
     }
 
-    // This is useless now because sortLeaderboard can get a GameType
-    public void setupLeaderboard() {
-        switch (gameType) {
-            case CHESS:
-                // get
-            case TIC_TAC_TOE:
-                //
-            case CONNECT4:
-                //
-            default:
-        }
-    }
+    // TO DO BELOW: make the sorts for total wins and win rate. JUST COPY THIS CODE 2 more times.
+
     /**
      * Sorts the leaderboard in ascending order.
      * @param GameType - The type of game that we are developing the leaderboard for.
@@ -163,9 +153,6 @@ public class LeaderboardManager {
                     }
             );
         }
-
-        // Please note, add .get(GameType) after the .getElo() in actual implementation.
-        // !! fix, logic above needs to work.
     }
 
     /**
