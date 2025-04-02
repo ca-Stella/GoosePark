@@ -55,6 +55,8 @@ public class RegisterUser {
             throw new InvalidEmailException("Email is not recognized!");
         }
 
-        return new User(username, email, password, UUID.randomUUID().toString());
+        String encrypted_password = PasswordUtility.hashPassword(password);
+
+        return new User(username, email, encrypted_password, UUID.randomUUID().toString());
     }
 }

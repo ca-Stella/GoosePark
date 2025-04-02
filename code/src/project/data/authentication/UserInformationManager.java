@@ -145,6 +145,11 @@ public class UserInformationManager {
             throw new InvalidPasswordException("Password is too short (< 6 characters)");
         }
         //--------------------------------
+        //--Checks if the password is <6--
+        if (newPassword.length() > 12){
+            throw new InvalidPasswordException("Password is too long (< 12 characters)");
+        }
+        //--------------------------------
 
         //--Checks if the password contains no special characters--
         if (newPassword.matches("[A-Za-z0-9]+")){//The new password matches a regex expression of no special characters
@@ -153,7 +158,7 @@ public class UserInformationManager {
         //---------------------------------------------------------
 
         //--Updates password--
-        player.setPassword(newPassword);
+        player.setPassword(PasswordUtility.hashPassword(newPassword));
         //--------------------
     }
 
