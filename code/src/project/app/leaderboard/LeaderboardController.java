@@ -1,12 +1,13 @@
 package project.app.leaderboard;
 
 import javafx.stage.Stage;
-import project.app.AbstractController;
+import project.app.ListeningWindowController;
 
-public class LeaderboardController extends AbstractController {
+public class LeaderboardController extends ListeningWindowController {
 	public LeaderboardController(Stage stage) {
 		super(stage, "");
 	}
 
 	// up to the leaderboard team to fill out
+	// use switchWindow() !
 }
