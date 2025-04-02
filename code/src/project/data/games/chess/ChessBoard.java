@@ -8,6 +8,14 @@ import project.data.games.AbstractBoard;
 
 import java.util.ArrayList;
 
+/**
+ * The ChessBoard class represents a chess board.
+ * It extends the AbstractBoard class and provides the implementation for initializing the board and pieces, moving pieces, and flipping the board.
+ *
+ * @Author
+ * Eric Moore
+ * Tysen Meroniuk
+ */
 public class ChessBoard extends AbstractBoard {
     private GridPane grid;
     private static final int BOARD_SIZE = 8;
@@ -28,10 +36,19 @@ public class ChessBoard extends AbstractBoard {
     private boolean endGame = false;
     public Piece lastMovedPiece = null;
 
+    /**
+     * Returns the chess board.
+     *
+     * @return the chess board
+     */
     public ArrayList<ArrayList<ChessTile>> getBoard() {
         return board;
     }
 
+    /**
+     * Initializes the chess board.
+     * Adds chess tiles to the board and sets event handlers for the tiles.
+     */
     @FXML
     public void initializeBoard() {
         for (int i = 0; i < BOARD_SIZE; i++) {
@@ -152,6 +169,10 @@ public class ChessBoard extends AbstractBoard {
         }
     }
 
+    /**
+     * Initializes the chess pieces.
+     * Adds the pieces to the board and the white and black pieces lists.
+     */
     public void initializePieces(){
         board.get(0).get(0).setPiece(new Rook(false, 0, 0));
         board.get(0).get(1).setPiece(new Knight(false, 0, 1));
@@ -187,6 +208,17 @@ public class ChessBoard extends AbstractBoard {
         }
     }
     private boolean isCastleMove = false;
+
+    /**
+     * Moves a piece to a new location on the board.
+     * Removes the captured piece from the board and the white or black pieces list.
+     * Updates the piece's location and adds it to the white or black pieces list.
+     * Flips the board and changes the turn to the other player.
+     *
+     * @param targetx the x-coordinate of the target location
+     * @param targety the y-coordinate of the target location
+     * @param piece the piece to move
+     */
     protected void movePiece(int targetx, int targety, Piece piece){
 
         //check if the move is the king castling
@@ -274,14 +306,24 @@ public class ChessBoard extends AbstractBoard {
 
         //need to add logic for adding and removing pieces from whitePieces and blackPieces
     }
+
     private void gamblePawn(Piece piece){
 
     }
 
+    /**
+     * Sets the chess board.
+     *
+     * @param board the chess board
+     */
     public void setBoard(ArrayList<ArrayList<ChessTile>> board) {
         this.board = board;
     }
 
+    /**
+     * Flips the board.
+     * Rotates the board so that we see the game from the perspective of the other player.
+     */
     public void flipBoard(){
         flipSide = !flipSide;
         //rotate the board so that we see the game from the perspective of the other player

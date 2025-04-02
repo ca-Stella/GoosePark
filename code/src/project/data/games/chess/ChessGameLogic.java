@@ -10,11 +10,25 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Optional;
 
+/**
+ * The ChessGameLogic class represents the game logic for a chess game.
+ * It implements the IGameLogic interface and provides the implementation for the game logic.
+ *
+ * @Author
+ * Eric Moore
+ * Tysen Meroniuk
+ */
 public class ChessGameLogic implements IGameLogic {
     ChessBoard board;
     WinState winState = WinState.NONE;
     //write java doc
     //main function to help us test
+
+    /**
+     * Constructs a ChessGameLogic object with the specified chess board.
+     *
+     * @param board the chess board
+     */
     public ChessGameLogic(ChessBoard board) {
         this.board = board;
     }
@@ -25,8 +39,8 @@ public class ChessGameLogic implements IGameLogic {
      * int 2 is black king in check
      * int 3 is both kings in check
      * int 0 is no king in check
-     * @param board
-     * @return int[]
+     * @param board board to check
+     * @return int that represents the check status
      */
     public int checkForCheck(ChessBoard board, Piece piece, int x, int y){
         //then call checks
@@ -93,6 +107,12 @@ public class ChessGameLogic implements IGameLogic {
         System.out.println("checkStatus: " + checkStatus);
         return checkStatus;
     }
+
+    /**
+     * This method checks for Checkmate
+     * @param board board to check
+     * @return boolean
+     */
     public boolean checkForCheckmate(ChessBoard board, ArrayList<Piece> activePieces, boolean white){
         for ( Piece piece : new ArrayList<>(activePieces)){
             ArrayList<ChessTile> validMoves = piece.showValidMoves(board, piece, this);
@@ -113,6 +133,12 @@ public class ChessGameLogic implements IGameLogic {
         System.out.println("King is in Checkmate");
         return true;
     }
+
+    /**
+     * This method checks for Stalemate
+     * @param board board to check
+     * @return boolean
+     */
     public boolean checkForForcedStalemate(ChessBoard board, ArrayList<Piece> activePieces, boolean white){
         // check if the king is not in check but every move puts the king in check
         for ( Piece piece : new ArrayList<>(activePieces)){
@@ -138,7 +164,14 @@ public class ChessGameLogic implements IGameLogic {
         return false;
     }
 
-
+    /**
+     * This method checks if a move is valid
+     * @param x x coordinate of the move
+     * @param y y coordinate of the move
+     * @param piece piece to move
+     * @param board board to check
+     * @return boolean
+     */
     public boolean isValidMove(int x, int y, Piece piece, ChessBoard board){
         boolean valid;
         if(x >= board.getBoard().size() || y >= board.getBoard().size() || x < 0 || y < 0){
@@ -154,10 +187,25 @@ public class ChessGameLogic implements IGameLogic {
 
         return valid;
     }
+
+    /**
+     * This method checks if a move is a capture
+     * @param x x coordinate of the move
+     * @param y y coordinate of the move
+     * @param piece piece to move
+     * @param board board to check
+     * @return boolean
+     */
     public boolean checkForCapture(int x, int y, Piece piece, ChessBoard board){
         return board.getBoard().get(x).get(y).getPiece().isWhite() != piece.isWhite();
     }
 
+    /**
+     * This method promotes a pawn
+     * @param piece piece to promote
+     * @param board board to check
+     * @return Piece
+     */
     public Piece promotePiece(Piece piece, ChessBoard board){
         if (board.whiteTurn && piece.getType() == PieceType.PAWN){
             if(piece.getX() == 0 && piece.isWhite()){
@@ -183,6 +231,13 @@ public class ChessGameLogic implements IGameLogic {
         return piece;
     }
 
+    /**
+     * This method replaces a pawn with a chosen piece
+     * @param board board to check
+     * @param piece piece to replace
+     * @param chosenType type of piece to replace with
+     * @return Piece
+     */
     private Piece replacePawn(ChessBoard board, Piece piece, PieceType chosenType) {
         int x = piece.getX();
         int y = piece.getY();
@@ -224,6 +279,10 @@ public class ChessGameLogic implements IGameLogic {
         return newPiece;
     }
 
+    /**
+     * This method prompts the player to choose a piece for promotion
+     * @return PieceType
+     */
     public PieceType piecePromotionChoice(){
         ChoiceDialog<String> dialog = new ChoiceDialog<>("Queen", Arrays.asList("Queen", "Rook", "Bishop", "Knight"));
         dialog.setTitle("Pawn Promotion");
@@ -250,7 +309,10 @@ public class ChessGameLogic implements IGameLogic {
     }
 
 
-
+    /**
+     * This method checks if the game has ended
+     * @return boolean
+     */
     @Override
     public boolean checkGameEnd() {
         boolean playerTurn = board.whiteTurn;
@@ -273,31 +335,54 @@ public class ChessGameLogic implements IGameLogic {
         return false;
     }
 
+    /**
+     * This method gets the game end state
+     * @return WinState
+     */
     @Override
     public WinState getGameEndState() {
         return winState;
     }
 
+    /**
+     * This method gets the game board
+     * @return AbstractBoard
+     */
     @Override
     public void updateBoard() {
 
     }
 
+    /**
+     * This method receives a move
+     * @param board board to receive move
+     */
     @Override
     public void receiveMove(AbstractBoard board) {
 
     }
 
+    /**
+     * This method shows an invalid move
+     */
     @Override
     public void showInvalidMove() {
 
     }
 
+    /**
+     * This method shows a valid move
+     */
     @Override
     public AbstractBoard toBoard() {
         return null;
     }
 
+    /**
+     * This method sends a move to the network
+     * @param string move to send
+     * @return boolean
+     */
     @Override
     public boolean sendToNet(String string) {
         return false;

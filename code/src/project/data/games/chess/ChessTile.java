@@ -6,6 +6,14 @@ import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 
+/**
+ * The ChessTile class represents a tile on a chess board.
+ * It extends the StackPane class and provides the implementation for showing a tile on a chess board.
+ *
+ * @Author
+ * Eric Moore
+ * Tysen Meroniuk
+ */
 public class ChessTile extends StackPane {
     private String LIGHT_TLE = "#feb";
     private String DARK_TILE = "#582";
@@ -16,28 +24,53 @@ public class ChessTile extends StackPane {
 
     private Text pieceText;
 
+    /**
+     * Sets the piece type marker for the tile.
+     *
+     * @param pieceType the piece type marker
+     */
     public void setPieceType(String pieceType) {
         pieceText.setText(pieceType);
     }
+
     private Piece piece;
 
     private int x;
 
     private int y;
 
+    /**
+     * Returns the x-coordinate of the tile.
+     *
+     * @return the x-coordinate of the tile
+     */
     public int getXtile() {
         return x;
     }
 
+    /**
+     * Returns the y-coordinate of the tile.
+     *
+     * @return the y-coordinate of the tile
+     */
     public int getYtile() {
         return y;
     }
 
-
+    /**
+     * Returns true if the tile has a piece, false otherwise.
+     *
+     * @return true if the tile has a piece, false otherwise
+     */
     public boolean hasPiece() {
         return piece != null;
     }
 
+    /**
+     * Returns the piece on the tile.
+     *
+     * @return the piece on the tile
+     */
     public Piece getPiece() {
         if (piece == null) {
             return null;
@@ -45,6 +78,9 @@ public class ChessTile extends StackPane {
         return piece;
     }
 
+    /**
+     * Sets the overlay for the tile to show a valid move.
+     */
     public void setValidMoveOverlay() {
         if (overlay == null) {
             overlay = new Rectangle(tile.getWidth(), tile.getHeight());
@@ -53,6 +89,9 @@ public class ChessTile extends StackPane {
         }
     }
 
+    /**
+     * Sets the overlay for the tile to show a valid move check.
+     */
     public void setValidMoveCheck() {
         if (overlay == null) {
             overlay = new Rectangle(tile.getWidth(), tile.getHeight());
@@ -61,6 +100,9 @@ public class ChessTile extends StackPane {
         }
     }
 
+    /**
+     * Resets the overlay for the tile.
+     */
     public void resetOverlayTile() {
        if (overlay != null) {
            getChildren().remove(overlay);
@@ -68,6 +110,11 @@ public class ChessTile extends StackPane {
        }
     }
 
+    /**
+     * Sets the piece on the tile.
+     *
+     * @param piece the piece to set on the tile
+     */
     public void setPiece(Piece piece) {
         this.piece = piece;
         if(piece!=null) {
@@ -80,6 +127,14 @@ public class ChessTile extends StackPane {
         this.piece = piece;
     }
 
+    /**
+     * Returns the unicode glyph for the piece.
+     *
+     * @param type the type of the piece
+     * @param white true if the piece is white, false if black
+     * @param piece the piece
+     * @return the unicode glyph for the piece
+     */
     private String getUnicodeGlyph(PieceType type, boolean white, Piece piece) {
             switch (type) {
                 case KING:   return piece.isWhite() ? "\u2654" : "\u265A"; // ♔ or ♚
@@ -91,11 +146,23 @@ public class ChessTile extends StackPane {
                 default:     return "";
             }
     }
+
+    /**
+     * Sets the piece glyph for the tile.
+     *
+     * @param glyph the piece glyph
+     */
     public void setPieceGlyph(String glyph) {
         pieceText.setText(glyph);
     }
 
-
+    /**
+     * Creates a new ChessTile object.
+     *
+     * @param light true if the tile is light, false if dark
+     * @param x the x-coordinate of the tile
+     * @param y the y-coordinate of the tile
+     */
     public ChessTile(boolean light, int x, int y) {
         tile = new Rectangle();
         tile.setWidth(50);
