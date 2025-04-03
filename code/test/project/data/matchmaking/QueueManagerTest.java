@@ -3,9 +3,6 @@ package project.data.matchmaking;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import project.data.matchmaking.QueueManager;
-import project.data.authentication.User;
-
 class QueueManagerTest {
     /*
     private final queueManager = new QueueManager();

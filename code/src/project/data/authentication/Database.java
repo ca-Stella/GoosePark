@@ -20,6 +20,9 @@ public class Database {
 
     private static Firestore initDB() {
         // Use a service account
+        return null;
+    }
+/**
         try {
             InputStream serviceAccount = new FileInputStream("src/main/resources/seng300-w25-db-firebase-adminsdk-fbsvc-b24bed2551.json");
             GoogleCredentials credentials = GoogleCredentials.fromStream(serviceAccount);
@@ -35,7 +38,7 @@ public class Database {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-    }
+**\
 
     /**
      * This method adds a new user to the database. Autheniaction's methods first have to make a user then
@@ -58,6 +61,8 @@ public class Database {
      * @return A new user object with new information from the DB
      * */
     public static User readUserFromDBWithUID(String userID) {
+    return null;}
+    /**
         try {
             Firestore db = initDB();
             DocumentReference docRef = db.collection("users").document(userID);
@@ -131,6 +136,8 @@ public class Database {
      * @return A new user object with new information from the DB
      * */
     public static User readUserFromDBWithEmail(String email) {
+        return null;}
+    /**
         try {
             Firestore db = initDB();
 
@@ -216,5 +223,9 @@ public class Database {
      * */
     public static boolean updateUserInfoDB(User user) {
         return false;
+    }
+
+    public static String generateUserID() {
+        return "";
     }
 }

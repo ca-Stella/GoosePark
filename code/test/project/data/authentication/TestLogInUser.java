@@ -25,7 +25,7 @@ public class TestLogInUser {
 
         try{
             for (int i = 0; i < maxedNumberOfLoginAttempts; i++){//For loop that'll loop the expected number of times until the user should be locked out
-                LogInUser.login("bobsemail@gmail.com", "notb0b");
+                LogInUser.login("bobsemail@gmail.com", "notb0b", null);
             }
             assert false;//Intentionally will cause the test to fail (method is expected to throw an exception)
         } catch (AccountLockedException e){
@@ -45,7 +45,7 @@ public class TestLogInUser {
         User newUser = RegisterUser.registerAccount("bobjoe", "bobsemail@gmail.com", "b0b+_+_");
 
         try{
-            User result = LogInUser.login("bobsemail@gmail.com", "notb0b");
+            User result = LogInUser.login("bobsemail@gmail.com", "notb0b",null);
             assertNull(result);
         } catch (RuntimeException e) {//Catches general exceptions
             assert false;//Intentionally will cause the test to fail (not expected to throw any exceptions)
@@ -62,7 +62,8 @@ public class TestLogInUser {
         User newUser = RegisterUser.registerAccount("bob~<3", "bobsemail@gmail.com", "i hate you gibby");
 
         try{
-            User result = LogInUser.login("bobsemail@gmail.com", "i hate you gibby");
+
+            User result = LogInUser.login("bobsemail@gmail.com", "i hate you gibby", newUser);
 
             if (!newUser.getLoginStatus()){
                 assert false;//Intentionally will cause the test to fail (user must be logged in)
@@ -70,6 +71,7 @@ public class TestLogInUser {
 
             assertEquals(newUser.getEmail(), result.getEmail());//Asserts that the user returned after a successful login is the user we're expecting
         } catch (RuntimeException e) {//Catches general exceptions
+            System.out.println(e.toString());
             assert false;//Intentionally will cause the test to fail (not expected to throw any exceptions)
         }
     }

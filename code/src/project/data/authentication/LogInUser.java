@@ -24,9 +24,9 @@ public class LogInUser {
      * @throws PasswordDoesNotMatchException If the user gave the wrong password for the corresponding email they gave
      * @author Jason Duong
      */
-    static public User login(String email, String password) throws AccountLockedException, InvalidEmailException, PasswordDoesNotMatchException {
+    static public User login(String email, String password, User player) throws AccountLockedException, InvalidEmailException, PasswordDoesNotMatchException {
         //--Checks if the given email is associated to an account--
-        User player = Database.readUserFromDBWithEmail(email);//Call the database to return a User object that corresponds with the email provided
+        //User player = Database.readUserFromDBWithEmail(email);//Call the database to return a User object that corresponds with the email provided
         if (player == null) {//The given email does not exist in the database
             throw new InvalidEmailException("Email is not in the database");
         }

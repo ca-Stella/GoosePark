@@ -20,7 +20,7 @@ public class TestUser {
     @Test
     public void testLogOut() {
         User user = RegisterUser.registerAccount("kpop_enjoyer", "I_LOVE_KPOP@gmail.com", "insert famous k-pop person's name here");
-        User returnedUser = LogInUser.login("I_LOVE_KPOP@gmail.com","insert famous k-pop person's name here");
+        User returnedUser = LogInUser.login("I_LOVE_KPOP@gmail.com","insert famous k-pop person's name here",null);
         returnedUser.logOut();
         assertFalse(user.getLoginStatus());
     }
@@ -33,8 +33,8 @@ public class TestUser {
     @Test
     public void testGetLoginAttempts() {
         User user = RegisterUser.registerAccount("emo_man", "emo-man@gmail.com", "123456+");
-        LogInUser.login("emo-man@gmail.com", "");
-        LogInUser.login("emo-man@gmail.com", "");
+        LogInUser.login("emo-man@gmail.com", "",null);
+        LogInUser.login("emo-man@gmail.com", "",null);
         assertEquals(2, user.getNumberOfLoginAttempts());
     }
 
@@ -84,7 +84,7 @@ public class TestUser {
         User user = RegisterUser.registerAccount("hethe", "wooo@woo.wawd", "aowijfosijef+++++++++");
         User opponent = RegisterUser.registerAccount("fawfawf", "awodij@aoiwjoaiwjgoijseg.com", "aoijeg+_{{:FLE");
 
-        LogInUser.login("wooo@woo.wawd", "aowijfosijef+++++++++");
+        LogInUser.login("wooo@woo.wawd", "aowijfosijef+++++++++",null);
 
         //--Add draws to user--
         UserInformationManager.changeGameHistory(user, new GameData(GameData.GameResult.DRAW, "TTT0", 100, opponent.getUserID()));
