@@ -35,6 +35,8 @@ public class ChessBoard extends AbstractBoard {
     public boolean flipSide = false;
     private boolean endGame = false;
     public Piece lastMovedPiece = null;
+    ChessTile redOverlayTileWhite = null;
+    ChessTile redOverlayTileBlack = null;
 
     /**
      * Returns the chess board.
@@ -90,6 +92,7 @@ public class ChessBoard extends AbstractBoard {
                             if (tile.getXtile() == validMove.getXtile() && tile.getYtile() == validMove.getYtile()) {
                                 //check if the move puts us in check
                                 int checks = chessGameLogic.checkForCheck(this, selectedPiece, tile.getXtile(), tile.getYtile());
+                                int overlayCheck = checks;
                                 if (whiteTurn) {
                                     if (checks == 1 || checks == 3) {
                                         //announce puts own king in check
@@ -107,12 +110,13 @@ public class ChessBoard extends AbstractBoard {
                                             System.out.println("game over");
                                         }
                                         //highlight the black king
-                                        for(Piece blackPiece : blackPieces){
-                                            if(blackPiece.getType() == PieceType.KING){
-                                                System.out.println("poo");
-                                                board.get(blackPiece.getX()).get(blackPiece.getY()).setValidMoveCheck();
-                                            }
-                                        }
+//                                        for(Piece blackPiece : blackPieces){
+//                                            if(blackPiece.getType() == PieceType.KING){
+//                                                System.out.println("poo");
+//                                                board.get(blackPiece.getX()).get(blackPiece.getY()).setValidMoveCheck();
+//                                            }
+//                                        }
+                                        updateCheckHighlighting(this, overlayCheck);
                                     }else{
                                         //move is ok
                                         movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
@@ -138,11 +142,12 @@ public class ChessBoard extends AbstractBoard {
                                             chessGameLogic.getGameEndState();
                                         }
                                         //highlight the white king
-                                        for(Piece whitePiece : whitePieces){
-                                            if(whitePiece.getType() == PieceType.KING){
-                                                board.get(whitePiece.getX()).get(whitePiece.getY()).setValidMoveCheck();
-                                            }
-                                        }
+//                                        for(Piece whitePiece : whitePieces){
+//                                            if(whitePiece.getType() == PieceType.KING){
+//                                                board.get(whitePiece.getX()).get(whitePiece.getY()).setValidMoveCheck();
+//                                            }
+//                                        }
+                                        updateCheckHighlighting(this, overlayCheck);
 
                                     }
                                     else{
@@ -156,7 +161,9 @@ public class ChessBoard extends AbstractBoard {
                                         }
                                     }
                                 }
+                                updateCheckHighlighting(this, overlayCheck);
                                 if(validMoves.size() > 0){
+
                                     for(ChessTile validMove1 : validMoves){
                                         //check if the tile is current highlighted to be in check
                                         if(validMove1.overlay != null && !validMove1.isRed){
@@ -354,4 +361,67 @@ public class ChessBoard extends AbstractBoard {
             }
         }
     }
+
+    public void updateCheckHighlighting(ChessBoard board, int status) {
+        // Check for white king
+        if (status == 1) {
+            for (Piece whitePiece : whitePieces) {
+                if (whitePiece.getType() == PieceType.KING) {
+                    board.getBoard().get(whitePiece.getX()).get(whitePiece.getY()).setValidMoveCheck();
+                    redOverlayTileWhite = board.getBoard().get(whitePiece.getX()).get(whitePiece.getY());
+                }
+            }
+            for (Piece blackPiece : blackPieces) {
+                if (blackPiece.getType() == PieceType.KING) {
+                    if (redOverlayTileBlack != null) {
+                        redOverlayTileBlack.resetOverlayTile();
+                    }
+                }
+            }
+        }
+        else if (status == 2) {
+            for (Piece blackPiece : blackPieces) {
+                if (blackPiece.getType() == PieceType.KING) {
+                    board.getBoard().get(blackPiece.getX()).get(blackPiece.getY()).setValidMoveCheck();
+                    redOverlayTileBlack = board.getBoard().get(blackPiece.getX()).get(blackPiece.getY());
+                }
+            }
+            for (Piece whitePiece : whitePieces) {
+                if (whitePiece.getType() == PieceType.KING) {
+                    if (redOverlayTileWhite != null) {
+                        redOverlayTileWhite.resetOverlayTile();
+                    }
+                }
+            }
+        } else if (status == 3) {
+            for (Piece whitePiece : whitePieces) {
+                if (whitePiece.getType() == PieceType.KING) {
+                    board.getBoard().get(whitePiece.getX()).get(whitePiece.getY()).setValidMoveCheck();
+                    redOverlayTileWhite = board.getBoard().get(whitePiece.getX()).get(whitePiece.getY());
+                }
+            }
+            for (Piece blackPiece : blackPieces) {
+                if (blackPiece.getType() == PieceType.KING) {
+                    board.getBoard().get(blackPiece.getX()).get(blackPiece.getY()).setValidMoveCheck();
+                    redOverlayTileBlack = board.getBoard().get(blackPiece.getX()).get(blackPiece.getY());
+                }
+            }
+        } else{
+            for (Piece whitePiece : whitePieces) {
+                if (whitePiece.getType() == PieceType.KING) {
+                    if (redOverlayTileWhite != null) {
+                        redOverlayTileWhite.resetOverlayTile();
+                    }
+                }
+            }
+            for (Piece blackPiece : blackPieces) {
+                if (blackPiece.getType() == PieceType.KING) {
+                    if (redOverlayTileBlack != null) {
+                        redOverlayTileBlack.resetOverlayTile();
+                    }
+                }
+            }
+        }
+    }
+
 }
