@@ -17,6 +17,7 @@ public final class Server {
     private static ServerSocket serverSocket;
     private static HashMap<MatchManager.GameType, QueueManager> queueManagers = new HashMap<>();
 
+
     static {
         for (MatchManager.GameType gameType : MatchManager.GameType.values()) {
             queueManagers.put(gameType, new QueueManager(gameType));
@@ -46,27 +47,27 @@ public final class Server {
 
 
     /**
-     * constantly makes matches for all three game types
-     * @return
+     * Constantly makes matches for all three game types.
+     *
+     * @return ArrayList of users in the queue after a match has been made.
      */
     private static ArrayList<User> makeMatch(){
-        while (true){
+        while (true) {
             for (Map.Entry<MatchManager.GameType, QueueManager> entry : queueManagers.entrySet()){
                 MatchManager.GameType gameType = entry.getKey();
                 QueueManager queueManager = entry.getValue();
-                try{
+                try {
                     ArrayList<User> users = queueManager.popMatch(100);
                     String matchID = matchManager.createMatch(gameType, users.get(0), users.get(1));
                     Match match = matchManager.getMatch(matchID);
                     match.startMatch();
-                    ClientHandler user1 =getClientHandlerByID(users.get(0).getUserID());
-                    ClientHandler user2 =getClientHandlerByID(users.get(1).getUserID());
+                    ClientHandler user1 = getClientHandlerByID(users.get(0).getUserID());
+                    ClientHandler user2 = getClientHandlerByID(users.get(1).getUserID());
                     //send response
                     user1.sendResponse(new Message(MessageType.MATCH_CREATED, match));
                     user2.sendResponse(new Message(MessageType.MATCH_CREATED, match));
 
-                }catch (Exception e){
-
+                } catch (Exception e){
                 }
 
             }
@@ -75,7 +76,7 @@ public final class Server {
 
 
     /**
-     * Handles client requests and sends responses.
+     * Handles all client requests and sends responses back to the client.
      *
      * @param request request to the server
      * @param originUserID the ID of the player sending the request
@@ -151,7 +152,7 @@ public final class Server {
 
 
     /**
-     * Get the client handler by userID
+     * Getter method for ClientHandler of a user.
      *
      * @param userID ID of user
      * @return ClientHandler of user, null if user not found
@@ -169,9 +170,9 @@ public final class Server {
 
 
     /**
-     * returns a list of current online users
+     * Getter method for all online users.
      *
-     * @return
+     * @return ArrayList of all online users
      */
     public static ArrayList<User> getOnlineUsers() {
         ArrayList<User> onlineUsers = new ArrayList<>();
@@ -187,9 +188,9 @@ public final class Server {
 
 
     /**
-     * Sends the given move update to the opponent of the user whose ID is given.
+     * Handles a request to send the given move update to the opponent of the user whose ID is given.
      *
-     * @param moveUpdate   the move update
+     * @param moveUpdate the move update
      * @param originUserID the ID of the player sending the update
      * @return true if the opponent is found and sent the move, false if opponent cannot be found
      */
@@ -209,7 +210,8 @@ public final class Server {
 
 
     /**
-     * Adds the player to the game queue.
+     * Handles a request to add a player to the game queue.
+     *
      * @param user the player
      * @param gameType the type of game the user is playing
      * @return true if the user joins game queue, false otherwise
@@ -226,7 +228,8 @@ public final class Server {
 
 
     /**
-     * Removes the player from the game queue.
+     * Handles a request to removes a player from the game queue.
+     *
      * @param user the player
      * @param gameType the type of game the user is playing
      * @return true if the user is removed from the game queue, false otherwise
@@ -241,8 +244,9 @@ public final class Server {
         return true;
     }
 
+
     /**
-     * Sends the given chat message to the opponent of the user whose ID is given.
+     * Handles a request to send the given chat message to the opponent of the user whose ID is given.
      *
      * @param chatMessageData the object containing the chat message data
      * @param originUserID    the ID of the player sending the update
@@ -261,8 +265,9 @@ public final class Server {
         return true;
     }
 
+
     /**
-     * Ends a match.
+     * Handles a request to end a match.
      *
      * @param gameID   the gameID of the match to end
      * @param winnerID the userID of the winner of the match, null if there is a tie
@@ -288,9 +293,12 @@ public final class Server {
         return true;
     }
 
+
     /**
-     * @param friendRequest - This contains the ID of the user the client wants to send a friend request to.
-     * @return Method returns true if the user accepts the Clients friend request and false otherwise.
+     * Handles a request to send a friend request.
+     *
+     * @param friendRequest contains the ID of the user the client wants to send a friend request to
+     * @return true if the user accepts the Clients friend request, false otherwise
      **/
     private static boolean sendFriendRequest(Client.FriendRequest friendRequest) {
         ClientHandler recipientHandler = getClientHandlerByID(friendRequest.targetID()); // get the client handler for the recipient
@@ -301,8 +309,10 @@ public final class Server {
         return true;
     }
 
+
     /**
-     * Handles a request to challenge a player
+     * Handles a request to challenge a player.
+     *
      * @param challengeRequest the challenge request data
      * @return true if the challenge request is sent, false otherwise
      */
