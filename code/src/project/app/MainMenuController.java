@@ -2,13 +2,10 @@ package project.app;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.image.ImageView;
 import javafx.stage.Stage;
-import project.data.authentication.User;
-import project.net.Server;
-
-import java.io.IOException;
+import project.app.authentication.LogInController;
+import project.app.games.GameSelectMenuController;
+import project.app.leaderboard.LeaderboardController;
 
 /**
  * MainMenuController
@@ -18,12 +15,10 @@ import java.io.IOException;
  *
  * @author Fred Dilger
  */
-public class MainMenuController extends AbstractController {
+public class MainMenuController extends ListeningWindowController {
 	@FXML private Button playGameButton;
 	@FXML private Button logOutButton;
 	@FXML private Button profileButton;
-	@FXML private ImageView profileImageView;
-	@FXML private Label profileLabel;
 	@FXML private Button viewLeaderboardButton;
 	// get the user from the Client
 
@@ -31,12 +26,17 @@ public class MainMenuController extends AbstractController {
 		super(stage, "main-menu.fxml");
 	}
 
+	@Override
+	protected void initialize() {
+//		profileButton = (Button) new ProfileButton(getStage(), Client.getUser()).load();
+	}
+
 	/**
 	 * Send the user to the game menu window
 	 */
 	@FXML
 	private void onPlayGame() {
-
+		switchWindow(new GameSelectMenuController(getStage()));
 	}
 
 	/**
@@ -44,15 +44,8 @@ public class MainMenuController extends AbstractController {
 	 */
 	@FXML
 	private void onLogOut() {
-
-	}
-
-	/**
-	 * Send the user to their profile window
-	 */
-	@FXML
-	private void onViewProfile() {
-
+		// do log out things? clientManager stuff idk
+		switchWindow(new LogInController(getStage()));
 	}
 
 	/**
@@ -60,6 +53,6 @@ public class MainMenuController extends AbstractController {
 	 */
 	@FXML
 	private void onViewLeaderboard() {
-
+		switchWindow(new LeaderboardController(getStage()));
 	}
 }

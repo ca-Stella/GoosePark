@@ -3,10 +3,13 @@ package project.app.games;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.stage.Stage;
-import project.app.AbstractController;
+import project.app.ListeningWindowController;
+import project.app.MainMenuController;
+import project.app.profile.ProfileButton;
 import project.data.authentication.GameData;
 import project.data.authentication.User;
-import project.net.Server;
+
+import java.io.IOException;
 
 /**
  * GameOverController
@@ -16,9 +19,9 @@ import project.net.Server;
  *
  * @author Fred Dilger
  */
-public class GameOverController extends AbstractController {
+public class GameOverController extends ListeningWindowController {
 	@FXML private Button continueButton;
-	@FXML private Button payerProfileButton;
+	@FXML private Button playerProfileButton;
 	@FXML private Button opponentProfileButton;
 	@FXML private Button addFriendButton;
 	private final GameData gameData;
@@ -38,34 +41,29 @@ public class GameOverController extends AbstractController {
 	/**
 	 * Disable the add friend button if the friend has already been added.
 	 */
-	@FXML
-	private void initialize() {}
+	@Override
+	protected void initialize() throws IOException {
+		super.initialize();
 
-	/**
-	 * Return the player to the game select menu (maybe the main menu)
-	 */
-	@FXML
-	private void onContinue() {
-
+		// TODO: disable add friend button ?
+//		playerProfileButton = (Button) new ProfileButton(Client.getUser());
+//		opponentProfileButton = (Button) new ProfileButton(gameData.getOpponent());
 	}
 
 	/**
-	 * Open a new profile window for the chosen player.
-	 *
-	 * @param player The selected player, this can either be yourself or your opponent
+	 * Return the player to the game select menu
 	 */
-	private void viewProfile(User player) {
-
+	@FXML
+	private void onPlayAgain() {
+		switchWindow(new GameSelectMenuController(getStage()));
 	}
 
+	/**
+	 * Return the player to the main menu
+	 */
 	@FXML
-	private void onViewPayerProfile() {
-//		viewProfile(Client.getUser());
-	}
-
-	@FXML
-	private void onViewOpponentProfile() {
-//		viewProfile(gameData.getOpponent);
+	private void onMainMenu() {
+		switchWindow(new MainMenuController(getStage()));
 	}
 
 	/**

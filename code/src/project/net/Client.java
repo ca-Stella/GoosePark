@@ -16,6 +16,7 @@ import java.util.concurrent.SynchronousQueue;
 
 import jakarta.mail.*;
 import jakarta.mail.internet.*;
+import project.data.matchmaking.MatchManager;
 
 public class Client {
     private static User user;
@@ -36,6 +37,7 @@ public class Client {
             oos = new ObjectOutputStream(socket.getOutputStream());
             oos.flush();
             ois = new ObjectInputStream(socket.getInputStream());
+            listenForResponses();
         } catch (IOException e) {
             System.out.println("Error connecting client.");
         }
@@ -69,7 +71,7 @@ public class Client {
         try {
             if (socket == null || socket.isClosed()) {
                 System.out.println("Unable to connect to server. Ensure the server has been started and try again.");
-                return -1;
+                return null;
             }
 
             // Send the request to server
@@ -88,13 +90,22 @@ public class Client {
     }
 
     public static  void handleResponse(Message response) {
-        for(Observer observer : observerList){
-            observer.update(response);
+        if (response.type == MessageType.SYNCHRONOUS_RESPONSE || response.type == MessageType.ACKNOWLEDGEMENT) {
+            try {
+                responseQueue.put(response.data);
+            } catch (InterruptedException e) {
+                System.out.println("Unable to receive synchronous response from server.");
+                System.out.println(e);
+            }
+        } else {
+            for (Observer observer : observerList) {
+                observer.update(response);
+            }
         }
     }
 
     public User getUser() {
-        return null;
+        return user;
     }
 
     /**
@@ -170,8 +181,9 @@ public class Client {
                     // cast to Message
                     Message response = (Message) obj;
 
-                    // for knathan: currently just printing, other stuff implement here!
                     System.out.println("Received response: " + response);
+
+                    handleResponse(response);
 
                 }
             }
@@ -220,17 +232,42 @@ public class Client {
 
     /**
      * @param gameID the gameID of the match to end
-     * @param winner the winner (player1 = 0, player2 = 1, draw = -1)
+     * @param winnerID the userID of the winner, null if there is a tie
      * @return true if end game is successful and false if not
      */
-    public static boolean endGame(String gameID, int winner){
+    public static boolean endGame(String gameID, String winnerID){
         ArrayList<Object> data = new ArrayList<>();
         data.add(gameID);
-        data.add(winner);
+        data.add(winnerID);
         Object req = sendRequestToServer(data, MessageType.END_GAME);
         return req != null;
     }
 
+    /**
+     * sends request to join a queue of some game type
+     * @param gameType
+     * @return
+     */
+    public static boolean joinQueue(User user, MatchManager.GameType gameType){
+        ArrayList<Object> objects = new ArrayList<>();
+        objects.add(user);
+        objects.add(gameType);
+        Object req = sendRequestToServer(objects, MessageType.JOIN_QUEUE);
+        return req != null;
+    }
+
+    /**
+     * sends request to leave a queue of some game type
+     * @param gameType
+     * @return
+     */
+    public static boolean leaveQueue(User user, MatchManager.GameType gameType){
+        ArrayList<Object> objects = new ArrayList<>();
+        objects.add(user);
+        objects.add(gameType);
+        Object req = sendRequestToServer(objects, MessageType.LEAVE_QUEUE);
+        return req != null;
+    }
 
 
 }

@@ -3,10 +3,12 @@ package project.net;
 import project.data.authentication.User;
 import project.data.matchmaking.Match;
 import project.data.matchmaking.MatchManager;
+import project.data.matchmaking.QueueManager;
 
 import java.util.ArrayList;
 import java.net.*;
 import java.io.*;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
 
@@ -17,13 +19,18 @@ public final class Server {
     private static final int PORT = 5000;
     private static ServerSocket serverSocket;
 
-
-
+    private static HashMap<MatchManager.GameType, QueueManager> queueManagers = new HashMap<>();
+    static {
+        for (MatchManager.GameType gameType : MatchManager.GameType.values()) {
+            queueManagers.put(gameType, new QueueManager());
+        }
+    }
     public static void main(String[] args) {
         try {
             serverSocket = new ServerSocket(PORT);
             System.out.println("Server started");
             System.out.println("Waiting for clients...");
+            new Thread(Server::makeMatch); //start thread to make matches
             while (true){
                 Socket client = serverSocket.accept();
                 ClientHandler clientHandler = new ClientHandler(client);
@@ -35,6 +42,25 @@ public final class Server {
             System.out.println(e);
         }
 
+    }
+
+    /**
+     * constantly makes matches for all three game types
+     * @return
+     */
+    private static ArrayList<User> makeMatch(){
+        while (true){
+            for (var i=0; i<queueManagers.size(); i++){
+                QueueManager queueManager = queueManagers.get(i);
+                try{
+                    ArrayList<User> users = queueManager.popMatch(100);
+                    return users;
+                }catch (Exception e){
+                    return null;
+                }
+
+            }
+        }
     }
 
 
@@ -66,7 +92,7 @@ public final class Server {
                 // AND MAKE SURE THIS IS STRUCTURED CORRECTLY
                 ArrayList<Object> requestData = (ArrayList) request.data;
                 String gameID = (String) requestData.get(0);
-                Integer winner = (Integer) requestData.get(1);
+                String winner = (String) requestData.get(1);
                 return endGame(gameID, winner);
             default:
                 return false;
@@ -126,9 +152,21 @@ public final class Server {
         return true;
     }
     private static boolean joinQueue(User user, MatchManager.GameType gameType){
+        try{
+            QueueManager queue = queueManagers.get(gameType);
+            queue.joinQueue(user);
+        }catch (Exception e) {
+            return false;
+        }
         return true;
     }
     private static boolean leaveQueue(User user, MatchManager.GameType gameType){
+        try{
+            QueueManager queue = queueManagers.get(gameType);
+            queue.leaveQueue(user);
+        }catch (Exception e) {
+            return false;
+        }
         return true;
     }
     /**
@@ -156,13 +194,13 @@ public final class Server {
     /**
      * Ends a match.
      * @param gameID the gameID of the match to end
-     * @param winner the winner of the match (player1 = 0, player2 = 1, draw = -1)
+     * @param winnerID the userID of the winner of the match, null if there is a tie
      * @return true if the match was ended successfully, false otherwise
      */
-    private static boolean endGame(String gameID, int winner) {
+    private static boolean endGame(String gameID, String winnerID) {
         Match match = matchManager.getMatch(gameID);
         try {
-            match.completeMatch(winner);
+            match.completeMatch(winnerID);
             ArrayList<User> players = match.getPlayers();
             for (User player : players) {
                 ClientHandler playerClientHandler = getClientHandlerByID(player.getUserID());
