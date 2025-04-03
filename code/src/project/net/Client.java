@@ -63,6 +63,7 @@ public class Client {
         return false;
     }
 
+
     /**
      * Sends a request to the server to be handled.
      *
@@ -166,7 +167,7 @@ public class Client {
     /**
      * Adds an observer to the observerList
      *
-     * @param observer
+     * @param observer the observer to add
      **/
     public static void addObserver(Observer observer) {
         if(observer != null && !observerList.contains(observer)){ // Check if the user account exist
@@ -207,7 +208,7 @@ public class Client {
     /**
      * Removes an observer from the observerList
      *
-     * @param observer
+     * @param observer the observer to remove
      **/
 
     public static void removeObserver(Observer observer) {
@@ -226,6 +227,7 @@ public class Client {
         return req != null;  // true if request was processed
     }
 
+
     /**
      * Sends a logout request to the server
      *
@@ -238,6 +240,7 @@ public class Client {
 
     public record FriendRequest(String senderID, String targetID) implements Serializable {}
 
+
     /**
      * Sends a request to the server for the client to send another player a friend request
      *
@@ -248,6 +251,7 @@ public class Client {
         Object req = sendRequestToServer(friendRequest, MessageType.SEND_FRIEND_REQUEST);
         return req != null;
     }
+
 
     /**
      * Sends a request to the server to end a match
@@ -264,6 +268,7 @@ public class Client {
         return req != null;
     }
 
+
     /**
      * Sends a request to join a queue of a game
      *
@@ -277,6 +282,7 @@ public class Client {
         Object req = sendRequestToServer(objects, MessageType.JOIN_QUEUE);
         return req != null;
     }
+
 
     /**
      * Sends a request to leave a queue of a game
