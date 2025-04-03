@@ -20,8 +20,9 @@ public class TestPiece {
     @FXML
     GridPane grid;
     ChessBoard board;
+    ChessGameLogic logic;
 
-    public ChessBoard quickSetUp(Piece ... pieces) throws Exception {
+    public ChessBoard quickSetUp(Piece... pieces) throws Exception {
         grid = create8x8GridPane();
         ChessBoard b = new ChessBoard(grid);
         for (Piece piece : pieces) {
@@ -29,6 +30,7 @@ public class TestPiece {
         }
         return b;
     }
+
     public GridPane create8x8GridPane() {
         GridPane grid = new GridPane();
 
@@ -49,7 +51,7 @@ public class TestPiece {
 
     @BeforeEach
     public void setUp() throws Exception {
-
+        logic = new ChessGameLogic(board);
 
     }
 
@@ -62,7 +64,7 @@ public class TestPiece {
         // test pawn that hasn't moved with nothing blocking potential moves
         Pawn pawn = new Pawn(true, 6, 3);
         board = quickSetUp(pawn);
-        ArrayList<ChessTile> validMoves = pawn.showValidMoves(board, pawn);
+        ArrayList<ChessTile> validMoves = pawn.showValidMoves(board, pawn, logic);
         Assertions.assertEquals(2, validMoves.size());
         boolean canMove1space = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 5 && chessTile.getYtile() == 3);
         boolean canMove2spaces = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 4 && chessTile.getYtile() == 3);
@@ -72,7 +74,7 @@ public class TestPiece {
         // test pawn that has not moved with piece blocking the second space
         Pawn pawn2 = new Pawn(false, 4, 3);
         board = quickSetUp(pawn, pawn2);
-        validMoves = pawn.showValidMoves(board, pawn);
+        validMoves = pawn.showValidMoves(board, pawn, logic);
         Assertions.assertEquals(1, validMoves.size());
         canMove1space = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 5 && chessTile.getYtile() == 3);
         canMove2spaces = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 4 && chessTile.getYtile() == 3);
@@ -84,7 +86,7 @@ public class TestPiece {
         board = quickSetUp(pawn, pawn2);
         board.movePiece(5, 3, pawn);
         board.movePiece(5, 3, pawn2);
-        validMoves = pawn.showValidMoves(board, pawn);
+        validMoves = pawn.showValidMoves(board, pawn, logic);
         Assertions.assertEquals(1, validMoves.size());
         canMove1space = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 4 && chessTile.getYtile() == 3);
         canMove2spaces = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 3 && chessTile.getYtile() == 3);
@@ -100,7 +102,7 @@ public class TestPiece {
         Pawn pawn2 = new Pawn(false, 5, 7);
         Pawn pawn3 = new Pawn(false, 5, 5);
         board = quickSetUp(pawn, pawn2, pawn3);
-        ArrayList<ChessTile> validMoves = pawn.showValidMoves(board, pawn);
+        ArrayList<ChessTile> validMoves = pawn.showValidMoves(board, pawn, logic);
         Assertions.assertEquals(4, validMoves.size());
         boolean canMove1space = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 5 && chessTile.getYtile() == 6);
         boolean canMove2spaces = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 4 && chessTile.getYtile() == 6);
@@ -112,25 +114,28 @@ public class TestPiece {
         Assertions.assertTrue(canCapture2);
 
         // en passant test
-        pawn = new Pawn(true, 6, 4);
-        pawn2 = new Pawn(false, 1, 5);
-        pawn3 = new Pawn(false, 1, 7);
-        board = quickSetUp(pawn, pawn2, pawn3);
-        board.movePiece(4, 4, pawn);
-        board.movePiece(4, 0, pawn3);
-        board.movePiece(4, 3, pawn);
-        board.movePiece(4, 2, pawn2);
-        validMoves = pawn.showValidMoves(board, pawn);
-        Assertions.assertEquals(2, validMoves.size());
-        canMove1space = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 2 && chessTile.getYtile() == 4);
-        canCapture1 = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 2 && chessTile.getYtile() == 5);
-        Assertions.assertTrue(canMove1space);
-        Assertions.assertTrue(canCapture1);
+
+        Pawn whitePawn = new Pawn(true, 6, 4);
+        Pawn blackPawn = new Pawn(false, 4, 3);
+        blackPawn.setHasMoved(true);
+        ChessBoard board = quickSetUp(whitePawn, blackPawn);
+        // 2. Act: White pawn does the 2-square move from (6,4) to (4,4).
+        board.movePiece(4, 4, whitePawn);
+        // 3. Now check black pawn's valid moves:
+        //    If en passant is implemented correctly, black should be able to capture
+        //    the white pawn en passant at (5,4).
+        ArrayList<ChessTile> blackMoves = blackPawn.showValidMoves(board, blackPawn, logic);
+
+        // 4. Assert: verify that (5,4) is in black pawn's valid moves.
+        assertEquals(2, blackMoves.size());
+        boolean canEnPassant = blackMoves.stream().anyMatch(tile -> tile.getXtile() == 2 && tile.getYtile() == 3);
+        assertTrue(canEnPassant);
 
 
     }
+
     @Test
-    public void showRookValidMoves() throws Exception{
+    public void showRookValidMoves() throws Exception {
         // test for piece blocking all moves
         Rook rook = new Rook(true, 5, 3);
         Pawn pawn = new Pawn(true, 5, 4);
@@ -138,7 +143,7 @@ public class TestPiece {
         Pawn pawn3 = new Pawn(true, 6, 3);
         Pawn pawn4 = new Pawn(true, 4, 3);
         board = quickSetUp(rook, pawn, pawn2, pawn3, pawn4);
-        ArrayList<ChessTile> validMoves = rook.showValidMoves(board, rook);
+        ArrayList<ChessTile> validMoves = rook.showValidMoves(board, rook, logic);
         Assertions.assertEquals(0, validMoves.size());
         boolean canMoveRight = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 5 && chessTile.getYtile() == 4);
         boolean canMoveLeft = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 5 && chessTile.getYtile() == 2);
@@ -153,7 +158,7 @@ public class TestPiece {
         // test for all moves open
         rook = new Rook(true, 4, 4);
         board = quickSetUp(rook);
-        validMoves = rook.showValidMoves(board, rook);
+        validMoves = rook.showValidMoves(board, rook, logic);
         Assertions.assertEquals(14, validMoves.size());
         canMoveUp = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 0 && chessTile.getYtile() == 4);
         canMoveBack = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 7 && chessTile.getYtile() == 4);
@@ -165,6 +170,7 @@ public class TestPiece {
         Assertions.assertTrue(canMoveRight);
 
     }
+
     @Test
     public void rookValidCapture() throws Exception {
         // White rook at (4,4) and enemy pawn at (4,6)
@@ -172,7 +178,7 @@ public class TestPiece {
         Pawn enemyPawn = new Pawn(false, 4, 6);
         ChessBoard board = quickSetUp(rook, enemyPawn);
 
-        ArrayList<ChessTile> validMoves = rook.showValidMoves(board, rook);
+        ArrayList<ChessTile> validMoves = rook.showValidMoves(board, rook, logic);
 
         boolean canCapture = validMoves.stream()
                 .anyMatch(chessTile -> chessTile.getXtile() == 4 && chessTile.getYtile() == 6);
@@ -182,6 +188,7 @@ public class TestPiece {
                 .anyMatch(chessTile -> chessTile.getXtile() == 4 && chessTile.getYtile() == 7);
         Assertions.assertFalse(canMovePastEnemy);
     }
+
     @Test
     public void showKnightValidMoves() throws Exception {
         // test for piece blocking all moves
@@ -195,7 +202,7 @@ public class TestPiece {
         Pawn pawn7 = new Pawn(true, 2, 5);
         Pawn pawn8 = new Pawn(true, 3, 6);
         board = quickSetUp(knight, pawn, pawn2, pawn3, pawn4, pawn5, pawn6, pawn7, pawn8);
-        ArrayList<ChessTile> validMoves = knight.showValidMoves(board, knight);
+        ArrayList<ChessTile> validMoves = knight.showValidMoves(board, knight, logic);
         Assertions.assertEquals(0, validMoves.size());
         boolean canMoveRightLUp = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 2 && chessTile.getYtile() == 3);
         boolean canMoveLeftLUp = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 3 && chessTile.getYtile() == 2);
@@ -205,7 +212,6 @@ public class TestPiece {
         boolean canMoveUpLRight = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 5 && chessTile.getYtile() == 6);
         boolean canMoveDownLLeft = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 2 && chessTile.getYtile() == 5);
         boolean canMoveDownLRight = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 3 && chessTile.getYtile() == 6);
-
 
 
         Assertions.assertFalse(canMoveDownLLeft);
@@ -218,11 +224,10 @@ public class TestPiece {
         Assertions.assertFalse(canMoveLeftLUp);
 
 
-
         // test for all moves open
         knight = new Knight(true, 4, 4);
         board = quickSetUp(knight);
-        validMoves = knight.showValidMoves(board, knight);
+        validMoves = knight.showValidMoves(board, knight, logic);
         Assertions.assertEquals(8, validMoves.size());
         canMoveRightLUp = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 2 && chessTile.getYtile() == 3);
         canMoveLeftLUp = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 3 && chessTile.getYtile() == 2);
@@ -232,7 +237,6 @@ public class TestPiece {
         canMoveUpLRight = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 5 && chessTile.getYtile() == 6);
         canMoveDownLLeft = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 2 && chessTile.getYtile() == 5);
         canMoveDownLRight = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 3 && chessTile.getYtile() == 6);
-
 
 
         Assertions.assertTrue(canMoveDownLLeft);
@@ -245,6 +249,7 @@ public class TestPiece {
         Assertions.assertTrue(canMoveLeftLUp);
 
     }
+
     @Test
     public void knightValidCapture() throws Exception {
         // White knight at (4,4), friendly pawn at (3,3), enemy pawn at (2,3)
@@ -253,19 +258,20 @@ public class TestPiece {
         Pawn enemyPawn = new Pawn(false, 2, 3);
         board = quickSetUp(knight, friendlyPawn, enemyPawn);
 
-        ArrayList<ChessTile> validMoves = knight.showValidMoves(board, knight);
+        ArrayList<ChessTile> validMoves = knight.showValidMoves(board, knight, logic);
 
         boolean canCapture = validMoves.stream()
                 .anyMatch(chessTile -> chessTile.getXtile() == 2 && chessTile.getYtile() == 3);
         Assertions.assertTrue(canCapture);
     }
+
     @Test
     public void kingShowValidMoves() throws Exception {
         // White king at (4,4), no other pieces
         King king = new King(true, 4, 4);
         board = quickSetUp(king);
 
-        ArrayList<ChessTile> validMoves = king.showValidMoves(board, king);
+        ArrayList<ChessTile> validMoves = king.showValidMoves(board, king, logic);
 
         // A king in the center typically has 8 possible moves
         Assertions.assertEquals(8, validMoves.size());
@@ -301,7 +307,7 @@ public class TestPiece {
         Pawn friendlyPawn = new Pawn(true, 4, 5);
         board = quickSetUp(king, friendlyPawn);
 
-        validMoves = king.showValidMoves(board, king);
+        validMoves = king.showValidMoves(board, king, logic);
 
         // The king should NOT be able to move onto (4,5) because a friendly piece is there.
         canMoveRight = validMoves.stream()
@@ -313,6 +319,7 @@ public class TestPiece {
         // Check that we have 7 valid moves total (assuming no board edge).
         Assertions.assertEquals(7, validMoves.size());
     }
+
     @Test
     public void KingValidShortCastle() throws Exception {
         // White king at (7,4) and white rook at (7,7) with clear squares between.
@@ -320,11 +327,12 @@ public class TestPiece {
         Rook whiteRook = new Rook(true, 7, 7);
         board = quickSetUp(whiteKing, whiteRook);
 
-        ArrayList<ChessTile> validMoves = whiteKing.showValidMoves(board, whiteKing);
+        ArrayList<ChessTile> validMoves = whiteKing.showValidMoves(board, whiteKing, logic);
 
         boolean canShortCastle = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 7 && chessTile.getYtile() == 6);
         Assertions.assertTrue(canShortCastle);
     }
+
     @Test
     public void KingValidLongCastleBlocked() throws Exception {
         // White king at (7,4), white rook at (7,0), and a friendly bishop at (7,2) blocking the path.
@@ -333,12 +341,13 @@ public class TestPiece {
         Bishop friendlyBishop = new Bishop(true, 7, 2);
         board = quickSetUp(whiteKing, whiteRook, friendlyBishop);
 
-        ArrayList<ChessTile> validMoves = whiteKing.showValidMoves(board, whiteKing);
+        ArrayList<ChessTile> validMoves = whiteKing.showValidMoves(board, whiteKing, logic);
 
         boolean canLongCastle = validMoves.stream()
                 .anyMatch(chessTile -> chessTile.getXtile() == 7 && chessTile.getYtile() == 2);
         Assertions.assertFalse(canLongCastle, "King should not be able to long castle because (7,2) is blocked.");
     }
+
     @Test
     public void KingValidMovesNoCastleAfterKingMoved() throws Exception {
         // White king at (7,4) and white rook at (7,7)
@@ -349,12 +358,13 @@ public class TestPiece {
         // Simulate that the king has moved previously.
         whiteKing.setHasMoved(true);
 
-        ArrayList<ChessTile> validMoves = whiteKing.showValidMoves(board, whiteKing);
+        ArrayList<ChessTile> validMoves = whiteKing.showValidMoves(board, whiteKing, logic);
 
         boolean canShortCastle = validMoves.stream()
                 .anyMatch(chessTile -> chessTile.getXtile() == 7 && chessTile.getYtile() == 6);
         Assertions.assertFalse(canShortCastle);
     }
+
     @Test
     public void validKingCapture() throws Exception {
         // White king at (4,4), black pawn at (3,4) (directly above the king)
@@ -362,7 +372,7 @@ public class TestPiece {
         Pawn enemyPawn = new Pawn(false, 3, 4);
         board = quickSetUp(king, enemyPawn);
 
-        ArrayList<ChessTile> validMoves = king.showValidMoves(board, king);
+        ArrayList<ChessTile> validMoves = king.showValidMoves(board, king, logic);
 
         // The king should be able to capture the enemy at (3,4).
         boolean canCapture = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 3 && chessTile.getYtile() == 4);
@@ -382,7 +392,7 @@ public class TestPiece {
         Pawn pawn7 = new Pawn(true, 3, 5);
         Pawn pawn8 = new Pawn(true, 3, 3);
         board = quickSetUp(queen, pawn, pawn2, pawn3, pawn4, pawn5, pawn6, pawn7, pawn8);
-        ArrayList<ChessTile> validMoves = queen.showValidMoves(board, queen);
+        ArrayList<ChessTile> validMoves = queen.showValidMoves(board, queen, logic);
         Assertions.assertEquals(0, validMoves.size());
         boolean canMoveRight = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 4 && chessTile.getYtile() == 5);
         boolean canMoveLeft = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 4 && chessTile.getYtile() == 3);
@@ -392,7 +402,6 @@ public class TestPiece {
         boolean canMoveUp = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 3 && chessTile.getYtile() == 4);
         boolean canMoveDownLeft = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 5 && chessTile.getYtile() == 3);
         boolean canMoveDownRight = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 5 && chessTile.getYtile() == 5);
-
 
 
         Assertions.assertFalse(canMoveDownLeft);
@@ -405,11 +414,10 @@ public class TestPiece {
         Assertions.assertFalse(canMoveUp);
 
 
-
         // test for all moves open
         queen = new Queen(true, 4, 4);
         board = quickSetUp(queen);
-        validMoves = queen.showValidMoves(board, queen);
+        validMoves = queen.showValidMoves(board, queen, logic);
         Assertions.assertEquals(27, validMoves.size());
         canMoveRight = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 4 && chessTile.getYtile() == 7);
         canMoveLeft = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 4 && chessTile.getYtile() == 0);
@@ -421,7 +429,6 @@ public class TestPiece {
         canMoveDownRight = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 7 && chessTile.getYtile() == 7);
 
 
-
         Assertions.assertTrue(canMoveRight);
         Assertions.assertTrue(canMoveLeft);
         Assertions.assertTrue(canMoveUpRight);
@@ -431,6 +438,7 @@ public class TestPiece {
         Assertions.assertTrue(canMoveDownLeft);
         Assertions.assertTrue(canMoveDownRight);
     }
+
     @Test
     public void queenValidCapture() throws Exception {
         // White queen at (4,4), black pawn at (4,7) (same column, below)
@@ -438,11 +446,12 @@ public class TestPiece {
         Pawn enemyPawn = new Pawn(false, 4, 7);
         board = quickSetUp(queen, enemyPawn);
 
-        ArrayList<ChessTile> validMoves = queen.showValidMoves(board, queen);
+        ArrayList<ChessTile> validMoves = queen.showValidMoves(board, queen, logic);
 
         boolean canCapture = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 4 && chessTile.getYtile() == 7);
         Assertions.assertTrue(canCapture);
     }
+
     @Test
     public void showBishopValidMoves() throws Exception {
         // test for all moves open
@@ -452,7 +461,7 @@ public class TestPiece {
         Pawn pawn3 = new Pawn(true, 3, 3);
         Pawn pawn4 = new Pawn(true, 3, 5);
         board = quickSetUp(bishop, pawn, pawn2, pawn3, pawn4);
-        ArrayList<ChessTile> validMoves = bishop.showValidMoves(board, bishop);
+        ArrayList<ChessTile> validMoves = bishop.showValidMoves(board, bishop, logic);
         Assertions.assertEquals(0, validMoves.size());
         boolean canMoveUpRight = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 3 && chessTile.getYtile() == 5);
         boolean canMoveUpLeft = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 3 && chessTile.getYtile() == 3);
@@ -467,7 +476,7 @@ public class TestPiece {
         // test for all moves open
         bishop = new Bishop(true, 4, 4);
         board = quickSetUp(bishop);
-        validMoves = bishop.showValidMoves(board, bishop);
+        validMoves = bishop.showValidMoves(board, bishop, logic);
         Assertions.assertEquals(13, validMoves.size());
         canMoveUpRight = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 1 && chessTile.getYtile() == 7);
         canMoveUpLeft = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 0 && chessTile.getYtile() == 0);
@@ -478,6 +487,7 @@ public class TestPiece {
         Assertions.assertTrue(canMoveDownRight);
         Assertions.assertTrue(canMoveDownLeft);
     }
+
     @Test
     public void bishopValidCapture() throws Exception {
         // White bishop at (4,4), black pawn at (2,2) (diagonally up-left)
@@ -485,7 +495,7 @@ public class TestPiece {
         Pawn enemyPawn = new Pawn(false, 2, 2);
         board = quickSetUp(bishop, enemyPawn);
 
-        ArrayList<ChessTile> validMoves = bishop.showValidMoves(board, bishop);
+        ArrayList<ChessTile> validMoves = bishop.showValidMoves(board, bishop, logic);
 
         boolean canCapture = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 2 && chessTile.getYtile() == 2);
         Assertions.assertTrue(canCapture);
@@ -537,4 +547,26 @@ public class TestPiece {
         Pawn blackPawn = new Pawn(false, 1, 4);
         Assertions.assertFalse(blackPawn.isWhite());
     }
+
+    @Test
+    public void whiteKingInCheckmate() {
+
+    }
+
+    @Test
+    public void blackKingInCheckmate() {
+
+    }
+
+    @Test
+    public void whiteKingInStalemate() {
+
+    }
+
+    @Test
+    public void blackKingInStalemate() {
+
+    }
+
 }
+

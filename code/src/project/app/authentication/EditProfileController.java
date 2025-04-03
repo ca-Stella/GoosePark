@@ -1,11 +1,13 @@
 package project.app.authentication;
 
-import project.app.AbstractController;
+import javafx.stage.Stage;
+import project.app.ListeningWindowController;
 
-public class EditProfileController extends AbstractController {
-	public EditProfileController() {
-		super("");
+public class EditProfileController extends ListeningWindowController {
+	public EditProfileController(Stage stage) {
+		super(stage, "edit-profile.fxml");
 	}
 
 	// up to the authentication team to fill out
+	// use switchWindow() !
 }

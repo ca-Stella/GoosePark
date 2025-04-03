@@ -1,7 +1,9 @@
 package project.app.games.tictactoe;
 
+import javafx.stage.Stage;
 import project.app.games.AbstractGameController;
 import project.data.authentication.User;
+import project.data.matchmaking.Match;
 import project.net.Server;
 import javafx.scene.control.Button;
 import project.data.games.tictactoe.TicTacToeGameLogic;
@@ -9,8 +11,8 @@ import project.data.games.tictactoe.TicTacToeGameLogic;
 public class TicTacToeController extends AbstractGameController {
     private TicTacToeGameLogic Game;
 
-	public TicTacToeController(User player, User opponent, Server server) {
-		super(player, opponent, server, "");
+	public TicTacToeController(Stage stage, Match match) {
+		super(stage, "tictactoe.fxml", match);
 	}
 
 

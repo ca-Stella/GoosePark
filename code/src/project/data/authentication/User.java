@@ -20,8 +20,9 @@ public class User {
     private int elo;
     private ArrayList<GameData> gameHistory;
     private boolean isLoggedin;
-    private ArrayList<User> friendsList;
-    private ArrayList<User> pendingFriendRequests;
+    private ArrayList<Integer> friendsList;
+    private ArrayList<Integer> pendingFriendRequests;
+    private final int USER_ID;
     //---END OF ATTRIBUTES---
 
     /**
@@ -30,11 +31,13 @@ public class User {
      * @param  user Username
      * @param  email Email
      * @param  pass Password
+     * @param  userID Unique identifier for the user
      * @author Person1
      */
-    protected User(String user, String email, String pass){
+    protected User(String user, String email, String pass, int userID){
         //initialize default value for elo
         //initialize array list gameHistory
+        this.USER_ID = userID;
     }
 
     /**
@@ -130,45 +133,55 @@ public class User {
     /**
      * Removes a friend from the user's friends list. Should not be used to update it directly
      *
-     * @param  friend Friend to remove
+     * @param  friendID User ID of the friend to remove
      * @author Person1
      */
-    protected void removeFriend(User friend){
+    protected void removeFriend(int friendID){
         //code
     }
 
     /**
-     * Removes a friend to the user's friends list. Should not be used to update it directly
+     * Adds a friend to the user's friends list. Should not be used to update it directly
      *
-     * @param  player Player to add as a friend
+     * @param  playerID Player ID to add as a friend
      * @author Person1
      */
-    protected void addFriend(User player){
+    protected void addFriend(int playerID){
         //code
     }
 
     /**
      * Removes a player from the user's friend requests. Should not be used to update it directly
      *
-     * @param  player Player to remove from friend requests
+     * @param  playerID Player ID to remove from friend requests
      * @author Person1
      */
-    protected void removeFriendRequest(User player){
+    protected void removeFriendRequest(int playerID){
         //code
     }
 
     /**
      * Adds a player to the user's friend requests. Should not be used to update it directly
      *
-     * @param  player Player to add to friend requests
+     * @param  playerID Player ID to add to friend requests
      * @author Person1
      */
-    protected void addFriendRequest(User player){
+    protected void addFriendRequest(int playerID){
         //code
     }
     //----END OF CLASS SETTERS----
 
     //--------CLASS GETTERS-------
+    /**
+     * Returns user's ID
+     *
+     * @return User's ID
+     * @author Jason Duong
+     */
+    public int getUserID(){
+        return this.USER_ID;
+    }
+
     /**
      * Returns user's number of login attempts
      *
@@ -192,20 +205,20 @@ public class User {
     /**
      * Returns the user's friends list
      *
-     * @return Array list of type User
+     * @return Array list of type Integer
      * @author Person1
      */
-    public ArrayList<User> getFriendsList(){
+    public ArrayList<Integer> getFriendsList(){
         return null;
     }
 
     /**
      * Returns the user's friend requests
      *
-     * @return Array list of type User
+     * @return Array list of type Integer
      * @author Person1
      */
-    public ArrayList<User> getFriendRequests(){
+    public ArrayList<Integer> getFriendRequests(){
         return null;
     }
 

@@ -4,20 +4,43 @@ package project.data.games.chess;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * The King class represents a king piece in a chess game.
+ * It extends the Piece class and provides the implementation for showing valid moves for a king.
+ *
+ * @Author
+ * Eric Moore
+ * Tysen Meroniuk
+ */
 public class King extends Piece {
 
+    /**
+     * Constructs a King piece with the specified color and position.
+     *
+     * @param white true if the king is white, false if black
+     * @param x the x-coordinate of the king's position
+     * @param y the y-coordinate of the king's position
+     */
     public King(boolean white, int x, int y) {
         super(PieceType.KING, white, x, y);
     }
-    ChessGameLogic chessGameLogic = new ChessGameLogic();
+
 
     private static final int[][] KING_OFFSETS = {
             {1, 0}, {1, 1}, {0, 1}, {-1, 1},
             {-1, 0}, {-1, -1}, {0, -1}, {1, -1}
     };
 
+    /**
+     * Returns a list of valid moves for a king piece.
+     *
+     * @param board the chess board
+     * @param piece the king piece
+     * @param logic the chess game logic
+     * @return a list of valid moves for the king piece
+     */
     @Override
-    public ArrayList<ChessTile> showValidMoves(ChessBoard board, Piece piece) {
+    public ArrayList<ChessTile> showValidMoves(ChessBoard board, Piece piece, ChessGameLogic logic) {
         int x = piece.getX();
         int y = piece.getY();
         ArrayList<ChessTile> validMoves = new ArrayList<>();
@@ -25,11 +48,11 @@ public class King extends Piece {
         for(int[] move : potentialMoves){
             int targetX = move[0];
             int targetY = move[1];
-            if(chessGameLogic.isValidMove(targetX, targetY, piece, board) && board.getBoard().get(targetX).get(targetY).getPiece() == null){
+            if(logic.isValidMove(targetX, targetY, piece, board) && board.getBoard().get(targetX).get(targetY).getPiece() == null){
                 validMoves.add(board.getBoard().get(targetX).get(targetY));
             }
-            else if(chessGameLogic.isValidMove(targetX, targetY, piece, board) && board.getBoard().get(targetX).get(targetY).getPiece() != null){
-                if(chessGameLogic.checkForCapture(targetX, targetY, piece, board)){
+            else if(logic.isValidMove(targetX, targetY, piece, board) && board.getBoard().get(targetX).get(targetY).getPiece() != null){
+                if(logic.checkForCapture(targetX, targetY, piece, board)){
                     validMoves.add(board.getBoard().get(targetX).get(targetY));
                 }
             }
@@ -70,6 +93,13 @@ public class King extends Piece {
         return validMoves;
     }
 
+
+    /**
+     * Returns a list of potential moves for a king piece.
+     *
+     * @param piece the king piece
+     * @return a list of potential moves for the king piece
+     */
     private List<int[]> potentialKingMoves(Piece piece) {
         int x = piece.getX();
         int y = piece.getY();

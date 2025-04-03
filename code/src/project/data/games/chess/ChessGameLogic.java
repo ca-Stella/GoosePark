@@ -2,23 +2,45 @@ package project.data.games.chess;
 
 import javafx.scene.control.ChoiceDialog;
 import project.app.games.chess.ChessController;
+import project.data.games.AbstractBoard;
+import project.data.games.IGameLogic;
+import project.data.games.WinState;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Optional;
 
-public class ChessGameLogic {
-    ChessController chessController;
+/**
+ * The ChessGameLogic class represents the game logic for a chess game.
+ * It implements the IGameLogic interface and provides the implementation for the game logic.
+ *
+ * @Author
+ * Eric Moore
+ * Tysen Meroniuk
+ */
+public class ChessGameLogic implements IGameLogic {
+    ChessBoard board;
+    WinState winState = WinState.NONE;
     //write java doc
     //main function to help us test
+
+    /**
+     * Constructs a ChessGameLogic object with the specified chess board.
+     *
+     * @param board the chess board
+     */
+    public ChessGameLogic(ChessBoard board) {
+        this.board = board;
+    }
+
     /**
      * This method checks for Check
      * int 1 is white king in check
      * int 2 is black king in check
      * int 3 is both kings in check
      * int 0 is no king in check
-     * @param board
-     * @return int[]
+     * @param board board to check
+     * @return int that represents the check status
      */
     public int checkForCheck(ChessBoard board, Piece piece, int x, int y){
         //then call checks
@@ -31,7 +53,7 @@ public class ChessGameLogic {
 
         if(piece.isWhite()){
             for(Piece blackPiece : board.blackPieces){
-                for(ChessTile validMove : blackPiece.showValidMoves(board, blackPiece)){
+                for(ChessTile validMove : blackPiece.showValidMoves(board, blackPiece, this)){
                     if(validMove.getPiece() != null && validMove.getPiece().getType() == PieceType.KING && validMove.getPiece().isWhite()){
                         checkStatus = 1;
                     }
@@ -41,7 +63,7 @@ public class ChessGameLogic {
             board.flipBoard();
 
             for(Piece whitePiece : board.whitePieces){
-                for(ChessTile validMove : whitePiece.showValidMoves(board, whitePiece)){
+                for(ChessTile validMove : whitePiece.showValidMoves(board, whitePiece, this)){
                     if(validMove.getPiece() != null && validMove.getPiece().getType() == PieceType.KING && !validMove.getPiece().isWhite()){
                         if(checkStatus == 1){
                             checkStatus = 3;
@@ -54,7 +76,7 @@ public class ChessGameLogic {
             }
         }else{
             for(Piece whitePiece : board.whitePieces){
-                for(ChessTile validMove : whitePiece.showValidMoves(board, whitePiece)){
+                for(ChessTile validMove : whitePiece.showValidMoves(board, whitePiece, this)){
                     System.out.printf("We are checking the attacking piece moves: %d %d\n", validMove.getXtile(), validMove.getYtile());
                     if(validMove.getPiece() != null && validMove.getPiece().getType() == PieceType.KING && !validMove.getPiece().isWhite()){
                         checkStatus = 2;
@@ -65,7 +87,7 @@ public class ChessGameLogic {
             board.flipBoard();
 
             for(Piece blackPiece : board.blackPieces){
-                for(ChessTile validMove : blackPiece.showValidMoves(board, blackPiece)){
+                for(ChessTile validMove : blackPiece.showValidMoves(board, blackPiece, this)){
                     if(validMove.getPiece() != null && validMove.getPiece().getType() == PieceType.KING && validMove.getPiece().isWhite()){
                         if(checkStatus == 2){
                             checkStatus = 3;
@@ -85,9 +107,15 @@ public class ChessGameLogic {
         System.out.println("checkStatus: " + checkStatus);
         return checkStatus;
     }
+
+    /**
+     * This method checks for Checkmate
+     * @param board board to check
+     * @return boolean
+     */
     public boolean checkForCheckmate(ChessBoard board, ArrayList<Piece> activePieces, boolean white){
         for ( Piece piece : new ArrayList<>(activePieces)){
-            ArrayList<ChessTile> validMoves = piece.showValidMoves(board, piece);
+            ArrayList<ChessTile> validMoves = piece.showValidMoves(board, piece, this);
             for(ChessTile validMove : validMoves){
                 int checkStatus1 = checkForCheck(board, piece, validMove.getXtile(), validMove.getYtile());
                 if (white) {
@@ -105,14 +133,45 @@ public class ChessGameLogic {
         System.out.println("King is in Checkmate");
         return true;
     }
-    public boolean checkForForcedStalemate(){
-        return false;
+
+    /**
+     * This method checks for Stalemate
+     * @param board board to check
+     * @return boolean
+     */
+    public boolean checkForForcedStalemate(ChessBoard board, ArrayList<Piece> activePieces, boolean white){
+        // check if the king is not in check but every move puts the king in check
+        for ( Piece piece : new ArrayList<>(activePieces)){
+            ArrayList<ChessTile> validMoves = piece.showValidMoves(board, piece, this);
+            for(ChessTile validMove : validMoves){
+                int checkStatus1 = checkForCheck(board, piece, validMove.getXtile(), validMove.getYtile());
+                if (white) {
+                    if (checkStatus1 == 0 || checkStatus1 == 2) {
+                        return false;
+                    }
+                } else {
+                    if (checkStatus1 == 0 || checkStatus1 == 1) {
+                        return false;
+                    }
+                }
+            }
+        }
+
+        System.out.println("King is in Stalemate");
+        return true;
     }
     public boolean gambleSuccess(){
         return false;
     }
 
-
+    /**
+     * This method checks if a move is valid
+     * @param x x coordinate of the move
+     * @param y y coordinate of the move
+     * @param piece piece to move
+     * @param board board to check
+     * @return boolean
+     */
     public boolean isValidMove(int x, int y, Piece piece, ChessBoard board){
         boolean valid;
         if(x >= board.getBoard().size() || y >= board.getBoard().size() || x < 0 || y < 0){
@@ -128,10 +187,25 @@ public class ChessGameLogic {
 
         return valid;
     }
+
+    /**
+     * This method checks if a move is a capture
+     * @param x x coordinate of the move
+     * @param y y coordinate of the move
+     * @param piece piece to move
+     * @param board board to check
+     * @return boolean
+     */
     public boolean checkForCapture(int x, int y, Piece piece, ChessBoard board){
         return board.getBoard().get(x).get(y).getPiece().isWhite() != piece.isWhite();
     }
 
+    /**
+     * This method promotes a pawn
+     * @param piece piece to promote
+     * @param board board to check
+     * @return Piece
+     */
     public Piece promotePiece(Piece piece, ChessBoard board){
         if (board.whiteTurn && piece.getType() == PieceType.PAWN){
             if(piece.getX() == 0 && piece.isWhite()){
@@ -157,6 +231,13 @@ public class ChessGameLogic {
         return piece;
     }
 
+    /**
+     * This method replaces a pawn with a chosen piece
+     * @param board board to check
+     * @param piece piece to replace
+     * @param chosenType type of piece to replace with
+     * @return Piece
+     */
     private Piece replacePawn(ChessBoard board, Piece piece, PieceType chosenType) {
         int x = piece.getX();
         int y = piece.getY();
@@ -198,6 +279,10 @@ public class ChessGameLogic {
         return newPiece;
     }
 
+    /**
+     * This method prompts the player to choose a piece for promotion
+     * @return PieceType
+     */
     public PieceType piecePromotionChoice(){
         ChoiceDialog<String> dialog = new ChoiceDialog<>("Queen", Arrays.asList("Queen", "Rook", "Bishop", "Knight"));
         dialog.setTitle("Pawn Promotion");
@@ -223,4 +308,83 @@ public class ChessGameLogic {
         return PieceType.QUEEN;
     }
 
+
+    /**
+     * This method checks if the game has ended
+     * @return boolean
+     */
+    @Override
+    public boolean checkGameEnd() {
+        boolean playerTurn = board.whiteTurn;
+
+        // Get the active pieces
+        ArrayList<Piece> activePieces = playerTurn ? board.whitePieces : board.blackPieces;
+
+        // Check if that side is in checkmate
+        if (checkForCheckmate(board, activePieces, !playerTurn)) {
+            // Possibly set winState to WIN or LOSS, etc.
+            this.winState = WinState.WIN;
+            return true;
+        } if(checkForForcedStalemate(board, activePieces, !playerTurn)){
+            this.winState = WinState.TIE;
+            return true;
+        }
+
+
+        // You could also check for stalemate or other conditions here.
+        return false;
+    }
+
+    /**
+     * This method gets the game end state
+     * @return WinState
+     */
+    @Override
+    public WinState getGameEndState() {
+        return winState;
+    }
+
+    /**
+     * This method gets the game board
+     * @return AbstractBoard
+     */
+    @Override
+    public void updateBoard() {
+
+    }
+
+    /**
+     * This method receives a move
+     * @param board board to receive move
+     */
+    @Override
+    public void receiveMove(AbstractBoard board) {
+
+    }
+
+    /**
+     * This method shows an invalid move
+     */
+    @Override
+    public void showInvalidMove() {
+
+    }
+
+    /**
+     * This method shows a valid move
+     */
+    @Override
+    public AbstractBoard toBoard() {
+        return null;
+    }
+
+    /**
+     * This method sends a move to the network
+     * @param string move to send
+     * @return boolean
+     */
+    @Override
+    public boolean sendToNet(String string) {
+        return false;
+    }
 }
