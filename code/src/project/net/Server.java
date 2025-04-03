@@ -75,19 +75,30 @@ public final class Server {
 
 
     /**
+     * Handles client requests and sends responses.
      *
      * @param request request to the server
      * @param originUserID the ID of the player sending the request
      * @return true if the request was processed and handled, false otherwise
      */
     public static boolean handleRequest(Message request, String originUserID) {
+
+        ClientHandler clientHandler = getClientHandlerByID(originUserID);
+        if (clientHandler == null) {
+            return false;
+        }
+
+        boolean req;
         switch (request.type) {
             case JOIN_QUEUE: {
                 // MAKE SURE THE CLIENT IS PASSING AN OBJET STRUCTURED LIKE THIS
                 List<Object> requestData = (List) request.data;
                 User user = (User) requestData.get(0);
                 MatchManager.GameType gameType = (MatchManager.GameType) requestData.get(1);
-                return joinQueue(user, gameType);
+
+                req = joinQueue(user, gameType);
+                clientHandler.sendResponse(new Message(MessageType.ACKNOWLEDGEMENT, req));
+                return req;
             }
             case LEAVE_QUEUE: {
                 // THIS PROBABLY WILL NEED TO CHANGE BECAUSE I DON'T THINK THE
@@ -95,45 +106,55 @@ public final class Server {
                 List<Object> requestData = (List) request.data;
                 User user = (User) requestData.get(0);
                 MatchManager.GameType gameType = (MatchManager.GameType) requestData.get(1);
-                return leaveQueue(user, gameType);
+
+                req = leaveQueue(user, gameType);
+                clientHandler.sendResponse(new Message(MessageType.ACKNOWLEDGEMENT, req));
+                return req;
             }
             case SEND_MOVE:
-                return sendMove(request.data, originUserID);
+                req = sendMove(request.data, originUserID);
+                clientHandler.sendResponse(new Message(MessageType.ACKNOWLEDGEMENT, req));
+                return req;
             case SEND_CHAT_MESSAGE:
-                return sendChatMessage(request.data, originUserID);
+                req = sendChatMessage(request.data, originUserID);
+                clientHandler.sendResponse(new Message(MessageType.ACKNOWLEDGEMENT, req));
+                return req;
             case SEND_FRIEND_REQUEST:
                 Client.FriendRequest friendRequest = (Client.FriendRequest) request.data;
-                return sendFriendRequest(friendRequest);
+                req = sendFriendRequest(friendRequest);
+                clientHandler.sendResponse(new Message(MessageType.ACKNOWLEDGEMENT, req));
+                return req;
             case END_GAME:
                 // MAKE SURE CLIENT SIDE ENDGAME METHOD PASSES GAMEID, NOT GAMEDATA: it does
                 // AND MAKE SURE THIS IS STRUCTURED CORRECTLY
                 ArrayList<Object> requestData = (ArrayList) request.data;
                 String gameID = (String) requestData.get(0);
                 String winner = (String) requestData.get(1);
-                return endGame(gameID, winner);
+
+                req = endGame(gameID, winner);
+                clientHandler.sendResponse(new Message(MessageType.ACKNOWLEDGEMENT, req));
+                return req;
             case GET_ONLINE_USERS:
-                ClientHandler clientHandler = getClientHandlerByID(originUserID);
-                if(clientHandler != null){
-                    ArrayList<User> onlineUsers = Server.getOnlineUsers();
-                    clientHandler.sendResponse(new Message(MessageType.SYNCHRONOUS_RESPONSE,onlineUsers));
-                    return true;
-                }
-                return false;
+                ArrayList<User> onlineUsers = Server.getOnlineUsers();
+                clientHandler.sendResponse(new Message(MessageType.SYNCHRONOUS_RESPONSE, onlineUsers));
+                return true;
             case CHALLENGE_PLAYER:
                 Client.ChallengeRequest challengeRequest = (Client.ChallengeRequest) request.data;
-                return challengePlayer(challengeRequest);
+                req = challengePlayer(challengeRequest);
+                clientHandler.sendResponse(new Message(MessageType.ACKNOWLEDGEMENT, req));
+                return req;
             default:
                 return false;
         }
+
     }
 
 
     /**
      * Get the client handler by userID
-     * if the userID is not found, returns null
      *
-     * @param userID
-     * @return
+     * @param userID ID of user
+     * @return ClientHandler of user, null if user not found
      */
     private static ClientHandler getClientHandlerByID(String userID) {
         for (int i = 0; i < clients.size(); i++) {
