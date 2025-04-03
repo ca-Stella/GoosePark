@@ -39,7 +39,7 @@ public class LogInUser {
         //----------------------------------------------------------------
 
         //--Checks if the given password matches the password associated with the given email--
-        if (PasswordUtility.verifyPassword(password,player.getPassword())) {//The provided password does not match the password associated with the given email
+        if (!PasswordUtility.verifyPassword(password,player.getPassword())) {//The provided password does not match the password associated with the given email
             player.setNumberOfLoginAttempts(player.getNumberOfLoginAttempts() + 1);//Increases the number of login attempts by 1
             if (player.getNumberOfLoginAttempts() >= 5) {//Player has reached the number of allowed log in attempts (5)
                 player.setAccountLockedStatus(true);//Locks the user's account after they failed to log in 5 times

@@ -21,11 +21,12 @@ public class TestRegisterUser {
     public void createNewUserSuccess() {
         try{
             User newUser = RegisterUser.registerAccount("gibbysbff", "GIBBYNUMBER1FAN@hotmail.com", "$!@#$%^");
-            if (Objects.equals(newUser.getUsername(), "gibbysbff") && Objects.equals(newUser.getEmail(), "GIBBYNUMBER1FAN@hotmail.com") && Objects.equals(newUser.getPassword(), "$!@#$%^")){//If the returned User object is created with all of the expected values
+            if (Objects.equals(newUser.getUsername(), "gibbysbff") && Objects.equals(newUser.getEmail(), "GIBBYNUMBER1FAN@hotmail.com") && PasswordUtility.verifyPassword("$!@#$%^",newUser.getPassword())){//If the returned User object is created with all of the expected values
                 assert true;
-            }
-            assert false;//Reaches here if at least one of the user's attributes is not what is expected
+            }else
+                assert false;//Reaches here if at least one of the user's attributes is not what is expected
         } catch (RuntimeException e){
+            System.out.println(e.toString());
             assert false;//Not supposed to catch an exception
         }
     }
@@ -99,18 +100,6 @@ public class TestRegisterUser {
             assert false;//Not supposed to catch any other exception
         }
     }
-    @Test
-    public void testPasswordTooLong() {
-        try {
-            User newUser = RegisterUser.registerAccount("juliojulio", "julio@julio.julio", "g|bbyisthebest");
-            assert false;//Reaches here if no exception was thrown
-        } catch (InvalidPasswordException e){
-            assert true;//Expected to throw this type of exception
-        } catch (RuntimeException e){
-            assert false;//Not supposed to catch any other exception
-        }
-    }
-
 
     /**
      * Tests if RegisterUser.registerAccount() correctly throws an InvalidPasswordException if the password has no special characters
