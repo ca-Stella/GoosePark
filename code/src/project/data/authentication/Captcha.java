@@ -25,7 +25,16 @@ public class Captcha {
 
     private String code;
 
-    protected Captcha(File captchaFile, int attempts){
+
+    public File getCaptchaFile() {
+        return captchaFile;
+    }
+
+    public int getAttempts() {
+        return attempts;
+    }
+
+    public Captcha(){
         this.captchaFile = getRandomCaptcha();
         this.attempts = 0;
         this.code = getCode();
