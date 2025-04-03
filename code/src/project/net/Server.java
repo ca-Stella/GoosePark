@@ -83,13 +83,6 @@ public final class Server {
      * @return true if the request was processed and handled, false otherwise
      */
     public static boolean handleRequest(Message request, String originUserID) {
-
-        ClientHandler clientHandler = getClientHandlerByID(originUserID);
-        if (clientHandler == null) {
-            return false;
-        }
-
-        boolean req;
         switch (request.type) {
             case JOIN_QUEUE: {
                 // MAKE SURE THE CLIENT IS PASSING AN OBJET STRUCTURED LIKE THIS
@@ -120,10 +113,6 @@ public final class Server {
                 String gameID = (String) requestData.get(0);
                 String winner = (String) requestData.get(1);
                 return endGame(gameID, winner);
-            case GET_ONLINE_USERS:
-                ArrayList<User> onlineUsers = Server.getOnlineUsers();
-                clientHandler.sendResponse(new Message(MessageType.SYNCHRONOUS_RESPONSE, onlineUsers));
-                return true;
             case CHALLENGE_PLAYER:
                 Client.ChallengeRequest challengeRequest = (Client.ChallengeRequest) request.data;
                 return challengePlayer(challengeRequest);
