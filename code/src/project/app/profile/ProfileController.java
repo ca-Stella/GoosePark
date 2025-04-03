@@ -1,24 +1,43 @@
 package project.app.profile;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.Pane;
 import javafx.scene.shape.Circle;
+import javafx.fxml.FXML;
 import javafx.stage.Stage;
 import project.app.AbstractController;
+import project.app.ListeningWindowController;
+import project.app.LogoutButton;
+import project.app.authentication.EditProfileController;
+import project.app.authentication.LogInController;
+import project.data.authentication.GameData;
 import project.app.authentication.EditProfileController;
 import project.app.authentication.LogInController;
 import project.data.authentication.GameData;
 import project.data.authentication.User;
 
-public class ProfileController extends AbstractController {
+public class ProfileController extends ListeningWindowController {
+
+	@FXML private Button backButton; //TODO - GUI (will insert and change later)
+
+	@FXML private Label numLossLabel; // TODO label to edit with number of losses
+
+	@FXML private Label numRankLabel; // TODO label to edit with rank number
+
+	@FXML private Label numWinsLabel; // TODO label to edit with number of wins
+
+
 	@FXML private Label statusLabel;
 	@FXML private Circle statusCircle;
 	@FXML private Label usernameLabel;
 	@FXML private ImageView profileImageView;
-	@FXML private Button logOutButton;
+	@FXML private Button logoutButton;
+	@FXML private Pane logoutPane;
 	@FXML private Button profileButton;
 	@FXML private ListView<GameData> gameHistoryListView;
 	@FXML private ListView<User> friendsListView;
@@ -31,7 +50,10 @@ public class ProfileController extends AbstractController {
 	}
 
 	@Override
-	protected void connect() {
+	protected void initialize() {
+
+		logoutButton = (Button) new LogoutButton(getStage()).load();
+		logoutPane.getChildren().add(logoutButton);
 		/* TODO:
 		 * set the username
 		 * set the status // this will have to be checked periodically to be up to date
@@ -55,8 +77,7 @@ public class ProfileController extends AbstractController {
 
 	@FXML
 	private void onEditProfile() {
-		EditProfileController editProfileController = new EditProfileController(getStage());
-		editProfileController.start();
+		switchWindow(new EditProfileController(getStage()));
 	}
 
 	@FXML
@@ -73,12 +94,9 @@ public class ProfileController extends AbstractController {
 		// TODO: remove the friend from friends list and update the database and refresh the friendsListView
 	}
 
+	//TODO GUI - will delete later
 	@FXML
-	private void onLogOut() {
-		// TODO: log the player out
-		// TODO: set the player status to offline
+	void onBackButton() {
 
-		LogInController logInController = new LogInController(getStage());
-		logInController.start();
 	}
 }

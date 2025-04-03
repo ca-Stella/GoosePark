@@ -9,6 +9,7 @@ import project.app.games.AbstractGameController;
 import project.data.authentication.User;
 import project.data.games.chess.ChessBoard;
 import project.data.games.chess.PieceType;
+import project.data.matchmaking.Match;
 import project.net.Server;
 
 import java.util.Arrays;
@@ -21,20 +22,13 @@ public class ChessController extends AbstractGameController {
 	/**
 	 * Create a chess controller.
 	 * @param stage The stage the application is running on.
-	 * @param gameID The gameID of this game.
-	 * @param initialPlayer The player who is starting this game.
-	 * @param opponent The opponent of the player on the client.
+	 * @param match The match for this game
 	 */
-	public ChessController(Stage stage, String gameID, User initialPlayer, User opponent) {
-		super(stage, "chess-view.fxml", gameID, initialPlayer, opponent);
+	public ChessController(Stage stage, Match match) {
+		super(stage, "chess-view.fxml", match);
 	}
 
-//	@Override
-//	protected void initialize() {
-//		ChessBoard chessBoard = new ChessBoard(grid);
-//		chessBoard.initializeBoard();
-//	}
-	@FXML
+	@Override
 	protected void initialize() {
 		System.out.println("ChessController initialize() called.");
 
