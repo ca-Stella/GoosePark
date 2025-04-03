@@ -45,20 +45,20 @@ public class ChessController extends AbstractGameController {
 
 		// Add the chess grid to the gamePane (which is your background Pane)
 		gamePane.getChildren().add(chessGrid);
-//		chessGrid.toFront();
-//		chessGrid.setMouseTransparent(false);
-//		gamePane.setMouseTransparent(false);
-		gamePane.widthProperty().addListener((obs, oldVal, newVal) -> {
-			double paneWidth = newVal.doubleValue();
-			double gridWidth = chessGrid.getPrefWidth();
-			chessGrid.setLayoutX((paneWidth - gridWidth) / 2);
-		});
-
-		gamePane.heightProperty().addListener((obs, oldVal, newVal) -> {
-			double paneHeight = newVal.doubleValue();
-			double gridHeight = chessGrid.getPrefHeight();
-			chessGrid.setLayoutY((paneHeight - gridHeight) / 2);
-		});
+		chessGrid.toFront();
+		chessGrid.setMouseTransparent(false);
+		gamePane.setMouseTransparent(false);
+//		gamePane.widthProperty().addListener((obs, oldVal, newVal) -> {
+//			double paneWidth = newVal.doubleValue();
+//			double gridWidth = chessGrid.getPrefWidth();
+//			chessGrid.setLayoutX((paneWidth - gridWidth) / 2);
+//		});
+//
+//		gamePane.heightProperty().addListener((obs, oldVal, newVal) -> {
+//			double paneHeight = newVal.doubleValue();
+//			double gridHeight = chessGrid.getPrefHeight();
+//			chessGrid.setLayoutY((paneHeight - gridHeight) / 2);
+//		});
 
 
 		// Now pass the chessGrid to your ChessBoard so it can add tiles to it.
