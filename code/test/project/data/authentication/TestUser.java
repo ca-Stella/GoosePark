@@ -45,7 +45,7 @@ public class TestUser {
      */
     @Test
     public void testGetWinCount() {
-        User user = RegisterUser.registerAccount("hethe", "w@w.w", "aowijfosijef+++++++++");
+        User user = RegisterUser.registerAccount("hethe", "wawd@wawd.wawdd", "aowijfosijef+++++++++");
         User opponent = RegisterUser.registerAccount("fawfawf", "awodij@aoiwjoaiwjgoijseg.com", "aoijeg+_{{:FLE");
 
         //--Add wins to user--
@@ -63,7 +63,7 @@ public class TestUser {
      */
     @Test
     public void testGetLossCount() {
-        User user = RegisterUser.registerAccount("hethe", "w@w.w", "aowijfosijef+++++++++");
+        User user = RegisterUser.registerAccount("hethe", "wawd@wddd.wddd", "aowijfosijef+++++++++");
         User opponent = RegisterUser.registerAccount("fawfawf", "awodij@aoiwjoaiwjg.oijseg.com", "aoijeg+_{{:FLE");
 
         //--Add losses to user--
