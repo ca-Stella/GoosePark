@@ -3,6 +3,7 @@ package project.app.games.chess;
 import javafx.fxml.FXML;
 import javafx.scene.control.ChoiceDialog;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 import project.app.games.AbstractGameController;
 import project.data.authentication.User;
@@ -14,7 +15,7 @@ import java.util.Arrays;
 import java.util.Optional;
 
 public class ChessController extends AbstractGameController {
-	@FXML private GridPane grid;
+	@FXML private Pane gamePane;
 	private ChessBoard board;
 
 	/**
@@ -35,8 +36,22 @@ public class ChessController extends AbstractGameController {
 //	}
 	@FXML
 	protected void initialize() {
-		board = new ChessBoard(grid);
-		// set up the board
+		System.out.println("ChessController initialize() called.");
+
+		// Create a new GridPane for the chess board.
+		GridPane chessGrid = new GridPane();
+		// Optionally, set preferred size, style, etc.
+		chessGrid.setPrefSize(400, 400);
+
+		// Add the chess grid to the gamePane (which is your background Pane)
+		gamePane.getChildren().add(chessGrid);
+		chessGrid.toFront();
+		chessGrid.setMouseTransparent(false);
+		gamePane.setMouseTransparent(false);
+
+
+		// Now pass the chessGrid to your ChessBoard so it can add tiles to it.
+		ChessBoard board = new ChessBoard(chessGrid);
 		board.initializePieces();
 	}
 
