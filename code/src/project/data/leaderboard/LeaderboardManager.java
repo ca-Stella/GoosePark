@@ -1,4 +1,5 @@
 package project.data.leaderboard;
+import project.data.authentication.GameData;
 import project.data.authentication.User;
 import project.data.matchmaking.MatchManager;
 
@@ -162,9 +163,29 @@ public class LeaderboardManager {
         }
         else { // need to figure out how to get the amount of wins for a specific game type.
             users.sort((o1, o2) -> {
-                        int o1Elo = o1.getElo(GameType);
-                        int o2Elo = o2.getElo(GameType);
-                        return Integer.compare(o1Elo, o2Elo);
+                        ArrayList<GameData> o1Games = o1.getGameHistory();
+                        ArrayList<GameData> o2Games = o2.getGameHistory();
+
+                        int o1Wins = 0;
+                        int o2Wins = 0;
+
+
+                        for (GameData game : o1Games) {
+                            if (GameType.getPrefix().equals(game.getGameID().substring(0, 3))) {
+                                if (game.getGameResult() == GameData.GameResult.WIN) {
+                                    o1Wins++;
+                                }
+                            };
+                        }
+
+                        for (GameData game : o2Games) {
+                            if (GameType.getPrefix().equals(game.getGameID().substring(0, 3))) {
+                                if (game.getGameResult() == GameData.GameResult.WIN) {
+                                    o2Wins++;
+                                }
+                            }
+                        }
+                        return Integer.compare(o1Wins, o2Wins);
                     }
             );
         }
@@ -189,9 +210,41 @@ public class LeaderboardManager {
         }
         else { // need to figure out how to get the win rate for a specific game type.
             users.sort((o1, o2) -> {
-                        int o1Elo = o1.getElo(GameType);
-                        int o2Elo = o2.getElo(GameType);
-                        return Integer.compare(o1Elo, o2Elo);
+                        ArrayList<GameData> o1Games = o1.getGameHistory();
+                        ArrayList<GameData> o2Games = o2.getGameHistory();
+
+                        int o1Wins = 0;
+                        int o2Wins = 0;
+
+                        int o1Losses = 0;
+                        int o2Losses = 0;
+
+
+                        for (GameData game : o1Games) {
+                            if (GameType.getPrefix().equals(game.getGameID().substring(0, 3))) {
+                                if (game.getGameResult() == GameData.GameResult.WIN) {
+                                    o1Wins++;
+                                }
+                                else if (game.getGameResult() == GameData.GameResult.DEFEAT) {
+                                    o1Losses++;
+                                }
+                            };
+                        }
+                        float o1WinRate = (float) o1Wins / o1Losses;
+
+                        for (GameData game : o2Games) {
+                            if (GameType.getPrefix().equals(game.getGameID().substring(0, 3))) {
+                                if (game.getGameResult() == GameData.GameResult.WIN) {
+                                    o2Wins++;
+                                }
+                                else if (game.getGameResult() == GameData.GameResult.DEFEAT) {
+                                    o2Losses++;
+                                }
+                            }
+                        }
+                        float o2WinRate = (float) o2Wins / o2Losses;
+
+                        return Float.compare(o1WinRate, o2WinRate);
                     }
             );
         }
