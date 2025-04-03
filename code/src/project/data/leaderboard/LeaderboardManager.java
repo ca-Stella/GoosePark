@@ -17,8 +17,6 @@ public class LeaderboardManager {
 
     boolean friends = false; // if true, only friends will be sorted. if false, all users will be sorted.
 
-    String sortMethod = "elo"; // can be either elo, win rate, or # of wins.
-
     MatchManager.GameType gameType = null; // can be either all games, or individual games: chess, ttt, cn4
 
     boolean descending = true; // if true, users with the highest (sortMethod) will be at the top of the leaderboard.
@@ -26,7 +24,7 @@ public class LeaderboardManager {
     ArrayList<User> leaderboard;
 
     public LeaderboardManager(ArrayList<User> users) {
-        leaderboard = new ArrayList<User>(users);
+        leaderboard = new ArrayList<>(users);
     }
 
     public String returnDefaultLeaderboard() { // all players, all games, elo, descending order.
@@ -47,7 +45,7 @@ public class LeaderboardManager {
         int wins = user.getWinCount();
         int losses = user.getLossCount();
         float winRate = (float) wins / (wins + losses);
-        // TO DO: Modify float values to 2 decimal places.
+        winRate = Float.parseFloat(String.format("%.2f", winRate));
         return winRate;
     }
 
@@ -85,8 +83,8 @@ public class LeaderboardManager {
 
     /**
      *
-     * @param users
-     * @param self
+     * @param users The group of users that will be displayed, either the user's friends or all users.
+     * @param self The user setting up the leaderboard.
      */
     public void setupLeaderboard(ArrayList<User> users, User self) {
         if (friends) {
@@ -105,18 +103,16 @@ public class LeaderboardManager {
             leaderboard.add(self);
         }
         else {
-            leaderboard = new ArrayList<User>(users); // !! fix, need to get all users into the array list.
+            leaderboard = new ArrayList<>(users); // !! fix, need to get all users into the array list.
         }
 
 
     }
 
-    // TO DO BELOW: make the sorts for total wins and win rate. JUST COPY THIS CODE 2 more times.
-
     /**
      * Sorts the leaderboard by Elo
-     * @param GameType - The type of game that we are developing the leaderboard for.
-     * @author - Linus Yang, Mekyah Stephenson
+     * @param GameType The type of game that we are developing the leaderboard for.
+     * @author Linus Yang, Mekyah Stephenson
      */
     // Rename this leaderboard into setting up a leaderboard in ascending order
     public void sortLeaderboardByElo (MatchManager.GameType GameType) {
@@ -147,8 +143,8 @@ public class LeaderboardManager {
 
     /**
      * Sorts the leaderboard by Number of Wins in a given game.
-     * @param GameType -
-     * @author - Linus Yang, Mekyah Stephenson
+     * @param GameType The type of game that will be looked at.
+     * @author Linus Yang, Mekyah Stephenson
      */
     public void sortLeaderboardByWins (MatchManager.GameType GameType) {
         ArrayList<User> users = new ArrayList<>(leaderboard);
@@ -176,7 +172,7 @@ public class LeaderboardManager {
                                 if (game.getGameResult() == GameData.GameResult.WIN) {
                                     o1Wins++;
                                 }
-                            };
+                            }
                         }
 
                         for (GameData game : o2Games) {
@@ -194,7 +190,7 @@ public class LeaderboardManager {
 
     /**
      * Sorts the leaderboard by Win Rate in a given game.
-     * @param GameType -
+     * @param GameType The type of game that will be looked at.
      * @author - Linus Yang, Mekyah Stephenson
      */
     public void sortLeaderboardByWinRate (MatchManager.GameType GameType) {
@@ -209,7 +205,7 @@ public class LeaderboardManager {
                     }
             );
         }
-        else { // need to figure out how to get the win rate for a specific game type.
+        else {
             users.sort((o1, o2) -> {
                         ArrayList<GameData> o1Games = o1.getGameHistory();
                         ArrayList<GameData> o2Games = o2.getGameHistory();
@@ -229,7 +225,7 @@ public class LeaderboardManager {
                                 else if (game.getGameResult() == GameData.GameResult.DEFEAT) {
                                     o1Losses++;
                                 }
-                            };
+                            }
                         }
                         float o1WinRate = (float) ( o1Wins / (o1Wins + o1Losses) ) * 100;
 
