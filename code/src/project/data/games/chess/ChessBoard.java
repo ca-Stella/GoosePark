@@ -64,7 +64,9 @@ public class ChessBoard extends AbstractBoard {
                         if (tile.getPiece() != null) {
                             if (tile.getPiece().isWhite() == whiteTurn) {
                                 selectedPiece = tile.getPiece();
-                                tile.resetOverlayTile();
+                                if(tile.overlay != null && !tile.isRed){
+                                    tile.resetOverlayTile();
+                                }
                                 if(!validMoves.isEmpty()){
                                     for(ChessTile validMove : validMoves){
                                         if(!validMove.hasPiece()) {
@@ -101,11 +103,13 @@ public class ChessBoard extends AbstractBoard {
                                         System.out.println("Black king in check");
                                         endGame = chessGameLogic.checkGameEnd();
                                         if (endGame) {
+                                            chessGameLogic.getGameEndState();
                                             System.out.println("game over");
                                         }
                                         //highlight the black king
                                         for(Piece blackPiece : blackPieces){
                                             if(blackPiece.getType() == PieceType.KING){
+                                                System.out.println("poo");
                                                 board.get(blackPiece.getX()).get(blackPiece.getY()).setValidMoveCheck();
                                             }
                                         }
@@ -117,7 +121,6 @@ public class ChessBoard extends AbstractBoard {
                                         if(endGame) {
                                             System.out.println("game over");
                                         }
-                                        tile.resetOverlayTile();
                                     }
                                 }else{
                                     if (checks == 2 || checks == 3) {
@@ -153,11 +156,12 @@ public class ChessBoard extends AbstractBoard {
                                         }
                                     }
                                 }
-                                tile.resetOverlayTile();
                                 if(validMoves.size() > 0){
                                     for(ChessTile validMove1 : validMoves){
-                                        validMove1.resetOverlayTile();
-
+                                        //check if the tile is current highlighted to be in check
+                                        if(validMove1.overlay != null && !validMove1.isRed){
+                                            validMove1.resetOverlayTile();
+                                        }
                                     }
                                 }
                                 moveEnabled = false;

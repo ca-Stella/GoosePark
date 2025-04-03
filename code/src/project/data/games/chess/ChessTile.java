@@ -18,8 +18,9 @@ public class ChessTile extends StackPane {
     private String LIGHT_TLE = "#feb";
     private String DARK_TILE = "#582";
     private Rectangle tile;
-    private Rectangle overlay;
-
+    public Rectangle overlay = null; // overlay for valid moves
+    private boolean isHighlighted = false; // true if the tile is highlighted
+    public boolean isRed = false; // true if the tile is red
     // piece type marker
 
     private Text pieceText;
@@ -83,6 +84,8 @@ public class ChessTile extends StackPane {
      */
     public void setValidMoveOverlay() {
         if (overlay == null) {
+            System.out.printf("Setting overlay to valid move\n");
+            isHighlighted = true;
             overlay = new Rectangle(tile.getWidth(), tile.getHeight());
             overlay.setFill(Color.color(1, 1, 0, 0.36)); // 36% opaque yellow
             getChildren().add(overlay);
@@ -93,7 +96,10 @@ public class ChessTile extends StackPane {
      * Sets the overlay for the tile to show a valid move check.
      */
     public void setValidMoveCheck() {
-        if (overlay == null) {
+        if (overlay == null || isHighlighted) {
+            resetOverlayTile();
+            isRed = true;
+            System.out.printf("Setting overlay to check\n");
             overlay = new Rectangle(tile.getWidth(), tile.getHeight());
             overlay.setFill(Color.color(1, 0, 0, 0.36)); // 36% opaque red
             getChildren().add(overlay);
@@ -107,6 +113,7 @@ public class ChessTile extends StackPane {
        if (overlay != null) {
            getChildren().remove(overlay);
            overlay = null;
+           isHighlighted = false;
        }
     }
 
