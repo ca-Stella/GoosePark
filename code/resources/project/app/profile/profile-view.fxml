@@ -24,7 +24,7 @@
                <HBox alignment="CENTER_LEFT" maxHeight="80.0" minHeight="80.0" prefHeight="80.0">
                   <children>
                      <AnchorPane maxHeight="80.0" maxWidth="736.0" minHeight="80.0" minWidth="736.0" prefHeight="80.0" prefWidth="736.0" />
-                     <Pane fx:id="logoutPane" maxHeight="36.0" maxWidth="128.0" minHeight="36.0" minWidth="128.0" prefHeight="36.0" prefWidth="128.0" />
+                     <Pane fx:id="logoutPane" maxHeight="48.0" maxWidth="128.0" minHeight="48.0" minWidth="128.0" prefHeight="48.0" prefWidth="128.0" />
                   </children>
                </HBox>
                <HBox maxHeight="348.0" minHeight="348.0" prefHeight="348.0" spacing="24.0">

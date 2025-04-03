@@ -25,7 +25,7 @@
                         <children>
                             <Pane fx:id="profilePane" prefHeight="80.0" prefWidth="408.0" />
                             <AnchorPane maxWidth="312.0" minWidth="312.0" prefHeight="200.0" prefWidth="312.0" />
-                     <Pane fx:id="logoutPane" maxHeight="36.0" maxWidth="128.0" minHeight="36.0" minWidth="128.0" prefHeight="36.0" prefWidth="128.0">
+                     <Pane fx:id="logoutPane" maxHeight="48.0" maxWidth="128.0" minHeight="48.0" minWidth="128.0" prefHeight="48.0" prefWidth="128.0">
                         <HBox.margin>
                            <Insets />
                         </HBox.margin>

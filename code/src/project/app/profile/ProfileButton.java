@@ -23,7 +23,7 @@ public class ProfileButton extends AbstractController {
 	@Override
 	protected void initialize() {
 		if (user == null) {
-			profileButton.setText("THIS IS PROFILE BUTTON");
+			profileButton.setText("PROFILE");
 			return;
 		}
 		profileButton.setText(user.getUsername());

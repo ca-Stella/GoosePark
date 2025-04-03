@@ -145,6 +145,26 @@
 
 }
 
+#sendButton {
+    -fx-border-radius: 100;
+    -fx-background-radius: 100;
+    -fx-border-color: transparent;
+    -fx-background-color: -fx-menu-button-color;
+}
+
+#sendButton:selected, #sendButton:hover {
+    -fx-background-color: -fx-menu-button-color-hover;
+    -fx-text-fill: -fx-play-options-button-text-color-hover;
+}
+
+#chatText {
+    -fx-font-size: 16px;
+}
+
+#chatTextBox {
+
+}
+
 
 /* game-view */
 #forfeitButton {
