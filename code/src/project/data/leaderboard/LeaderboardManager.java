@@ -65,18 +65,6 @@ public class LeaderboardManager {
         gameType = null;
     }
 
-    public void setSortMethodElo() {
-        this.sortMethod = "elo";
-    }
-
-    public void setSortMethodWins() {
-        this.sortMethod = "wins";
-    }
-
-    public void setSortMethodWinRate() {
-        this.sortMethod = "WR";
-    }
-
     public void setFriendsFalse() {
         friends = false;
     }
@@ -124,12 +112,12 @@ public class LeaderboardManager {
     // TO DO BELOW: make the sorts for total wins and win rate. JUST COPY THIS CODE 2 more times.
 
     /**
-     * Sorts the leaderboard in ascending order.
+     * Sorts the leaderboard by Elo
      * @param GameType - The type of game that we are developing the leaderboard for.
      * @author - Linus Yang, Mekyah Stephenson
      */
     // Rename this leaderboard into setting up a leaderboard in ascending order
-    public void sortLeaderboard (MatchManager.GameType GameType) {
+    public void sortLeaderboardByElo (MatchManager.GameType GameType) {
         ArrayList<User> users = new ArrayList<>(leaderboard);
         if (GameType == null) {
             users.sort((o1, o2) -> {
@@ -156,9 +144,63 @@ public class LeaderboardManager {
     }
 
     /**
+     * Sorts the leaderboard by Number of Wins in a given game.
+     * @param GameType -
+     * @author - Linus Yang, Mekyah Stephenson
+     */
+    public void sortLeaderboardByWins (MatchManager.GameType GameType) {
+        ArrayList<User> users = new ArrayList<>(leaderboard);
+        if (GameType == null) {
+            users.sort((o1, o2) -> {
+                        int o1Wins = o1.getWinCount();
+
+                        int o2Wins = o2.getWinCount();
+
+                        return Integer.compare(o1Wins, o2Wins);
+                    }
+            );
+        }
+        else { // need to figure out how to get the amount of wins for a specific game type.
+            users.sort((o1, o2) -> {
+                        int o1Elo = o1.getElo(GameType);
+                        int o2Elo = o2.getElo(GameType);
+                        return Integer.compare(o1Elo, o2Elo);
+                    }
+            );
+        }
+    }
+
+    /**
+     * Sorts the leaderboard by Win Rate in a given game.
+     * @param GameType -
+     * @author - Linus Yang, Mekyah Stephenson
+     */
+    public void sortLeaderboardByWinRate (MatchManager.GameType GameType) {
+        ArrayList<User> users = new ArrayList<>(leaderboard);
+        if (GameType == null) {
+            users.sort((o1, o2) -> {
+                        float o1OverallWinRate = calculateWinRate(o1);
+
+                        float o2OverallWinRate = calculateWinRate(o2);
+
+                        return Float.compare(o1OverallWinRate, o2OverallWinRate);
+                    }
+            );
+        }
+        else { // need to figure out how to get the win rate for a specific game type.
+            users.sort((o1, o2) -> {
+                        int o1Elo = o1.getElo(GameType);
+                        int o2Elo = o2.getElo(GameType);
+                        return Integer.compare(o1Elo, o2Elo);
+                    }
+            );
+        }
+    }
+
+    /**
      * Returns the modified leaderboard.
      * @return leaderboardUsers
-     * @author Linus Yang
+     * @author Linus Yang, Mekyah Stephenson
      */
     public String returnLeaderboard() {
         StringBuilder leaderboardString = new StringBuilder();
