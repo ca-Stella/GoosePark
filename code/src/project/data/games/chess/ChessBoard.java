@@ -101,6 +101,8 @@ public class ChessBoard extends AbstractBoard {
                                     else if (checks == 2) {
                                         //move is ok
                                         movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
+                                        selectedPiece.setHasMoved(true);
+
                                         tile.resetOverlayTile();
                                         // announce which king in check;
                                         System.out.println("Black king in check");
@@ -110,16 +112,18 @@ public class ChessBoard extends AbstractBoard {
                                             System.out.println("game over");
                                         }
                                         //highlight the black king
-//                                        for(Piece blackPiece : blackPieces){
-//                                            if(blackPiece.getType() == PieceType.KING){
-//                                                System.out.println("poo");
-//                                                board.get(blackPiece.getX()).get(blackPiece.getY()).setValidMoveCheck();
-//                                            }
-//                                        }
-                                        updateCheckHighlighting(this, overlayCheck);
+                                        for(Piece blackPiece : blackPieces){
+                                            if(blackPiece.getType() == PieceType.KING){
+                                                System.out.println("poo");
+                                                board.get(blackPiece.getX()).get(blackPiece.getY()).setValidMoveCheck();
+                                            }
+                                        }
+                                        //updateCheckHighlighting(this, overlayCheck);
                                     }else{
                                         //move is ok
                                         movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
+                                        selectedPiece.setHasMoved(true);
+
                                         //check if you force stalemated the other player
                                         endGame = chessGameLogic.checkGameEnd();
                                         if(endGame) {
@@ -134,6 +138,8 @@ public class ChessBoard extends AbstractBoard {
                                     else if (checks == 1) {
                                         //move is ok
                                         movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
+                                        selectedPiece.setHasMoved(true);
+
                                         tile.resetOverlayTile();
                                         // announce which king in check;
                                         System.out.println("White king in check");
@@ -141,18 +147,19 @@ public class ChessBoard extends AbstractBoard {
                                         if (endGame) {
                                             chessGameLogic.getGameEndState();
                                         }
-                                        //highlight the white king
-//                                        for(Piece whitePiece : whitePieces){
-//                                            if(whitePiece.getType() == PieceType.KING){
-//                                                board.get(whitePiece.getX()).get(whitePiece.getY()).setValidMoveCheck();
-//                                            }
-//                                        }
-                                        updateCheckHighlighting(this, overlayCheck);
+//                                        highlight the white king
+                                        for(Piece whitePiece : whitePieces){
+                                            if(whitePiece.getType() == PieceType.KING){
+                                                board.get(whitePiece.getX()).get(whitePiece.getY()).setValidMoveCheck();
+                                            }
+                                        }
+                                        //updateCheckHighlighting(this, overlayCheck);
 
                                     }
                                     else{
                                         //move is ok
                                         movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
+                                        selectedPiece.setHasMoved(true);
 
                                         //check if you force stalemated the other player
                                         endGame = chessGameLogic.checkGameEnd();
@@ -161,7 +168,6 @@ public class ChessBoard extends AbstractBoard {
                                         }
                                     }
                                 }
-                                updateCheckHighlighting(this, overlayCheck);
                                 if(validMoves.size() > 0){
 
                                     for(ChessTile validMove1 : validMoves){
@@ -293,7 +299,7 @@ public class ChessBoard extends AbstractBoard {
         }
         piece.setX(targetx);
         piece.setY(targety);
-        piece.setHasMoved(true);
+
         lastMovedPiece = piece;
 
         // add piece to white or black pieces list
