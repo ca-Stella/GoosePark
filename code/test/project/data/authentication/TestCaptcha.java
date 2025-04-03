@@ -26,18 +26,19 @@ public class TestCaptcha {
     }
     @Test
     void testGetCodeReturnsCorrectCode() {
-        File captchaFile = new File("code/captcha/captcha (1).png");
+        File captchaFile = captcha.getCaptchaFile();
         String code = switch (captchaFile.toString()) {
-            case "code/captcha/captcha (1).png" -> "dUBi1";
-            case "code/captcha/captcha (2).png" -> "jPL3H";
-            case "code/captcha/captcha (3).png" -> "f1R@S";
-            case "code/captcha/captcha (4).png" -> "5h1GgS";
-            case "code/captcha/captcha (5).png" -> "hKC1N";
+            case "code\\captcha\\captcha (1).png" -> "dUBi1";
+            case "code\\captcha\\captcha (2).png" -> "jPL3H";
+            case "code\\captcha\\captcha (3).png" -> "f1R@S";
+            case "code\\captcha\\captcha (4).png" -> "5h1GgS";
+            case "code\\captcha\\captcha (5).png" -> "hKC1N";
             default -> null;
         };
 
         // Get the code associated with that file
         String expectedCode = captcha.getCode();
+        System.out.println(expectedCode+captchaFile.toString());
 
         // Ensure that the correct code is returned based on the CAPTCHA file
         assertNotNull(expectedCode, "Expected CAPTCHA code should not be null");
