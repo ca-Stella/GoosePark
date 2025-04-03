@@ -6,14 +6,14 @@ import project.data.authentication.exceptions.AccountLockedException;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Contains tests designed to check if methods in LogInUserSession perform as expected
+ * Contains tests designed to check if methods in LogInUser perform as expected
  *
  * @author Jason Duong
  */
 
-public class TestLogInUserSession {
+public class TestLogInUser {
     /**
-     * Tests if LogInUserSession.login() correctly throws an AccountLockedException and locks the user's account
+     * Tests if LogInUser.login() correctly throws an AccountLockedException and locks the user's account
      *
      * @author Jason Duong
      */
@@ -23,11 +23,9 @@ public class TestLogInUserSession {
 
         int maxedNumberOfLoginAttempts = 5;
 
-        LogInUserSession session = new LogInUserSession();
-
         try{
             for (int i = 0; i < maxedNumberOfLoginAttempts; i++){//For loop that'll loop the expected number of times until the user should be locked out
-                session.login("bobsemail@gmail.com", "notb0b");
+                LogInUser.login("bobsemail@gmail.com", "notb0b");
             }
             assert false;//Intentionally will cause the test to fail (method is expected to throw an exception)
         } catch (AccountLockedException e){
@@ -38,7 +36,7 @@ public class TestLogInUserSession {
     }
 
     /**
-     * Tests if LogInUserSession.login() correctly returns null (to show that login failed)
+     * Tests if LogInUser.login() correctly returns null (to show that login failed)
      *
      * @author Jason Duong
      */
@@ -46,10 +44,8 @@ public class TestLogInUserSession {
     public void loginIncorrectInfo() {
         User newUser = RegisterUser.registerAccount("bobjoe", "bobsemail@gmail.com", "b0b+_+_");
 
-        LogInUserSession session = new LogInUserSession();
-
         try{
-            User result = session.login("bobsemail@gmail.com", "notb0b");
+            User result = LogInUser.login("bobsemail@gmail.com", "notb0b");
             assertNull(result);
         } catch (RuntimeException e) {//Catches general exceptions
             assert false;//Intentionally will cause the test to fail (not expected to throw any exceptions)
@@ -57,7 +53,7 @@ public class TestLogInUserSession {
     }
 
     /**
-     * Tests if LogInUserSession.login() correctly returns the user based on login details (to show that login was successful)
+     * Tests if LogInUser.login() correctly returns the user based on login details (to show that login was successful)
      *
      * @author Jason Duong
      */
@@ -65,10 +61,8 @@ public class TestLogInUserSession {
     public void loginCorrectInfo() {
         User newUser = RegisterUser.registerAccount("bob~<3", "bobsemail@gmail.com", "i hate you gibby");
 
-        LogInUserSession session = new LogInUserSession();
-
         try{
-            User result = session.login("bobsemail@gmail.com", "i hate you gibby");
+            User result = LogInUser.login("bobsemail@gmail.com", "i hate you gibby");
 
             if (!newUser.getLoginStatus()){
                 assert false;//Intentionally will cause the test to fail (user must be logged in)

@@ -42,7 +42,7 @@ public class UserInformationManager {
         //-------------------------------------
 
         //--Send the user an OTP before they are able to change the username--
-        session.sendEmailOTP(player.getEmail());
+        //session.sendEmailOTP(player.getEmail());
         //session.validateOTP(, player.getEmail());
         //--Checks if the new username is taken--
         ArrayList<User> listOfAllPlayers = Database.readAllUsersFromDB();//Gets the list of every player in the database
@@ -147,11 +147,6 @@ public class UserInformationManager {
         //--Checks if the password is <6--
         if (newPassword.length() < 6){
             throw new InvalidPasswordException("Password is too short (< 6 characters)");
-        }
-        //--------------------------------
-        //--Checks if the password is <6--
-        if (newPassword.length() > 12){
-            throw new InvalidPasswordException("Password is too long (< 12 characters)");
         }
         //--------------------------------
 

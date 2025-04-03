@@ -21,7 +21,7 @@ public class User implements Serializable {
     private String user;
     private String email;
     private String password;
-    private HashMap<MatchManager.GameType, Integer> elo;//Stores elo rankings for each of the three games
+    private HashMap<MatchManager.GameType, Integer> elo = new HashMap<>();//Stores elo rankings for each of the three games
     private ArrayList<GameData> gameHistory;
     private boolean isLoggedin;
     private ArrayList<String> friendsList;
@@ -349,6 +349,22 @@ public class User implements Serializable {
             }
         }
         return losses;
+    }
+
+    /**
+     * Returns the user's draw count
+     *
+     * @return Draw count as an int
+     * @author Nick Holt
+     */
+    public int getDrawCount(){
+        int draws = 0;
+        for(GameData game : gameHistory){
+            if (game.getGameResult() == GameData.GameResult.DRAW){
+                draws += 1;
+            }
+        }
+        return draws;
     }
     //----END OF CLASS GETTERS----
 

@@ -20,7 +20,7 @@ public class TestUser {
     @Test
     public void testLogOut() {
         User user = RegisterUser.registerAccount("kpop_enjoyer", "I_LOVE_KPOP@gmail.com", "insert famous k-pop person's name here");
-        User returnedUser =LogInUser.login("I_LOVE_KPOP@gmail.com","insert famous k-pop person's name here");
+        User returnedUser = LogInUser.login("I_LOVE_KPOP@gmail.com","insert famous k-pop person's name here");
         returnedUser.logOut();
         assertFalse(user.getLoginStatus());
     }
@@ -45,9 +45,15 @@ public class TestUser {
      */
     @Test
     public void testGetWinCount() {
-        User user = RegisterUser.registerAccount(INSERT_VALID_USERNAME, INSERT_VALID_EMAIL, INSERT_VALID_PASSWORD);
-        //find some way to inject wins into the user (maybe using another team's add in methods?)
-        assertEquals(2, user.getWinCount());
+        User user = RegisterUser.registerAccount("hethe", "w@w.w", "aowijfosijef+++++++++");
+        User opponent = RegisterUser.registerAccount("fawfawf", "awodij@aoiwjoaiwjgoijseg.com", "aoijeg+_{{:FLE");
+
+        //--Add wins to user--
+        UserInformationManager.changeGameHistory(user, new GameData(GameData.GameResult.WIN, "TTT0", 100, opponent.getUserID()));
+        UserInformationManager.changeGameHistory(user, new GameData(GameData.GameResult.WIN, "TTT1", 100, opponent.getUserID()));
+        //--------------------
+
+        assertEquals(2, user.getWinCount());//Asserts that the number of wins is equal to the number of wins added to the user
     }
 
     /**
@@ -57,8 +63,34 @@ public class TestUser {
      */
     @Test
     public void testGetLossCount() {
-        User user = RegisterUser.registerAccount(INSERT_VALID_USERNAME, INSERT_VALID_EMAIL, INSERT_VALID_PASSWORD);
-        //find some way to inject losses into the user (maybe using another team's add in methods?)
-        assertEquals(2, user.getLossCount());
+        User user = RegisterUser.registerAccount("hethe", "w@w.w", "aowijfosijef+++++++++");
+        User opponent = RegisterUser.registerAccount("fawfawf", "awodij@aoiwjoaiwjg.oijseg.com", "aoijeg+_{{:FLE");
+
+        //--Add losses to user--
+        UserInformationManager.changeGameHistory(user, new GameData(GameData.GameResult.DEFEAT, "TTT0", 100, opponent.getUserID()));
+        UserInformationManager.changeGameHistory(user, new GameData(GameData.GameResult.DEFEAT, "TTT1", 100, opponent.getUserID()));
+        //----------------------
+
+        assertEquals(2, user.getLossCount());//Asserts that the number of losses is equal to the number of losses added to the user
+    }
+
+    /**
+     * Tests if User.getDrawCount() correctly returns the user's win count
+     *
+     * @author Jason Duong
+     */
+    @Test
+    public void testGetDrawCount() {
+        User user = RegisterUser.registerAccount("hethe", "wooo@woo.wawd", "aowijfosijef+++++++++");
+        User opponent = RegisterUser.registerAccount("fawfawf", "awodij@aoiwjoaiwjgoijseg.com", "aoijeg+_{{:FLE");
+
+        LogInUser.login("wooo@woo.wawd", "aowijfosijef+++++++++");
+
+        //--Add draws to user--
+        UserInformationManager.changeGameHistory(user, new GameData(GameData.GameResult.DRAW, "TTT0", 100, opponent.getUserID()));
+        UserInformationManager.changeGameHistory(user, new GameData(GameData.GameResult.DRAW, "TTT1", 100, opponent.getUserID()));
+        //---------------------
+
+        assertEquals(2, user.getDrawCount());//Asserts that the number of draws is equal to the number of draws added to the user
     }
 }
