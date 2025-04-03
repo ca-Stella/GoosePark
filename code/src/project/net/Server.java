@@ -31,7 +31,7 @@ public final class Server {
             System.out.println("Server started");
             System.out.println("Waiting for clients...");
 
-            new Thread(Server::makeMatch); //start thread to make matches
+            new Thread(Server::makeMatch).start(); //start thread to make matches
             while (true){
                 Socket client = serverSocket.accept();
                 ClientHandler clientHandler = new ClientHandler(client);
@@ -48,10 +48,8 @@ public final class Server {
 
     /**
      * Constantly makes matches for all three game types.
-     *
-     * @return ArrayList of users in the queue after a match has been made.
      */
-    private static ArrayList<User> makeMatch(){
+    private static void makeMatch(){
         while (true) {
             for (Map.Entry<MatchManager.GameType, QueueManager> entry : queueManagers.entrySet()){
                 MatchManager.GameType gameType = entry.getKey();
