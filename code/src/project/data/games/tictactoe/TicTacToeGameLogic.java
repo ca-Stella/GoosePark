@@ -75,19 +75,9 @@ public class TicTacToeGameLogic implements IGameLogic {
         Position miniBoardPos = move.getBoardIndex();
         Position buttonPos = move.getMiniBoardIndex();
         PieceType pieceType = move.getPiece();
-        Position board1Id = move.getBoard1();
-        Position board2Id = move.getBoard2();
-
-        ArrayList<Position> validMinis = board.getValidMinis();     //TODO added this condition for tests
 
         // This places the piece on the miniBoard
         board.getMini(miniBoardPos).placePiece(buttonPos, pieceType);
-
-//        // This sees that if the position of boards to be swapped are different.
-//        // If they are, it does the swap, else it ignores the swap.
-//        if (board1Id != board2Id){                    //if the positions of board to be swapped are different
-//            board.swapMinis(board1Id, board2Id);      //board swaps them
-//        }
 
         /*
          * This gets the appropriate valid Mini.
@@ -102,16 +92,16 @@ public class TicTacToeGameLogic implements IGameLogic {
                     int ind = (i*3) + j;                            //gets the index which will be from 0 to 8
                     Position pos = Position.indToPos(ind);          //the index is used to be converted to Position
 
-                    if (!board.getMini(pos).getIsFull()){ // && pos != miniBoardPos){           //if the board on the position is not full
+                    if (!board.getMiniByPos(pos).getIsFull()){      // && pos != miniBoardPos)
                         validMini.add(pos);                         //adds it to valid mini
                     }
                 }
             }
-            board.setValidMinis(validMini);  //sets the valid mini to the positions of all the non-full boards
+            board.setValidMinis(validMini);                         //sets the valid mini to the positions of all the non-full boards
         }
         else {
-            validMini.add(buttonPos);                   //else, if the board to go to is not full
-            board.setValidMinis(validMini);             //just goes to that one board
+            validMini.add(buttonPos);                               //else, if the board to go to is not full
+            board.setValidMinis(validMini);                         //just goes to that one board
         }
 
 
