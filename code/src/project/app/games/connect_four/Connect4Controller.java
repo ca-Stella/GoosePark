@@ -1,5 +1,7 @@
 package project.app.games.connect_four;
 
+import javafx.stage.Stage;
+import project.app.AbstractController;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.layout.StackPane;
@@ -11,6 +13,9 @@ import project.net.Server;
 import javafx.fxml.FXML;
 import javafx.scene.layout.GridPane;
 import javafx.scene.image.ImageView;
+import project.app.games.AbstractGameController;
+import project.data.games.connect_four.Connect4GameLogic;
+import project.data.matchmaking.Match;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -31,8 +36,8 @@ public class Connect4Controller extends AbstractGameController {
     @FXML private ChipType selectedChip;
 
 
-	public Connect4Controller(User player, User opponent, Server server) {
-		super(player,opponent,server,"c4.fxml");
+    public Connect4Controller(Stage stage, Match match) {
+        super(stage, "", match);
         this.player = player;
 	}
 

@@ -1,43 +1,27 @@
 package project.app.games.tictactoe;
 
-import javafx.scene.layout.GridPane;
+import javafx.stage.Stage;
 import project.app.games.AbstractGameController;
 import project.data.authentication.User;
-import project.data.games.tictactoe.TicTacToeMiniBoard;
-import project.net.Observer;
+import project.data.matchmaking.Match;
 import project.net.Server;
 import javafx.scene.control.Button;
 import project.data.games.tictactoe.TicTacToeGameLogic;
 
-public class TicTacToeController extends AbstractGameController implements Observer {
+public class TicTacToeController extends AbstractGameController {
     private TicTacToeGameLogic Game;
-    private GridPane grid;
 
-	public TicTacToeController(User player, User opponent, Server server) {
-		super(player, opponent, server, "");
-        // Decide X and O players.
+	public TicTacToeController(Stage stage, Match match) {
+		super(stage, "tictactoe.fxml", match);
 	}
 
-    public void initialize() {
-//        for (int i = 0; i < 3){
-//            for (int j = 0; j < 3){
-//                parent = new TicTacToeMiniBoard();
-//                for (int k = 0; k < 3){
-//                    for (int l = 0; l < 3){
-//                        button = new Button();
-//                        button.setOnClick(handleClick(button, parent, k, l));
-//                    }
-//                }
-//            }
-//        }
-    }
 
     /**
      *
      */
-    private void handleClick(Button self, TicTacToeMiniBoard parent, int row, int col) {
-
-    }
+//    private void handleClick(Button self, TicTacToeMiniBoard parent, int row, int col) {
+//
+//    }
 
     /**
      * Takes input from the network in the form of a string and creates a MoveInfo object.

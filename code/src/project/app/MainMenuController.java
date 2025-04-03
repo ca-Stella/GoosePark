@@ -3,10 +3,17 @@ package project.app;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.stage.Stage;
-import project.data.authentication.User;
-import project.net.Server;
-
-import java.io.IOException;
+import project.app.authentication.LogInController;
+import project.app.games.GameSelectMenuController;
+import project.app.authentication.LogInController;
+import project.app.games.GameSelectMenuController;
+import project.app.leaderboard.LeaderboardController;
+import project.app.profile.ProfileButton;
+import project.app.profile.ProfileController;
+import project.data.authentication.RegisterUser;
+import project.app.authentication.LogInController;
+import project.app.games.GameSelectMenuController;
+import project.app.leaderboard.LeaderboardController;
 
 /**
  * MainMenuController
@@ -16,19 +23,21 @@ import java.io.IOException;
  *
  * @author Fred Dilger
  */
-public class MainMenuController extends AbstractController {
-	private static final String FXML_PATH = "main-menu-view.fxml";
+public class MainMenuController extends ListeningWindowController {
 	@FXML private Button playGameButton;
 	@FXML private Button logOutButton;
 	@FXML private Button profileButton;
 	@FXML private Button viewLeaderboardButton;
-	private final User user;
-	private final Server server;
+	// get the user from the Client
 
-	public MainMenuController(User user, Server server) {
-		super(FXML_PATH);
-		this.user = user;
-		this.server = server;
+	public MainMenuController(Stage stage) {
+		super(stage, "main-menu.fxml");
+	}
+
+	@Override
+	protected void initialize() {
+		profileButton = (Button) new ProfileButton(getStage(), null).load();
+//		profileButton = (Button) new ProfileButton(getStage(), Client.getUser()).load();
 	}
 
 	/**
@@ -36,7 +45,7 @@ public class MainMenuController extends AbstractController {
 	 */
 	@FXML
 	private void onPlayGame() {
-
+		switchWindow(new GameSelectMenuController(getStage()));
 	}
 
 	/**
@@ -44,15 +53,8 @@ public class MainMenuController extends AbstractController {
 	 */
 	@FXML
 	private void onLogOut() {
-
-	}
-
-	/**
-	 * Send the user to their profile window
-	 */
-	@FXML
-	private void onViewProfile() {
-
+		// do log out things? clientManager stuff idk
+		switchWindow(new LogInController(getStage()));
 	}
 
 	/**
@@ -60,6 +62,6 @@ public class MainMenuController extends AbstractController {
 	 */
 	@FXML
 	private void onViewLeaderboard() {
-
+		switchWindow(new LeaderboardController(getStage()));
 	}
 }
