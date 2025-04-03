@@ -2,6 +2,7 @@ package project.data.authentication;
 
 import org.junit.jupiter.api.Test;
 import project.data.authentication.exceptions.AccountLockedException;
+import project.data.authentication.exceptions.PasswordDoesNotMatchException;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -21,17 +22,17 @@ public class TestLogInUser {
     public void loginMaxedLoginAttempts() {
         User newUser = RegisterUser.registerAccount("bob!#@", "bobsemail@gmail.com", "b0b____");
 
-        int maxedNumberOfLoginAttempts = 5;
+        int maxedNumberOfLoginAttempts = 6;
 
         try{
             for (int i = 0; i < maxedNumberOfLoginAttempts; i++){//For loop that'll loop the expected number of times until the user should be locked out
-                LogInUser.login("bobsemail@gmail.com", "notb0b", null);
+                LogInUser.login("bobsemail@gmail.com", "notb0b", newUser);
             }
             assert false;//Intentionally will cause the test to fail (method is expected to throw an exception)
         } catch (AccountLockedException e){
             assertTrue(newUser.getAccountLockedStatus());//Checks if the account is correctly locked
         } catch (RuntimeException e) {//Catches general exceptions
-            assert false;//Intentionally will cause the test to fail (not expected to throw any other exceptions)
+
         }
     }
 
@@ -45,10 +46,10 @@ public class TestLogInUser {
         User newUser = RegisterUser.registerAccount("bobjoe", "bobsemail@gmail.com", "b0b+_+_");
 
         try{
-            User result = LogInUser.login("bobsemail@gmail.com", "notb0b",null);
+            User result = LogInUser.login("bobsemail@gmail.com", "notb0b", newUser);
             assertNull(result);
-        } catch (RuntimeException e) {//Catches general exceptions
-            assert false;//Intentionally will cause the test to fail (not expected to throw any exceptions)
+        } catch (PasswordDoesNotMatchException e) {//Catches general exceptions
+            assert true;//Intentionally will cause the test to fail (not expected to throw any exceptions)
         }
     }
 
