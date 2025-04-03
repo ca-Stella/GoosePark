@@ -102,17 +102,22 @@ public class ClientHandler implements Runnable {
             case LOGIN:
                 if (request.data instanceof User userToLogin) {
                     user = userToLogin;
+                    sendResponse(new Message(MessageType.ACKNOWLEDGEMENT, true));
+                } else {
+                    sendResponse(new Message(MessageType.ACKNOWLEDGEMENT, false));
                 }
                 break;
             case LOGOUT:
                 user = null;
+                sendResponse(new Message(MessageType.ACKNOWLEDGEMENT, true));
                 break;
             case GET_ONLINE_USERS:
                 ArrayList<User> onlineUsers = Server.getOnlineUsers();
-                sendResponse(new Message(MessageType.GET_ONLINE_USERS, onlineUsers));
+                sendResponse(new Message(MessageType.SYNCHRONOUS_RESPONSE, onlineUsers));
                 break;
             default:
-                Server.handleRequest(request, user.getUserID());
+                boolean req = Server.handleRequest(request, user.getUserID());
+                sendResponse(new Message(MessageType.ACKNOWLEDGEMENT, req));
                 break;
         }
     }

@@ -96,10 +96,7 @@ public final class Server {
                 List<Object> requestData = (List) request.data;
                 User user = (User) requestData.get(0);
                 MatchManager.GameType gameType = (MatchManager.GameType) requestData.get(1);
-
-                req = joinQueue(user, gameType);
-                clientHandler.sendResponse(new Message(MessageType.ACKNOWLEDGEMENT, req));
-                return req;
+                return joinQueue(user, gameType);
             }
             case LEAVE_QUEUE: {
                 // THIS PROBABLY WILL NEED TO CHANGE BECAUSE I DON'T THINK THE
@@ -107,43 +104,29 @@ public final class Server {
                 List<Object> requestData = (List) request.data;
                 User user = (User) requestData.get(0);
                 MatchManager.GameType gameType = (MatchManager.GameType) requestData.get(1);
-
-                req = leaveQueue(user, gameType);
-                clientHandler.sendResponse(new Message(MessageType.ACKNOWLEDGEMENT, req));
-                return req;
+                return leaveQueue(user, gameType);
             }
             case SEND_MOVE:
-                req = sendMove(request.data, originUserID);
-                clientHandler.sendResponse(new Message(MessageType.ACKNOWLEDGEMENT, req));
-                return req;
+                return sendMove(request.data, originUserID);
             case SEND_CHAT_MESSAGE:
-                req = sendChatMessage(request.data, originUserID);
-                clientHandler.sendResponse(new Message(MessageType.ACKNOWLEDGEMENT, req));
-                return req;
+                return sendChatMessage(request.data, originUserID);
             case SEND_FRIEND_REQUEST:
                 Client.FriendRequest friendRequest = (Client.FriendRequest) request.data;
-                req = sendFriendRequest(friendRequest);
-                clientHandler.sendResponse(new Message(MessageType.ACKNOWLEDGEMENT, req));
-                return req;
+                return sendFriendRequest(friendRequest);
             case END_GAME:
                 // MAKE SURE CLIENT SIDE ENDGAME METHOD PASSES GAMEID, NOT GAMEDATA: it does
                 // AND MAKE SURE THIS IS STRUCTURED CORRECTLY
                 ArrayList<Object> requestData = (ArrayList) request.data;
                 String gameID = (String) requestData.get(0);
                 String winner = (String) requestData.get(1);
-
-                req = endGame(gameID, winner);
-                clientHandler.sendResponse(new Message(MessageType.ACKNOWLEDGEMENT, req));
-                return req;
+                return endGame(gameID, winner);
             case GET_ONLINE_USERS:
                 ArrayList<User> onlineUsers = Server.getOnlineUsers();
                 clientHandler.sendResponse(new Message(MessageType.SYNCHRONOUS_RESPONSE, onlineUsers));
                 return true;
             case CHALLENGE_PLAYER:
                 Client.ChallengeRequest challengeRequest = (Client.ChallengeRequest) request.data;
-                req = challengePlayer(challengeRequest);
-                clientHandler.sendResponse(new Message(MessageType.ACKNOWLEDGEMENT, req));
-                return req;
+                return challengePlayer(challengeRequest);
             default:
                 return false;
         }

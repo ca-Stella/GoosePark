@@ -44,6 +44,7 @@ public class Client {
         }
     }
 
+
     /**
      * Attempts to connect the client to the server.
      *
@@ -91,6 +92,7 @@ public class Client {
             return null;
         }
     }
+
 
     /**
      * Handles responses that are sent from the server after a request has been sent.
@@ -237,6 +239,7 @@ public class Client {
         Object req = sendRequestToServer(user, MessageType.LOGOUT);
         return req != null;  // true if request was processed
     }
+
 
     public record FriendRequest(String senderID, String targetID) implements Serializable {}
 
