@@ -34,7 +34,7 @@ public class Pawn extends Piece {
                 }
             }
         } else {
-            if (board.getBoard().get(x - 1).get(y).getPiece() == null) {
+            if (chessGameLogic.isValidMove(x-1,y,piece,board) && board.getBoard().get(x - 1).get(y).getPiece() == null) {
                 validMoves.add(board.getBoard().get(x - 1).get(y));
             }
         }
