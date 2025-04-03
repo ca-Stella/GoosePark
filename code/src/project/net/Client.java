@@ -225,8 +225,7 @@ public class Client {
      * @return true if login was successful, false otherwise
      */
     public static boolean loginUser(User user) {
-        Object req = sendRequestToServer(user, MessageType.LOGIN);
-        return req != null;  // true if request was processed
+        return (Boolean) sendRequestToServer(user, MessageType.LOGIN);  // true if request was processed
     }
 
 
@@ -236,8 +235,7 @@ public class Client {
      * @return true if logout of client was successful, false otherwise
      */
     public static boolean logoutUser() {
-        Object req = sendRequestToServer(user, MessageType.LOGOUT);
-        return req != null;  // true if request was processed
+        return (Boolean) sendRequestToServer(user, MessageType.LOGOUT);  // true if request was processed
     }
 
 
@@ -251,8 +249,7 @@ public class Client {
      * @return true if friend request is successful and false if not
      */
     public static boolean sendFriendRequest(FriendRequest friendRequest){
-        Object req = sendRequestToServer(friendRequest, MessageType.SEND_FRIEND_REQUEST);
-        return req != null;
+        return (Boolean) sendRequestToServer(friendRequest, MessageType.SEND_FRIEND_REQUEST);
     }
 
 
@@ -267,8 +264,7 @@ public class Client {
         ArrayList<Object> data = new ArrayList<>();
         data.add(gameID);
         data.add(winnerID);
-        Object req = sendRequestToServer(data, MessageType.END_GAME);
-        return req != null;
+        return (Boolean) sendRequestToServer(data, MessageType.END_GAME);
     }
 
 
@@ -282,8 +278,7 @@ public class Client {
         ArrayList<Object> objects = new ArrayList<>();
         objects.add(user);
         objects.add(gameType);
-        Object req = sendRequestToServer(objects, MessageType.JOIN_QUEUE);
-        return req != null;
+        return (Boolean) sendRequestToServer(objects, MessageType.JOIN_QUEUE);
     }
 
 
@@ -297,8 +292,7 @@ public class Client {
         ArrayList<Object> objects = new ArrayList<>();
         objects.add(user);
         objects.add(gameType);
-        Object req = sendRequestToServer(objects, MessageType.LEAVE_QUEUE);
-        return req != null;
+        return (Boolean) sendRequestToServer(objects, MessageType.LEAVE_QUEUE);
     }
 
 
@@ -325,8 +319,7 @@ public class Client {
      * @return true if the challenge was successful, false otherwise
      */
     public static boolean challengePlayer(ChallengeRequest challengeRequest) {
-        Object req = sendRequestToServer(challengeRequest, MessageType.CHALLENGE_PLAYER);
-        return req != null;
+        return (Boolean) sendRequestToServer(challengeRequest, MessageType.CHALLENGE_PLAYER);
     }
 
 
