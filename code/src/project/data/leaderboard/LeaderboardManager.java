@@ -40,6 +40,8 @@ public class LeaderboardManager {
 
         // return the resulting string that is printed.
 
+        // all players, all games, elo
+
         return null;
     }
 
@@ -230,7 +232,7 @@ public class LeaderboardManager {
                                 }
                             };
                         }
-                        float o1WinRate = (float) o1Wins / o1Losses;
+                        float o1WinRate = (float) ( o1Wins / (o1Wins + o1Losses) ) * 100;
 
                         for (GameData game : o2Games) {
                             if (GameType.getPrefix().equals(game.getGameID().substring(0, 3))) {
@@ -242,7 +244,7 @@ public class LeaderboardManager {
                                 }
                             }
                         }
-                        float o2WinRate = (float) o2Wins / o2Losses;
+                        float o2WinRate = (float) ( o2Wins / (o2Wins + o2Losses) ) * 100;
 
                         return Float.compare(o1WinRate, o2WinRate);
                     }
