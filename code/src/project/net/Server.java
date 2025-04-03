@@ -86,7 +86,7 @@ public final class Server {
         switch (request.type) {
             case JOIN_QUEUE: {
                 // MAKE SURE THE CLIENT IS PASSING AN OBJET STRUCTURED LIKE THIS
-                List<Object> requestData = (List) request.data;
+                ArrayList<Object> requestData = (ArrayList<Object>) request.data;
                 User user = (User) requestData.get(0);
                 MatchManager.GameType gameType = (MatchManager.GameType) requestData.get(1);
                 return joinQueue(user, gameType);
@@ -94,7 +94,7 @@ public final class Server {
             case LEAVE_QUEUE: {
                 // THIS PROBABLY WILL NEED TO CHANGE BECAUSE I DON'T THINK THE
                 // LEAVE_QUEUE REQUEST WILL BE STRUCTURED THIS WAY
-                List<Object> requestData = (List) request.data;
+                ArrayList<Object> requestData = (ArrayList<Object>) request.data;
                 User user = (User) requestData.get(0);
                 MatchManager.GameType gameType = (MatchManager.GameType) requestData.get(1);
                 return leaveQueue(user, gameType);
@@ -109,7 +109,7 @@ public final class Server {
             case END_GAME:
                 // MAKE SURE CLIENT SIDE ENDGAME METHOD PASSES GAMEID, NOT GAMEDATA: it does
                 // AND MAKE SURE THIS IS STRUCTURED CORRECTLY
-                ArrayList<Object> requestData = (ArrayList) request.data;
+                ArrayList<Object> requestData = (ArrayList<Object>) request.data;
                 String gameID = (String) requestData.get(0);
                 String winner = (String) requestData.get(1);
                 return endGame(gameID, winner);
