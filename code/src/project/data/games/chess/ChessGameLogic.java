@@ -321,11 +321,11 @@ public class ChessGameLogic implements IGameLogic {
         ArrayList<Piece> activePieces = playerTurn ? board.whitePieces : board.blackPieces;
 
         // Check if that side is in checkmate
-        if (checkForCheckmate(board, activePieces, playerTurn)) {
+        if (checkForCheckmate(board, activePieces, !playerTurn)) {
             // Possibly set winState to WIN or LOSS, etc.
             this.winState = WinState.WIN;
             return true;
-        } else if(checkForForcedStalemate(board, activePieces, playerTurn)){
+        } if(checkForForcedStalemate(board, activePieces, !playerTurn)){
             this.winState = WinState.TIE;
             return true;
         }
