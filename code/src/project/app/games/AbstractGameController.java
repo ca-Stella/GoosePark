@@ -58,16 +58,19 @@ public abstract class AbstractGameController extends ListeningWindowController {
 		setGameResource(gameFXMLPath);
 	}
 
+
+
 	/**
 	 * Attempts to load the game FXML, connect the controller and attach it to the base window.
 	 * As well as insert an instance of Chat into the window.
 	 * @throws IOException if there is an error loading any FXML file.
 	 */
 	@Override
-	protected void initialize() throws IOException {
+	protected void connect() throws IOException {
 		FXMLLoader gameLoader = new FXMLLoader(gameResource);
 		gameLoader.setController(this);
 		gamePane.getChildren().add(gameLoader.load());
+		initialize();
 
 		ChatController chatController = new ChatController(getStage());
 		chatPane.getChildren().add((Node) chatController.load());
@@ -75,6 +78,8 @@ public abstract class AbstractGameController extends ListeningWindowController {
 		opponentProfileButton = (Button) new ProfileButton(getStage(), opponent).load();
 		opponentProfileButton.setDisable(true);
 	}
+
+	protected void initialize() {}
 
 	/**
 	 * Listening for a GameData object indicating that the match has ended.

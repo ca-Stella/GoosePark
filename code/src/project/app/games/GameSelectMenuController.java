@@ -9,10 +9,15 @@ import javafx.stage.Stage;
 import project.app.ListeningWindowController;
 import project.app.MainMenuController;
 import project.app.authentication.LogInController;
+import project.app.games.connect_four.Connect4Controller;
 import project.app.games.tictactoe.TicTacToeController;
 import project.app.authentication.LogInController;
 import project.app.matchmaking.ChallengePlayerController;
 import project.app.matchmaking.InQueueController;
+import project.data.authentication.User;
+import project.data.matchmaking.Match;
+
+import java.util.ArrayList;
 
 /**
  * GameSelectMenuController
@@ -88,8 +93,9 @@ public class GameSelectMenuController extends ListeningWindowController {
 	@FXML
 	protected void onSelectConnect4() {
 //		selectedGame = "connect4";
-		System.out.println("C4");
 
+		System.out.println("C4");
+		switchWindow(new Connect4Controller(getStage(), null));
 	}
 
 	@FXML

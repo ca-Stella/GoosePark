@@ -35,7 +35,7 @@ public class MainMenuController extends ListeningWindowController {
 	}
 
 	@Override
-	protected void initialize() {
+	protected void connect() {
 		profileButton = (Button) new ProfileButton(getStage(), null).load();
 //		profileButton = (Button) new ProfileButton(getStage(), Client.getUser()).load();
 	}

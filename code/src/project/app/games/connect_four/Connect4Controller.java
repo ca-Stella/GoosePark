@@ -1,56 +1,51 @@
 package project.app.games.connect_four;
 
 import javafx.stage.Stage;
-import project.app.AbstractController;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
-import javafx.scene.layout.StackPane;
 import project.app.games.AbstractGameController;
 import project.data.authentication.User;
 import project.data.games.connect_four.*;
-import project.net.Server;
 
 import javafx.fxml.FXML;
 import javafx.scene.layout.GridPane;
-import javafx.scene.image.ImageView;
-import project.app.games.AbstractGameController;
 import project.data.games.connect_four.Connect4GameLogic;
 import project.data.matchmaking.Match;
 
-import java.util.ArrayList;
-import java.util.HashMap;
+import java.io.IOException;
 import java.util.Map;
-import java.util.Objects;
-import java.util.concurrent.atomic.AtomicBoolean;
 
 public class Connect4Controller extends AbstractGameController {
     private Connect4GameLogic game;
     private Connect4Board board;
     private User player;
 
-    private Server server;
-
-    @FXML private GridPane c4_gridPane;
+    @FXML private GridPane c4GridPane;
     @FXML private Button mybutt;
     @FXML private Button mybutt1;
     @FXML private ChipType selectedChip;
 
 
     public Connect4Controller(Stage stage, Match match) {
-        super(stage, "", match);
-        this.player = player;
+        super(stage, "c4.fxml", match);
+//        this.player = player;
+
+//        GridPane testy = new GridPane();
+
+//        this.c4GridPane = testy;
 	}
 
+    @FXML
     public void generateGame() {
-        c4_gridPane.setHgap(0);
-        c4_gridPane.setVgap(0);
-        board = new Connect4Board(c4_gridPane,ChipType.RED);
+        //c4GridPane.setHgap(0);
+        //c4GridPane.setVgap(0);
+        board = new Connect4Board(c4GridPane,ChipType.RED);
         String rulezz = "connect 4 rulezz";
         this.game = new Connect4GameLogic(board,rulezz);
     }
 
-    @FXML
-    public void initialize() {
+    @Override
+    protected void initialize() {
         //init internal game requirements
         generateGame();
 
@@ -95,7 +90,7 @@ public class Connect4Controller extends AbstractGameController {
 //            });
 //
 //            //add hoverPane above grid board
-//            c4_gridPane.add(hoverPane, col, 0);
+//            c4GridPane.add(hoverPane, col, 0);
 //        }
 
         //TODO: Making the entire board the a hover pane and add highlight
@@ -175,7 +170,7 @@ public class Connect4Controller extends AbstractGameController {
                     }
                 });
 
-                c4_gridPane.add(t.getStackPane(), col, row);
+                c4GridPane.add(t.getStackPane(), col, row);
             }
         }
     }

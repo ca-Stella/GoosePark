@@ -23,7 +23,7 @@ public class ChessController extends AbstractGameController {
 	}
 
 	@Override
-	protected void initialize() {
+	protected void connect() {
 		ChessBoard chessBoard = new ChessBoard(grid);
 		chessBoard.initializeBoard();
 	}
