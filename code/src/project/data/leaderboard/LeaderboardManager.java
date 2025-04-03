@@ -29,18 +29,16 @@ public class LeaderboardManager {
         leaderboard = new ArrayList<User>(users);
     }
 
-    public String returnDefaultLeaderboard() {
-        // for each player, do the following: Calculate the player's combined elo
-        // 1: Get elo of Chess, add it to some variable with the value 0 (var = var + chess elo)
-        // 2: Get elo of Tic-Tac-Toe, add it to that variable (var = var + ttt elo = chess elo + ttt elo)
-        // 3: Get elo of Connect4, add it to that variable (var = var + cn4 elo = chess elo + ttt elo + cn4 elo)
-        // 4: Store var into an array list.
+    public String returnDefaultLeaderboard() { // all players, all games, elo, descending order.
+        setFriendsFalse(); // for all players
 
-        // then, sort the arraylist (either double pointer or comparator) by descending order (most elo = top)
+        setupLeaderboard(); // !! need the total list of users passed to us for the argument, and the user~
 
-        // return the resulting string that is printed.
+        sortLeaderboardByElo(null); // Calculate the player's combined elo across all games.
 
-        // all players, all games, elo
+        setDescendingTrue(); // sort the arraylist by descending order (most elo = top), and
+
+        returnLeaderboard(); // return the resulting string that is printed.
 
         return null;
     }
@@ -49,6 +47,7 @@ public class LeaderboardManager {
         int wins = user.getWinCount();
         int losses = user.getLossCount();
         float winRate = (float) wins / (wins + losses);
+        // TO DO: Modify float values to 2 decimal places.
         return winRate;
     }
 
@@ -274,4 +273,6 @@ public class LeaderboardManager {
 
         }
     }
+
+    // TO DO: Override toString() and format the printing according to how the GUI will output it.
 }
