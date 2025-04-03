@@ -99,6 +99,18 @@ public class TestRegisterUser {
             assert false;//Not supposed to catch any other exception
         }
     }
+    @Test
+    public void testPasswordTooLong() {
+        try {
+            User newUser = RegisterUser.registerAccount("juliojulio", "julio@julio.julio", "g|bbyisthebest");
+            assert false;//Reaches here if no exception was thrown
+        } catch (InvalidPasswordException e){
+            assert true;//Expected to throw this type of exception
+        } catch (RuntimeException e){
+            assert false;//Not supposed to catch any other exception
+        }
+    }
+
 
     /**
      * Tests if RegisterUser.registerAccount() correctly throws an InvalidPasswordException if the password has no special characters
@@ -133,6 +145,7 @@ public class TestRegisterUser {
             assert false;//Not supposed to catch any other exception
         }
     }
+
 
     /**
      * Tests if RegisterUser.registerAccount() correctly throws an InvalidEmailException
