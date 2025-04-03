@@ -112,8 +112,7 @@ public class GameSelectMenuController extends ListeningWindowController {
 	@FXML
 	protected void onSelectChess() {
 //		selectedGame = "chess";
-		ChessController cc = new ChessController(getStage(), null, null, null);
-		cc.start();
+		switchWindow(new ChessController(getStage(), null));
 		System.out.println("Chess");
 	}
 
