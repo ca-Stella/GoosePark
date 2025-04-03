@@ -1,7 +1,6 @@
 package project.data.authentication;
 
 import org.junit.jupiter.api.Test;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
@@ -11,6 +10,8 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 
 public class TestUser {
+
+
     /**
      * Tests if User.logOut() correctly logs the user out
      *
@@ -19,7 +20,7 @@ public class TestUser {
     @Test
     public void testLogOut() {
         User user = RegisterUser.registerAccount("kpop_enjoyer", "I_LOVE_KPOP@gmail.com", "insert famous k-pop person's name here");
-        LogInUserSession session = new LogInUserSession();
+        LogInUser.login("I_LOVE_KPOP@gmail.com","insert famous k-pop person's name here");
         User returnedUser = session.login("I_LOVE_KPOP@gmail.com", "insert famous k-pop person's name here");
         returnedUser.logOut();
         assertFalse(user.getLoginStatus());
