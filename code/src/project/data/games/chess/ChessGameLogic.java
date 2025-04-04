@@ -40,20 +40,23 @@ public class ChessGameLogic implements IGameLogic {
      * int 3 is both kings in check
      * int 0 is no king in check
      * @param board board to check
+     * @param piece piece to check
+     * @param x x coordinate of the move
+     * @param y y coordinate of the move
      * @return int that represents the check status
      */
     public int checkForCheck(ChessBoard board, Piece piece, int x, int y){
-        //then call checks
-        int oldX = piece.getX();
-        int oldY = piece.getY();
-        Piece potentialCapturedPiece = board.getBoard().get(x).get(y).getPiece();
-        board.movePiece(x, y, piece);
 
-        int checkStatus = 0;
+        int oldX = piece.getX(); // get the old x coordinate
+        int oldY = piece.getY(); // get the old y coordinate
+        Piece potentialCapturedPiece = board.getBoard().get(x).get(y).getPiece(); // get the potential captured piece
+        board.movePiece(x, y, piece); // move the piece to the new location
 
-        if(piece.isWhite()){
-            for(Piece blackPiece : board.blackPieces){
-                for(ChessTile validMove : blackPiece.showValidMoves(board, blackPiece, this)){
+        int checkStatus = 0; // initialize check status to 0
+
+        if(piece.isWhite()){ // if the piece is white check black first then flip and check white
+            for(Piece blackPiece : board.blackPieces){ // check black pieces
+                for(ChessTile validMove : blackPiece.showValidMoves(board, blackPiece, this)){ // check valid moves and if they put white king in check
                     if(validMove.getPiece() != null && validMove.getPiece().getType() == PieceType.KING && validMove.getPiece().isWhite()){
                         checkStatus = 1;
                     }
@@ -61,11 +64,11 @@ public class ChessGameLogic implements IGameLogic {
             }
 
             board.flipBoard();
-
+            // check white pieces and if they put black king in check
             for(Piece whitePiece : board.whitePieces){
                 for(ChessTile validMove : whitePiece.showValidMoves(board, whitePiece, this)){
                     if(validMove.getPiece() != null && validMove.getPiece().getType() == PieceType.KING && !validMove.getPiece().isWhite()){
-                        if(checkStatus == 1){
+                        if(checkStatus == 1){ // if checkStatus is 1 then both kings are in check
                             checkStatus = 3;
                         }
                         else{
@@ -74,10 +77,9 @@ public class ChessGameLogic implements IGameLogic {
                     }
                 }
             }
-        }else{
+        }else{ // do same but white first then black if piece is black
             for(Piece whitePiece : board.whitePieces){
                 for(ChessTile validMove : whitePiece.showValidMoves(board, whitePiece, this)){
-                    System.out.printf("We are checking the attacking piece moves: %d %d\n", validMove.getXtile(), validMove.getYtile());
                     if(validMove.getPiece() != null && validMove.getPiece().getType() == PieceType.KING && !validMove.getPiece().isWhite()){
                         checkStatus = 2;
                     }
@@ -99,9 +101,11 @@ public class ChessGameLogic implements IGameLogic {
                 }
             }
         }
-
+        // move the piece back to the old location
         board.movePiece(oldX, oldY, piece);
+        // flip the board so that the pieces are in the correct location
         board.flipBoard();
+        // set the potential captured piece back to its original location
         board.getBoard().get(x).get(y).setPiece(potentialCapturedPiece);
 
         System.out.println("checkStatus: " + checkStatus);
@@ -111,6 +115,8 @@ public class ChessGameLogic implements IGameLogic {
     /**
      * This method checks for Checkmate
      * @param board board to check
+     * @param activePieces active pieces to check
+     * @param white true if white is active
      * @return boolean
      */
     public boolean checkForCheckmate(ChessBoard board, ArrayList<Piece> activePieces, boolean white){
@@ -137,6 +143,8 @@ public class ChessGameLogic implements IGameLogic {
     /**
      * This method checks for Stalemate
      * @param board board to check
+     * @param activePieces active pieces to check
+     * @param white true if white is active
      * @return boolean
      */
     public boolean checkForForcedStalemate(ChessBoard board, ArrayList<Piece> activePieces, boolean white){

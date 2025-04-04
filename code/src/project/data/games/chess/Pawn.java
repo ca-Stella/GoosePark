@@ -51,7 +51,7 @@ public class Pawn extends Piece {
         int y = piece.getY();
         ArrayList<ChessTile> validMoves = new ArrayList<>();
         if (!piece.hasMoved()) {
-            if (board.getBoard().get(x - 1).get(y).getPiece() == null) {
+            if (chessGameLogic.isValidMove(x-1,y,piece,board) && board.getBoard().get(x - 1).get(y).getPiece() == null) {
                 validMoves.add(board.getBoard().get(x - 1).get(y));
                 if (chessGameLogic.isValidMove(x-2, y, piece, board) && board.getBoard().get(x - 2).get(y).getPiece() == null) {
                     validMoves.add(board.getBoard().get(x - 2).get(y));

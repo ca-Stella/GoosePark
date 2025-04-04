@@ -21,6 +21,8 @@ public class Bishop extends Piece{
     public Bishop (boolean white, int x, int y) {
         super(PieceType.BISHOP, white, x, y);
     }
+
+    /// Directions for bishop movement (diagonal)
     private static final int[][] BISHOP_DIRECTIONS = {{1, 1}, {1, -1}, {-1, -1}, {-1, 1}};
 
     /**
@@ -36,10 +38,10 @@ public class Bishop extends Piece{
         int x = piece.getX();
         int y = piece.getY();
         ArrayList<ChessTile> validMoves = new ArrayList<>();
-        for (int[] direction : BISHOP_DIRECTIONS) {
-            int newX = x + direction[0];
-            int newY = y + direction[1];
-            while (logic.isValidMove(newX, newY, piece, board)){
+        for (int[] direction : BISHOP_DIRECTIONS) { // Iterate through all directions
+            int newX = x + direction[0]; // Calculate new x-coordinate
+            int newY = y + direction[1]; // Calculate new y-coordinate
+            while (logic.isValidMove(newX, newY, piece, board)){ // Check if the move is valid
                 if (board.getBoard().get(newX).get(newY).getPiece() != null && !logic.checkForCapture(newX, newY, piece, board)){
                     break;
                 }
@@ -50,8 +52,8 @@ public class Bishop extends Piece{
                 else{
                     validMoves.add(board.getBoard().get(newX).get(newY));
                 }
-                newX = newX + direction[0];
-                newY = newY + direction[1];
+                newX = newX + direction[0]; // Calculate new x-coordinate
+                newY = newY + direction[1]; // Calculate new y-coordinate
             }
         }
         return validMoves;
