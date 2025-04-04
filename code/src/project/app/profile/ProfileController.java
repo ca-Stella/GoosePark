@@ -20,6 +20,7 @@ import project.app.authentication.EditProfileController;
 import project.app.authentication.LogInController;
 import project.data.authentication.GameData;
 import project.data.authentication.User;
+import project.net.Client;
 
 public class ProfileController extends ListeningWindowController {
 
@@ -61,18 +62,18 @@ public class ProfileController extends ListeningWindowController {
 		 * set the game history view
 		 * set the friends list view
 		 */
-//		if (user.equals(Client.getUser())) {
-//			profileButton.setText("Edit Profile");
-//			profileButton.setOnAction(event -> onEditProfile());
-//		} else {
-//			if (Client.getUser().getFriendsList().contains(user)) {
-//				profileButton.setText("Remove Friend");
-//				profileButton.setOnAction(event -> onRemoveFriend());
-//			} else {
-//				profileButton.setText("Add Friend");
-//				profileButton.setOnAction(event -> onAddFriend());
-//			}
-//		}
+		if (user.equals(Client.getUser())) {
+			profileButton.setText("Edit Profile");
+			profileButton.setOnAction(event -> onEditProfile());
+		} else {
+			if (Client.getUser().getFriendsList().contains(user)) {
+				profileButton.setText("Remove Friend");
+				profileButton.setOnAction(event -> onRemoveFriend());
+			} else {
+				profileButton.setText("Add Friend");
+				profileButton.setOnAction(event -> onAddFriend());
+			}
+		}
 	}
 
 	@FXML
@@ -92,6 +93,13 @@ public class ProfileController extends ListeningWindowController {
 		profileButton.setText("Add Friend");
 		profileButton.setOnAction(event -> onAddFriend());
 		// TODO: remove the friend from friends list and update the database and refresh the friendsListView
+	}
+
+	@FXML
+	private void onLogOut() {
+		// TODO: set the player status to offline
+		Client.logoutUser();
+
 	}
 
 	//TODO GUI - will delete later

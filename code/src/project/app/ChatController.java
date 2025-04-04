@@ -10,7 +10,6 @@ import javafx.scene.text.TextFlow;
 import javafx.stage.Stage;
 import project.data.authentication.User;
 import project.net.Client;
-import project.net.RequestType;
 
 import java.util.ArrayList;
 
@@ -47,8 +46,7 @@ public class ChatController extends AbstractController {
 //		ChatMessage message = new ChatMessage(Client.getUser(), messageTextField.getText().trim());
 		messageTextField.clear();
 
-
-//		receiveMessage(message);
+		receiveMessage(message);
 //		Client.sendChatMessaage(message);
 	}
 
