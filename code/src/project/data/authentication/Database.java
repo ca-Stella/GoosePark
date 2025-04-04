@@ -62,6 +62,55 @@ public class Database {
     }
 
     /**
+     * This method deletes a user from the DB provided the userID
+     *
+     * @param userID String, userID of the user that needs to be deleted
+     * @return String, userID of the user that needs to be deleted
+     * */
+    protected static String deleteUserFromDB(String userID) {
+        try {
+            db = initDB();
+
+            DocumentReference docRef = db.collection(DB_NAME).document(userID);
+            // asynchronously retrieve the document
+            docRef.delete();
+
+            return userID;
+        } catch (Exception e) {
+            System.out.println("deleteUserFromDB " + e);
+            return null;
+        }
+
+    }
+
+    /**
+     * USE ONLY FOR TESTING PURPOSES. Deletes all Users in the DB.
+     *
+     * @return Boolean, returns true if all users have been deleted successfully
+     * */
+    protected static boolean testingOnly_deleteAllUsersFromDB() {
+        try {
+            db = initDB();
+
+            // asynchronously retrieve all documents
+            ApiFuture<QuerySnapshot> future = db.collection(DB_NAME).get();
+
+            // gets all documents in collection
+            List<QueryDocumentSnapshot> documents = future.get().getDocuments();
+
+            // adds all users in DB to a list to return
+            for (QueryDocumentSnapshot document : documents) {
+                deleteUserFromDB(document.getId());
+            }
+
+            return true;
+        } catch (Exception e) {
+            System.out.println("testingOnly_deleteAllUsersFromDB " + e);
+            return false;
+        }
+    }
+
+    /**
      * This method adds a new user to the database. Autheniaction's methods first have to make a user then
      * call this method for it to be added to the database. It takes in the new user that was created as
      * a parameter. Returns a boolean value, false if adding the user was unsuccessful.

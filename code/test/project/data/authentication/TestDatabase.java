@@ -1,5 +1,6 @@
 package project.data.authentication;
 
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import project.data.authentication.exceptions.UserDoesNotExistException;
 
@@ -26,6 +27,20 @@ public class TestDatabase {
 
         assertEquals(true, test);
     }
+
+
+//    /**
+//     * Deletes all users in the DB
+//     *
+//     * @author Maria Valdes
+//     */
+//    @Disabled
+//    @Test
+//    public void deleteAllUsersFromDBTest() {
+//        boolean test = Database.testingOnly_deleteAllUsersFromDB();
+//
+//        assertEquals(true, test);
+//    }
 
     /**
      * Tests read user functionality
