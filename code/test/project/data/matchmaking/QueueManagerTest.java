@@ -121,7 +121,10 @@ class QueueManagerTest {
         assertEquals(queueManager.isMatchPossible(512), true);
     }
 
-    /*
+
+    /**
+     * Tests to make sure popMatch() returns two users, with the right tolerance level.
+     */
     @test
     testMatchmaking() {
         // add two users with the same elo
@@ -130,9 +133,9 @@ class QueueManagerTest {
         queueManager.joinQueue(userB);
 
         // Assert match order is in FIFO order for the queue
-        Match match = queueManager.popMatch();
-        assertEquals(match.getPlayer(0), userA);
-        assertEquals(match.getPlayer(1), userB);
+        ArrayList<User> match = queueManager.popMatch(512);
+        assertEquals(match.get(0), userA);
+        assertEquals(match.get(1), userB);
     }
-    */
+
 }
