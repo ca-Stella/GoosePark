@@ -98,23 +98,30 @@ class QueueManagerTest {
         assertEquals(queueManager.isMatchPossible(1000), false);
     }
 
-    /*
+    /**
+     * Test the isMatchPossible function, and QueueManager.popMatch returning
+     * exceptions when a match is not possible.
+     */
     @test
     testIsMatchPossible() {
         queueManager.joinQueue(userA);
         queueManager.joinQueue(userC);
 
-        // no matches should be possible, the users have a different elo
-        assertEquals(queueManager.isMatchPossible(), false);
+        // no matches should be possible, the users have too much of different elo
+        assertEquals(queueManager.isMatchPossible(512), false);
         assertThrows(QueueManager.MatchNotPossibleException.class, () -> {
-            queueManager.popMatch();
+            queueManager.popMatch(512);
         });
 
-        // now matches should be possible!
+        // But this *should* be possible, if we increase our tolerance level...
+        assertEquals(queueManager.isMatchPossible(1024), false);
+
+        // Now matches should be possible (with our earlier tolerance level)!
         queueManager.joinQueue(userB);
-        assertEquals(queueManager.isMatchPossible(), true);
+        assertEquals(queueManager.isMatchPossible(512), true);
     }
 
+    /*
     @test
     testMatchmaking() {
         // add two users with the same elo
