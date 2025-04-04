@@ -49,15 +49,6 @@ public class LeaderboardManager {
         return null;
     }
 
-    // Put this towards the bottom as it is a helper method
-    private float calculateWinRate(User user) {
-        int wins = user.getWinCount();
-        int losses = user.getLossCount();
-        float winRate = (float) wins / (wins + losses);
-        winRate = Float.parseFloat(String.format("%.2f", winRate));
-        return winRate;
-    }
-
     public void setGameTypeChess() {
         gameType = MatchManager.GameType.CHESS;
     }
@@ -238,29 +229,27 @@ public class LeaderboardManager {
             return leaderboardString.toString();
 
         } else {
-            for (int i = 0; i <= leaderboard.size(); i++) {
+            // means that we simply assemble the string in the order from [0] to [n - 1] inclusive
+            for (int i = 0; i <= leaderboard.size() - 1; i++) {
                 leaderboardString.append(i + " ");
                 User user = leaderboard.get(i);
                 leaderboardString.append(user.getUsername() + " "); // NOT FINISHED
                 if (gameType == null) {
                     switch (sortType) {
                         case ELO:
-                            leaderboardString.append(getTotalElo(user) + "\n");
+                            leaderboardString.append(user.getElo(gameType) + "\n");
                             break;
                         case WINS:
-                            leaderboardString.append(user.getWinCount() + "\n");
+                            leaderboardString.append((int)calculateData(user, gameType, false) + "\n");
                             break;
                         case WINRATE:
-                            int wins = user.getWinCount();
-                            int losses = user.getLossCount();
-                            leaderboardString.append(Float.parseFloat(
-                                    String.format("%.2f",(float) ( wins / (wins + losses) ) * 100) + "\n")
+                            float winRate = calculateData(user, gameType, true);
+                            leaderboardString.append(Float.parseFloat(winRate + "\n")
                             );
                     }
                 }
             }
             return leaderboardString.toString();
-            // means that we simply assemble the string in the order from [0] to [n - 1] inclusive
 
         }
     }
@@ -296,5 +285,15 @@ public class LeaderboardManager {
                 user.getElo(MatchManager.GameType.TIC_TAC_TOE);
         return totalElo;
     }
+
+    // Put this towards the bottom as it is a helper method
+    private float calculateWinRate(User user) {
+        int wins = user.getWinCount();
+        int losses = user.getLossCount();
+        float winRate = (float) wins / (wins + losses);
+        winRate = Float.parseFloat(String.format("%.2f", winRate));
+        return winRate;
+    }
+
     // TO DO: Override toString() and format the printing according to how the GUI will output it.
 }
