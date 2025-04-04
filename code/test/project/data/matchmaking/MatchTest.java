@@ -1,54 +1,58 @@
 package project.data.matchmaking;
 
-// import project.data.authentication.GameData;
-import project.data.authentication.User;
-// import project.data.authentication.UserInformationManager;
 import org.junit.jupiter.api.BeforeEach;
-// import org.junit.jupiter.api.Test;
-// import org.junit.jupiter.api.DisplayName;
-// import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Nested;
+import project.data.authentication.GameData;
+import project.data.authentication.User;
+import project.data.authentication.UserInformationManager;
 
 import java.util.ArrayList;
 import java.util.UUID;
+import java.util.Random;
 
-// import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Test class for Match.java
+ * Unit test class for Match.java
+ *
+ * @author Yahya Asmara
  */
 class MatchTest {
 
-    // Test users
+    // Test data
+    private String validGameID;
+    private ArrayList<User> validPlayers;
     private User player1;
     private User player2;
-    private ArrayList<User> players;
-    private String chessGameID;
-    private String tttGameID;
-    private String ct4GameID;
+    private Match match;
 
+    /**
+     * Set up common test data before each test
+     */
     @BeforeEach
     void setUp() {
-        // Create test users with unique IDs
-        player1 = new TestUser("player1", "player1@example.com", "password", UUID.randomUUID().toString());
-        player2 = new TestUser("player2", "player2@example.com", "password", UUID.randomUUID().toString());
+        // Create valid game ID
+        validGameID = "CHS123";
 
-        // Create player list
-        players = new ArrayList<>();
-        players.add(player1);
-        players.add(player2);
+        // Create test users - we're creating minimal test doubles here
+        player1 = new TestUser("player1", "player1@example.com", "password1", "user1");
+        player2 = new TestUser("player2", "player2@example.com", "password2", "user2");
 
-        // Create game IDs
-        chessGameID = "CHS123";
-        tttGameID = "TTT456";
-        ct4GameID = "CT4789";
+        // Create valid players list
+        validPlayers = new ArrayList<>();
+        validPlayers.add(player1);
+        validPlayers.add(player2);
     }
 
-    // Helper class to create User objects for testing
+    /**
+     * Test doubles for User and UserInformationManager to avoid dependencies
+     */
     static class TestUser extends User {
         public TestUser(String user, String email, String pass, String userID) {
             super(user, email, pass, userID);
         }
     }
-
 
 }
