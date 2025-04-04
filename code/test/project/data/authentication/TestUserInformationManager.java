@@ -3,6 +3,8 @@ package project.data.authentication;
 import org.junit.jupiter.api.Test;
 import project.data.authentication.exceptions.CannotUpdateUserInformationException;
 import project.data.authentication.exceptions.NotLoggedInException;
+import project.data.matchmaking.MatchManager;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
@@ -187,7 +189,7 @@ public class TestUserInformationManager {
         User newUser = RegisterUser.registerAccount("bob:O", "bobsemail@gmail.com", "b0b ++++++++");
 
         try{
-            UserInformationManager.changeElo(newUser, 100);
+            UserInformationManager.changeElo(newUser, 100, MatchManager.GameType.CHESS);
             assert false;//Intentionally will cause the test to fail (method is expected to throw an exception)
         } catch (NotLoggedInException e){
             assert true;//Intentionally will cause the test to pass
@@ -206,8 +208,8 @@ public class TestUserInformationManager {
         User newUser = RegisterUser.registerAccount("bob:O", "bobsemail@gmail.com", "b0b :O");
 
         try{
-            UserInformationManager.changeElo(newUser, 999);
-            assertEquals(999, newUser.getElo());
+            UserInformationManager.changeElo(newUser, 999, MatchManager.GameType.CHESS);
+            assertEquals(999, newUser.getElo(MatchManager.GameType.CHESS));
         } catch (RuntimeException e) {//Catches general exceptions
             assert false;//Intentionally will cause the test to fail (not expected to throw an exception)
         }
@@ -223,7 +225,7 @@ public class TestUserInformationManager {
         User newUser = RegisterUser.registerAccount("bob:)", "bobsemail@gmail.com", "b0b :(");
 
         try{
-            UserInformationManager.changeElo(newUser, 999999999);//Elo is too realistically large
+            UserInformationManager.changeElo(newUser, 999999999, MatchManager.GameType.CHESS);//Elo is too realistically large
             assert false;//Intentionally will cause the test to fail (method is expected to throw an exception)
         } catch (CannotUpdateUserInformationException e){
             assert true;//Intentionally will cause the test to pass
@@ -242,7 +244,7 @@ public class TestUserInformationManager {
         User newUser = RegisterUser.registerAccount("bob:|", "bobsemail@gmail.com", "b0b :sobs:");
         User opponentUser = RegisterUser.registerAccount("joe:C", "billybillysilly@gmail.com", "silly :silly:");
 
-        GameData properData = new GameData(GameData.GameResult.DEFEAT, INSERT_CORRECT_GAME_ID, 200, 2);
+        GameData properData = new GameData(GameData.GameResult.DEFEAT, "INSERT_CORRECT_GAME_ID", 200, "id2");
 
         try{
             UserInformationManager.changeGameHistory(newUser, properData);
@@ -264,11 +266,11 @@ public class TestUserInformationManager {
         User newUser = RegisterUser.registerAccount("bob->", "bobsemail@gmail.com", "b0b<----");
         User opponentUser = RegisterUser.registerAccount("joe<---", "billybillysilly@gmail.com", "silly_123");
 
-        GameData properData = new GameData(GameData.GameResult.DEFEAT, INSERT_CORRECT_GAME_ID, 200, 2);
+        GameData properData = new GameData(GameData.GameResult.DEFEAT, "INSERT_CORRECT_GAME_ID", 200, "id2");
 
         try{
             UserInformationManager.changeGameHistory(newUser, properData);
-            assertEquals(properData, newUser.getGameHistory().getLast());
+            assertEquals(properData, newUser.getGameHistory().get(newUser.getGameHistory().size() - 1));
         } catch (RuntimeException e) {//Catches general exceptions
             assert false;//Intentionally will cause the test to fail (not expected to throw an exception)
         }
@@ -285,7 +287,7 @@ public class TestUserInformationManager {
         User opponentUser = RegisterUser.registerAccount("joe<---", "billybillysilly@gmail.com", "silly_123");
 
         try{
-            UserInformationManager.changeGameHistory(newUser, new GameData(GameData.GameResult.DRAW, "not valid game ID", 200, 2));
+            UserInformationManager.changeGameHistory(newUser, new GameData(GameData.GameResult.DRAW, "not valid game ID", 200, "id2"));
             assert false;//Intentionally will cause the test to fail (method is expected to throw an exception)
         } catch (CannotUpdateUserInformationException e){
             assert true;//Intentionally will cause the test to pass

@@ -18,6 +18,7 @@ import project.app.games.tictactoe.TicTacToeController;
 import project.data.authentication.User;
 import project.data.matchmaking.Match;
 import project.data.matchmaking.MatchManager;
+import project.net.Message;
 import project.net.Observer;
 
 import java.io.IOException;
@@ -50,7 +51,7 @@ public class InQueueController extends AbstractController implements Observer {
 	 * Overrides parent connect method instead of using initialize
 	 */
 	@Override
-	protected void connect() throws IOException {
+	protected void initialize() throws IOException {
 		// Initialize queue timer
 		queueTimer = new Timeline(
 				new KeyFrame(Duration.seconds(1), e -> {
@@ -130,10 +131,10 @@ public class InQueueController extends AbstractController implements Observer {
 	}
 
 	@Override
-	public void update(Object object) {
-		if (!(object instanceof Match match)) {
-			return;
-		}
+	public void update(Message message) {
+//		if (!(message instanceof Match match)) {
+//			return;
+//		}
 		// TODO: change to use messages
 //		if (!match.getPlayers().contains(Client.getPlayer())) {
 //			return;
