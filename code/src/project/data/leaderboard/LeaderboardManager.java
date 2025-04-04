@@ -1,13 +1,13 @@
 package project.data.leaderboard;
+import project.data.authentication.Database;
 import project.data.authentication.GameData;
 import project.data.authentication.User;
 import project.data.matchmaking.MatchManager;
+import project.net.Client;
 
 import java.util.ArrayList;
 
 /**
- * LeaderboardManager
- *
  * This class is used to manage the setup, sort, and display of users in the form of a leaderboard
  *
  * @author Linus Yang, Mekyah Stephenson
@@ -19,8 +19,6 @@ public class LeaderboardManager {
         ELO, WINRATE, WINS
     }
 
-    boolean friends = false; // if true, only friends will be sorted. if false, all users will be sorted.
-
     MatchManager.GameType gameType = null; // can be either all games, or individual games: chess, ttt, cn4
 
     boolean descending = true; // if true, users with the highest (sortMethod) will be at the top of the leaderboard.
@@ -29,24 +27,19 @@ public class LeaderboardManager {
 
     SortType sortType = SortType.ELO;
 
-    public LeaderboardManager(ArrayList<User> users) {
-        leaderboard = new ArrayList<>(users);
-    }
+    /**
+     * @author Mekyah Stephenson, Linus Yang
+     * @return The list of sorted users, with the format: All Players, All Games, Elo, Descending Order.
+     */
+    public String returnDefaultLeaderboard() {
 
-    public String returnDefaultLeaderboard() { // all players, all games, elo, descending order.
-        sortType = SortType.ELO;
+        createNormalLeaderboard(); // Display Players = All Players (Default)
 
-        setFriendsFalse(); // for all players
+        sortLeaderboardByElo(null); // GameType = All Games (Default) and Sorting Method = Elo (Default)
 
-        setupLeaderboard(); // !! need the total list of users passed to us for the argument, and the user~
+        setDescendingTrue(); // Ascending or Descending = Descending (Default)
 
-        sortLeaderboardByElo(null); // Calculate the player's combined elo across all games.
-
-        setDescendingTrue(); // sort the arraylist by descending order (most elo = top), and
-
-        returnLeaderboard(); // return the resulting string that is printed.
-
-        return null;
+        return toString(); // returns the complete string.
     }
 
     public void setGameTypeChess() {
@@ -65,14 +58,6 @@ public class LeaderboardManager {
         gameType = null;
     }
 
-    public void setFriendsFalse() {
-        friends = false;
-    }
-
-    public void setFriendsTrue() {
-        friends = true;
-    }
-
     public void setDescendingTrue() {
         descending = true;
     }
@@ -81,32 +66,31 @@ public class LeaderboardManager {
         descending = false;
     }
 
+
+    public void createNormalLeaderboard() {
+        leaderboard.clear();
+        leaderboard = Database.readAllUsersFromDB();
+    }
     /**
-     *
-     * @param users The group of users that will be displayed, either the user's friends or all users.
-     * @param self The user setting up the leaderboard.
+     * Creates the leaderboard for the user and their friends.
+     * @author Mekyah Stephenson, Linus Yang
      */
-    public void setupLeaderboard(ArrayList<User> users, User self) {
-        if (friends) {
-            // GET THE FRIENDS OF THE CURRENT USER
-            // Something like self.getFriendsList(); which returns a list of Users
-            // We would then go through this and use the for loop for this list instead
-            leaderboard.clear();
-            ArrayList<String> friendsList = self.getFriendsList();
-            for (String friend : friendsList) {
-                for (User user : users) {
-                    if (user.getUsername().equals(friend)) {
-                        leaderboard.add(user);
-                    }
+    public void createFriendsLeaderboard() {
+        leaderboard.clear(); // empties the current leaderboard
+
+        User self = Client.getUser(); // self refers to the user
+        ArrayList<User> users = Database.readAllUsersFromDB(); // all users in the database are in this array list
+
+        ArrayList<String> friendsList = self.getFriendsList();
+        for (String friend : friendsList) {
+            assert users != null;
+            for (User user : users) {
+                if (user.getUsername().equals(friend)) {
+                    leaderboard.add(user);
                 }
             }
-            leaderboard.add(self);
         }
-        else {
-            leaderboard = new ArrayList<>(users); // !! fix, need to get all users into the array list.
-        }
-
-
+        leaderboard.add(self);
     }
 
     /**
@@ -114,7 +98,7 @@ public class LeaderboardManager {
      * @param GameType The type of game that we are developing the leaderboard for.
      * @author Linus Yang, Mekyah Stephenson
      */
-    // Rename this leaderboard into setting up a leaderboard in ascending order
+
     public void sortLeaderboardByElo (MatchManager.GameType GameType) {
         sortType = SortType.ELO;
         ArrayList<User> users = new ArrayList<>(leaderboard);
@@ -156,7 +140,7 @@ public class LeaderboardManager {
                     }
             );
         }
-        else { // need to figure out how to get the amount of wins for a specific game type.
+        else {
             users.sort((o1, o2) -> {
                         int o1Wins = (int) calculateData(o1, GameType, false);
                         int o2Wins = (int) calculateData(o2, GameType, false);
@@ -197,11 +181,10 @@ public class LeaderboardManager {
     }
 
     /**
-     * Returns the modified leaderboard.
-     * @return leaderboardUsers
      * @author Linus Yang, Mekyah Stephenson
+     * @return The modified leaderboard
      */
-    public String returnLeaderboard() {
+    public String toString() {
         StringBuilder leaderboardString = new StringBuilder();
         if (descending) {
             // means that we need to assemble the string in the order from [n - 1] to [0] inclusive
@@ -295,5 +278,4 @@ public class LeaderboardManager {
         return winRate;
     }
 
-    // TO DO: Override toString() and format the printing according to how the GUI will output it.
 }
