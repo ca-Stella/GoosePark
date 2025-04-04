@@ -11,8 +11,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.image.ImageView;
-import project.app.LogoutButton;
 import project.app.MainMenuController;
+import project.app.profile.LogoutButton;
 import project.app.profile.ProfileButton;
 
 public class LeaderboardController extends ListeningWindowController {
