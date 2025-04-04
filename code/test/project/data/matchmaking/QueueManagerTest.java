@@ -53,7 +53,7 @@ class QueueManagerTest {
     @Test
     testVoidQueue() {
         assertThrows(QueueManager.NotInQueueException.class, () -> {
-            queueManager.leaveQueue(userA);
+            queueManager.leaveQueue(p1);
         });
     }
 
