@@ -3,9 +3,12 @@ package project.app;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
+import javafx.scene.control.Dialog;
 import javafx.stage.Stage;
+import javafx.stage.WindowEvent;
 import project.app.authentication.LogInController;
 import project.app.games.chess.ChessController;
+import project.net.Client;
 
 import java.io.IOException;
 
@@ -22,6 +25,11 @@ public class MainApplication extends Application {
 		// start at the login screen
 		LogInController controller = new LogInController(stage);
 		controller.start();
+
+		stage.setOnCloseRequest((WindowEvent event) -> {
+
+			Client.logoutUser();
+		});
 	}
 
 	public static void main(String[] args) {

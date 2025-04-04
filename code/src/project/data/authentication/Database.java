@@ -161,7 +161,7 @@ public class Database {
                         case "D"-> gameResult = GameData.GameResult.DRAW;
                     }
 
-                    GameData gameData = new GameData(gameResult, historySplit[0], Integer.parseInt(historySplit[2]),
+                    GameData gameData = new GameData(gameResult, historySplit[0], (int) Long.parseLong(historySplit[2]),
                             historySplit[3]);
 
                     user.setGameHistory(gameData);
@@ -225,9 +225,9 @@ public class Database {
                         (String)userID);
 
                 user.setAccountLockedStatus((boolean)resp.get("locked_out"));
-                user.setElo(MatchManager.GameType.CHESS, (int)resp.get("CHE_elo"));
-                user.setElo(MatchManager.GameType.CONNECT4, (int)resp.get("CT4_elo"));
-                user.setElo(MatchManager.GameType.TIC_TAC_TOE, (int)resp.get("TTT_elo"));
+                user.setElo(MatchManager.GameType.CHESS, (int) (long) resp.get("CHE_elo"));
+                user.setElo(MatchManager.GameType.CONNECT4, (int) (long) resp.get("CT4_elo"));
+                user.setElo(MatchManager.GameType.TIC_TAC_TOE, (int) (long) resp.get("TTT_elo"));
 
 
                 ArrayList<String> historyList = (ArrayList<String>) resp.get("history");
@@ -245,7 +245,7 @@ public class Database {
                             gameResult = GameData.GameResult.DRAW;
                     }
 
-                    GameData gameData = new GameData(gameResult, historySplit[0], Integer.parseInt(historySplit[2]),
+                    GameData gameData = new GameData(gameResult, historySplit[0], (int) Long.parseLong(historySplit[2]),
                             historySplit[3]);
 
                     user.setGameHistory(gameData);
