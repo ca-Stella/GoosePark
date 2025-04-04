@@ -23,11 +23,12 @@ public class ProfileButton extends AbstractController {
 	@Override
 	protected void initialize() {
 		profileButton.setText(user.getUsername());
-//		if (user.getProfilePicture() != null) {
-//			profileImageView.setImage(user.getProfilePicture());
-//		} else {
-//			profileImageView.setImage(new Image(DEFAULT_IMAGE));
-//		}
+		// TODO: make the enum also hold the image path so that it can be used
+		/*if (user.getCurrentAvatar() != null) {
+			profileImageView.setImage(user.getProfilePicture());
+		} else {
+			profileImageView.setImage(new Image(DEFAULT_IMAGE));
+		}*/
 	}
 
 	@Deprecated
@@ -35,8 +36,10 @@ public class ProfileButton extends AbstractController {
 
 	@FXML
 	private void onViewProfile() {
-		ProfileController profileController = new ProfileController(getStage(), user);
-		profileController.start();
+		switchWindow(new ProfileController(getStage(), user));
 	}
 
+	public void disable() {
+		profileButton.setDisable(true);
+	}
 }

@@ -3,10 +3,18 @@ package project.app.matchmaking;
 import javafx.fxml.FXML;
 import javafx.scene.control.ListView;
 import javafx.stage.Stage;
+import project.app.AbstractController;
 import project.app.ListeningWindowController;
 import project.app.games.GameSelectMenuController;
+import project.app.games.chess.ChessController;
+import project.app.games.connect_four.Connect4Controller;
+import project.app.games.tictactoe.TicTacToeController;
 import project.data.authentication.User;
 import project.data.matchmaking.Match;
+import project.data.matchmaking.MatchManager;
+import project.net.Client;
+import project.net.Message;
+import project.net.MessageType;
 import project.net.Observer;
 
 import java.io.IOException;
@@ -17,9 +25,11 @@ public class ChallengePlayerController extends ListeningWindowController impleme
 	@FXML private ListView<User> playersListView;
 	private Timer updateTimer = new Timer();
 	private Timer timeoutTimer = new Timer();
+	private MatchManager.GameType gameType;
 
-	public ChallengePlayerController(Stage stage, String gameType) {
-		super(stage, "");
+	public ChallengePlayerController(Stage stage, MatchManager.GameType gameType) {
+		super(stage, "challenge-player.fxml");
+		this.gameType = gameType;
 
 		updateTimer.scheduleAtFixedRate(new TimerTask() {
 			@Override
@@ -38,7 +48,7 @@ public class ChallengePlayerController extends ListeningWindowController impleme
 
 	private void updatePlayerView() {
 		playersListView.getItems().clear();
-//		playersListView.getItems().addAll(Client.readAllUsersFromDB());
+		playersListView.getItems().addAll(Client.getOnlineUsers());
 	}
 
 	@FXML
@@ -49,34 +59,34 @@ public class ChallengePlayerController extends ListeningWindowController impleme
 			return;
 		}
 
-//		Client.challengePlayer(Client.getPlayer(), selectedPlayer, gameType);
+		Client.challengePlayer(new Client.ChallengeRequest(
+			Client.getUser().getUserID(),
+			selectedPlayer.getUserID(),
+			gameType));
 		waitingForResponse();
 	}
 
 	@Override
-	public void update(Object object) {
-		super.update(object);
+	public void update(Message message) {
+		super.update(message);
+		if (message.type == MessageType.MATCH_CREATED) {
+			Match match = (Match) message.data;
 
-		if (! (object instanceof Match match)) {
-			return;
-		}
-//		if (!match.getPlayers().contains(Client.getPlayer())) {
-//			return;
-//		}
+			if (!match.getPlayers().contains(Client.getUser())) {
+				return;
+			}
 		// TODO: we should probably make sure that the match is the same type as the one they requested but that should be implied like tf
-//		User opponent = match.getPlayer(0).equals(Client.getPlayer()) ?
-//			match.getPlayer(1) : match.getPlayer(0);
-//		AbstractController controller = null;
-//		switch (gameType) {
-//			case "tictactoe":
-//				controller = new TicTacToeController(getStage(), match);
-//			case "connect4":
-//				controller = new Connect4Controller(getStage(), match);
-//			case "chess":
-//				controller = new ChessController(getStage(), match);
-//		}
-//		Client.removeObserver(this);
-//		controller.start();
+			AbstractController controller;
+			switch (gameType) {
+				case TIC_TAC_TOE -> controller = new TicTacToeController(getStage(), match);
+				case CONNECT4 -> controller = new Connect4Controller(getStage(), match);
+				case CHESS -> controller = new ChessController(getStage(), match);
+				default -> {
+					return;
+				}
+			}
+			switchWindow(controller);
+		}
 	}
 
 	public void waitingForResponse() {
@@ -86,9 +96,7 @@ public class ChallengePlayerController extends ListeningWindowController impleme
 			public void run() {
 				// TODO: Dialog saying that the challenge request has timed out
 				// on dialog close, return the player to the game select screen
-//				Client.removeObserver(this);
-				GameSelectMenuController gameSelectMenuController = new GameSelectMenuController(getStage());
-				gameSelectMenuController.start();
+				switchWindow(new GameSelectMenuController(getStage()));
 			}
 		}, 15000); // 15 seconds ?
 	}

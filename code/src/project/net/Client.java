@@ -21,14 +21,15 @@ import project.data.matchmaking.MatchManager;
 public class Client {
     private static User user;
     private static Socket socket;
-    private static ArrayList<Observer> observerList;
+    private static final ArrayList<Observer> observerList = new ArrayList<>();
     private static ObjectOutputStream oos;
     private static ObjectInputStream ois;
     private static SynchronousQueue<Object> responseQueue;
 
-    /**
-     * Initializes connection with server and creates input/output
-     * streams for sending and receiving objects.
+
+    /*
+      Initializes connection with server and creates input/output
+      streams for sending and receiving objects.
      */
     static {
         connectToServer("127.0.0.1", 5000);
@@ -42,6 +43,7 @@ public class Client {
             System.out.println("Error connecting client.");
         }
     }
+
 
     /**
      * Attempts to connect the client to the server.
@@ -62,10 +64,12 @@ public class Client {
         return false;
     }
 
+
     /**
      * Sends a request to the server to be handled.
-     * @param request: the data of the request
-     * @param type: the type of message being sent to the server
+     *
+     * @param request the data of the request
+     * @param type the type of message being sent to the server
      */
     public static Object sendRequestToServer(Serializable request, MessageType type){
         try {
@@ -89,7 +93,13 @@ public class Client {
         }
     }
 
-    public static  void handleResponse(Message response) {
+
+    /**
+     * Handles responses that are sent from the server after a request has been sent.
+     *
+     * @param response message sent from the server
+     */
+    public static void handleResponse(Message response) {
         if (response.type == MessageType.SYNCHRONOUS_RESPONSE || response.type == MessageType.ACKNOWLEDGEMENT) {
             try {
                 responseQueue.put(response.data);
@@ -104,12 +114,18 @@ public class Client {
         }
     }
 
-    public User getUser() {
+
+    /**
+     * Getter method for user
+     */
+    public static User getUser() {
         return user;
     }
 
+
     /**
      * Validates the recipients email address, sends an email to the recipient with the given subject and body.
+     *
      * @param recipient The recipient's email address
      * @param subject The subject of the email
      * @param body The body of the email
@@ -149,11 +165,11 @@ public class Client {
         }
     }
 
+
     /**
-     *This methods removes an observer from the observerList
-     *@param observer
-     *@return void
+     * Adds an observer to the observerList
      *
+     * @param observer the observer to add
      **/
     public static void addObserver(Observer observer) {
         if(observer != null && !observerList.contains(observer)){ // Check if the user account exist
@@ -162,10 +178,9 @@ public class Client {
 
     }
 
+
     /**
      * Continuously listens for responses from the server in a background thread.
-     * @return void
-     *
      */
     public static void listenForResponses() {
         Thread listenerThread = new Thread(() -> {
@@ -191,46 +206,56 @@ public class Client {
         listenerThread.start();
     }
 
+
     /**
-     *This methods removes an observer from the observerList
-     *@param observer
-     *@return void
+     * Removes an observer from the observerList
      *
+     * @param observer the observer to remove
      **/
 
     public static void removeObserver(Observer observer) {
         observerList.remove(observer);                          //Remove observer from the observer list
     }
 
+
     /**
      * Sends a login request to the server
+     *
      * @param user to login
      * @return true if login was successful, false otherwise
      */
     public static boolean loginUser(User user) {
-        Object req = sendRequestToServer(user, MessageType.LOGIN);
-        return req != null; // true if request was processed
+        return (Boolean) sendRequestToServer(user, MessageType.LOGIN);  // true if request was processed
     }
+
 
     /**
      * Sends a logout request to the server
+     *
      * @return true if logout of client was successful, false otherwise
      */
     public static boolean logoutUser() {
-        Object req = sendRequestToServer(user, MessageType.LOGOUT);
-        return req != null; // true if request was processed
+        return (Boolean) sendRequestToServer(user, MessageType.LOGOUT);  // true if request was processed
     }
 
+
+    public record FriendRequest(String senderID, String targetID) implements Serializable {}
+
+
     /**
-     * @param friendRequestData
+     * Sends a request to the server for the client to send another player a friend request
+     *
+     * @param friendRequest the friend request to send
      * @return true if friend request is successful and false if not
      */
-    public static boolean sendFriendRequest(Serializable friendRequestData){
-        Object req = sendRequestToServer(friendRequestData, MessageType.SEND_FRIEND_REQUEST);
-        return req != null;
+    public static boolean sendFriendRequest(FriendRequest friendRequest){
+        return (Boolean) sendRequestToServer(friendRequest, MessageType.SEND_FRIEND_REQUEST);
     }
 
+
     /**
+     * Sends a request to the server to end a match
+     *
      * @param gameID the gameID of the match to end
      * @param winnerID the userID of the winner, null if there is a tie
      * @return true if end game is successful and false if not
@@ -239,34 +264,62 @@ public class Client {
         ArrayList<Object> data = new ArrayList<>();
         data.add(gameID);
         data.add(winnerID);
-        Object req = sendRequestToServer(data, MessageType.END_GAME);
-        return req != null;
+        return (Boolean) sendRequestToServer(data, MessageType.END_GAME);
     }
 
+
     /**
-     * sends request to join a queue of some game type
-     * @param gameType
-     * @return
+     * Sends a request to join a queue of a game
+     *
+     * @param gameType type of game to join queue of
+     * @return true if the player joined the queue, false otherwise
      */
     public static boolean joinQueue(User user, MatchManager.GameType gameType){
         ArrayList<Object> objects = new ArrayList<>();
         objects.add(user);
         objects.add(gameType);
-        Object req = sendRequestToServer(objects, MessageType.JOIN_QUEUE);
-        return req != null;
+        return (Boolean) sendRequestToServer(objects, MessageType.JOIN_QUEUE);
     }
 
+
     /**
-     * sends request to leave a queue of some game type
-     * @param gameType
-     * @return
+     * Sends a request to leave a queue of a game
+     *
+     * @param gameType type of game to leave  queue of
+     * @return true if the player left the queue, false otherwise
      */
     public static boolean leaveQueue(User user, MatchManager.GameType gameType){
         ArrayList<Object> objects = new ArrayList<>();
         objects.add(user);
         objects.add(gameType);
-        Object req = sendRequestToServer(objects, MessageType.LEAVE_QUEUE);
-        return req != null;
+        return (Boolean) sendRequestToServer(objects, MessageType.LEAVE_QUEUE);
+    }
+
+
+    /**
+     * Getter method for all users currently online
+     *
+     * @return array list of all online users
+     */
+    public static ArrayList<User> getOnlineUsers(){
+        ArrayList<User> response = (ArrayList<User>) sendRequestToServer(null,MessageType.GET_ONLINE_USERS);
+        if(response != null){
+            return response;
+        }
+        return new ArrayList<>();
+    }
+
+    public record ChallengeRequest(String senderID, String targetID, MatchManager.GameType gameType) implements Serializable {}
+
+
+    /**
+     * Sends a request to server to challenge another player
+     *
+     * @param challengeRequest challenge request type
+     * @return true if the challenge was successful, false otherwise
+     */
+    public static boolean challengePlayer(ChallengeRequest challengeRequest) {
+        return (Boolean) sendRequestToServer(challengeRequest, MessageType.CHALLENGE_PLAYER);
     }
 
 

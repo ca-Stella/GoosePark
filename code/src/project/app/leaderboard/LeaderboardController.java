@@ -162,7 +162,6 @@ public class LeaderboardController extends ListeningWindowController {
 	}
 
 	// up to the leaderboard team to fill out
-	// use switchWindow() !
 	/**
 	 * Handles user interaction to change leaderboard sorting
 	 *
