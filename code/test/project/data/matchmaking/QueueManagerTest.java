@@ -6,6 +6,9 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import project.data.authentication.User;
+import project.data.authentication.RegisterUser;
+import project.data.authentication.LoginUser;
+import project.data.authentication.UserInformationManager;
 
 /**
  * Tests the QueueManager class.
@@ -30,24 +33,19 @@ class QueueManagerTest {
         queueManager = new QueueManager(MatchManager.GameType.CHESS);
 
         // Set up players
-        p1 = new User("player1", "player1@example.com", "pass1","userID0") {
-//            @Override
-//            public int getElo() { return 1500; }
-            @Override
-            public String getUsername() { return "player1"; }
-        };
-        p2 = new User("player2", "player2@example.com", "pass2", "userID1") {
-//            @Override
-//            public int getElo() { return 2000; }
-            @Override
-            public String getUsername() { return "player2"; }
-        };
-        p3 = new User("player3", "player3@example.com", "pass3", "userID2") {
-//            @Override
-//            public int getElo() { return 2500; }
-            @Override
-            public String getUsername() { return "player3"; }
-        };
+        p1 = RegisterUser.registerAccount("player1", "player1@example.com", "pass");
+        p2 = RegisterUser.registerAccount("player2", "player2@example.com", "pass");
+        p3 = RegisterUser.registerAccount("player3", "player3@example.com", "pass");
+
+        // Log in players
+        LoginUser.login("player1@example.com", "pass");
+        LoginUser.login("player2@example.com", "pass");
+        LoginUser.login("player3@example.com", "pass");
+
+        // Set elos
+        UserInformationManager.changeElo(p1, 1000, MatchManager.GameType.CHESS);
+        UserInformationManager.changeElo(p1, 1500, MatchManager.GameType.CHESS);
+        UserInformationManager.changeElo(p1, 2000, MatchManager.GameType.CHESS);
     }
 
     /**
