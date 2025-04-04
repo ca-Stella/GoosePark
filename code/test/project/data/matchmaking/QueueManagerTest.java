@@ -82,7 +82,9 @@ class QueueManagerTest {
         });
     }
     
-    /*
+    /**
+     * Tests if joinQueue enqueues a user, and that duplicate joins are not possible.
+     */
     @Test
     testJoinQueue() {
         queueManager.joinQueue(userA);
@@ -96,6 +98,7 @@ class QueueManagerTest {
         assertEquals(queueManager.isMatchPossible(), false);
     }
 
+    /*
     @test
     testIsMatchPossible() {
         queueManager.joinQueue(userA);
