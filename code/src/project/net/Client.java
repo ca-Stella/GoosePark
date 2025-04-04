@@ -21,7 +21,7 @@ import project.data.matchmaking.MatchManager;
 public class Client {
     private static User user;
     private static Socket socket;
-    private static ArrayList<Observer> observerList;
+    private static final ArrayList<Observer> observerList = new ArrayList<>();
     private static ObjectOutputStream oos;
     private static ObjectInputStream ois;
     private static SynchronousQueue<Object> responseQueue;
@@ -118,7 +118,7 @@ public class Client {
     /**
      * Getter method for user
      */
-    public User getUser() {
+    public static User getUser() {
         return user;
     }
 

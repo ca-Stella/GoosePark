@@ -5,9 +5,11 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
 import project.app.ListeningWindowController;
+import project.app.MainMenuController;
 import project.app.authentication.LogInController;
 import project.app.matchmaking.ChallengePlayerController;
 import project.app.matchmaking.InQueueController;
+import project.data.matchmaking.MatchManager;
 
 /**
  * GameSelectMenuController
@@ -29,7 +31,7 @@ public class GameSelectMenuController extends ListeningWindowController {
 	@FXML private Button connect4Button;
 	@FXML private Label usernameLabel;
 
-	private String selectedGame; // TODO: use GameType enum
+	private MatchManager.GameType selectedGame; // TODO: use GameType enum
 
 	public GameSelectMenuController(Stage stage) {
 		super(stage, "game-select-menu.fxml");
@@ -39,8 +41,13 @@ public class GameSelectMenuController extends ListeningWindowController {
 	 * Logs the player out of the application and returns them to the login page.
 	 */
 	@FXML
-	protected void onLogout() {
+	protected void onLogOut() {
 		switchWindow(new LogInController(getStage()));
+	}
+
+	@FXML
+	protected void onBack() {
+		switchWindow(new MainMenuController(getStage()));
 	}
 
 	/**
@@ -66,16 +73,16 @@ public class GameSelectMenuController extends ListeningWindowController {
 
 	@FXML
 	protected void onSelectTicTacToe() {
-		selectedGame = "tictactoe";
+		selectedGame = MatchManager.GameType.TIC_TAC_TOE;
 	}
 
 	@FXML
 	protected void onSelectConnect4() {
-		selectedGame = "connect4";
+		selectedGame = MatchManager.GameType.CONNECT4;
 	}
 
 	@FXML
 	protected void onSelectChess() {
-		selectedGame = "chess";
+		selectedGame = MatchManager.GameType.CHESS;
 	}
 }

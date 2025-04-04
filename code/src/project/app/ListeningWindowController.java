@@ -1,7 +1,11 @@
 package project.app;
 
 import javafx.stage.Stage;
+import project.app.matchmaking.ChallengePlayerController;
+import project.data.matchmaking.MatchManager;
+import project.net.Client;
 import project.net.Message;
+import project.net.MessageType;
 import project.net.Observer;
 
 /**
@@ -19,7 +23,7 @@ public abstract class ListeningWindowController extends AbstractController imple
 
 	public ListeningWindowController(Stage stage, String fxmlPath, Class<? extends AbstractController> controllerClass) {
 		super(stage, fxmlPath, controllerClass);
-//		Client.addObserver(this);
+		Client.addObserver(this);
 	}
 
 	/**
@@ -29,24 +33,34 @@ public abstract class ListeningWindowController extends AbstractController imple
 	 */
 	@Override
 	protected void switchWindow(AbstractController controller) {
-//		Client.removeObserver(this);
+		Client.removeObserver(this);
 		super.switchWindow(controller);
 	}
 
+	/**
+	 * Listens for a CHALLENGE_PLAYER request which will bring up a dialog to accept or decline.
+	 * Can be overrided to accept different message types.
+	 * If it needs to be overrided but also accept challenge request, put 'super.update(message)' at the start of
+	 * this method
+	 * @param message The broadcasted message from the server
+	 */
 	@Override
 	public void update(Message message) {
-		// TODO: check for message type
-		// maybe we should have a challenge request message? that has who it's from and who it's to and the game type
-//		if (!(message instanceof ChallengeRequest request)) {
-//			return;
-//		}
-//		if (!request.target().equals(Client.getUser().getID())) {
-//			return;
-//		}
+		if (message.type == MessageType.CHALLENGE_PLAYER) {
+			Client.ChallengeRequest request = (Client.ChallengeRequest) message.data;
 
-		// TODO: create accept request dialog
-		// TODO: get response from the dialog
-		// TODO: if they accepted tell the match manager to put them and the opponent into a match idk
-		// should this also be listening for a match then? idk how match manager works
+			// check that this user is the target of the request
+			if (!request.targetID().equals(Client.getUser().getUserID())) {
+				return;
+			}
+
+			// TODO: create accept request dialog
+			// TODO: get response from the dialog
+			if (true) { // TODO: if they accepted tell the match manager to put them and the opponent into a match idk
+				ChallengePlayerController controller = new ChallengePlayerController(getStage(), request.gameType());
+				controller.waitingForResponse();
+				switchWindow(controller);
+			}
+		}
 	}
 }

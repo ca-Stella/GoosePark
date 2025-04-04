@@ -10,7 +10,7 @@ import java.net.*;
 import java.io.*;
 
 public final class Server {
-    private static ArrayList<ClientHandler> clients;
+    private static ArrayList<ClientHandler> clients = new ArrayList<>();
     private static MatchManager matchManager = new MatchManager();
     private static final String IP_ADDRESS = "127.0.0.1";
     private static final int PORT = 5000;

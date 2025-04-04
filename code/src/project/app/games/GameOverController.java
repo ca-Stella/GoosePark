@@ -8,6 +8,7 @@ import project.app.MainMenuController;
 import project.app.profile.ProfileButton;
 import project.data.authentication.GameData;
 import project.data.authentication.User;
+import project.net.Client;
 
 import java.io.IOException;
 
@@ -67,5 +68,7 @@ public class GameOverController extends ListeningWindowController {
 	 * Send a friend request to your opponent through the server
 	 */
 	@FXML
-	private void onAddFriend() {}
+	private void onAddFriend() {
+		Client.sendFriendRequest(new Client.FriendRequest(Client.getUser().getUserID(), gameData.getOpponentID()));
+	}
 }
