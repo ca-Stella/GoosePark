@@ -322,5 +322,27 @@ public class Client {
         return (Boolean) sendRequestToServer(challengeRequest, MessageType.CHALLENGE_PLAYER);
     }
 
+    public record SendMove(String move) implements Serializable {}
 
+    /**
+     * Sends a request to the server to update move information
+     *
+     * @param moveUpdate the move data to send
+     * @return true if data is sent successfully and false if not
+     */
+    public static boolean sendMove(SendMove moveUpdate){
+        return (Boolean) sendRequestToServer(moveUpdate, MessageType.SEND_MOVE);
+    }
+
+    public record ChatMsg(String msg) implements Serializable {}
+
+    /**
+     * Sends a request to the server to send a chat message
+     *
+     * @param chatMsg the chat message to send
+     * @return true if the chat message is sent successfully and false if not
+     */
+    public static boolean sendChatMessage(ChatMsg chatMsg){
+        return (Boolean) sendRequestToServer(chatMsg, MessageType.SEND_CHAT_MESSAGE);
+    }
 }
