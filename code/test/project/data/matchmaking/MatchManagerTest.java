@@ -19,7 +19,7 @@ public class MatchManagerTest {
     private MatchManager testMatchManager;
 
     /**
-     *  I just copied this from Yehya's tests, creates fake user to be used by the tests
+     *  I just copied this code from Yehya's tests in the MatchTest class, to create fake users to be used by the tests
      */
     @BeforeEach
     void setUp() {
@@ -47,7 +47,7 @@ public class MatchManagerTest {
 
     /**
      * @author Hayden Dusyk
-     * test to verify that a new MatchManager object can susseccfully be created.
+     * Test to verify that a new MatchManager object can successfully be created.
      */
     @Test
     void validConstructorTest(){
@@ -56,7 +56,7 @@ public class MatchManagerTest {
 
     /**
      * @author Hayden Dusyk
-     * test to verify that the array of active matches is empty of initialization
+     * Test to verify that the array of active matches is empty on initialization.
      */
     @Test
     void getActiveMatchesTest_empty(){
@@ -65,8 +65,7 @@ public class MatchManagerTest {
 
     /**
      * @author Hayden Dusyk
-     * test on the createMatch method with a vaild Input
-     * @throws Match.GameIDExistsException idk rn
+     * Tests that the createMatch method works with a valid Input.
      */
     @Test
     void createMatchTest_validInput1() throws Match.GameIDExistsException {
@@ -79,8 +78,7 @@ public class MatchManagerTest {
 
     /**
      * @author Hayden Dusyk
-     * test on the addMatch method with a vaild Input
-     * @throws Match.GameIDExistsException idk rn
+     * Tests that the addMatch method works with a valid Input.
      */
     @Test
     void addMatchTest_validInput() throws Match.GameIDExistsException {
@@ -91,7 +89,7 @@ public class MatchManagerTest {
 
     /**
      * @author Hayden Dusyk
-     * test to see if the remove match method, can remove a Match
+     * Tests if the remove match method can remove a Match when passed a valid input, that is a Match object.
      */
     @Test
     void removeMatchTest_valid1() throws Match.GameIDExistsException, Match.InvalidStateException {
@@ -106,8 +104,7 @@ public class MatchManagerTest {
 
     /**
      * @author Hayden Dusyk
-     * test to see if the remove match method, can remove a Match via game id
-     * @throws Match.GameIDExistsException I low-key def need to ask about how we're doing executions
+     * Tests if the remove match method can remove a Match when passed a valid input, that is a gameID string.
      */
     @Test
     void removeMatchTest_valid2() throws Match.GameIDExistsException, Match.InvalidStateException {
@@ -122,8 +119,7 @@ public class MatchManagerTest {
 
     /**
      * @author Hayden Dusyk
-     * test to see if the remove match method, can remove a Match via game id using diffrent set up
-     * @throws Match.GameIDExistsException I low-key def need to ask about how we're doing executions
+     * Uses a different set-up, to test if the remove match method can remove a Match when passed a valid input, that is a gameID string.
      */
     @Test
     void removeMatchTest_valid3() throws Match.GameIDExistsException, Match.InvalidStateException {
@@ -138,7 +134,7 @@ public class MatchManagerTest {
 
     /**
      * @author Hayden Dusyk
-     * test to see if the get_Match Method works with a valid input
+     * Tests if the get_Match Method works with a valid input.
      */
     @Test
     void get_MatchTest_valid1() throws Match.GameIDExistsException {
@@ -150,7 +146,7 @@ public class MatchManagerTest {
 
     /**
      * @author Hayden Dusyk
-     * test to see if the get_Match Method returns null when empty
+     * Tests if the get_Match Method returns null when the activeMatches array is empty.
      */
     @Test
     void get_MatchTest_invalid1() {
@@ -159,7 +155,7 @@ public class MatchManagerTest {
 
     /**
      * @author Hayden Dusyk
-     * test to see if the get_Match Method returns null when not empty, but given gameID dose not assosiate with any Matches
+     * Tests if the get_Match Method returns null when given a gameID that does not associate with any Matches in the activeMatches array.
      */
     @Test
     void get_MatchTest_invalid2() throws Match.GameIDExistsException {
@@ -170,7 +166,7 @@ public class MatchManagerTest {
 
     /**
      * @author Hayden Dusyk
-     * test for get_Match methed when given gmaID is of a match that has been removed
+     * Tests that the get_Match method returns null, after the target Match has been removed from the activeMatches array.
      */
     @Test
     void get_MatchTest_invalid3() throws Match.GameIDExistsException, Match.InvalidStateException {
@@ -186,8 +182,7 @@ public class MatchManagerTest {
 
     /**
      * @author Hayden Dusyk
-     * test to make sure the benerateGame behaves corectly
-     * @throws Match.GameIDExistsException idk
+     * Test to make sure the generateGame behaves correctly
      */
     @Test
     void generateGameIDTest_1() throws Match.GameIDExistsException {
@@ -197,8 +192,7 @@ public class MatchManagerTest {
 
     /**
      * @author Hayden Dusyk
-     * test to make sure the benerateGame behaves corectly, with diffrent game types
-     * @throws Match.GameIDExistsException idk
+     * Test to make sure the generateGame behaves correctly, with different game types.
      */
     @Test
     void generateGameIDTest_2() throws Match.GameIDExistsException {
@@ -211,8 +205,7 @@ public class MatchManagerTest {
     }
 
     /** @author Hayden Dusyk
-     * test to make sure the benerateGame behaves corectly, when matches are removed from the active manager list
-     * @throws Match.GameIDExistsException idk
+     * Test to make sure the generateGame behaves correctly, when matches are removed from the activeMatches array.
      */
     @Test
     void generateGameIDTest_3() throws Match.GameIDExistsException {
@@ -228,7 +221,7 @@ public class MatchManagerTest {
 
     /**
      * @author Hayden Dusyk
-     * test for the getOpponentUserID method, with valid input.
+     * Tests that the getOpponentUserID method works with a valid input.
      */
     @Test
     void getOpponentUserIDTest_valid1() throws Match.GameIDExistsException {
@@ -239,7 +232,7 @@ public class MatchManagerTest {
 
     /**
      * @author Hayden Dusyk
-     * test for the getOpponentUserID method, with valid input, with diffrent setup.
+     * Uses a different set-up to test that the getOpponentUserID method works with a valid input.
      */
     @Test
     void getOpponentUserIDTest_valid2() throws Match.GameIDExistsException {
@@ -250,7 +243,7 @@ public class MatchManagerTest {
 
     /**
      * @author Hayden Dusyk
-     * test for the getOpponentUserID method, with an invalid input.
+     * Tests that the getOpponentUserID method returns null when passed an invalid input.
      */
     @Test
     void getOpponentUserIDTest_invalid1() throws Match.GameIDExistsException {
@@ -262,7 +255,7 @@ public class MatchManagerTest {
 
     /**
      * @author Hayden Dusyk
-     * test for the getOpponentUserID method, with an invalid input of no active Matches.
+     * Tests that the getOpponentUserID method returns null after the match with the target player has been removed.
      */
     @Test
     void getOpponentUserIDTest_invalid2() throws Match.GameIDExistsException {
@@ -286,7 +279,7 @@ public class MatchManagerTest {
 
     /**
      * @author Hayden Dusyk
-     * test to see if the MatchManager can remove a match, by setting its state after creation useing gameID
+     * Tests that the MatchManager can remove a match, by setting its state after creation using gameID.
      */
     @Test
     void matchStateSetTest1() throws Match.GameIDExistsException, Match.InvalidStateException {
@@ -295,24 +288,10 @@ public class MatchManagerTest {
         testMatch.setState(IN_PROGRESS);
         testMatch.setState(COMPLETE);
         assertFalse(testMatchManager.getActiveMatches().isEmpty());
-        testMatchManager.removeMatch(gameID);
-        assertTrue(testMatchManager.getActiveMatches().isEmpty());
-    }
-
-    /**
-     * @author Hayden Dusyk
-     * test to see if the MatchManager can remove a via match obj, but by setting its state after creation useing gameID
-     */
-    @Test
-    void matchStateSetTest2() throws Match.GameIDExistsException, Match.InvalidStateException {
-        String gameID = testMatchManager.createMatch(CHESS, player1, player2);
-        Match testMatch = testMatchManager.getMatch(gameID);
-        testMatch.setState(IN_PROGRESS);
-        testMatch.setState(COMPLETE);
-        assertFalse(testMatchManager.getActiveMatches().isEmpty());
         testMatchManager.removeMatch(testMatch);
         assertTrue(testMatchManager.getActiveMatches().isEmpty());
     }
+
 }
 
 
