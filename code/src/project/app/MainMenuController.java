@@ -10,6 +10,7 @@ import project.app.authentication.LogInController;
 import project.app.games.GameSelectMenuController;
 import project.app.leaderboard.LeaderboardController;
 import project.app.profile.ProfileButton;
+import project.app.profile.LogoutButton;
 import project.app.profile.ProfileController;
 import project.data.authentication.RegisterUser;
 import project.app.authentication.LogInController;

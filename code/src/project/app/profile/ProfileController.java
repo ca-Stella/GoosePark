@@ -12,7 +12,7 @@ import javafx.fxml.FXML;
 import javafx.stage.Stage;
 import project.app.AbstractController;
 import project.app.ListeningWindowController;
-import project.app.LogoutButton;
+import project.app.profile.LogoutButton;
 import project.app.authentication.EditProfileController;
 import project.app.authentication.LogInController;
 import project.data.authentication.GameData;

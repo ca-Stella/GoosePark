@@ -1,4 +1,4 @@
-package project.app;
+package project.app.profile;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;

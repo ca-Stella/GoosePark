@@ -15,8 +15,8 @@
 <?import javafx.scene.text.Font?>
 
 <Scene xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
-    <AnchorPane maxHeight="592.0" maxWidth="928.0" minHeight="592.0" minWidth="928.0" prefHeight="592.0" prefWidth="928.0" style="-fx-background-color: #ffffff;">
-        <children>
+   <AnchorPane maxHeight="592.0" maxWidth="928.0" minHeight="592.0" minWidth="928.0" prefHeight="592.0" prefWidth="928.0" style="-fx-background-color: #ffffff;">
+      <children>
          <StackPane layoutX="64.0" layoutY="64.0" AnchorPane.bottomAnchor="64.0" AnchorPane.leftAnchor="64.0" AnchorPane.rightAnchor="64.0" AnchorPane.topAnchor="64.0">
             <children>
                <VBox alignment="CENTER" maxWidth="800.0" minHeight="400.0" minWidth="800.0" prefHeight="400.0" prefWidth="800.0" spacing="16.0">
@@ -44,26 +44,26 @@
                                           <children>
                                              <HBox alignment="CENTER_RIGHT" maxWidth="384.0" minWidth="384.0" prefWidth="384.0" spacing="20.0">
                                                 <children>
-                                                   <Label text="USERNAME">
+                                                   <Label styleClass="loginLabels" text="USERNAME">
                                                       <font>
                                                          <Font name="Doctor Soos Bold" size="25.0" />
                                                       </font>
                                                    </Label>
-                                                      <TextField fx:id="usernameTextField" maxWidth="256.0" prefHeight="48.0" prefWidth="256.0" promptText="username">
+                                                   <TextField fx:id="usernameTextField" maxWidth="256.0" prefHeight="48.0" prefWidth="256.0" promptText="username" styleClass="loginFields">
                                                       <font>
                                                          <Font name="Doctor Soos Bold" size="22.0" />
                                                       </font>
                                                    </TextField>
                                                 </children>
                                              </HBox>
-                                             <HBox alignment="TOP_RIGHT" layoutX="10.0" layoutY="10.0" maxWidth="384.0" minWidth="384.0" prefWidth="384.0" spacing="20.0">
+                                             <HBox alignment="CENTER_RIGHT" layoutX="10.0" layoutY="10.0" maxWidth="384.0" minWidth="384.0" prefWidth="384.0" spacing="20.0">
                                                 <children>
-                                                   <Label text="PASSWORD">
+                                                   <Label styleClass="loginLabels" text="PASSWORD">
                                                       <font>
                                                          <Font name="Doctor Soos Bold" size="25.0" />
                                                       </font>
                                                    </Label>
-                                                   <PasswordField fx:id="passwordField" maxWidth="256.0" prefHeight="48.0" prefWidth="300.0" promptText="password">
+                                                   <PasswordField fx:id="passwordField" maxWidth="256.0" prefHeight="48.0" prefWidth="300.0" promptText="password" styleClass="loginFields">
                                                       <font>
                                                          <Font name="Doctor Soos Bold" size="22.0" />
                                                       </font>
@@ -75,22 +75,22 @@
                                              <Insets left="80.0" />
                                           </HBox.margin>
                                        </VBox>
-                                          <Button fx:id="loginButton" maxHeight="32.0" maxWidth="64.0" minHeight="48.0" minWidth="96.0" mnemonicParsing="false" onAction="#onLogin" prefHeight="32.0" prefWidth="64.0" text="LOGIN">
-                                              <font>
-                                                  <Font name="Doctor Soos Bold" size="24.0" />
-                                              </font>
-                                          </Button>
+                                       <Button fx:id="loginButton" maxHeight="32.0" maxWidth="64.0" minHeight="48.0" minWidth="96.0" mnemonicParsing="false" onAction="#onLogin" prefHeight="32.0" prefWidth="64.0" text="LOGIN">
+                                          <font>
+                                             <Font name="Doctor Soos Bold" size="24.0" />
+                                          </font>
+                                       </Button>
                                     </children>
                                  </HBox>
                               </children>
                            </VBox>
                            <HBox alignment="CENTER" maxWidth="384.0" minWidth="384.0" prefWidth="384.0" spacing="24.0">
                               <children>
-                                    <Button maxHeight="40.0" maxWidth="180.0" minHeight="40.0" minWidth="180.0" mnemonicParsing="false" onAction="#onSignUp" prefHeight="40.0" prefWidth="180.0" styleClass="loginChoicesButtons" text="SIGN UP">
-                                        <font>
-                                            <Font name="Doctor Soos Bold" size="20.0" />
-                                        </font>
-                                    </Button>
+                                 <Button maxHeight="40.0" maxWidth="180.0" minHeight="40.0" minWidth="180.0" mnemonicParsing="false" onAction="#onSignUp" prefHeight="40.0" prefWidth="180.0" styleClass="loginChoicesButtons" text="SIGN UP">
+                                    <font>
+                                       <Font name="Doctor Soos Bold" size="20.0" />
+                                    </font>
+                                 </Button>
                                  <Button maxHeight="40.0" maxWidth="180.0" minHeight="40.0" minWidth="180.0" mnemonicParsing="false" onAction="#onForgotPassword" prefHeight="40.0" prefWidth="180.0" styleClass="loginChoicesButtons" text="FORGOT PASSWORD?">
                                     <font>
                                        <Font name="Doctor Soos Bold" size="20.0" />
@@ -141,5 +141,5 @@
                </AnchorPane>
             </children>
          </StackPane>
-        </children></AnchorPane>
+      </children></AnchorPane>
 </Scene>
