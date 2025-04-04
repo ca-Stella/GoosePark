@@ -28,10 +28,12 @@ public class MainApplication extends Application {
 
 		stage.setOnCloseRequest((WindowEvent event) -> {
 			Client.disconnect();
+			System.exit(0);
 		});
 	}
 
 	public static void main(String[] args) {
+		Client.connectToServer("127.0.0.1", 5000);
 		launch(args);
 	}
 }
