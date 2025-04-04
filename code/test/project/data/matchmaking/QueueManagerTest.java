@@ -95,7 +95,7 @@ class QueueManagerTest {
         });
 
         // no matches should be possible
-        assertEquals(queueManager.isMatchPossible(), false);
+        assertEquals(queueManager.isMatchPossible(1000), false);
     }
 
     /*
