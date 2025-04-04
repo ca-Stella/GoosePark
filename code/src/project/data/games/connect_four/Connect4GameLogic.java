@@ -10,6 +10,7 @@ public class Connect4GameLogic implements IGameLogic {
     private String rulesPath;
     private ChipType chip;
     private WinState gameState;
+    private final int WIN = 4;
 
 
     public Connect4GameLogic(Connect4Board board, String rulesPath){
@@ -58,6 +59,65 @@ public class Connect4GameLogic implements IGameLogic {
 
     }
 
+    /**
+     * This method is used to check for win on the entire board
+     * @return returns true if there is a win for the player, else returns false.
+     */
+    public boolean checkWin(){
+        Connect4Tile[][] grid = board.getBoard();
+        for (int i = 0; i < board.getBoardSize(); i++) {
+            for (int j = 0; j < board.getBoardSize(); j++) {
+                if (grid[i][j].getPlayer()){
+                    int connect = 0;
+                    int row = i;
+                    int column = j;
+                    while (isValidMove(row, column) && grid[row][column].getPlayer()){
+                        connect++;
+                        if (connect == 4){
+                            return true;
+                        }
+                        row--;
+                        column++;
+                    }
+                    connect = 0;
+                    row = i;
+                    column = j;
+                    while (isValidMove(row, column) && grid[row][column].getPlayer()){
+                        connect++;
+                        if (connect == 4){
+                            return true;
+                        }
+                        row++;
+                        column++;
+                    }
+                    connect = 0;
+                    row = i;
+                    column = j;
+                    while (isValidMove(row, column) && grid[row][column].getPlayer()){
+                        connect++;
+                        if (connect == 4){
+                            return true;
+                        }
+                        row++;
+                    }
+                    connect = 0;
+                    row = i;
+                    while (isValidMove(row, column) && grid[row][column].getPlayer()){
+                        connect++;
+                        if (connect == 4){
+                            return true;
+                        }
+                        column++;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    private boolean isValidMove(int row, int col){
+        return row >= 0 && row < 7 && col >= 0 && col < 7;
+    }
 
     /**
      *   Purpose: Updates board after a move has been made aka render

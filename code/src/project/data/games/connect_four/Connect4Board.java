@@ -105,15 +105,28 @@ public class Connect4Board extends AbstractBoard {
      */
     @Override
     public String toString(){
-    ArrayList<String> tiles_list = new ArrayList<>();
-
-        for (Connect4Tile[] row : board) {
-            for (Connect4Tile tile : row) {
-                //add tile formatted
-                tiles_list.add(tile.toString());
+        StringBuilder sb = new StringBuilder();
+        for (Connect4Tile[] tiles : board) {
+            for (Connect4Tile tile : tiles) {
+                if (tile.getChip() == ChipType.GREEN) {
+                    sb.append("  GREEN  ");
+                }
+                else if (tile.getChip() == ChipType.RED){
+                    sb.append("   RED   ");
+                }
+                else if (tile.getChip() == ChipType.BOMB){
+                    sb.append("  BOMB   ");
+                } else if (tile.getChip() == ChipType.GRAVITY) {
+                    sb.append(" GRAVITY ");
+                }
+                else {
+                    sb.append(" ------- ");
+                }
             }
+            sb.append("\n");
         }
-        return String.join(", ",tiles_list);
+
+        return sb.toString();
     }
 
     /***
