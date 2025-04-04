@@ -28,9 +28,6 @@ public class GameOverController extends ListeningWindowController {
 
 	/**
 	 * Displays the game result to the player as well as the elo that was gained or lost from the match.
-	 * @param player the client user
-	 * @param opponent the opponent user
-	 * @param server the server?
 	 * @param gameData the data from the game that was just completed
 	 */
 	public GameOverController(Stage stage, GameData gameData) {

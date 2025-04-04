@@ -17,16 +17,16 @@ public class MatchTest {
     @BeforeEach
     void setUp() {
         // Mock User creation (since User class is not fully implemented)
-        player1 = new User("player1", "player1@example.com", "pass1") {
+        player1 = new User("player1", "player1@example.com", "pass1", "id1") {
             @Override
-            public int getElo() { return 1500; }
+            public int getElo(MatchManager.GameType gameType) { return 1500; }
             @Override
             public String getUsername() { return "player1"; }
         };
 
-        player2 = new User("player2", "player2@example.com", "pass2") {
+        player2 = new User("player2", "player2@example.com", "pass2", "id2") {
             @Override
-            public int getElo() { return 1500; }
+            public int getElo(MatchManager.GameType gameType) { return 1500; }
             @Override
             public String getUsername() { return "player2"; }
         };

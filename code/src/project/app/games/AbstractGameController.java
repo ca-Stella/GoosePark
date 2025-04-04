@@ -19,6 +19,7 @@ import project.data.authentication.GameData;
 import project.data.authentication.User;
 import project.data.matchmaking.Match;
 import project.net.Client;
+import project.net.Message;
 import project.net.Server;
 
 import java.io.IOException;
@@ -81,14 +82,14 @@ public abstract class AbstractGameController extends ListeningWindowController {
 	 * Children overriding this method MUST call super.update() as they need to know if the
 	 * game has ended.
 	 *
-	 * @param object The message data object
+	 * @param message The message data object
 	 */
 	@Override
-	public void update(Object object) {
+	public void update(Message message) {
 		// DO NOT call super.update() here as this will listen for challenge requests which would be bad.
-		if (object instanceof GameData data) {
-			switchWindow(new GameOverController(getStage(), data));
-		}
+//		if (message instanceof GameData data) {
+//			switchWindow(new GameOverController(getStage(), data));
+//		}
 	}
 
 	protected void endGame(User winner) {
