@@ -155,7 +155,7 @@ public class LeaderboardManager {
     /**
      * Sorts the leaderboard by Win Rate in a given game.
      * @param GameType The type of game that will be looked at.
-     * @author - Linus Yang, Mekyah Stephenson
+     * @author Linus Yang, Mekyah Stephenson
      */
     public void sortLeaderboardByWinRate (MatchManager.GameType GameType) {
         sortType = SortType.WINRATE;
