@@ -38,8 +38,6 @@ public class ChessBoard extends AbstractBoard {
     public boolean flipSide = false; // if the board is flipped
     private boolean endGame = false; // if the game is over
     public Piece lastMovedPiece = null; // the last moved piece
-    ChessTile redOverlayTileWhite = null; // the tile that is highlighted in red for the white king
-    ChessTile redOverlayTileBlack = null; // the tile that is highlighted in red for the black king
 
     /**
      * Returns the chess board.
@@ -408,6 +406,8 @@ public class ChessBoard extends AbstractBoard {
         movePiece(move.endX, move.endY, piece);
     }
 
-    public record ChessMove(int startX, int startY, int endX, int endY) implements Serializable {}
+    public record ChessMove(int startX, int startY, int endX, int endY) implements Serializable {
+
+    }
 }
 

@@ -18,7 +18,7 @@ import java.util.Optional;
  * Eric Moore
  * Tysen Meroniuk
  */
-public class ChessGameLogic implements IGameLogic {
+public class ChessGameLogic {
     ChessBoard board;
     WinState winState = WinState.NONE;
     //write java doc
@@ -326,7 +326,7 @@ public class ChessGameLogic implements IGameLogic {
      * This method checks if the game has ended
      * @return boolean
      */
-    @Override
+
     public boolean checkGameEnd() {
         boolean playerTurn = board.whiteTurn;
 
@@ -334,7 +334,7 @@ public class ChessGameLogic implements IGameLogic {
         ArrayList<Piece> activePieces = playerTurn ? board.whitePieces : board.blackPieces;
 
         // Check if that side is in checkmate
-        if (checkForCheckmate(board, activePieces, !playerTurn)) {
+        if (checkForCheckmate(board, activePieces, !playerTurn) || checkForForcedStalemate(board, activePieces, !playerTurn)) {
             // Possibly set winState to WIN or LOSS, etc.
             this.winState = WinState.WIN;
             return true;
@@ -352,52 +352,20 @@ public class ChessGameLogic implements IGameLogic {
      * This method gets the game end state
      * @return WinState
      */
-    @Override
+
     public WinState getGameEndState() {
         return winState;
     }
 
-    /**
-     * This method gets the game board
-     * @return AbstractBoard
-     */
-    @Override
-    public void updateBoard() {
-
-    }
 
     /**
      * This method receives a move
-     * @param board board to receive move
+     * @param move board to receive move
      */
-    @Override
-    public void receiveMove(AbstractBoard board) {
-
-    }
-
-    /**
-     * This method shows an invalid move
-     */
-    @Override
-    public void showInvalidMove() {
-
-    }
-
-    /**
-     * This method shows a valid move
-     */
-    @Override
-    public AbstractBoard toBoard() {
-        return null;
-    }
-
-    /**
-     * This method sends a move to the network
-     * @param string move to send
-     * @return boolean
-     */
-    @Override
-    public boolean sendToNet(String string) {
-        return false;
+    public void receiveMove(ChessBoard.ChessMove move) {
+        if (board != null) {
+            ChessBoard chessBoard = (ChessBoard) board;
+            chessBoard.receiveMove(move);
+        }
     }
 }
