@@ -10,12 +10,12 @@ import java.net.*;
 import java.io.*;
 
 public final class Server {
-    private static ArrayList<ClientHandler> clients = new ArrayList<>();
-    private static MatchManager matchManager = new MatchManager();
+    private static final ArrayList<ClientHandler> clients = new ArrayList<>();
+    private static final MatchManager matchManager = new MatchManager();
     private static final String IP_ADDRESS = "127.0.0.1";
     private static final int PORT = 5000;
     private static ServerSocket serverSocket;
-    private static HashMap<MatchManager.GameType, QueueManager> queueManagers = new HashMap<>();
+    private static final HashMap<MatchManager.GameType, QueueManager> queueManagers = new HashMap<>();
 
 
     static {
@@ -34,6 +34,7 @@ public final class Server {
             new Thread(Server::makeMatch).start(); //start thread to make matches
             while (true){
                 Socket client = serverSocket.accept();
+                System.out.println("Client connected");
                 ClientHandler clientHandler = new ClientHandler(client);
                 clients.add(clientHandler);
                 new Thread(clientHandler).start();
@@ -43,6 +44,16 @@ public final class Server {
             System.out.println(e);
         }
 
+    }
+
+    /**
+     * Disconnect a client handler from the server.
+     * @param clientHandler The client handler to disconnect.
+     * @return true if the clientHandler was successfully removed from the server.
+     */
+    public static boolean disconnect(ClientHandler clientHandler) {
+        System.out.println("Client disconnected");
+        return clients.remove(clientHandler);
     }
 
 
@@ -223,16 +234,18 @@ public final class Server {
      * @return true if the opponent is found and sent the message, false if opponent cannot be found
      */
     private static boolean sendChatMessage(Object chatMessageData, String originUserID) {
-        String opponentUserID = matchManager.getOpponentUserID(originUserID);
-        if (opponentUserID == null) {
-            return false;
+        boolean rv = true;
+        Client.ChatMessage chat = (Client.ChatMessage) chatMessageData;
+
+        for (String id : chat.recipientIDs()) {
+            ClientHandler opponentClientHandler = getClientHandlerByID(id);
+            if (opponentClientHandler == null) {
+                rv = false;
+                continue;
+            }
+            opponentClientHandler.sendResponse(new Message(MessageType.RECEIVE_CHAT_MESSAGE, chatMessageData));
         }
-        ClientHandler opponentClientHandler = getClientHandlerByID(opponentUserID);
-        if (opponentClientHandler == null) {
-            return false;
-        }
-        opponentClientHandler.sendResponse(new Message(MessageType.RECEIVE_CHAT_MESSAGE, chatMessageData));
-        return true;
+        return rv;
     }
 
 

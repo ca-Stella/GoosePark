@@ -1,6 +1,7 @@
 package project.data.matchmaking;
 import project.data.authentication.User;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 
 /**
@@ -17,7 +18,7 @@ public class MatchManager {
      * Enum representing the different types of games supported by the system
      * Used to coordinate between QueueManagers (one per game type) and the MatchManager
      */
-    public enum GameType {
+    public enum GameType implements Serializable {
         CHESS("CHS"),
         TIC_TAC_TOE("TTT"),
         CONNECT4("CT4");
