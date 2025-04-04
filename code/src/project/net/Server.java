@@ -46,6 +46,15 @@ public final class Server {
 
     }
 
+    /**
+     * Disconnect a client handler from the server.
+     * @param clientHandler The client handler to disconnect.
+     * @return true if the clientHandler was successfully removed from the server.
+     */
+    public static boolean disconnect(ClientHandler clientHandler) {
+        return clients.remove(clientHandler);
+    }
+
 
     /**
      * Constantly makes matches for all three game types.

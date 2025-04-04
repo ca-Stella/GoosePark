@@ -83,7 +83,15 @@ public class ClientHandler implements Runnable {
                     handleRequest(request);
                 }
             } catch (IOException | ClassNotFoundException e) {
-                System.out.println(e);
+                System.out.println("Disconnecting client handler from server: " + e.getMessage());
+                Server.disconnect(this);
+                while (!clientSocket.isClosed()) {
+                    try {
+                        clientSocket.close();
+                        break;
+                    } catch (IOException ignored) {}
+                }
+                return;
             }
         }
     }

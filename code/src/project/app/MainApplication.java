@@ -27,8 +27,7 @@ public class MainApplication extends Application {
 		controller.start();
 
 		stage.setOnCloseRequest((WindowEvent event) -> {
-
-			Client.logoutUser();
+			Client.disconnect();
 		});
 	}
 

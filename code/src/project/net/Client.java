@@ -64,6 +64,18 @@ public class Client {
         return false;
     }
 
+    /**
+     * Disconnects the client from the server.
+     */
+    public static void disconnect(){
+        while (!socket.isClosed()) {
+            try {
+                socket.close();
+                break;
+            } catch (IOException ignored) {}
+        }
+    }
+
 
     /**
      * Sends a request to the server to be handled.
