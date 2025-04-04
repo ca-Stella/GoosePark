@@ -34,11 +34,11 @@ public class ChessTile extends StackPane {
         pieceText.setText(pieceType);
     }
 
-    private Piece piece;
+    private Piece piece; // the piece on the tile
 
-    private int x;
+    private int x; // x-coordinate of the tile
 
-    private int y;
+    private int y; // y-coordinate of the tile
 
     /**
      * Returns the x-coordinate of the tile.
@@ -73,6 +73,7 @@ public class ChessTile extends StackPane {
      * @return the piece on the tile
      */
     public Piece getPiece() {
+        // return null if the tile is empty, else return the piece
         if (piece == null) {
             return null;
         }
@@ -83,10 +84,10 @@ public class ChessTile extends StackPane {
      * Sets the overlay for the tile to show a valid move.
      */
     public void setValidMoveOverlay() {
-        if (overlay == null) {
+        if (overlay == null) { // if there is no overlay set a new overlay for valid move
             System.out.printf("Setting overlay to valid move\n");
-            isHighlighted = true;
-            overlay = new Rectangle(tile.getWidth(), tile.getHeight());
+            isHighlighted = true; // set the tile to highlighted
+            overlay = new Rectangle(tile.getWidth(), tile.getHeight()); // create a new rectangle for the overlay
             overlay.setFill(Color.color(1, 1, 0, 0.36)); // 36% opaque yellow
             getChildren().add(overlay);
         }
@@ -96,11 +97,11 @@ public class ChessTile extends StackPane {
      * Sets the overlay for the tile to show a valid move check.
      */
     public void setValidMoveCheck() {
-        if (overlay == null || isHighlighted) {
+        if (overlay == null || isHighlighted) { // if there is no overlay or the tile is highlighted
             resetOverlayTile();
-            isRed = true;
+            isRed = true; // set the boolean associated with in check to true
             System.out.printf("Setting overlay to check\n");
-            overlay = new Rectangle(tile.getWidth(), tile.getHeight());
+            overlay = new Rectangle(tile.getWidth(), tile.getHeight()); // create a new rectangle for the overlay
             overlay.setFill(Color.color(1, 0, 0, 0.36)); // 36% opaque red
             getChildren().add(overlay);
         }
@@ -110,7 +111,7 @@ public class ChessTile extends StackPane {
      * Resets the overlay for the tile.
      */
     public void resetOverlayTile() {
-       if (overlay != null) {
+       if (overlay != null) { //  if the overlay isn't null, remove it and change appropriate flags
            getChildren().remove(overlay);
            overlay = null;
            isHighlighted = false;
@@ -124,13 +125,13 @@ public class ChessTile extends StackPane {
      */
     public void setPiece(Piece piece) {
         this.piece = piece;
-        if(piece!=null) {
+        if(piece!=null) { // if the piece isn't null, set the piece glyph
             String glyph = getUnicodeGlyph(piece.getType(), piece.isWhite(), piece);
             setPieceGlyph(glyph);
-//            setPieceType(piece.getType().toString());
         }else {
             setPieceGlyph("");
         }
+        // set the piece on the tile
         this.piece = piece;
     }
 
@@ -143,7 +144,7 @@ public class ChessTile extends StackPane {
      * @return the unicode glyph for the piece
      */
     private String getUnicodeGlyph(PieceType type, boolean white, Piece piece) {
-            switch (type) {
+            switch (type) { // switch on the piece type and return the appropriate unicode glyph
                 case KING:   return piece.isWhite() ? "\u2654" : "\u265A"; // ♔ or ♚
                 case QUEEN:  return piece.isWhite() ? "\u2655" : "\u265B"; // ♕ or ♛
                 case ROOK:   return piece.isWhite() ? "\u2656" : "\u265C"; // ♖ or ♜
@@ -171,6 +172,7 @@ public class ChessTile extends StackPane {
      * @param y the y-coordinate of the tile
      */
     public ChessTile(boolean light, int x, int y) {
+        //create a new tile and set its dimensions and colors
         tile = new Rectangle();
         tile.setWidth(50);
         tile.setHeight(50);

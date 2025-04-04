@@ -44,7 +44,7 @@ public class Knight extends Piece {
         int y = piece.getY();
         ArrayList<ChessTile> validMoves = new ArrayList<>();
         List<int[]> potentialMoves = potentialKnightMoves(piece);
-        for (int[] move : potentialMoves) {
+        for (int[] move : potentialMoves) { // for each potential move check if its valid
             int targetX = move[0];
             int targetY = move[1];
             if (logic.isValidMove(targetX, targetY, piece, board) && board.getBoard().get(targetX).get(targetY).getPiece() == null) {
@@ -71,7 +71,7 @@ public class Knight extends Piece {
         int y = piece.getY();
 
         List<int[]> moves = new ArrayList<>();
-        for (int[] offset : KNIGHT_OFFSETS) {
+        for (int[] offset : KNIGHT_OFFSETS) { // for each offset, calculate the new position
             int newX = x + offset[0];
             int newY = y + offset[1];
             moves.add(new int[] { newX, newY });

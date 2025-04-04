@@ -25,6 +25,7 @@ public class Rook extends Piece{
     private static final int[][] ROOK_DIRECTIONS = new int[][]{
             {-1, 0}, {1, 0}, {0, -1}, {0, 1}
     };
+    // Offsets for the rook's potential moves
 
     /**
      * Returns a list of valid moves for a rook piece.
@@ -39,7 +40,7 @@ public class Rook extends Piece{
         int x = piece.getX();
         int y = piece.getY();
         ArrayList<ChessTile> validMoves = new ArrayList<>();
-        for (int[] direction : ROOK_DIRECTIONS) {
+        for (int[] direction : ROOK_DIRECTIONS) { // for each direction check if its valid
             int newX = x + direction[0];
             int newY = y + direction[1];
             while (logic.isValidMove(newX, newY, piece, board)){

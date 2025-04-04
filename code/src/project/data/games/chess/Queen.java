@@ -23,7 +23,7 @@ public class Queen extends Piece{
     public Queen(boolean white, int x, int y) {
         super(PieceType.QUEEN, white, x, y);
     }
-
+    // Offsets for the queen's potential moves
     private static final int[][] QUEEN_DIRECTIONS = {{0, 1}, {1, 0}, {0, -1}, {-1, 0}, {-1, 1}, {1,-1}, {-1,-1}, {1,1}};
 
     /**
@@ -39,7 +39,7 @@ public class Queen extends Piece{
         int x = piece.getX();
         int y = piece.getY();
         ArrayList<ChessTile> validMoves = new ArrayList<>();
-        for (int [] direction : QUEEN_DIRECTIONS){
+        for (int [] direction : QUEEN_DIRECTIONS){ // for each direction check if its valid
             int newX = x + direction[0];
             int newY = y + direction[1];
             while (logic.isValidMove(newX, newY, piece, board)){

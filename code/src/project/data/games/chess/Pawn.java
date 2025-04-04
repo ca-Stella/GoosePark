@@ -50,7 +50,7 @@ public class Pawn extends Piece {
         int x = piece.getX();
         int y = piece.getY();
         ArrayList<ChessTile> validMoves = new ArrayList<>();
-        if (!piece.hasMoved()) {
+        if (!piece.hasMoved()) { // if the pawn has not moved yet you have 2 options forward
             if (chessGameLogic.isValidMove(x-1,y,piece,board) && board.getBoard().get(x - 1).get(y).getPiece() == null) {
                 validMoves.add(board.getBoard().get(x - 1).get(y));
                 if (chessGameLogic.isValidMove(x-2, y, piece, board) && board.getBoard().get(x - 2).get(y).getPiece() == null) {
@@ -59,12 +59,12 @@ public class Pawn extends Piece {
 //                    this.enPassant = true;
                 }
             }
-        } else {
+        } else { // else just the one forward
             if (chessGameLogic.isValidMove(x-1,y,piece,board) && board.getBoard().get(x - 1).get(y).getPiece() == null) {
                 validMoves.add(board.getBoard().get(x - 1).get(y));
             }
         }
-        if (chessGameLogic.isValidMove(x - 1, y - 1, piece, board) && board.getBoard().get(x - 1).get(y - 1).getPiece() != null) {
+        if (chessGameLogic.isValidMove(x - 1, y - 1, piece, board) && board.getBoard().get(x - 1).get(y - 1).getPiece() != null) { // check for capture in diagonal pieces
             if (chessGameLogic.checkForCapture(x - 1, y - 1, piece, board)) {
                 validMoves.add(board.getBoard().get(x - 1).get(y - 1));
             }
