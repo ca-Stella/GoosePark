@@ -44,6 +44,7 @@ public class LogInUser {
             if (player.getNumberOfLoginAttempts() >= 5) {//Player has reached the number of allowed log in attempts (5)
                 player.setAccountLockedStatus(true);//Locks the user's account after they failed to log in 5 times
             }
+            Database.updateUserInfoDB(player);//Updates the user in the database
             throw new PasswordDoesNotMatchException("");
         }
         //-------------------------------------------------------------------------------------

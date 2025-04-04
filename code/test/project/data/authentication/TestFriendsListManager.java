@@ -1,10 +1,10 @@
 package project.data.authentication;
 
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import project.data.authentication.exceptions.CannotUpdateUserInformationException;
+import project.data.authentication.exceptions.NotLoggedInException;
 import project.data.authentication.exceptions.UserDoesNotExistException;
-
-import javax.xml.crypto.Data;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -15,6 +15,115 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 
 public class TestFriendsListManager {
+    /**
+     * Clears the database after each unit test
+     *
+     * @author Jason Duong
+     */
+    @AfterEach
+    public void clearDatabase() {
+        assertTrue(Database.testingOnly_deleteAllUsersFromDB());
+    }
+
+    /**
+     * Tests if FriendsListManager.sendFriendRequest() correctly throws a NotLoggedInException
+     *
+     * @author Jason Duong
+     */
+    @Test
+    public void sendFriendRequestNotLoggedIn() {
+        User validUser = RegisterUser.registerAccount("bobbbb" + System.currentTimeMillis(),System.currentTimeMillis() + "billybobby@yahoo.ca","yahoosecureaccount__");
+        User validUser2 = RegisterUser.registerAccount("gibby" + System.currentTimeMillis(),System.currentTimeMillis() + "gibby@yahoo.ca","yahoosecureaccount__+");
+
+        try{
+            FriendsListManager.sendFriendRequest(validUser, validUser2);
+            assert false;//If exception was not caught after calling method
+        } catch (NotLoggedInException e){
+            assert true;//Intentionally allows the test to pass because expected exception was caught
+        } catch (RuntimeException e){
+            assert false;//No other exception expected to catch
+        }
+    }
+
+    /**
+     * Tests if FriendsListManager.rejectFriendRequest() correctly throws a NotLoggedInException
+     *
+     * @author Jason Duong
+     */
+    @Test
+    public void rejectFriendRequestNotLoggedIn() {
+        User validUser = RegisterUser.registerAccount("bobbbb" + System.currentTimeMillis(),System.currentTimeMillis() + "billybobby@yahoo.ca","yahoosecureaccount__");
+        User validUser2 = RegisterUser.registerAccount("gibby" + System.currentTimeMillis(),System.currentTimeMillis() + "gibby@yahoo.ca","yahoosecureaccount__+");
+
+        validUser = LogInUser.login(validUser.getEmail(), "yahoosecureaccount__");
+        validUser2 = LogInUser.login(validUser2.getEmail(), "yahoosecureaccount__+");
+
+        try{
+            FriendsListManager.sendFriendRequest(validUser, validUser2);
+            validUser.logOut();
+            validUser2.logOut();
+            FriendsListManager.rejectFriendRequest(validUser, validUser2);
+            assert false;//If exception was not caught after calling method
+        } catch (NotLoggedInException e){
+            assert true;//Intentionally allows the test to pass because expected exception was caught
+        } catch (RuntimeException e){
+            assert false;//No other exception expected to catch
+        }
+    }
+
+    /**
+     * Tests if FriendsListManager.acceptFriendRequest() correctly throws a NotLoggedInException
+     *
+     * @author Jason Duong
+     */
+    @Test
+    public void acceptFriendRequestNotLoggedIn() {
+        User validUser = RegisterUser.registerAccount("bobbbb" + System.currentTimeMillis(),System.currentTimeMillis() + "billybobby@yahoo.ca","yahoosecureaccount__");
+        User validUser2 = RegisterUser.registerAccount("gibby" + System.currentTimeMillis(),System.currentTimeMillis() + "gibby@yahoo.ca","yahoosecureaccount__+");
+
+        validUser = LogInUser.login(validUser.getEmail(), "yahoosecureaccount__");
+        validUser2 = LogInUser.login(validUser2.getEmail(), "yahoosecureaccount__+");
+
+        try{
+            FriendsListManager.sendFriendRequest(validUser, validUser2);
+            validUser.logOut();
+            validUser2.logOut();
+            FriendsListManager.acceptFriendRequest(validUser, validUser2);
+            assert false;//If exception was not caught after calling method
+        } catch (NotLoggedInException e){
+            assert true;//Intentionally allows the test to pass because expected exception was caught
+        } catch (RuntimeException e){
+            assert false;//No other exception expected to catch
+        }
+    }
+
+    /**
+     * Tests if FriendsListManager.deleteFriend() correctly throws a NotLoggedInException
+     *
+     * @author Jason Duong
+     */
+    @Test
+    public void deleteFriendNotLoggedIn() {
+        User validUser = RegisterUser.registerAccount("bobbbb" + System.currentTimeMillis(),System.currentTimeMillis() + "billybobby@yahoo.ca","yahoosecureaccount__");
+        User validUser2 = RegisterUser.registerAccount("gibby" + System.currentTimeMillis(),System.currentTimeMillis() + "gibby@yahoo.ca","yahoosecureaccount__+");
+
+        validUser = LogInUser.login(validUser.getEmail(), "yahoosecureaccount__");
+        validUser2 = LogInUser.login(validUser2.getEmail(), "yahoosecureaccount__+");
+
+        try{
+            FriendsListManager.sendFriendRequest(validUser, validUser2);
+            FriendsListManager.acceptFriendRequest(validUser, validUser2);
+            validUser.logOut();
+            validUser2.logOut();
+            FriendsListManager.deleteFriend(validUser, validUser2);
+            assert false;//If exception was not caught after calling method
+        } catch (NotLoggedInException e){
+            assert true;//Intentionally allows the test to pass because expected exception was caught
+        } catch (RuntimeException e){
+            assert false;//No other exception expected to catch
+        }
+    }
+
     /**
      * Tests if FriendsListManager.sendFriendRequest() correctly throws a UserDoesNotExistException
      *
@@ -32,6 +141,8 @@ public class TestFriendsListManager {
             assert false;//If exception was not caught after calling method
         } catch (UserDoesNotExistException e){
             assert true;//Intentionally allows the test to pass because expected exception was caught
+        } catch (RuntimeException e){
+            assert false;//No other exception expected to catch
         }
     }
 
@@ -52,6 +163,8 @@ public class TestFriendsListManager {
             assert false;//If exception was not caught after calling method
         } catch (UserDoesNotExistException e){
             assert true;//Intentionally allows the test to pass because expected exception was caught
+        } catch (RuntimeException e){
+            assert false;//No other exception expected to catch
         }
     }
 
@@ -70,7 +183,7 @@ public class TestFriendsListManager {
         try{
             FriendsListManager.sendFriendRequest(validUser, validUser2);
             assertEquals(validUser2.getUserID(), validUser.getFriendRequests().getLast());//Asserts that the most recent friend request of bob is gibby
-        } catch (UserDoesNotExistException e){
+        } catch (RuntimeException e){
             assert false;//Intentionally fails the test because no exception should be thrown
         }
     }
@@ -92,6 +205,8 @@ public class TestFriendsListManager {
             assert false;//If exception was not caught after calling method
         } catch (UserDoesNotExistException e){
             assert true;//Intentionally allows the test to pass because expected exception was caught
+        } catch (RuntimeException e){
+            assert false;//No other exception expected to catch
         }
     }
 
@@ -112,11 +227,13 @@ public class TestFriendsListManager {
             assert false;//If exception was not caught after calling method
         } catch (UserDoesNotExistException e){
             assert true;//Intentionally allows the test to pass because expected exception was caught
+        } catch (RuntimeException e){
+            assert false;//No other exception expected to catch
         }
     }
 
     /**
-     * Tests if FriendsListManager.rejectFriendRequest() correctly throws a UserDoesNotExistException
+     * Tests if FriendsListManager.rejectFriendRequest() correctly throws a CannotUpdateUserInformation
      *
      * @author Jason Duong
      */
@@ -130,8 +247,10 @@ public class TestFriendsListManager {
         try{
             FriendsListManager.rejectFriendRequest(validUser, invalidUser);//No friend request was sent. No friend request can be declined
             assert false;//If exception was not caught after calling method
-        } catch (UserDoesNotExistException e){
+        } catch (CannotUpdateUserInformationException e){
             assert true;//Intentionally allows the test to pass because expected exception was caught
+        } catch (RuntimeException e){
+            assert false;//No other exception expected to catch
         }
     }
 
@@ -152,7 +271,7 @@ public class TestFriendsListManager {
             FriendsListManager.sendFriendRequest(validUser, validUser2);
             FriendsListManager.rejectFriendRequest(validUser, validUser2);
             assertFalse(validUser.getFriendRequests().contains(validUser2.getUserID()));//Asserts that the bob's list of friend requests no longer has gibby in it
-        } catch (UserDoesNotExistException e){
+        } catch (RuntimeException e){
             assert false;//Intentionally fails the test because no exception should be thrown
         }
     }
@@ -174,6 +293,8 @@ public class TestFriendsListManager {
             assert false;//If exception was not caught after calling method
         } catch (UserDoesNotExistException e){
             assert true;//Intentionally allows the test to pass because expected exception was caught
+        } catch (RuntimeException e){
+            assert false;//No other exception expected to catch
         }
     }
 
@@ -194,6 +315,8 @@ public class TestFriendsListManager {
             assert false;//If exception was not caught after calling method
         } catch (UserDoesNotExistException e){
             assert true;//Intentionally allows the test to pass because expected exception was caught
+        } catch (RuntimeException e){
+            assert false;//No other exception expected to catch
         }
     }
 
@@ -214,6 +337,8 @@ public class TestFriendsListManager {
             assert false;//If exception was not caught after calling method
         } catch (CannotUpdateUserInformationException e){
             assert true;//Intentionally allows the test to pass because expected exception was caught
+        } catch (RuntimeException e){
+            assert false;//No other exception expected to catch
         }
     }
 
@@ -235,7 +360,7 @@ public class TestFriendsListManager {
             FriendsListManager.acceptFriendRequest(validUser, validUser2);
             FriendsListManager.deleteFriend(validUser, validUser2);
             assertFalse(validUser.getFriendsList().contains(validUser2.getUserID()));//Asserts that the bob's list of friends no longer has gibby in it
-        } catch (UserDoesNotExistException e){
+        } catch (RuntimeException e){
             assert false;//Intentionally fails the test because no exception should be thrown
         }
     }
@@ -257,6 +382,8 @@ public class TestFriendsListManager {
             assert false;//If exception was not caught after calling method
         } catch (UserDoesNotExistException e){
             assert true;//Intentionally allows the test to pass because expected exception was caught
+        } catch (RuntimeException e){
+            assert false;//No other exception expected to catch
         }
     }
 
@@ -277,11 +404,13 @@ public class TestFriendsListManager {
             assert false;//If exception was not caught after calling method
         } catch (UserDoesNotExistException e){
             assert true;//Intentionally allows the test to pass because expected exception was caught
+        } catch (RuntimeException e){
+            assert false;//No other exception expected to catch
         }
     }
 
     /**
-     * Tests if FriendsListManager.acceptFriendRequest() correctly throws a UserDoesNotExistException
+     * Tests if FriendsListManager.acceptFriendRequest() correctly throws a CannotUpdateUserInformationException
      *
      * @author Jason Duong
      */
@@ -295,8 +424,10 @@ public class TestFriendsListManager {
         try{
             FriendsListManager.acceptFriendRequest(validUser, invalidUser);//No friend request was sent. No friend request can be accepted
             assert false;//If exception was not caught after calling method
-        } catch (UserDoesNotExistException e){
+        } catch (CannotUpdateUserInformationException e){
             assert true;//Intentionally allows the test to pass because expected exception was caught
+        } catch (RuntimeException e){
+            assert false;//No other exception expected to catch
         }
     }
 
@@ -317,7 +448,7 @@ public class TestFriendsListManager {
             FriendsListManager.sendFriendRequest(validUser, validUser2);
             FriendsListManager.acceptFriendRequest(validUser, validUser2);
             assertTrue(validUser.getFriendsList().contains(validUser2.getUserID()));//Asserts that the bob's list of friends has gibby in it
-        } catch (UserDoesNotExistException e){
+        } catch (RuntimeException e){
             assert false;//Intentionally fails the test because no exception should be thrown
         }
     }
