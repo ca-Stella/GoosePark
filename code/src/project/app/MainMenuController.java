@@ -6,6 +6,9 @@ import javafx.stage.Stage;
 import project.app.authentication.LogInController;
 import project.app.games.GameSelectMenuController;
 import project.app.leaderboard.LeaderboardController;
+import project.data.authentication.Database;
+import project.data.authentication.User;
+import project.net.Client;
 
 /**
  * MainMenuController
@@ -36,6 +39,8 @@ public class MainMenuController extends ListeningWindowController {
 	 */
 	@FXML
 	private void onPlayGame() {
+		User user1 = Database.readUserFromDBWithEmail("test-1@gmail.com");
+		Client.loginUser(user1);
 		switchWindow(new GameSelectMenuController(getStage()));
 	}
 

@@ -22,6 +22,9 @@ public class ProfileButton extends AbstractController {
 
 	@Override
 	protected void initialize() {
+		if (user == null){
+			return;
+		}
 		profileButton.setText(user.getUsername());
 		// TODO: make the enum also hold the image path so that it can be used
 		/*if (user.getCurrentAvatar() != null) {

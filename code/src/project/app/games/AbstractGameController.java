@@ -42,7 +42,7 @@ public abstract class AbstractGameController extends ListeningWindowController {
 	@FXML private Button forfeitButton;
 	@FXML private Button sendMessageButton;
 
-	private final User opponent;
+	private User opponent;
 	private final Match match;
 	private User currentPlayer;
 	private URL gameResource;
@@ -54,9 +54,12 @@ public abstract class AbstractGameController extends ListeningWindowController {
 	public AbstractGameController(Stage stage, String gameFXMLPath, Match match) {
 		super(stage, "game-view.fxml", AbstractGameController.class);
 		this.match = match;
+		setGameResource(gameFXMLPath);
+		if (match == null) {
+			return;
+		}
 		this.currentPlayer = match.getStartingPlayer();
 		this.opponent = match.getPlayer(0).equals(Client.getUser()) ? match.getPlayer(1) : match.getPlayer(0);
-		setGameResource(gameFXMLPath);
 	}
 
 	/**

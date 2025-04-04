@@ -5,7 +5,9 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
 import javafx.scene.paint.Color;
 import project.data.games.AbstractBoard;
+import project.net.Client;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 
 /**
@@ -131,8 +133,6 @@ public class ChessBoard extends AbstractBoard {
                                                 board.get(blackPiece.getX()).get(blackPiece.getY()).setValidMoveCheck();
                                             }
                                         }
-
-
                                         //updateCheckHighlighting(this, overlayCheck);
                                     }else{
                                         for(Piece whitePiece : whitePieces) {
@@ -150,8 +150,6 @@ public class ChessBoard extends AbstractBoard {
                                         if(endGame) {
                                             System.out.println("game over");
                                         }
-
-
                                     }
                                 }else{
                                     if (checks == 2 || checks == 3) {
@@ -359,6 +357,7 @@ public class ChessBoard extends AbstractBoard {
         // print out piece in p list
 
         //need to add logic for adding and removing pieces from whitePieces and blackPieces
+        Client.sendMove(new ChessMove(piece.getX(), piece.getY(), targetx, targety));
     }
 
     private void gamblePawn(Piece piece){
@@ -404,4 +403,11 @@ public class ChessBoard extends AbstractBoard {
             }
         }
     }
+    public void receiveMove(ChessMove move) {
+        Piece piece = board.get(move.startX).get(move.startY).getPiece();
+        movePiece(move.endX, move.endY, piece);
+    }
+
+    public record ChessMove(int startX, int startY, int endX, int endY) implements Serializable {}
 }
+
