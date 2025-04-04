@@ -30,18 +30,32 @@ public class Connect4Controller extends AbstractGameController {
         super(stage, "c4.fxml", match);
 //        this.player = player;
 
-//        GridPane testy = new GridPane();
-
-//        this.c4GridPane = testy;
 	}
 
     @FXML
     public void generateGame() {
-        //c4GridPane.setHgap(0);
-        //c4GridPane.setVgap(0);
+
         board = new Connect4Board(c4GridPane,ChipType.RED);
-        String rulezz = "connect 4 rulezz";
-        this.game = new Connect4GameLogic(board,rulezz);
+        StringBuilder rulezz = new StringBuilder();
+        rulezz.append("Rules:\n")
+                .append("Win Goal: Be the first to connect 4 discs in a row (vertically, horizontally, or diagonally).\n\n")
+                .append("Setup: Two players take turns dropping discs into a 7x6 grid.\n\n")
+                .append("How to Play:\n")
+                .append("- On your turn, drop a disc into any column.\n")
+                .append("- The disc falls to the lowest empty spot in that column.\n\n")
+                .append("Win: The first player to connect 4 in a row wins.\n")
+                .append("Draw: If the grid is full and nobody has 4 in a row, it’s a draw.\n")
+                .append("Special Chips:\n")
+                .append("1) Bomb: explodes surrounding chips.\n")
+                .append("2) Gravity: ignores laws of physics.\n")
+                .append("3) Nope: undos a move (EXPERIMENTAL):\n");
+
+
+        System.out.println(rulezz);
+
+        this.game = new Connect4GameLogic(board,rulezz.toString());
+
+
     }
 
     @Override
