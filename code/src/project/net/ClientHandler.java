@@ -6,23 +6,23 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.net.Socket;
+import java.util.ArrayList;
 import java.util.List;
 
-/**
- * A class to handle individual client connections to the server.
- * The server should create a new ClientHandler for each client
- * that connects to the server, and start its run() process on a
- * new thread.
- */
+/// A class to handle individual client connections to the server.
+/// The server should create a new ClientHandler for each client
+/// that connects to the server, and start its run() process on a
+/// new thread.
 public class ClientHandler implements Runnable {
     private Socket clientSocket;
     private ObjectOutputStream oos;
     private ObjectInputStream ois;
     private User user = null;
 
+
     /**
-     * Creates a ClientHandler for the client connected by the specified
-     * socket.
+     * Creates a ClientHandler for the client connected by the specified socket.
+     *
      * @param clientSocket the socket to communicate with the client
      */
     public ClientHandler(Socket clientSocket) {
@@ -36,8 +36,10 @@ public class ClientHandler implements Runnable {
         }
     }
 
+
     /**
      * Sends a response back to the client being handled.
+     *
      * @param response the response message
      */
     public void sendResponse(Message response) {
@@ -48,13 +50,16 @@ public class ClientHandler implements Runnable {
         }
     }
 
+
     /**
      * Gets the user logged into the client being handled.
+     *
      * @return the user
      */
     public User getUser() {
         return user;
     }
+
 
     /**
      * Runs the client handling process by starting the listenForRequests method.
@@ -63,6 +68,7 @@ public class ClientHandler implements Runnable {
     public void run() {
         listenForRequests();
     }
+
 
     /**
      * Listens for incoming requests. While the client is connected,
@@ -82,8 +88,10 @@ public class ClientHandler implements Runnable {
         }
     }
 
+
     /**
      * Handles a client request.
+     *
      * @param request the request to handle
      */
     private void handleRequest(Message request) {
@@ -94,13 +102,22 @@ public class ClientHandler implements Runnable {
             case LOGIN:
                 if (request.data instanceof User userToLogin) {
                     user = userToLogin;
+                    sendResponse(new Message(MessageType.ACKNOWLEDGEMENT, true));
+                } else {
+                    sendResponse(new Message(MessageType.ACKNOWLEDGEMENT, false));
                 }
                 break;
             case LOGOUT:
                 user = null;
+                sendResponse(new Message(MessageType.ACKNOWLEDGEMENT, true));
+                break;
+            case GET_ONLINE_USERS:
+                ArrayList<User> onlineUsers = Server.getOnlineUsers();
+                sendResponse(new Message(MessageType.SYNCHRONOUS_RESPONSE, onlineUsers));
                 break;
             default:
-                Server.handleRequest(request, user.getUserID());
+                boolean req = Server.handleRequest(request, user.getUserID());
+                sendResponse(new Message(MessageType.ACKNOWLEDGEMENT, req));
                 break;
         }
     }

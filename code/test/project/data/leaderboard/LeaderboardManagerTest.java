@@ -3,6 +3,7 @@ package project.data.leaderboard;
 import org.junit.jupiter.api.BeforeEach;
 import project.data.authentication.User;
 import org.junit.jupiter.api.Test;
+import project.data.matchmaking.MatchManager;
 
 import java.sql.Array;
 import java.util.ArrayList;
@@ -20,16 +21,16 @@ public class LeaderboardManagerTest {
     @BeforeEach
     void setUp() {
         // Mock User creation (since User class is not fully implemented)
-        player1 = new User("player1", "player1@example.com", "pass1") {
+        player1 = new User("player1", "player1@example.com", "pass1", "id1") {
             @Override
-            public int getElo() { return 1727; }
+            public int getElo(MatchManager.GameType gameType) { return 1727; }
             @Override
             public String getUsername() { return "player1"; }
         };
 
-        player2 = new User("player2", "player2@example.com", "pass2") {
+        player2 = new User("player2", "player2@example.com", "pass2", "id2") {
             @Override
-            public int getElo() { return 1505; }
+            public int getElo(MatchManager.GameType gameType) { return 1505; }
             @Override
             public String getUsername() { return "player2"; }
         };
@@ -45,7 +46,7 @@ public class LeaderboardManagerTest {
      */
     @Test
     void setupLeaderboardTest() {
-        testLeaderboardManager.setupLeaderboard(players, player1, false);
+        testLeaderboardManager.setupLeaderboard(players, player1);
     }
 
     /**
@@ -54,7 +55,7 @@ public class LeaderboardManagerTest {
      */
     @Test
     void setupLeaderboardFriendsTest() {
-        testLeaderboardManager.setupLeaderboard(players, player1, true);
+        testLeaderboardManager.setupLeaderboard(players, player1);
     }
 
     /**

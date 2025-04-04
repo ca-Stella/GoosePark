@@ -6,7 +6,6 @@ import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 import project.data.authentication.User;
 import project.net.Client;
-import project.net.RequestType;
 
 import java.util.ArrayList;
 
@@ -35,10 +34,10 @@ public class ChatController extends AbstractController {
 		if (messageTextField.getText().trim().isEmpty()) {
 			return; // dont send empty messages
 		}
-//		ChatMessage message = new ChatMessage(Client.getUser(), messageTextField.getText().trim());
+		ChatMessage message = new ChatMessage(Client.getUser(), messageTextField.getText().trim());
 		messageTextField.clear();
 
-//		receiveMessage(message);
+		receiveMessage(message);
 //		Client.sendChatMessaage(message);
 	}
 
@@ -55,7 +54,7 @@ public class ChatController extends AbstractController {
 	 * Updates the chatTextArea to match the chatHistory
 	 */
 	private void updateChat() {
-		chatTextArea.appendText(chatHistory.getLast().toString());
+		chatTextArea.appendText(chatHistory.get(0).toString());
 	}
 
 	public record ChatMessage(User sender, String message) {
