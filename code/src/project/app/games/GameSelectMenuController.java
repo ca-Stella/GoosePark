@@ -17,6 +17,7 @@ import project.app.authentication.LogInController;
 import project.app.matchmaking.ChallengePlayerController;
 import project.app.matchmaking.InQueueController;
 import project.app.profile.ProfileButton;
+import project.data.matchmaking.MatchManager;
 
 /**
  * GameSelectMenuController
