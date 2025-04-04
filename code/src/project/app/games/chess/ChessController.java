@@ -39,9 +39,6 @@ public class ChessController extends AbstractGameController {
 
 		// Add the chess grid to the gamePane (which is your background Pane)
 		gamePane.getChildren().add(chessGrid);
-		chessGrid.toFront();
-		chessGrid.setMouseTransparent(false);
-		gamePane.setMouseTransparent(false);
 		gamePane.widthProperty().addListener((obs, oldVal, newVal) -> {
 			double paneWidth = newVal.doubleValue();
 			double gridWidth = chessGrid.getPrefWidth();
