@@ -58,13 +58,14 @@ public class LeaderboardManager {
         gameType = null;
     }
 
+    public void setAscendingTrue() {
+        descending = false;
+    }
+
     public void setDescendingTrue() {
         descending = true;
     }
 
-    public void setAscendingTrue() {
-        descending = false;
-    }
 
 
     public void createNormalLeaderboard() {
