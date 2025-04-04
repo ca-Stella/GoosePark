@@ -402,12 +402,28 @@ public class ChessBoard extends AbstractBoard {
         }
     }
     public void receiveMove(ChessMove move) {
+        // flip the move received so we the move will be made from the top.
+        flipMove(move);
         Piece piece = board.get(move.startX).get(move.startY).getPiece();
         movePiece(move.endX, move.endY, piece);
     }
 
     public record ChessMove(int startX, int startY, int endX, int endY) implements Serializable {
+        public ChessMove(int startX, int startY, int endX, int endY) {
+            this.startX = startX;
+            this.startY = startY;
+            this.endX = endX;
+            this.endY = endY;
+        }
 
+    }
+
+    public ChessMove flipMove(ChessMove move) {
+        int flippedStartX = 7 - move.startX;
+        int flippedStartY = 7 - move.startY();
+        int flippedEndX = 7 - move.endX();
+        int flippedEndY = 7 - move.endY();
+        return new ChessMove(flippedStartX, flippedStartY, flippedEndX, flippedEndY);
     }
 }
 
