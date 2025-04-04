@@ -4,6 +4,7 @@ import project.data.authentication.GameData;
 import project.data.authentication.User;
 import project.data.authentication.UserInformationManager;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Random;

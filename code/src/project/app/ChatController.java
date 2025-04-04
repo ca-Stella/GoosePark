@@ -1,13 +1,20 @@
 package project.app;
 
 import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 import project.data.authentication.User;
 import project.net.Client;
+import project.net.Client.ChatMessage;
+import project.net.Message;
+import project.net.MessageType;
+import project.net.Observer;
 
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
 
 /**
  * ChatController
@@ -16,13 +23,16 @@ import java.util.ArrayList;
  *
  * @author Fred Dilger
  */
-public class ChatController extends AbstractController {
+public class ChatController extends AbstractController implements Observer {
 	@FXML private TextArea chatTextArea;
 	@FXML private TextField messageTextField;
 	private final ArrayList<ChatMessage> chatHistory = new ArrayList<>();
+	private final HashSet<String> chatUsers = new HashSet<>();
 
-	public ChatController(Stage stage) {
+	public ChatController(Stage stage, String ... chatUserIDs) {
 		super(stage, "chat.fxml");
+		this.chatUsers.addAll(List.of(chatUserIDs));
+		Client.addObserver(this);
 	}
 
 	/**
@@ -34,33 +44,38 @@ public class ChatController extends AbstractController {
 		if (messageTextField.getText().trim().isEmpty()) {
 			return; // dont send empty messages
 		}
-		ChatMessage message = new ChatMessage(Client.getUser(), messageTextField.getText().trim());
+		ChatMessage chat = new ChatMessage(Client.getUser(), messageTextField.getText().trim(), chatUsers);
 		messageTextField.clear();
 
-		receiveMessage(message);
-//		Client.sendChatMessaage(message);
+		receiveMessage(chat);
+		boolean messageSent = Client.sendChatMessage(chat);
+		// TODO: tell user that their message failed to sent or smth
 	}
 
 	/**
 	 * Receives a message from the opponent through the server and adds it to the chatHistory.
-	 * @param message The message that the opponent sent.
+	 * @param chat The message that the opponent sent.
 	 */
-	public void receiveMessage(ChatMessage message) {
-		chatHistory.add(message);
-		updateChat();
+	public void receiveMessage(ChatMessage chat) {
+		chatHistory.add(chat);
+		showNewMessage(chat);
 	}
 
 	/**
 	 * Updates the chatTextArea to match the chatHistory
 	 */
-	private void updateChat() {
-		chatTextArea.appendText(chatHistory.get(0).toString());
+	private void showNewMessage(ChatMessage chat) {
+		chatTextArea.appendText(chat.toString());
 	}
 
-	public record ChatMessage(User sender, String message) {
-		@Override
-		public String toString() {
-			return String.format("%-16s > %s", sender.getUsername(), message);
+	@Override
+	public void update(Message message) {
+		if (message.type == MessageType.RECEIVE_CHAT_MESSAGE) {
+			ChatMessage chatMessage = (ChatMessage) message.data;
+			if (!chatUsers.contains(chatMessage.sender().getUserID())) {
+				return;
+			}
+			receiveMessage(chatMessage);
 		}
 	}
 }
