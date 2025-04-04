@@ -87,11 +87,11 @@ class QueueManagerTest {
      */
     @Test
     testJoinQueue() {
-        queueManager.joinQueue(userA);
+        queueManager.joinQueue(p1);
 
-        // Test duplicate joins, and if userA is in the queue
+        // Test duplicate joins, and if p1 is in the queue
         assertThrows(QueueManager.InQueueException.class, () -> {
-            queueManager.joinQueue(userA);
+            queueManager.joinQueue(p1);
         });
 
         // no matches should be possible
@@ -104,8 +104,8 @@ class QueueManagerTest {
      */
     @test
     testIsMatchPossible() {
-        queueManager.joinQueue(userA);
-        queueManager.joinQueue(userC);
+        queueManager.joinQueue(p1);
+        queueManager.joinQueue(p3);
 
         // no matches should be possible, the users have too much of different elo
         assertEquals(queueManager.isMatchPossible(512), false);
@@ -117,7 +117,7 @@ class QueueManagerTest {
         assertEquals(queueManager.isMatchPossible(1024), false);
 
         // Now matches should be possible (with our earlier tolerance level)!
-        queueManager.joinQueue(userB);
+        queueManager.joinQueue(p2);
         assertEquals(queueManager.isMatchPossible(512), true);
     }
 
@@ -128,14 +128,14 @@ class QueueManagerTest {
     @test
     testMatchmaking() {
         // add two users with the same elo
-        queueManager.joinQueue(userA);
-        queueManager.joinQueue(userC);
-        queueManager.joinQueue(userB);
+        queueManager.joinQueue(p1);
+        queueManager.joinQueue(p2);
+        queueManager.joinQueue(p3);
 
         // Assert match order is in FIFO order for the queue
         ArrayList<User> match = queueManager.popMatch(512);
-        assertEquals(match.get(0), userA);
-        assertEquals(match.get(1), userB);
+        assertEquals(match.get(0), p1);
+        assertEquals(match.get(1), p2);
     }
 
 }
