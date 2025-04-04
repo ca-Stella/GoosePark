@@ -149,6 +149,9 @@ public abstract class AbstractGameController extends AbstractController {
 	public User getOpponent() {
 		return opponent;
 	}
+	public User getCurrentPlayer() {
+		return currentPlayer;
+	}
 
 	public boolean isPlayersTurn() {
 		return currentPlayer == player;

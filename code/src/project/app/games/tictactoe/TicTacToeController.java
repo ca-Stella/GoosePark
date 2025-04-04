@@ -50,11 +50,7 @@ public class TicTacToeController extends AbstractGameController {
     public Button swapButton;
     private TicTacToeGameLogic game;
     private PieceType myPiece;
-
-    @FXML
-    private Label errorLabel;
-    private TicTacToeGameLogic Game;
-
+    @FXML private Label errorLabel;
     private HashMap<Position, Position> miniIdToPos;
     private HashMap<Position, StackPane> miniPosToGrid;
     private ArrayList<Button> buttons;
@@ -125,16 +121,16 @@ public class TicTacToeController extends AbstractGameController {
                                 if (button.getStyleClass().contains("taken")) {
                                     // If the button is disabled (but not all buttons are), button is taken by a player.
                                     // Show error message
-                                    showError("Nop - already taken");
+                                    showMessage("Nop - already taken", "red");
                                 } else if (button.getStyleClass().contains("swapping")) {
-                                    showError("Nop - swapping");
+                                    showMessage("Nop - swapping", "red");
                                 } else if (button.getStyleClass().contains("invalid")) {
-                                    showError("Nop - invalid");
+                                    showMessage("Nop - invalid", "red");
                                 } else {
                                     // Else, button is available, so play move
 
                                     // First, clear error message
-                                    showError("None");
+                                    showMessage("None", "green");
                                     //
 
                                     // Set text of the button
@@ -144,12 +140,10 @@ public class TicTacToeController extends AbstractGameController {
                                     button.getStyleClass().addAll("taken", myPiece.toString());
 
                                     // Play turn in game
-                                    playTurn(Position.indToPos(miniIdIndex), Position.indToPos(butIdIndex), label, myPiece);
-
+                                    playTurn(Position.indToPos(miniIdIndex), Position.indToPos(butIdIndex), label);
                                 }
                             }
                         });
-
                     }
                 }
                 // Put the position in as ID and current position in dictionary
@@ -164,52 +158,58 @@ public class TicTacToeController extends AbstractGameController {
 
 
     /**
-     * Sends a message through the network.
-     * @param string the message to send
-     */
-    protected void sendToNet(String string) {
-
-    }
-
-
-
-    /**
      * Shows the user that the move they made was an invalid move.
      *
      * Code adapted from:
      * https://stackoverflow.com/questions/39149242/how-can-i-do-an-error-messages-in-javafx
      */
     @FXML
-    protected void showError(String errorMessage) {
-        errorLabel.setText(errorMessage);
+    private void showMessage(String message, String color) {
+        errorLabel.setText(message);
+        errorLabel.setId("message-" + color);
     }
 
 
-
-
-
-    protected void playTurn(Position miniIdPos, Position tilePos, Label label, PieceType piece) {
+    /**
+     * Plays player's turn based on information provided to the GUI (after button click).
+     * 
+     * @param miniIdPos Position (ID) of mini grid in grid
+     * @param tilePos Position of tile in mini grid
+     * @param label Label of grid to update
+     */
+    
+    private void playTurn(Position miniIdPos, Position tilePos, Label label) {
 
         // Make moveInfo with swap as default (none)
-        TicTacToeMoveInfo moveInfo = new TicTacToeMoveInfo(miniIdPos, tilePos, piece, miniIdPos, miniIdPos);
+        TicTacToeMoveInfo moveInfo = new TicTacToeMoveInfo(miniIdPos, tilePos, myPiece, miniIdPos, miniIdPos);
+        // Set swap id 1 to be the mini board that was played in
+        swapId1 = miniIdPos;
 
         // Check if mini board has been won before this round
         // If it has been won before, don't check for whether this leads to a mini-board win (do nothing)
         if (game.getBoard().getMini(miniIdPos).getEndState() == WinState.NONE) {
             // If mini board has not been taken before, check if it is taken now
-            boolean mustSwap = game.willMiniWin(miniIdPos, tilePos, piece);
+            boolean mustSwap = game.willMiniWin(miniIdPos, tilePos, myPiece);
             // If swap is to occur, get swapping board's ID position call swap in GameLogic and in Controller
             if (mustSwap) {
                 // If mini board is now won (i.e., this is the wining move for the mini board), add styling
                 label.getStyleClass().add("won-" + myPiece.toString());
-                //TODO CHECK GAME WIN
+                //TODO CHECK GAME WIN?
+
+                // Set text
+                showMessage("Swapping...", "purple");
                 // Trigger swap
-                triggerSwapOnWon(miniIdPos);
-                // TODO CHECK GAME WIN
+                triggerSwap();
+
+                // TODO CHECK GAME WIN?
                 /// Update TTTMoveInfo's board swap ID
                 moveInfo.setBoard2(swapId2);
             }
         }
+        updateGame(moveInfo);
+    }
+
+    private void updateGame(TicTacToeMoveInfo moveInfo) {
         // Send moveInfo to game
         game.updateBoard(moveInfo);
         if (game.getGameEndState() == WinState.NONE) {
@@ -224,9 +224,9 @@ public class TicTacToeController extends AbstractGameController {
         } else {
             // end game based on win state
             if (game.getGameEndState() == WinState.WIN) {
-                endGame(piece == myPiece ? getPlayer() : getOpponent());
+                endGame(moveInfo.getPiece() == myPiece ? getPlayer() : getOpponent());
             } else if (game.getGameEndState() == WinState.LOSE) {
-                endGame(piece == myPiece ? getOpponent() : getPlayer());
+                endGame(moveInfo.getPiece() == myPiece ? getOpponent() : getPlayer());
             } else {
                 // Tie
                 endGame(null);
@@ -237,13 +237,52 @@ public class TicTacToeController extends AbstractGameController {
     }
 
 
+    /**
+     * Plays a turn based on TicTacToeMoveInfo
+     *
+     * @param move TicTacToeMoveInfo holding information about the move made
+     */
+
+    private void playTurnFromMoveInfo(TicTacToeMoveInfo move) {
+        // Get information from move
+        Position miniPos = move.getBoardIndex();
+        Position buttonPos = move.getMiniBoardIndex();
+        PieceType pieceType = move.getPiece();
+        swapId1 = move.getBoard1();
+        swapId2 = move.getBoard2();
+
+        // Set the text and update button as played
+        Button button = (Button) ((GridPane) miniPosToGrid.get(miniIdToPos.get(miniPos)).getChildren()
+                .get(1)).getChildren().get(buttonPos.getInd());
+        button.setText(pieceType.toString());
+
+        // Get label
+        Label label = (Label)  miniPosToGrid.get(miniIdToPos.get(miniPos)).getChildren().get(0);
+
+        // If there is a swap to be made, trigger swap
+        if (swapId1 != swapId2) {
+            showMessage("Opponent's move led to a swap between: " + swapId1.toString() +
+                    " & " + swapId2.toString(), "purple");
+            // If mini board is now won (i.e., this is the wining move for the mini board), add styling
+            label.getStyleClass().add("won-" + pieceType.toString());
+            swap();
+        }
+
+
+        // Simply disable button, set button as taken and style button accordingly
+        button.getStyleClass().addAll("taken", pieceType.toString());
+
+        // Update the game
+        updateGame(move);
+    }
+
 
     /**
      * Disables a mini board.
      *
      * @param disable True if buttons are to be disabled. Otherwise, false.
      */
-    protected void disableAllButtons(boolean disable) {
+    private void disableAllButtons(boolean disable) {
         if (disable) {
 
             // Disable all buttons in the grid that aren't already disabled
@@ -268,7 +307,7 @@ public class TicTacToeController extends AbstractGameController {
     /**
      * Enables valid buttons in valid mini boards while disabling other buttons.
      */
-    protected void enableValidButtons() {
+    private void enableValidButtons() {
         // Get each position
         for (Map.Entry<Position, Position> entry : miniIdToPos.entrySet()) {
 
@@ -298,16 +337,22 @@ public class TicTacToeController extends AbstractGameController {
         }
     }
 
+
+    @Override
+    protected void switchTurn() {
+        super.switchTurn();
+        // clear message field
+        if (getCurrentPlayer() == getPlayer()) {
+            showMessage("Your turn!", "green");
+        }
+    }
     //TODO update javadocs with updates to code
     /**
      * Starts to swap the mini grids. Gets the random position to swap, and swaps the mini boards in TicTacToeBoard.
      * Then updates text in the swap button to specify a board.
-     *
-     * @param pos Position of the board that the player has won
      */
-    protected void triggerSwapOnWon(Position pos) {
+    private void triggerSwap() {
         // Get random position to swap with and assign to ID, Pos, and Grid variables
-        swapId1 = pos;
         swapPos1 = miniIdToPos.get(swapId1);
         swapId2 = game.getRandMiniPosition(swapId1);
         swapPos2 = miniIdToPos.get(swapId2);
@@ -341,16 +386,44 @@ public class TicTacToeController extends AbstractGameController {
      */
 
     @FXML
-    protected void onSwapClicked() {
-        // Clear the error message
-        showError("");
+    private void onSwapClicked() {
+        // Show message
+        showMessage("Swapped!", "green");
+
+        // Actually swap
+        swap();
+
+
+        // Reset swap button's text
+        swapButton.setText("Swap mini board won with ...");
+        swapButton.setDisable(true);
+    }
+
+    /**
+     * Swaps the two stack panes by updating the dictionaries, removing the stack panes and then re-adding them
+     * in the correct positions.
+     */
+    private void swap() {
 
         // Get the stack panes that are being swapped
         StackPane grid1 = getPane(swapPos1, tttGrid);
         StackPane grid2 = getPane(swapPos2, tttGrid);
 
-        // Actually swap
-        swap();
+        // Swap boards in the game
+        game.getBoard().swapMinis(swapId1, swapId2);
+
+        // Replace the stack panes in the pos-to-stackpane dictionary (miniPosToGrid)
+        miniPosToGrid.replace(swapPos1, swapGrid2);
+        miniPosToGrid.replace(swapPos2, swapGrid1);
+        // Replace the stack panes in the id-to-pos dictionary (miniIdToPos)
+        miniIdToPos.replace(swapId1, swapPos2);
+        miniIdToPos.replace(swapId2, swapPos1);
+        // Clear the main grid
+        tttGrid.getChildren().clear();
+        // Add stack panes again
+        for (Map.Entry<Position, StackPane> ent : miniPosToGrid.entrySet()) {
+            tttGrid.add(ent.getValue(), ent.getKey().getCol(), ent.getKey().getRow());
+        }
 
         // Animate the two grids fade in/out
         FadeTransition out1 = swapOutAnimate(grid1);
@@ -377,31 +450,6 @@ public class TicTacToeController extends AbstractGameController {
         disableAllButtons(false);
         enableValidButtons();
 
-        // Reset swap button's text
-        swapButton.setText("Swap mini board won with ...");
-        swapButton.setDisable(true);
-    }
-
-    /**
-     * Swaps the two stack panes by updating the dictionaries, removing the stack panes and then re-adding them
-     * in the correct positions.
-     */
-    private void swap() {
-        // Swap boards in the game
-        game.getBoard().swapMinis(swapId1, swapId2);
-
-        // Replace the stack panes in the pos-to-stackpane dictionary (miniPosToGrid)
-        miniPosToGrid.replace(swapPos1, swapGrid2);
-        miniPosToGrid.replace(swapPos2, swapGrid1);
-        // Replace the stack panes in the id-to-pos dictionary (miniIdToPos)
-        miniIdToPos.replace(swapId1, swapPos2);
-        miniIdToPos.replace(swapId2, swapPos1);
-        // Clear the main grid
-        tttGrid.getChildren().clear();
-        // Add stack panes again
-        for (Map.Entry<Position, StackPane> ent : miniPosToGrid.entrySet()) {
-            tttGrid.add(ent.getValue(), ent.getKey().getCol(), ent.getKey().getRow());
-        }
     }
 
 
@@ -461,7 +509,7 @@ public class TicTacToeController extends AbstractGameController {
      * Displays the help message when the help button is clicked.
      */
     @FXML
-    public void onHelpClicked() {
+    private void onHelpClicked() {
         // Show the text in an Alert of type information
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setContentText("""

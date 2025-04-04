@@ -34,7 +34,6 @@
     -fx-background-color: rgba(0,0,0,0.5);
     /*-fx-hpos: center;*/
     /*-fx-vpos: center;*/
-
 }
 
 
@@ -60,6 +59,12 @@
 
 
 /* Error messages */
-#errorLabel {
+#message-red {
     -fx-text-fill: red;
+}
+#message-green {
+    -fx-text-fill: green;
+}
+#message-purple {
+    -fx-text-fill: purple;
 }
