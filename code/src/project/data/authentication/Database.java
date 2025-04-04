@@ -12,16 +12,18 @@ import project.data.matchmaking.MatchManager;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
+import java.lang.reflect.Array;
+import java.util.*;
+import java.util.concurrent.ExecutionException;
 
 public class Database {
+
+    private static final String DB_NAME = "users";
 
     private static Firestore initDB() {
         // Use a service account
         try {
-            InputStream serviceAccount = new FileInputStream("src/main/resources/seng300-w25-db-firebase-adminsdk-fbsvc-b24bed2551.json");
+            InputStream serviceAccount = new FileInputStream("../../../resources/project/app/seng300-w25-db-firebase-adminsdk-fbsvc-b24bed2551.json");
             GoogleCredentials credentials = GoogleCredentials.fromStream(serviceAccount);
             FirebaseOptions options = new FirebaseOptions.Builder()
                     .setCredentials(credentials)
@@ -38,6 +40,21 @@ public class Database {
     }
 
     /**
+     * This method creates a userID string for the user to be identified with. Should be called first, then user
+     * is instantiated (assigning the made userID), then the Database.addUserToDB() function should be called on the
+     * user.
+     *
+     * @return String that is the generated userID, this is also the "Document ID" in the DB
+     * */
+    protected static String generateUserID() {
+        Firestore db = initDB();
+
+        DocumentReference addedDocRef = db.collection(DB_NAME).document();
+
+        return addedDocRef.getId();
+    }
+
+    /**
      * This method adds a new user to the database. Autheniaction's methods first have to make a user then
      * call this method for it to be added to the database. It takes in the new user that was created as
      * a parameter. Returns a boolean value, false if adding the user was unsuccessful.
@@ -45,8 +62,53 @@ public class Database {
      * @param user The new user created by the authenication team's code
      * @return Boolean value that signifies whether adding the user was successful
      * */
-    public static boolean addUserToDB(User user) {
-        return false;
+    protected static boolean addUserToDB(User user) {
+        try {
+            Firestore db = initDB();
+
+            // Create a Map to store the data we want to set
+            Map<String, Object> docData = new HashMap<>();
+            docData.put("user_name", user.getUsername());
+            docData.put("email", user.getEmail());
+            docData.put("password", user.getPassword());
+            docData.put("locked_out", user.getAccountLockedStatus());
+            docData.put("CHE_elo", user.getElo(MatchManager.GameType.CHESS));
+            docData.put("CT4_elo", user.getElo(MatchManager.GameType.CONNECT4));
+            docData.put("TTT_elo", user.getElo(MatchManager.GameType.TIC_TAC_TOE));
+
+            ArrayList<String> gameStringArr = new ArrayList<>();
+
+            for (int i = 0; i < user.getGameHistory().size(); i++) {
+                GameData gameDataObj = user.getGameHistory().get(i);
+                String strToAdd = "";
+                switch (gameDataObj.getGameResult()){
+                    case WIN ->  strToAdd = gameDataObj.getGameID() + "|W|" +
+                            Integer.toString(gameDataObj.getChangeInElo()) + gameDataObj.getOpponentID();
+                    case DEFEAT -> strToAdd = gameDataObj.getGameID() + "|L|" +
+                            Integer.toString(gameDataObj.getChangeInElo()) + gameDataObj.getOpponentID();
+                    case DRAW -> strToAdd = gameDataObj.getGameID() + "|D|" +
+                            Integer.toString(gameDataObj.getChangeInElo()) + gameDataObj.getOpponentID();
+                }
+
+                gameStringArr.add(strToAdd);
+
+            }
+
+            docData.put("history", gameStringArr);
+            docData.put("friends", user.getFriendsList());
+            docData.put("pendingFriendRequests", user.getFriendRequests());
+
+            // Overwrites existing document (asynchronously) in collection "user" with userID
+            ApiFuture<WriteResult> future = db.collection(DB_NAME).document(user.getUserID()).set(docData);
+
+            return true;
+
+        } catch (Exception e) {
+            System.out.println(e);
+            return false;
+        }
+
+
     }
 
     /**
@@ -60,13 +122,11 @@ public class Database {
     public static User readUserFromDBWithUID(String userID) {
         try {
             Firestore db = initDB();
-            DocumentReference docRef = db.collection("users").document(userID);
+            DocumentReference docRef = db.collection(DB_NAME).document(userID);
             // asynchronously retrieve the document
             ApiFuture<DocumentSnapshot> future = docRef.get();
 
-            // future.get() blocks on response
             DocumentSnapshot document = future.get();
-
 
             if (document.exists()) {
                 Map<String, Object> resp = document.getData();
@@ -87,12 +147,9 @@ public class Database {
                     GameData.GameResult gameResult = null;
 
                     switch (historySplit[1]) {
-                        case "W":
-                            gameResult = GameData.GameResult.WIN;
-                        case "L":
-                            gameResult = GameData.GameResult.DEFEAT;
-                        case "D":
-                            gameResult = GameData.GameResult.DRAW;
+                        case "W"-> gameResult = GameData.GameResult.WIN;
+                        case "L"-> gameResult = GameData.GameResult.DEFEAT;
+                        case "D"-> gameResult = GameData.GameResult.DRAW;
                     }
 
                     GameData gameData = new GameData(gameResult, historySplit[0], Integer.parseInt(historySplit[2]),
@@ -114,12 +171,13 @@ public class Database {
                 return user;
 
             } else {
-                System.out.println("No such document!");
+                System.out.println("That user does not exist!");
+                return null;
             }
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            System.out.println(e);
+            return null;
         }
-        return null;
     }
 
     /**
@@ -134,14 +192,22 @@ public class Database {
         try {
             Firestore db = initDB();
 
-            ApiFuture<QuerySnapshot> future = db.collection("users").whereEqualTo("email", email).get();
+            // get doc with email
+            ApiFuture<QuerySnapshot> future = db.collection(DB_NAME).whereEqualTo("email", email).get();
 
-            // future.get() blocks on response
             List<QueryDocumentSnapshot> documents = future.get().getDocuments();
 
-            DocumentSnapshot document = documents.get(0);
+            // select the first document with that email
+            DocumentSnapshot document = null;
+            String userID = null;
+            if (documents.size() == 1) {
+                document = documents.get(0);
 
-            String userID = document.getId();
+                userID = document.getId();
+            } else {
+                System.out.println("There is more than one user, or no user with this email.");
+                return null;
+            }
 
             if (document.exists()) {
                 Map<String, Object> resp = document.getData();
@@ -189,12 +255,14 @@ public class Database {
                 return user;
 
             } else {
-                System.out.println("No such document!");
+                System.out.println("That user does not exist!");
+                return null;
             }
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            System.out.println(e);
+            return null;
         }
-        return null;
+
     }
 
     /**
@@ -203,7 +271,27 @@ public class Database {
      * @return The ArrayList with User objects, contains all users in DB
      * */
     public static ArrayList<User> readAllUsersFromDB() {
-        return null;
+        try {
+            Firestore db = initDB();
+
+            ArrayList<User> listToReturn = new ArrayList<>();
+
+            // asynchronously retrieve all documents
+            ApiFuture<QuerySnapshot> future = db.collection(DB_NAME).get();
+
+            // gets all documents in collection
+            List<QueryDocumentSnapshot> documents = future.get().getDocuments();
+
+            // adds all users in DB to a list to return
+            for (QueryDocumentSnapshot document : documents) {
+                listToReturn.add(readUserFromDBWithUID(document.getId()));
+            }
+
+            return listToReturn;
+        } catch (Exception e) {
+            System.out.println(e);
+            return null;
+        }
     }
 
     /**
@@ -215,6 +303,51 @@ public class Database {
      * @return Boolean value indicating whether the update was successful, false if unsuccessful.
      * */
     public static boolean updateUserInfoDB(User user) {
-        return false;
+        try {
+            Firestore db = initDB();
+
+            // Create a Map to store the data we want to set
+            Map<String, Object> docData = new HashMap<>();
+            docData.put("user_name", user.getUsername());
+            docData.put("email", user.getEmail());
+            docData.put("password", user.getPassword());
+            docData.put("locked_out", user.getAccountLockedStatus());
+            docData.put("CHE_elo", user.getElo(MatchManager.GameType.CHESS));
+            docData.put("CT4_elo", user.getElo(MatchManager.GameType.CONNECT4));
+            docData.put("TTT_elo", user.getElo(MatchManager.GameType.TIC_TAC_TOE));
+
+            ArrayList<String> gameStringArr = new ArrayList<>();
+
+            for (int i = 0; i < user.getGameHistory().size(); i++) {
+                GameData gameDataObj = user.getGameHistory().get(i);
+                String strToAdd = "";
+                switch (gameDataObj.getGameResult()){
+                    case WIN ->  strToAdd = gameDataObj.getGameID() + "|W|" +
+                            Integer.toString(gameDataObj.getChangeInElo()) + gameDataObj.getOpponentID();
+                    case DEFEAT -> strToAdd = gameDataObj.getGameID() + "|L|" +
+                            Integer.toString(gameDataObj.getChangeInElo()) + gameDataObj.getOpponentID();
+                    case DRAW -> strToAdd = gameDataObj.getGameID() + "|D|" +
+                            Integer.toString(gameDataObj.getChangeInElo()) + gameDataObj.getOpponentID();
+                }
+
+                gameStringArr.add(strToAdd);
+
+            }
+
+            docData.put("history", gameStringArr);
+            docData.put("friends", user.getFriendsList());
+            docData.put("pendingFriendRequests", user.getFriendRequests());
+
+
+            // Overwrites existing document (asynchronously) in collection "user" with userID
+            ApiFuture<WriteResult> future = db.collection(DB_NAME).document(user.getUserID()).set(docData);
+
+            return true;
+
+        } catch (Exception e) {
+            System.out.println(e);
+            return false;
+        }
+
     }
 }
