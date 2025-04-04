@@ -332,7 +332,12 @@ public class Client {
         return (Boolean) sendRequestToServer(moveUpdate, MessageType.SEND_MOVE);
     }
 
-    public record ChatMessage(String message) implements Serializable {}
+    public record ChatMessage(User sender, String message) implements Serializable{
+        @Override
+        public String toString() {
+            return String.format("%-16s > %s", sender.getUsername(), message);
+        }
+    }
 
     /**
      * Sends a request to the server to send a chat message
