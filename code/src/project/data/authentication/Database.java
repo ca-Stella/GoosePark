@@ -9,6 +9,7 @@ import com.google.firebase.FirebaseOptions;
 import com.google.firebase.cloud.FirestoreClient;
 import project.data.matchmaking.MatchManager;
 
+import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -20,22 +21,28 @@ public class Database {
 
     private static final String DB_NAME = "users";
 
+    private static Firestore db = null;
+
     private static Firestore initDB() {
         // Use a service account
         try {
-            InputStream serviceAccount = new FileInputStream("../../../resources/project/seng300-w25-db");
-            GoogleCredentials credentials = GoogleCredentials.fromStream(serviceAccount);
-            FirebaseOptions options = new FirebaseOptions.Builder()
-                    .setCredentials(credentials)
-                    .build();
-            FirebaseApp.initializeApp(options);
+            if (FirebaseApp.getApps().isEmpty()) {  // Check if no FirebaseApp exists
+                File file = new File("code/resources/project/app/seng300-w25-db-firebase-adminsdk-fbsvc-b24bed2551.json");
+                InputStream serviceAccount = new FileInputStream(file);
+                GoogleCredentials credentials = GoogleCredentials.fromStream(serviceAccount);
+                FirebaseOptions options = new FirebaseOptions.Builder()
+                        .setCredentials(credentials)
+                        .build();
+                FirebaseApp.initializeApp(options);
 
-            Firestore db = FirestoreClient.getFirestore();
-            System.out.println("Firestore initialized successfully!");
+                db = FirestoreClient.getFirestore();
+                System.out.println("Firestore initialized successfully!");
+            }
 
             return db;
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            System.out.println("initDB: " + e);
+            return null;
         }
     }
 
@@ -47,7 +54,7 @@ public class Database {
      * @return String that is the generated userID, this is also the "Document ID" in the DB
      * */
     protected static String generateUserID() {
-        Firestore db = initDB();
+        db = initDB();
 
         DocumentReference addedDocRef = db.collection(DB_NAME).document();
 
@@ -64,7 +71,7 @@ public class Database {
      * */
     protected static boolean addUserToDB(User user) {
         try {
-            Firestore db = initDB();
+            db = initDB();
 
             // Create a Map to store the data we want to set
             Map<String, Object> docData = new HashMap<>();
@@ -101,10 +108,12 @@ public class Database {
             // Overwrites existing document (asynchronously) in collection "user" with userID
             ApiFuture<WriteResult> future = db.collection(DB_NAME).document(user.getUserID()).set(docData);
 
+            System.out.println("Update time : " + future.get().getUpdateTime());
+
             return true;
 
         } catch (Exception e) {
-            System.out.println(e);
+            System.out.println("addUserToDB " + e);
             return false;
         }
 
@@ -121,7 +130,7 @@ public class Database {
      * */
     public static User readUserFromDBWithUID(String userID) {
         try {
-            Firestore db = initDB();
+            db = initDB();
             DocumentReference docRef = db.collection(DB_NAME).document(userID);
             // asynchronously retrieve the document
             ApiFuture<DocumentSnapshot> future = docRef.get();
@@ -135,9 +144,9 @@ public class Database {
                         (String)userID);
 
                 user.setAccountLockedStatus((boolean)resp.get("locked_out"));
-                user.setElo(MatchManager.GameType.CHESS, (int)resp.get("CHE_elo"));
-                user.setElo(MatchManager.GameType.CONNECT4, (int)resp.get("CT4_elo"));
-                user.setElo(MatchManager.GameType.TIC_TAC_TOE, (int)resp.get("TTT_elo"));
+                user.setElo(MatchManager.GameType.CHESS, Math.toIntExact((long)resp.get("CHE_elo")));
+                user.setElo(MatchManager.GameType.CONNECT4, Math.toIntExact((long)resp.get("CT4_elo")));
+                user.setElo(MatchManager.GameType.TIC_TAC_TOE, Math.toIntExact((long)resp.get("TTT_elo")));
 
 
                 ArrayList<String> historyList = (ArrayList<String>) resp.get("history");
@@ -175,7 +184,7 @@ public class Database {
                 return null;
             }
         } catch (Exception e) {
-            System.out.println(e);
+            System.out.println("readUserFromDBWithUID " + e);
             return null;
         }
     }
@@ -190,7 +199,7 @@ public class Database {
      * */
     public static User readUserFromDBWithEmail(String email) {
         try {
-            Firestore db = initDB();
+            db = initDB();
 
             // get doc with email
             ApiFuture<QuerySnapshot> future = db.collection(DB_NAME).whereEqualTo("email", email).get();
@@ -259,7 +268,7 @@ public class Database {
                 return null;
             }
         } catch (Exception e) {
-            System.out.println(e);
+            System.out.println("readUserFromDBWithEmail " + e);
             return null;
         }
 
@@ -272,7 +281,7 @@ public class Database {
      * */
     public static ArrayList<User> readAllUsersFromDB() {
         try {
-            Firestore db = initDB();
+            db = initDB();
 
             ArrayList<User> listToReturn = new ArrayList<>();
 
@@ -289,7 +298,7 @@ public class Database {
 
             return listToReturn;
         } catch (Exception e) {
-            System.out.println(e);
+            System.out.println("readAllUsersFromDB " + e);
             return null;
         }
     }
@@ -304,7 +313,7 @@ public class Database {
      * */
     public static boolean updateUserInfoDB(User user) {
         try {
-            Firestore db = initDB();
+            db = initDB();
 
             // Create a Map to store the data we want to set
             Map<String, Object> docData = new HashMap<>();
@@ -345,7 +354,7 @@ public class Database {
             return true;
 
         } catch (Exception e) {
-            System.out.println(e);
+            System.out.println("updateUserInfoDB " + e);
             return false;
         }
 
