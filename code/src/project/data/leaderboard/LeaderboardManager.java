@@ -15,6 +15,10 @@ import java.util.ArrayList;
 
 public class LeaderboardManager {
 
+    private enum SortType {
+        ELO, WINRATE, WINS
+    }
+
     boolean friends = false; // if true, only friends will be sorted. if false, all users will be sorted.
 
     MatchManager.GameType gameType = null; // can be either all games, or individual games: chess, ttt, cn4
@@ -23,11 +27,15 @@ public class LeaderboardManager {
 
     ArrayList<User> leaderboard;
 
+    SortType sortType = SortType.ELO;
+
     public LeaderboardManager(ArrayList<User> users) {
         leaderboard = new ArrayList<>(users);
     }
 
     public String returnDefaultLeaderboard() { // all players, all games, elo, descending order.
+        sortType = SortType.ELO;
+
         setFriendsFalse(); // for all players
 
         setupLeaderboard(); // !! need the total list of users passed to us for the argument, and the user~
@@ -41,7 +49,8 @@ public class LeaderboardManager {
         return null;
     }
 
-    public float calculateWinRate(User user) {
+    // Put this towards the bottom as it is a helper method
+    private float calculateWinRate(User user) {
         int wins = user.getWinCount();
         int losses = user.getLossCount();
         float winRate = (float) wins / (wins + losses);
@@ -116,18 +125,15 @@ public class LeaderboardManager {
      */
     // Rename this leaderboard into setting up a leaderboard in ascending order
     public void sortLeaderboardByElo (MatchManager.GameType GameType) {
+        sortType = SortType.ELO;
         ArrayList<User> users = new ArrayList<>(leaderboard);
         if (GameType == null) {
             users.sort((o1, o2) -> {
-                    int o1TotalElo = o1.getElo(MatchManager.GameType.CHESS) +
-                                o1.getElo(MatchManager.GameType.CONNECT4) +
-                                o1.getElo(MatchManager.GameType.TIC_TAC_TOE);
+                int o1TotalElo = getTotalElo(o1);
 
-                    int o2TotalElo = o2.getElo(MatchManager.GameType.CHESS) +
-                            o2.getElo(MatchManager.GameType.CONNECT4) +
-                            o2.getElo(MatchManager.GameType.TIC_TAC_TOE);
+                int o2TotalElo = getTotalElo(o2);
 
-                    return Integer.compare(o1TotalElo, o2TotalElo);
+                return Integer.compare(o1TotalElo, o2TotalElo);
                 }
             );
         }
@@ -147,6 +153,7 @@ public class LeaderboardManager {
      * @author Linus Yang, Mekyah Stephenson
      */
     public void sortLeaderboardByWins (MatchManager.GameType GameType) {
+        sortType = SortType.WINS;
         ArrayList<User> users = new ArrayList<>(leaderboard);
         if (GameType == null) {
             users.sort((o1, o2) -> {
@@ -175,6 +182,7 @@ public class LeaderboardManager {
      * @author - Linus Yang, Mekyah Stephenson
      */
     public void sortLeaderboardByWinRate (MatchManager.GameType GameType) {
+        sortType = SortType.WINRATE;
         ArrayList<User> users = new ArrayList<>(leaderboard);
         if (GameType == null) {
             users.sort((o1, o2) -> {
@@ -207,15 +215,52 @@ public class LeaderboardManager {
         if (descending) {
             // means that we need to assemble the string in the order from [n - 1] to [0] inclusive
             for (int i = leaderboard.size() - 1; i >= 0; i--) {
+                leaderboardString.append(i + " ");
                 User user = leaderboard.get(i);
-                leaderboardString.append(user.getUsername()); // NOT FINISHED
+                leaderboardString.append(user.getUsername() + " "); // NOT FINISHED
+                if (gameType == null) {
+                    switch (sortType) {
+                        case ELO:
+                            leaderboardString.append(getTotalElo(user) + "\n");
+                            break;
+                        case WINS:
+                            leaderboardString.append(user.getWinCount() + "\n");
+                            break;
+                        case WINRATE:
+                            int wins = user.getWinCount();
+                            int losses = user.getLossCount();
+                            leaderboardString.append(Float.parseFloat(
+                                    String.format("%.2f",(float) ( wins / (wins + losses) ) * 100) + "\n")
+                            );
+                    }
+                }
             }
             return leaderboardString.toString();
 
         } else {
-            // means that we simply assemble the string in the order from [0] to [n - 1] inclusive
-
+            for (int i = 0; i <= leaderboard.size(); i++) {
+                leaderboardString.append(i + " ");
+                User user = leaderboard.get(i);
+                leaderboardString.append(user.getUsername() + " "); // NOT FINISHED
+                if (gameType == null) {
+                    switch (sortType) {
+                        case ELO:
+                            leaderboardString.append(getTotalElo(user) + "\n");
+                            break;
+                        case WINS:
+                            leaderboardString.append(user.getWinCount() + "\n");
+                            break;
+                        case WINRATE:
+                            int wins = user.getWinCount();
+                            int losses = user.getLossCount();
+                            leaderboardString.append(Float.parseFloat(
+                                    String.format("%.2f",(float) ( wins / (wins + losses) ) * 100) + "\n")
+                            );
+                    }
+                }
+            }
             return leaderboardString.toString();
+            // means that we simply assemble the string in the order from [0] to [n - 1] inclusive
 
         }
     }
@@ -235,15 +280,21 @@ public class LeaderboardManager {
                 else if (game.getGameResult() == GameData.GameResult.DEFEAT && getWinRate) {
                     losses++;
                 }
-            };
+            }
         }
 
         if (getWinRate) {
-            return (float) ( wins / (wins + losses) ) * 100;
+            return Float.parseFloat(String.format("%.2f",(float) ( wins / (wins + losses) ) * 100));
         }
 
         return wins;
     }
 
+    private static int getTotalElo(User user) {
+        int totalElo = user.getElo(MatchManager.GameType.CHESS) +
+                user.getElo(MatchManager.GameType.CONNECT4) +
+                user.getElo(MatchManager.GameType.TIC_TAC_TOE);
+        return totalElo;
+    }
     // TO DO: Override toString() and format the printing according to how the GUI will output it.
 }
