@@ -49,13 +49,13 @@ public class TicTacToeGameLogic implements IGameLogic, Observer {
     /**
      * This method is responsible for receiving the moves of the opponent.
      *
-     * @param input is the board after a move has been by the opponent.
+     * @param message is the board after a move has been by the opponent.
      *              This is useful as making a move doesn't necessarily mean they ended their turn
      *              as they could use a "power-up" to manipulate the board in some way too. Just something
      *              we might execute.
      */
-    //@Overide
-    public void update(String input){
+    @Override
+    public void update(Message message){
 
     }
 
@@ -105,10 +105,5 @@ public class TicTacToeGameLogic implements IGameLogic, Observer {
     @Override
     public boolean sendToNet(String string) {
         return false;
-    }
-
-    @Override
-    public void update(Message message) {
-
     }
 }

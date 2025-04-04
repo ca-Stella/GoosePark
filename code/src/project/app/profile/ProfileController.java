@@ -12,6 +12,7 @@ import project.app.authentication.EditProfileController;
 import project.app.authentication.LogInController;
 import project.data.authentication.GameData;
 import project.data.authentication.User;
+import project.net.Client;
 
 public class ProfileController extends ListeningWindowController {
 	@FXML private Label statusLabel;
@@ -39,18 +40,18 @@ public class ProfileController extends ListeningWindowController {
 		 * set the game history view
 		 * set the friends list view
 		 */
-//		if (user.equals(Client.getUser())) {
-//			profileButton.setText("Edit Profile");
-//			profileButton.setOnAction(event -> onEditProfile());
-//		} else {
-//			if (Client.getUser().getFriendsList().contains(user)) {
-//				profileButton.setText("Remove Friend");
-//				profileButton.setOnAction(event -> onRemoveFriend());
-//			} else {
-//				profileButton.setText("Add Friend");
-//				profileButton.setOnAction(event -> onAddFriend());
-//			}
-//		}
+		if (user.equals(Client.getUser())) {
+			profileButton.setText("Edit Profile");
+			profileButton.setOnAction(event -> onEditProfile());
+		} else {
+			if (Client.getUser().getFriendsList().contains(user)) {
+				profileButton.setText("Remove Friend");
+				profileButton.setOnAction(event -> onRemoveFriend());
+			} else {
+				profileButton.setText("Add Friend");
+				profileButton.setOnAction(event -> onAddFriend());
+			}
+		}
 	}
 
 	@FXML
@@ -74,8 +75,8 @@ public class ProfileController extends ListeningWindowController {
 
 	@FXML
 	private void onLogOut() {
-		// TODO: log the player out
 		// TODO: set the player status to offline
+		Client.logoutUser();
 
 		switchWindow(new LogInController(getStage()));
 	}

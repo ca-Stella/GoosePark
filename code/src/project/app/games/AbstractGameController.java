@@ -20,6 +20,7 @@ import project.data.authentication.User;
 import project.data.matchmaking.Match;
 import project.net.Client;
 import project.net.Message;
+import project.net.MessageType;
 import project.net.Server;
 
 import java.io.IOException;
@@ -41,7 +42,6 @@ public abstract class AbstractGameController extends ListeningWindowController {
 	@FXML private Button forfeitButton;
 	@FXML private Button sendMessageButton;
 
-//	private final User player; get client player from the client
 	private final User opponent;
 	private final Match match;
 	private User currentPlayer;
@@ -54,9 +54,8 @@ public abstract class AbstractGameController extends ListeningWindowController {
 	public AbstractGameController(Stage stage, String gameFXMLPath, Match match) {
 		super(stage, "game-view.fxml", AbstractGameController.class);
 		this.match = match;
-//		this.currentPlayer = match.getStartingPlayerIndex();
-//		this.opponent = match.getPlayer(0).equals(Client.getUser()) ? match.getPlayer(1) : match.getPlayer(0);
-		this.opponent = null;
+		this.currentPlayer = match.getStartingPlayer();
+		this.opponent = match.getPlayer(0).equals(Client.getUser()) ? match.getPlayer(1) : match.getPlayer(0);
 		setGameResource(gameFXMLPath);
 	}
 
@@ -86,14 +85,14 @@ public abstract class AbstractGameController extends ListeningWindowController {
 	 */
 	@Override
 	public void update(Message message) {
-		// DO NOT call super.update() here as this will listen for challenge requests which would be bad.
-//		if (message instanceof GameData data) {
-//			switchWindow(new GameOverController(getStage(), data));
-//		}
+		if (message.type == MessageType.END_GAME) {
+			GameData data = (GameData) message.data;
+			switchWindow(new GameOverController(getStage(), data));
+		}
 	}
 
 	protected void endGame(User winner) {
-//		Client.endGame(winner, gameID);
+		Client.endGame(match.getGameID(), winner.getUserID());
 	}
 
 	@FXML
@@ -106,7 +105,7 @@ public abstract class AbstractGameController extends ListeningWindowController {
 	 */
 	private void switchTurn() {
 		if (currentPlayer.equals(opponent)) {
-//			currentPlayer = Client.getUser();
+			currentPlayer = Client.getUser();
 		} else {
 			currentPlayer = opponent;
 		}
@@ -123,6 +122,10 @@ public abstract class AbstractGameController extends ListeningWindowController {
 
 	public URL getGameResource() {
 		return gameResource;
+	}
+
+	public User getOpponent() {
+		return opponent;
 	}
 
 	public String getGameID() {
