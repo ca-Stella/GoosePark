@@ -1,16 +1,11 @@
 package project.app;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
-import javafx.scene.layout.VBox;
-import javafx.scene.text.Text;
-import javafx.scene.text.TextFlow;
 import javafx.stage.Stage;
 import project.data.authentication.User;
 import project.net.Client;
-import project.net.RequestType;
 
 import java.util.ArrayList;
 
@@ -22,7 +17,7 @@ import java.util.ArrayList;
  * @author Fred Dilger
  */
 public class ChatController extends AbstractController {
-	@FXML private VBox chatVBox;
+	@FXML private TextArea chatTextArea;
 	@FXML private TextField messageTextField;
 	private final ArrayList<ChatMessage> chatHistory = new ArrayList<>();
 
@@ -39,16 +34,10 @@ public class ChatController extends AbstractController {
 		if (messageTextField.getText().trim().isEmpty()) {
 			return; // dont send empty messages
 		}
-
-		//todo get rid of this later when we have a better working version hehe uhoh
-		TextFlow text = new TextFlow(new Text(messageTextField.getText()));
-		text.getStyleClass().add("chatText");
-		chatVBox.getChildren().add(text);
-//		ChatMessage message = new ChatMessage(Client.getUser(), messageTextField.getText().trim());
+		ChatMessage message = new ChatMessage(Client.getUser(), messageTextField.getText().trim());
 		messageTextField.clear();
 
-
-//		receiveMessage(message);
+		receiveMessage(message);
 //		Client.sendChatMessaage(message);
 	}
 
@@ -65,8 +54,7 @@ public class ChatController extends AbstractController {
 	 * Updates the chatTextArea to match the chatHistory
 	 */
 	private void updateChat() {
-		TextFlow text = new TextFlow(new Text(chatHistory.getLast().toString()));
-		chatVBox.getChildren().add(text);
+		chatTextArea.appendText(chatHistory.get(0).toString());
 	}
 
 	public record ChatMessage(User sender, String message) {
