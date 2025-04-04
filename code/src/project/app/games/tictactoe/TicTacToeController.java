@@ -12,7 +12,7 @@ public class TicTacToeController extends AbstractGameController {
     private TicTacToeGameLogic Game;
 
 	public TicTacToeController(Stage stage, Match match) {
-		super(stage, "", match);
+		super(stage, "tictactoe.fxml", match);
 	}
 
 

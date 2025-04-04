@@ -7,6 +7,7 @@ package project.data.games.tictactoe;
 import project.data.games.AbstractBoard;
 import project.data.games.IGameLogic;
 import project.data.games.WinState;
+import project.net.Message;
 import project.net.Observer;
 
 public class TicTacToeGameLogic implements IGameLogic, Observer {
@@ -107,7 +108,7 @@ public class TicTacToeGameLogic implements IGameLogic, Observer {
     }
 
     @Override
-    public void update(Object object) {
+    public void update(Message message) {
 
     }
 }

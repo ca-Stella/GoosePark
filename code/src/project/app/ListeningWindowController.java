@@ -1,6 +1,7 @@
 package project.app;
 
 import javafx.stage.Stage;
+import project.net.Message;
 import project.net.Observer;
 
 /**
@@ -33,10 +34,10 @@ public abstract class ListeningWindowController extends AbstractController imple
 	}
 
 	@Override
-	public void update(Object object) {
+	public void update(Message message) {
 		// TODO: check for message type
-		// maybe we should have a challenge request object? that has who it's from and who it's to and the game type
-//		if (!(object instanceof ChallengeRequest request)) {
+		// maybe we should have a challenge request message? that has who it's from and who it's to and the game type
+//		if (!(message instanceof ChallengeRequest request)) {
 //			return;
 //		}
 //		if (!request.target().equals(Client.getUser().getID())) {

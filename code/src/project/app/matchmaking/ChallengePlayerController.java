@@ -7,7 +7,7 @@ import project.app.ListeningWindowController;
 import project.app.games.GameSelectMenuController;
 import project.data.authentication.User;
 import project.data.matchmaking.Match;
-import project.net.Client;
+import project.net.Message;
 import project.net.Observer;
 
 import java.io.IOException;
@@ -39,7 +39,7 @@ public class ChallengePlayerController extends ListeningWindowController impleme
 
 	private void updatePlayerView() {
 		playersListView.getItems().clear();
-		playersListView.getItems().addAll(Client.readAllUsersFromDB());
+//		playersListView.getItems().addAll(Client.readAllUsersFromDB());
 	}
 
 	@FXML
@@ -55,12 +55,12 @@ public class ChallengePlayerController extends ListeningWindowController impleme
 	}
 
 	@Override
-	public void update(Object object) {
-		super.update(object);
+	public void update(Message message) {
+		super.update(message);
 
-		if (! (object instanceof Match match)) {
-			return;
-		}
+//		if (! (message instanceof Match match)) {
+//			return;
+//		}
 //		if (!match.getPlayers().contains(Client.getPlayer())) {
 //			return;
 //		}
@@ -93,4 +93,39 @@ public class ChallengePlayerController extends ListeningWindowController impleme
 			}
 		}, 15000); // 15 seconds ?
 	}
+
+//	/**
+//	 * Loads the player's friends list to display as potential opponents
+//	 *
+//	 * @param user Current user whose friends list should be loaded
+//	 */
+//	public void loadFriendsList(User user) {
+//		// TODO:
+//		// - Retrieve friends list from user profile
+//		// - Populate UI with friend entries
+//		// - Show online status if available
+//	}
+//	/**
+//	 * Searches for a player by username to challenge
+//	 *
+//	 * @param username Username to search for
+//	 * @return True if player found, false otherwise
+//	 */
+//	public boolean searchPlayer(String username) {
+//		// TODO:
+//		// - Query database for user with matching username
+//		// - Display result if found
+//		// - Show appropriate message if not found
+//		return false;
+//	}
+//	/**
+//	 * Filters the player list based on selected game type
+//	 *
+//	 * @param gameType Type of game to filter by (chess, tictactoe, connect4)
+//	 */
+//	public void filterByGameType(String gameType) {
+//		// TODO:
+//		// - Update displayed player list to show only players who play selected game
+//		// - Highlight players with similar Elo ratings
+//	}
 }

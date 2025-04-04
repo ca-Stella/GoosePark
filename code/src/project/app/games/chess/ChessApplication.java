@@ -11,7 +11,12 @@ public class ChessApplication extends Application {
 	@Override
 	public void start(Stage stage) throws IOException {
 		ChessController controller = new ChessController(stage, null);
-		controller.start();
+		FXMLLoader fxmlLoader = new FXMLLoader(controller.getGameResource());
+		fxmlLoader.setController(controller);
+		Scene scene = new Scene(fxmlLoader.load(), 400, 400);
+		stage.setTitle("Chess Game");
+		stage.setScene(scene);
+		stage.show();
 	}
 
 	public static void main(String[] args) {
