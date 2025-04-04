@@ -2,6 +2,7 @@ package project.data.games.tictactoe;
 
 import javafx.geometry.Pos;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 
 /**
@@ -12,7 +13,7 @@ import java.util.ArrayList;
  * @author Dhruv Keshwala, Sean de Koning, Stella Heo
  */
 
-public enum Position {
+public enum Position implements Serializable {
     TOPLEFT(0, 0, 0, "top left"), TOP(1, 0, 1, "top middle"), TOPRIGHT(2, 0, 2, "top right"),
     MIDLEFT(3, 1, 0, "middle left"), MID(4, 1, 1, "middle middle"), MIDRIGHT(5, 1, 2, "middle right"),
     BOTLEFT(6, 2, 0, "bottom left"), BOT(7, 2, 1, "bottom middle"), BOTRIGHT(8, 2,2, "bottom right");

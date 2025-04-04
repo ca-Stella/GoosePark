@@ -28,9 +28,8 @@ import project.app.games.AbstractGameController;
 import project.data.authentication.User;
 import project.data.games.WinState;
 import project.data.games.tictactoe.*;
-import project.net.Observer;
+import project.net.*;
 import project.data.matchmaking.Match;
-import project.net.Server;
 import javafx.scene.control.Button;
 
 import java.util.ArrayList;
@@ -148,7 +147,7 @@ public class TicTacToeController extends AbstractGameController {
                     }
                 }
                 // Put the position in as ID and current position in dictionary
-                miniIdToPos.put(Position.indToPos(miniIdIndex), Position.indToPos(i*3 + j));
+                miniIdToPos.put(Position.indToPos(miniIdIndex), Position.indToPos(i * 3 + j));
                 // Add the stack pane into tttGrid
                 tttGrid.add(stack, j, i);
                 // Put the current position and stack pane in dictionary
@@ -156,6 +155,7 @@ public class TicTacToeController extends AbstractGameController {
             }
         }
     }
+
     /**
      * Shows the user that the move they made was an invalid move.
      *
@@ -166,6 +166,7 @@ public class TicTacToeController extends AbstractGameController {
     private void showMessage(String message, String color) {
         errorLabel.setText(message);
         errorLabel.setId("message-" + color);
+    }
     /**
      * Plays player's turn based on information provided to the GUI (after button click).
      *
@@ -205,6 +206,14 @@ public class TicTacToeController extends AbstractGameController {
         updateGame(moveInfo);
     }
 
+    @Override
+    public void update(Message message){
+        super.update(message);
+        if (message.type == MessageType.RECEIVE_MOVE){
+            updateGame((TicTacToeMoveInfo) message.data);
+        }
+    }
+
     private void updateGame(TicTacToeMoveInfo moveInfo) {
         // Send moveInfo to game
         game.updateBoard(moveInfo);
@@ -220,9 +229,9 @@ public class TicTacToeController extends AbstractGameController {
         } else {
             // end game based on win state
             if (game.getGameEndState() == WinState.WIN) {
-                endGame(moveInfo.getPiece() == myPiece ? getPlayer() : getOpponent());
+                endGame(moveInfo.getPiece() == myPiece ? Client.getUser() : getOpponent());
             } else if (game.getGameEndState() == WinState.LOSE) {
-                endGame(moveInfo.getPiece() == myPiece ? getOpponent() : getPlayer());
+                endGame(moveInfo.getPiece() == myPiece ? getOpponent() : Client.getUser());
             } else {
                 // Tie
                 endGame(null);
@@ -309,7 +318,7 @@ public class TicTacToeController extends AbstractGameController {
 
             // Get the grid pane
             StackPane stack = getPane(entry.getKey(), tttGrid);
-            GridPane grid = (GridPane) stack.getChildren().getLast();
+            GridPane grid = (GridPane) stack.getChildren().get(stack.getChildren().size() -1);
 
             // If this is not a button in a miniboard that can be played in, set style on button to indicate invalid
             if (!validMinis.contains(entry.getKey())) {
@@ -338,7 +347,7 @@ public class TicTacToeController extends AbstractGameController {
     protected void switchTurn() {
         super.switchTurn();
         // clear message field
-        if (getCurrentPlayer() == getPlayer()) {
+        if (isPlayersTurn()) {
             showMessage("Your turn!", "green");
         }
     }

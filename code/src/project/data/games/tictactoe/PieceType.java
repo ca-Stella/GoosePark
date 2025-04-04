@@ -1,5 +1,7 @@
 package project.data.games.tictactoe;
 
+import java.io.Serializable;
+
 /**
  * PieceType
  *
@@ -8,7 +10,7 @@ package project.data.games.tictactoe;
  * @author Dhruv Keshwala, Sean de Koning, Stella Heo
  */
 
-public enum PieceType {
+public enum PieceType implements Serializable {
 
     O(0), X(1);
 

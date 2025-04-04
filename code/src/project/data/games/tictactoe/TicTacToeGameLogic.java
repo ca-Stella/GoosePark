@@ -33,15 +33,6 @@ public class TicTacToeGameLogic implements IGameLogic {
         this.player = player;
     }
 
-    /**
-     * This method sees if the move made by a player is invalid or not.
-     *
-     * @return true if the move valid, else returns false.
-     */
-    @Override
-    public void showInvalidMove() {
-        //TODO CODE IMPLEMENTATION
-    }
 
     /**
      * This method checks for win for all the games.

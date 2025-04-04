@@ -1,5 +1,7 @@
 package project.data.games.tictactoe;
 
+import java.io.Serializable;
+
 /**
  * TicTacToeMoveInfo
  *
@@ -10,7 +12,7 @@ package project.data.games.tictactoe;
  * @author Dhruv Keshwala, Sean de Koning, Stella Heo
  */
 
-public class TicTacToeMoveInfo {
+public class TicTacToeMoveInfo implements Serializable {
     private Position boardIndex;
     private Position miniBoardIndex;
     private PieceType piece;

@@ -108,7 +108,7 @@ public abstract class AbstractGameController extends ListeningWindowController {
 	/**
 	 * Switches the game state to the opposite players turn.
 	 */
-	private void switchTurn() {
+    protected void switchTurn() {
 		if (currentPlayer.equals(opponent)) {
 			currentPlayer = Client.getUser();
 		} else {
