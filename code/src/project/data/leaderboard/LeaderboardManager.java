@@ -62,7 +62,7 @@ public class LeaderboardManager {
         descending = true;
     }
 
-    public void setDescendingFalse() {
+    public void setAscendingTrue() {
         descending = false;
     }
 
