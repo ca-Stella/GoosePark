@@ -51,6 +51,7 @@ public class LogInUser {
         //--Return the User object associated with the email--
         player.setNumberOfLoginAttempts(0);//Resets the number of log in attempts after the user successfully logged in
         player.setLoginStatus(true);//Changes log in state to signify that the user is logged in
+        Database.updateUserInfoDB(player);//Updates the user in the database
         return player;
         //----------------------------------------------------
     }

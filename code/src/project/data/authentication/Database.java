@@ -225,9 +225,9 @@ public class Database {
                         (String)userID);
 
                 user.setAccountLockedStatus((boolean)resp.get("locked_out"));
-                user.setElo(MatchManager.GameType.CHESS, (int)resp.get("CHE_elo"));
-                user.setElo(MatchManager.GameType.CONNECT4, (int)resp.get("CT4_elo"));
-                user.setElo(MatchManager.GameType.TIC_TAC_TOE, (int)resp.get("TTT_elo"));
+                user.setElo(MatchManager.GameType.CHESS, ((Long) resp.get("CHE_elo")).intValue());
+                user.setElo(MatchManager.GameType.CONNECT4, ((Long) resp.get("CT4_elo")).intValue());
+                user.setElo(MatchManager.GameType.TIC_TAC_TOE, ((Long) resp.get("TTT_elo")).intValue());
 
 
                 ArrayList<String> historyList = (ArrayList<String>) resp.get("history");

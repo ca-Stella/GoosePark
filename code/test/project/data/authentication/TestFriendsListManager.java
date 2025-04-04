@@ -1,7 +1,10 @@
 package project.data.authentication;
 
 import org.junit.jupiter.api.Test;
+import project.data.authentication.exceptions.CannotUpdateUserInformationException;
 import project.data.authentication.exceptions.UserDoesNotExistException;
+
+import javax.xml.crypto.Data;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -19,8 +22,10 @@ public class TestFriendsListManager {
      */
     @Test
     public void sendFriendRequestInvalidUser1() {
-        User validUser = RegisterUser.registerAccount("bobbbb","billybobby@yahoo.ca","yahoosecureaccount__");
+        User validUser = RegisterUser.registerAccount("bobbbb" + System.currentTimeMillis(),System.currentTimeMillis() + "billybobby@yahoo.ca","yahoosecureaccount__");
         User invalidUser = null;
+
+        validUser = LogInUser.login(validUser.getEmail(), "yahoosecureaccount__");
 
         try{
             FriendsListManager.sendFriendRequest(validUser, invalidUser);
@@ -37,8 +42,10 @@ public class TestFriendsListManager {
      */
     @Test
     public void sendFriendRequestInvalidUser2() {
-        User validUser = RegisterUser.registerAccount("bobbbb","billybobby@yahoo.ca","yahoosecureaccount__");
+        User validUser = RegisterUser.registerAccount("bobbbb" + System.currentTimeMillis(),System.currentTimeMillis() + "billybobby@yahoo.ca","yahoosecureaccount__");
         User invalidUser = null;
+
+        validUser = LogInUser.login(validUser.getEmail(), "yahoosecureaccount__");
 
         try{
             FriendsListManager.sendFriendRequest(invalidUser, validUser);
@@ -55,8 +62,10 @@ public class TestFriendsListManager {
      */
     @Test
     public void sendFriendRequestValidInput() {
-        User validUser = RegisterUser.registerAccount("bbbbob","billybobby@yahoo.ca","yahoosecureaccount+_+_");
-        User validUser2 = RegisterUser.registerAccount("gibby","gibby@yahoo.ca","yahoosecureaccount__+");
+        User validUser = RegisterUser.registerAccount("bbbbob" + System.currentTimeMillis(),System.currentTimeMillis() + "billybobby@yahoo.ca","yahoosecureaccount+_+_");
+        User validUser2 = RegisterUser.registerAccount("gibby" + System.currentTimeMillis(),System.currentTimeMillis() + "gibby@yahoo.ca","yahoosecureaccount__+");
+
+        validUser2 = LogInUser.login(validUser2.getEmail(), "yahoosecureaccount__+");
 
         try{
             FriendsListManager.sendFriendRequest(validUser, validUser2);
@@ -73,8 +82,10 @@ public class TestFriendsListManager {
      */
     @Test
     public void rejectFriendRequestInvalidUser1() {
-        User validUser = RegisterUser.registerAccount("bob_bob","billybobby@yahoo.ca","y_a_hoosecureaccount");
+        User validUser = RegisterUser.registerAccount("bob_bob" + System.currentTimeMillis(),System.currentTimeMillis() + "billybobby@yahoo.ca","y_a_hoosecureaccount");
         User invalidUser = null;
+
+        validUser = LogInUser.login(validUser.getEmail(), "y_a_hoosecureaccount");
 
         try{
             FriendsListManager.rejectFriendRequest(validUser, invalidUser);
@@ -91,8 +102,10 @@ public class TestFriendsListManager {
      */
     @Test
     public void rejectFriendRequestInvalidUser2() {
-        User validUser = RegisterUser.registerAccount("b__o__b","billybobby@yahoo.ca","yahoosecureaccount<>");
+        User validUser = RegisterUser.registerAccount("b__o__b" + System.currentTimeMillis(),System.currentTimeMillis() + "billybobby@yahoo.ca","yahoosecureaccount<>");
         User invalidUser = null;
+
+        validUser = LogInUser.login(validUser.getEmail(), "yahoosecureaccount<>");
 
         try{
             FriendsListManager.rejectFriendRequest(invalidUser, validUser);
@@ -109,8 +122,10 @@ public class TestFriendsListManager {
      */
     @Test
     public void rejectFriendRequestInvalidUser3() {
-        User validUser = RegisterUser.registerAccount("timmybobbyjo","billybobby@yahoo.ca","yahoosecureaccount{}{}");
-        User invalidUser = RegisterUser.registerAccount("gibby","gibby@yahoo.ca","AHHHH{H{H{{H{H{}H{}{}");
+        User validUser = RegisterUser.registerAccount("timmybobbyjo" + System.currentTimeMillis(),System.currentTimeMillis() + "billybobby@yahoo.ca","yahoosecureaccount{}{}");
+        User invalidUser = RegisterUser.registerAccount("gibby" + System.currentTimeMillis(),System.currentTimeMillis() + "gibby@yahoo.ca","AHHHH{H{H{{H{H{}H{}{}");
+
+        validUser = LogInUser.login(validUser.getEmail(), "yahoosecureaccount{}{}");
 
         try{
             FriendsListManager.rejectFriendRequest(validUser, invalidUser);//No friend request was sent. No friend request can be declined
@@ -127,8 +142,11 @@ public class TestFriendsListManager {
      */
     @Test
     public void rejectFriendRequestValidInput() {
-        User validUser = RegisterUser.registerAccount("GHEIURG","billybobby@yahoo.ca",";;FE;WFEW;FE");
-        User validUser2 = RegisterUser.registerAccount("gibby","gibby@yahoo.ca","E.ETHRJTOIHJ");
+        User validUser = RegisterUser.registerAccount("GHEIURG" + System.currentTimeMillis(),System.currentTimeMillis() + "billybobby@yahoo.ca",";;FE;WFEW;FE");
+        User validUser2 = RegisterUser.registerAccount("gibby" + System.currentTimeMillis(),System.currentTimeMillis() + "gibby@yahoo.ca","E.ETHRJTOIHJ");
+
+        validUser = LogInUser.login(validUser.getEmail(), ";;FE;WFEW;FE");
+        validUser2 = LogInUser.login(validUser2.getEmail(), "E.ETHRJTOIHJ");
 
         try{
             FriendsListManager.sendFriendRequest(validUser, validUser2);
@@ -146,8 +164,10 @@ public class TestFriendsListManager {
      */
     @Test
     public void deleteFriendInvalidUser1() {
-        User validUser = RegisterUser.registerAccount("bo123b","billybobby@yahoo.ca","WPOGORORPOPO][][][]][[][][][][]][][[][[];]LL[P");
+        User validUser = RegisterUser.registerAccount("bo123b" + System.currentTimeMillis(),System.currentTimeMillis() + "billybobby@yahoo.ca","WPOGORORPOPO][][][]][[][][][][]][][[][[];]LL[P");
         User invalidUser = null;
+
+        validUser = LogInUser.login(validUser.getEmail(), "WPOGORORPOPO][][][]][[][][][][]][][[][[];]LL[P");
 
         try{
             FriendsListManager.deleteFriend(validUser, invalidUser);
@@ -164,8 +184,10 @@ public class TestFriendsListManager {
      */
     @Test
     public void deleteFriendInvalidUser2() {
-        User validUser = RegisterUser.registerAccount("bobhii","billybobby@yahoo.ca","3/26/2000 is timmys birthday wish him a happy birthday okay dont forget");
+        User validUser = RegisterUser.registerAccount("bobhii" + System.currentTimeMillis(),System.currentTimeMillis() + "billybobby@yahoo.ca","3/26/2000 is timmys birthday wish him a happy birthday okay dont forget");
         User invalidUser = null;
+
+        validUser = LogInUser.login(validUser.getEmail(), "3/26/2000 is timmys birthday wish him a happy birthday okay dont forget");
 
         try{
             FriendsListManager.deleteFriend(invalidUser, validUser);
@@ -176,19 +198,21 @@ public class TestFriendsListManager {
     }
 
     /**
-     * Tests if FriendsListManager.deleteFriend() correctly throws a UserDoesNotExistException
+     * Tests if FriendsListManager.deleteFriend() correctly throws a CannotUpdateUserInformationException
      *
      * @author Jason Duong
      */
     @Test
     public void deleteFriendInvalidUser3() {
-        User validUser = RegisterUser.registerAccount("bokjb","billybobby@yahoo.ca","yahoosecureaccount:)");
-        User invalidUser = RegisterUser.registerAccount("gibby","gibby@yahoo.ca","yahoosecureaccount:(");
+        User validUser = RegisterUser.registerAccount("bokjb" + System.currentTimeMillis(),System.currentTimeMillis() + "billybobby@yahoo.ca","yahoosecureaccount:)");
+        User invalidUser = RegisterUser.registerAccount("gibby" + System.currentTimeMillis(),System.currentTimeMillis() + "gibby@yahoo.ca","yahoosecureaccount:(");
+
+        validUser = LogInUser.login(validUser.getEmail(), "yahoosecureaccount:)");
 
         try{
             FriendsListManager.deleteFriend(validUser, invalidUser);//Not even friends to begin with. Cannot delete them from friend's list
             assert false;//If exception was not caught after calling method
-        } catch (UserDoesNotExistException e){
+        } catch (CannotUpdateUserInformationException e){
             assert true;//Intentionally allows the test to pass because expected exception was caught
         }
     }
@@ -200,8 +224,11 @@ public class TestFriendsListManager {
      */
     @Test
     public void deleteFriendValidInput() {
-        User validUser = RegisterUser.registerAccount("turnip","billybobby@yahoo.ca","++++++");
-        User validUser2 = RegisterUser.registerAccount("gibby","gibby@yahoo.ca","-------");
+        User validUser = RegisterUser.registerAccount("turnip" + System.currentTimeMillis(),System.currentTimeMillis() + "billybobby@yahoo.ca","++++++");
+        User validUser2 = RegisterUser.registerAccount("gibby" + System.currentTimeMillis(),System.currentTimeMillis() + "gibby@yahoo.ca","-------");
+
+        validUser = LogInUser.login(validUser.getEmail(), "++++++");
+        validUser2 = LogInUser.login(validUser2.getEmail(), "-------");
 
         try{
             FriendsListManager.sendFriendRequest(validUser, validUser2);
@@ -220,8 +247,10 @@ public class TestFriendsListManager {
      */
     @Test
     public void acceptFriendRequestInvalidUser1() {
-        User validUser = RegisterUser.registerAccount("bobki","billybobby@yahoo.ca","yahoosecureaccoun|t");
+        User validUser = RegisterUser.registerAccount("bobki" + System.currentTimeMillis(),System.currentTimeMillis() + "billybobby@yahoo.ca","yahoosecureaccoun|t");
         User invalidUser = null;
+
+        validUser = LogInUser.login(validUser.getEmail(), "yahoosecureaccoun|t");
 
         try{
             FriendsListManager.acceptFriendRequest(validUser, invalidUser);
@@ -238,8 +267,10 @@ public class TestFriendsListManager {
      */
     @Test
     public void acceptFriendRequestInvalidUser2() {
-        User validUser = RegisterUser.registerAccount("kamsky","billybobby@yahoo.ca","\\pppp||||///");
+        User validUser = RegisterUser.registerAccount("kamsky" + System.currentTimeMillis(),System.currentTimeMillis() + "billybobby@yahoo.ca","\\pppp||||///");
         User invalidUser = null;
+
+        validUser = LogInUser.login(validUser.getEmail(), "\\pppp||||///");
 
         try{
             FriendsListManager.acceptFriendRequest(invalidUser, validUser);
@@ -256,8 +287,10 @@ public class TestFriendsListManager {
      */
     @Test
     public void acceptFriendRequestInvalidUser3() {
-        User validUser = RegisterUser.registerAccount("bob!!!","billybobby@yahoo.ca","yahoosecureaccount!!!!!!!!!!");
-        User invalidUser = RegisterUser.registerAccount("gibby","gibby@yahoo.ca","yahoosecureaccount!!!");
+        User validUser = RegisterUser.registerAccount("bob!!!" + System.currentTimeMillis(),System.currentTimeMillis() + "billybobby@yahoo.ca","yahoosecureaccount!!!!!!!!!!");
+        User invalidUser = RegisterUser.registerAccount("gibby" + System.currentTimeMillis(),System.currentTimeMillis() + "gibby@yahoo.ca","yahoosecureaccount!!!");
+
+        validUser = LogInUser.login(validUser.getEmail(), "yahoosecureaccount!!!!!!!!!!");
 
         try{
             FriendsListManager.acceptFriendRequest(validUser, invalidUser);//No friend request was sent. No friend request can be accepted
@@ -274,8 +307,11 @@ public class TestFriendsListManager {
      */
     @Test
     public void acceptFriendRequestValidInput() {
-        User validUser = RegisterUser.registerAccount("bob!!!","billybobby@yahoo.ca","gibby is my vest friend");
-        User validUser2 = RegisterUser.registerAccount("gibby!!","gibby@yahoo.ca","i hate bob");
+        User validUser = RegisterUser.registerAccount("bob!!!" + System.currentTimeMillis(),System.currentTimeMillis() + "billybobby@yahoo.ca","gibby is my vest friend");
+        User validUser2 = RegisterUser.registerAccount("gibby!!" + System.currentTimeMillis(),System.currentTimeMillis() + "gibby@yahoo.ca","i hate bob");
+
+        validUser = LogInUser.login(validUser.getEmail(), "gibby is my vest friend");
+        validUser2 = LogInUser.login(validUser2.getEmail(), "i hate bob");
 
         try{
             FriendsListManager.sendFriendRequest(validUser, validUser2);

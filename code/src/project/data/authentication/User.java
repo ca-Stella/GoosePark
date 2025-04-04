@@ -70,7 +70,7 @@ public class User implements Serializable {
      * @author Nick Holt
      */
     protected void setAccountLockedStatus(boolean isLocked){
-        this.accountLocked = true;
+        this.accountLocked = isLocked;
     }
 
 

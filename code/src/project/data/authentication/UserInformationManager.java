@@ -72,6 +72,8 @@ public class UserInformationManager {
         //--Updates username--
         player.setUsername(newUsername);//Changes the player's username once all input checks have been passed
         //--------------------
+
+        Database.updateUserInfoDB(player);//Updates the user in the database
     }
 
     /**
@@ -119,6 +121,8 @@ public class UserInformationManager {
         //--Updates email--
         player.setEmail(newEmail);
         //-----------------
+
+        Database.updateUserInfoDB(player);//Updates the user in the database
     }
 
     /**
@@ -159,6 +163,8 @@ public class UserInformationManager {
         //--Updates password--
         player.setPassword(PasswordUtility.hashPassword(newPassword));
         //--------------------
+
+        Database.updateUserInfoDB(player);//Updates the user in the database
     }
 
     /**
@@ -198,6 +204,8 @@ public class UserInformationManager {
         //--Update the player's elo rank--
         player.setElo(gameType, newElo);
         //--------------------------------
+
+        Database.updateUserInfoDB(player);//Updates the user in the database
     }
 
     /**
@@ -254,6 +262,8 @@ public class UserInformationManager {
         //--Update user's game history--
         player.setGameHistory(data);
         //------------------------------
+
+        Database.updateUserInfoDB(player);//Updates the user in the database
     }
 
     /**
@@ -281,5 +291,7 @@ public class UserInformationManager {
         //--Updates the player's avatar--
         player.setProfileAvatar(newAvatar);
         //-------------------------------
+
+        Database.updateUserInfoDB(player);//Updates the user in the database
     }
 }
