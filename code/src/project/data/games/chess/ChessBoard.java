@@ -24,19 +24,20 @@ public class ChessBoard extends AbstractBoard {
         this.grid = grid;
         initializeBoard();
     }
-    private boolean moveEnabled = false;
-    private Piece selectedPiece;
-    public boolean whiteTurn = true;
-    private ArrayList<ChessTile> validMoves = new ArrayList<>();
-    private ArrayList<int[]> kingPositions = new ArrayList<>();
-    ChessGameLogic chessGameLogic = new ChessGameLogic(this);
-    public ArrayList<Piece> whitePieces = new ArrayList<>();
-    public ArrayList<Piece> blackPieces = new ArrayList<>();
-    public boolean flipSide = false;
-    private boolean endGame = false;
-    public Piece lastMovedPiece = null;
-    ChessTile redOverlayTileWhite = null;
-    ChessTile redOverlayTileBlack = null;
+
+    private boolean moveEnabled = false; // if a piece is selected
+    private Piece selectedPiece; // the piece that is selected
+    public boolean whiteTurn = true; // if it is white's turn
+    private ArrayList<ChessTile> validMoves = new ArrayList<>() ; // the valid moves for the selected piece
+    private ArrayList<int[]> kingPositions = new ArrayList<>(); // the positions of the kings
+    ChessGameLogic chessGameLogic = new ChessGameLogic(this); // the chess game logic
+    public ArrayList<Piece> whitePieces = new ArrayList<>(); // the white pieces
+    public ArrayList<Piece> blackPieces = new ArrayList<>(); // the black pieces
+    public boolean flipSide = false; // if the board is flipped
+    private boolean endGame = false; // if the game is over
+    public Piece lastMovedPiece = null; // the last moved piece
+    ChessTile redOverlayTileWhite = null; // the tile that is highlighted in red for the white king
+    ChessTile redOverlayTileBlack = null; // the tile that is highlighted in red for the black king
 
     /**
      * Returns the chess board.
@@ -53,18 +54,18 @@ public class ChessBoard extends AbstractBoard {
      */
     @FXML
     public void initializeBoard() {
-        for (int i = 0; i < BOARD_SIZE; i++) {
-            board.add(new ArrayList<>());
-            for (int j = 0; j < BOARD_SIZE; j++) {
-                ChessTile tile = new ChessTile(((i + j) % 2 == 0), i, j);
-                board.get(i).add(tile);
-                grid.add(tile, j, i);
+        for (int i = 0; i < BOARD_SIZE; i++) { // rows
+            board.add(new ArrayList<>()); // create a new row
+            for (int j = 0; j < BOARD_SIZE; j++) { // columns
+                ChessTile tile = new ChessTile(((i + j) % 2 == 0), i, j); // create a new tile
+                board.get(i).add(tile); // add the tile to the row
+                grid.add(tile, j, i); // add the tile to the grid
 
                 tile.addEventHandler(MouseEvent.MOUSE_CLICKED, event -> {
-                    if (!moveEnabled || (tile.getPiece() != null && tile.getPiece().isWhite() == whiteTurn)) {
+                    if (!moveEnabled || (tile.getPiece() != null && tile.getPiece().isWhite() == whiteTurn)) { // if a piece is selected
                         System.out.println("Tile clicked: " + tile.getXtile() + " " + tile.getYtile());
-                        if (tile.getPiece() != null) {
-                            if (tile.getPiece().isWhite() == whiteTurn) {
+                        if (tile.getPiece() != null) { // if the tile has a piece
+                            if (tile.getPiece().isWhite() == whiteTurn) { // if the piece is white then reset past valid move hightlighting and show new ones
                                 selectedPiece = tile.getPiece();
                                 if(tile.overlay != null && !tile.isRed){
                                     tile.resetOverlayTile();
@@ -76,9 +77,7 @@ public class ChessBoard extends AbstractBoard {
                                         }
                                     }
                                 }
-                                //check if the move puts us in check
-                                //int checks = chessGameLogic.checkForCheck(this, selectedPiece, tile.getXtile(), tile.getYtile());
-                                validMoves = selectedPiece.showValidMoves(this, selectedPiece, chessGameLogic);
+                                validMoves = selectedPiece.showValidMoves(this, selectedPiece, chessGameLogic); // get the valid moves for the selected piece
                                 moveEnabled = true;
                                 System.out.println("Valid moves: ");
                                 for (ChessTile validMove : validMoves) {
@@ -114,7 +113,6 @@ public class ChessBoard extends AbstractBoard {
                                         //highlight the black king
                                         for(Piece blackPiece : blackPieces){
                                             if(blackPiece.getType() == PieceType.KING){
-                                                System.out.println("poo");
                                                 board.get(blackPiece.getX()).get(blackPiece.getY()).setValidMoveCheck();
                                             }
                                         }
@@ -191,6 +189,7 @@ public class ChessBoard extends AbstractBoard {
      * Adds the pieces to the board and the white and black pieces lists.
      */
     public void initializePieces(){
+        // initialize the pieces on the board
         board.get(0).get(0).setPiece(new Rook(false, 0, 0));
         board.get(0).get(1).setPiece(new Knight(false, 0, 1));
         board.get(0).get(2).setPiece(new Bishop(false, 0, 2));
@@ -242,7 +241,7 @@ public class ChessBoard extends AbstractBoard {
         if(piece.getType() == PieceType.KING && Math.abs(piece.getY() - targety) == 2){
             System.out.printf("King castling to %d %d\n", targetx, targety);
             if (whiteTurn) {
-                this.isCastleMove = true;
+                this.isCastleMove = true; // set the castle move flag so that we don't flip the board when moving the rook
                 if (targety == 6) {
                     movePiece(7, 5, board.get(7).get(7).getPiece());
                 } else if (targety == 2) {
