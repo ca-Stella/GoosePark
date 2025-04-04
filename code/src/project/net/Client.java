@@ -332,15 +332,15 @@ public class Client {
         return (Boolean) sendRequestToServer(moveUpdate, MessageType.SEND_MOVE);
     }
 
-    public record ChatMessage(String msg) implements Serializable {}
+    public record ChatMessage(String message) implements Serializable {}
 
     /**
      * Sends a request to the server to send a chat message
      *
-     * @param chatMsg the chat message to send
+     * @param chatMessage the chat message to send
      * @return true if the chat message is sent successfully and false if not
      */
-    public static boolean sendChatMessage(ChatMessage chatMsg){
-        return (Boolean) sendRequestToServer(chatMsg, MessageType.SEND_CHAT_MESSAGE);
+    public static boolean sendChatMessage(ChatMessage chatMessage){
+        return (Boolean) sendRequestToServer(chatMessage, MessageType.SEND_CHAT_MESSAGE);
     }
 }
