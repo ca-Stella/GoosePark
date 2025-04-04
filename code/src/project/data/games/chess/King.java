@@ -25,7 +25,7 @@ public class King extends Piece {
         super(PieceType.KING, white, x, y);
     }
 
-
+    // Offsets for the king's potential moves
     private static final int[][] KING_OFFSETS = {
             {1, 0}, {1, 1}, {0, 1}, {-1, 1},
             {-1, 0}, {-1, -1}, {0, -1}, {1, -1}
@@ -45,7 +45,7 @@ public class King extends Piece {
         int y = piece.getY();
         ArrayList<ChessTile> validMoves = new ArrayList<>();
         List<int[]> potentialMoves = potentialKingMoves(piece);
-        for(int[] move : potentialMoves){
+        for(int[] move : potentialMoves){ // for each potential move check if its valid
             int targetX = move[0];
             int targetY = move[1];
             if(logic.isValidMove(targetX, targetY, piece, board) && board.getBoard().get(targetX).get(targetY).getPiece() == null){
@@ -105,7 +105,7 @@ public class King extends Piece {
         int y = piece.getY();
 
         List<int[]> moves = new ArrayList<>();
-        for (int[] offset : KING_OFFSETS) {
+        for (int[] offset : KING_OFFSETS) { // iterate through the offsets
             int newX = x + offset[0];
             int newY = y + offset[1];
             moves.add(new int[] { newX, newY });
