@@ -50,6 +50,10 @@ class QueueManagerTest {
         };
     }
 
+    /**
+     * Ensures that having a player leave an empty queue yields
+     * an exception.
+     */
     @Test
     testVoidQueue() {
         assertThrows(QueueManager.NotInQueueException.class, () -> {
