@@ -27,24 +27,6 @@ public class Client {
     private static final SynchronousQueue<Object> responseQueue = new SynchronousQueue<>();
 
 
-    /*
-      Initializes connection with server and creates input/output
-      streams for sending and receiving objects.
-     */
-    static {
-        connectToServer("127.0.0.1", 5000);
-
-        try {
-            oos = new ObjectOutputStream(socket.getOutputStream());
-            oos.flush();
-            ois = new ObjectInputStream(socket.getInputStream());
-            listenForResponses();
-        } catch (IOException e) {
-            System.out.println("Error connecting client.");
-        }
-    }
-
-
     /**
      * Attempts to connect the client to the server.
      *
@@ -56,6 +38,10 @@ public class Client {
         if (socket == null) {
             try {
                 socket = new Socket(ip, port);   // Initialize the socket
+                oos = new ObjectOutputStream(socket.getOutputStream());
+                oos.flush();
+                ois = new ObjectInputStream(socket.getInputStream());
+                listenForResponses();
                 System.out.println("Connected to server");
                 return true;
             } catch (IOException e) {
