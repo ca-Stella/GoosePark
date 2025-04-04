@@ -29,6 +29,7 @@ import project.data.authentication.User;
 import project.data.games.WinState;
 import project.data.games.tictactoe.*;
 import project.net.Observer;
+import project.data.matchmaking.Match;
 import project.net.Server;
 import javafx.scene.control.Button;
 
@@ -57,9 +58,9 @@ public class TicTacToeController extends AbstractGameController {
     private ArrayList<Position> validMinis;
 
 
-    public TicTacToeController(Stage stage, User player, User opponent) {
-        super(stage, null, player, opponent, "tictactoe.fxml");
-        //TODO EDIT LATER
+	public TicTacToeController(Stage stage, Match match) {
+		super(stage, "tictactoe.fxml", match);
+	    //TODO EDIT LATER
         myPiece = PieceType.O;
         game = new TicTacToeGameLogic(myPiece);
         miniIdToPos = new HashMap<>();
@@ -155,8 +156,6 @@ public class TicTacToeController extends AbstractGameController {
             }
         }
     }
-
-
     /**
      * Shows the user that the move they made was an invalid move.
      *
@@ -167,17 +166,14 @@ public class TicTacToeController extends AbstractGameController {
     private void showMessage(String message, String color) {
         errorLabel.setText(message);
         errorLabel.setId("message-" + color);
-    }
-
-
     /**
      * Plays player's turn based on information provided to the GUI (after button click).
-     * 
+     *
      * @param miniIdPos Position (ID) of mini grid in grid
      * @param tilePos Position of tile in mini grid
      * @param label Label of grid to update
      */
-    
+
     private void playTurn(Position miniIdPos, Position tilePos, Label label) {
 
         // Make moveInfo with swap as default (none)
