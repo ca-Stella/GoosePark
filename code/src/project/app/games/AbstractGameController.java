@@ -71,7 +71,7 @@ public abstract class AbstractGameController extends ListeningWindowController {
 		gameLoader.setController(this);
 		gamePane.getChildren().add(gameLoader.load());
 
-		ChatController chatController = new ChatController(getStage());
+		ChatController chatController = new ChatController(getStage(), opponent.getUserID());
 		chatPane.getChildren().add((Node) chatController.load());
 
 		opponentProfileButton = (Button) new ProfileButton(getStage(), opponent).load();
