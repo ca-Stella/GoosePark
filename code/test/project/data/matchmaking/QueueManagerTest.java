@@ -61,6 +61,29 @@ class QueueManagerTest {
         });
     }
 
+    /**
+     * Ensures that:
+     * --- 1. Having a player leave a queue with other players in it,
+     *     of which they are not in, will return an an error
+     * --- 2. Having a player leave a queue they were in actually causes
+     *     them to leave.
+     */
+    @Test
+    testLeaveQueue() {
+        queueManager.joinQueue(userA);
+
+        // Test if p2 leaving causes an error
+        assertThrows(QueueManager.NotInQueueException.class, () -> {
+            queueManager.leaveQueue(p2);
+        });
+
+        // Make p1 leave twice--see if the second time causes a NotInQueueException
+        queueManager.leaveQueue(p1);
+        assertThrows(QueueManager.NotInQueueException.class, () -> {
+            queueManager.leaveQueue(p1);
+        });
+    }
+    
     @Test
     testJoinQueue() {
         queueManager.joinQueue(userA);
