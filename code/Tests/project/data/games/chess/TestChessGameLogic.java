@@ -111,7 +111,53 @@ public class TestChessGameLogic {
     }
 
     @Test
-    public void checkForForcedStalemate() {
+    public void checkForForcedStalemateWhiteTrappedByOwn() throws Exception {
+        King king = new King(true, 0, 0);
+        Pawn pawn = new Pawn(true, 0, 1);
+        Pawn pawn1 = new Pawn(true, 1, 0);
+        Pawn pawn2 = new Pawn(true, 1, 1);
+
+        board = quickSetUp(king, pawn, pawn1, pawn2);
+
+        assertTrue(chessGameLogic.checkForForcedStalemate(board, board.whitePieces, true));
+    }
+
+    @Test
+    public void checkForForcedStalemateWhiteInCheck() throws Exception {
+        King king = new King(true, 0, 0);
+        Pawn pawn = new Pawn(true, 0, 1);
+        Pawn pawn1 = new Pawn(true, 1, 0);
+        Queen queen = new Queen(false,2,1);
+
+        board = quickSetUp(king, pawn, pawn1, queen);
+
+        assertTrue(chessGameLogic.checkForForcedStalemate(board, board.whitePieces, true));
+    }
+
+    @Test
+    public void checkForForcedStalemateBlackTrappedByOwn() throws Exception {
+        King king = new King(false, 7, 7);
+        Pawn pawn = new Pawn(false, 7, 6);
+        Pawn pawn1 = new Pawn(false, 6, 7);
+        Pawn pawn2 = new Pawn(false, 6, 6);
+
+        board = quickSetUp(king, pawn, pawn1, pawn2);
+        board.flipBoard();
+
+        assertTrue(chessGameLogic.checkForForcedStalemate(board, board.blackPieces, false));
+    }
+
+    @Test
+    public void checkForForcedStalemateBlackInCheck() throws Exception {
+        King king = new King(false, 7, 7);
+        Pawn pawn = new Pawn(false, 7, 6);
+        Pawn pawn1 = new Pawn(false, 6, 7);
+        Queen queen = new Queen(true,2,6);
+
+        board = quickSetUp(king, pawn, pawn1, queen);
+        board.flipBoard();
+
+        assertTrue(chessGameLogic.checkForForcedStalemate(board, board.blackPieces, false));
     }
 
     @Test

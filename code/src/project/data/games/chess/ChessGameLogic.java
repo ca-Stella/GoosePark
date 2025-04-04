@@ -40,6 +40,9 @@ public class ChessGameLogic implements IGameLogic {
      * int 3 is both kings in check
      * int 0 is no king in check
      * @param board board to check
+     * @param piece piece to check
+     * @param x x coordinate of the move
+     * @param y y coordinate of the move
      * @return int that represents the check status
      */
     public int checkForCheck(ChessBoard board, Piece piece, int x, int y){
@@ -111,6 +114,8 @@ public class ChessGameLogic implements IGameLogic {
     /**
      * This method checks for Checkmate
      * @param board board to check
+     * @param activePieces active pieces to check
+     * @param white true if white is active
      * @return boolean
      */
     public boolean checkForCheckmate(ChessBoard board, ArrayList<Piece> activePieces, boolean white){
@@ -137,6 +142,8 @@ public class ChessGameLogic implements IGameLogic {
     /**
      * This method checks for Stalemate
      * @param board board to check
+     * @param activePieces active pieces to check
+     * @param white true if white is active
      * @return boolean
      */
     public boolean checkForForcedStalemate(ChessBoard board, ArrayList<Piece> activePieces, boolean white){
