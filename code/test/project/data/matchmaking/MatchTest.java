@@ -4,6 +4,7 @@ import project.data.authentication.GameData;
 import project.data.authentication.RegisterUser;
 import project.data.authentication.User;
 import project.data.authentication.UserInformationManager;
+import project.data.authentication.Database;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.DisplayName;
@@ -31,8 +32,8 @@ public class MatchTest {
     @BeforeEach
     void setUp() {
         // Create test users
-        testUser1 = RegisterUser.registerAccount("user1", "user1@gmail.com", "password");
-        testUser2 = RegisterUser.registerAccount("user2", "user2@gmail.com", "password");
+        testUser1 = RegisterUser.registerAccount("user1", "user1@gmail.com", "123!password");
+        testUser2 = RegisterUser.registerAccount("user2", "user2@gmail.com", "!p123assword");
 
         // Set initial Elo ratings for test users
         UserInformationManager.changeElo(testUser1, 1200, MatchManager.GameType.CHESS);
@@ -47,6 +48,24 @@ public class MatchTest {
 
         // Valid game ID
         validGameID = "CHS123";
+    }
+
+    @Nested
+    @DisplayName("Constructor Tests")
+    class ConstructorTests {
+
+        @Test
+        @DisplayName("Constructor creates a valid match with two players")
+        void constructorCreatesValidMatch() throws Match.GameIDExistsException {
+            Match match = new Match(validGameID, validPlayers);
+
+            assertNotNull(match);
+            assertEquals(validGameID, match.getGameID());
+            assertEquals(2, match.getPlayers().size());
+            assertEquals(Match.State.NOT_STARTED, match.getState());
+            assertTrue(match.getStartingPlayerIndex() == 0 || match.getStartingPlayerIndex() == 1);
+            assertTrue(match.isValid());
+        }
     }
 
 }
