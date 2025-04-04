@@ -50,7 +50,7 @@ public class InQueueController extends AbstractController implements Observer {
 	 * Overrides parent connect method instead of using initialize
 	 */
 	@Override
-	protected void connect() throws IOException {
+	protected void initialize() throws IOException {
 		// Initialize queue timer
 		queueTimer = new Timeline(
 				new KeyFrame(Duration.seconds(1), e -> {
