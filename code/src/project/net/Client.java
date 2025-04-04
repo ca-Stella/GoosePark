@@ -56,6 +56,7 @@ public class Client {
         if (socket == null) {
             try {
                 socket = new Socket(ip, port);   // Initialize the socket
+                System.out.println("Connected to server");
                 return true;
             } catch (IOException e) {
                 System.out.println("Unable to connect to server. Ensure the server has been started and try again.");
@@ -71,6 +72,7 @@ public class Client {
         while (!socket.isClosed()) {
             try {
                 socket.close();
+                System.out.println("Disconnected from server");
                 break;
             } catch (IOException ignored) {}
         }
@@ -204,7 +206,7 @@ public class Client {
                 try {
                     obj = ois.readObject();
                 } catch (IOException | ClassNotFoundException e) {
-                    throw new RuntimeException(e);
+                    disconnect();
                 }
                 if (obj instanceof Message) {
                     // cast to Message

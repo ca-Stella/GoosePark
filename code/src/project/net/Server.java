@@ -52,6 +52,7 @@ public final class Server {
      * @return true if the clientHandler was successfully removed from the server.
      */
     public static boolean disconnect(ClientHandler clientHandler) {
+        System.out.println("Client disconnected");
         return clients.remove(clientHandler);
     }
 
