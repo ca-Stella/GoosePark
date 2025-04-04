@@ -4,19 +4,51 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import project.data.matchmaking.QueueManager;
+import project.data.matchmaking.MatchManager;
 import project.data.authentication.User;
 
+/**
+ * Tests the QueueManager class.
+ * @author Spike Mellino
+ */
 class QueueManagerTest {
-    /*
-    private final queueManager = new QueueManager();
+    private QueueManager queueManager;
 
-    // I'm not sure how users work since we didn't implement
-    // them yet.Feel free to update this stub once we've sorted that out. - Spike
-    private final userA = new User("user A","user A email",0,null);
+    private User p1;
 
-    private final userA = new User("user B","user B email",0,null);
+    private User p2;
 
-    private final userC = new User("user C","user C email",5,null);
+    private User p3;
+
+
+    /**
+     * Setup copied partly from MatchManagerTest.
+     */
+    @BeforeEach
+    void setUp() {
+        // Create QueueManager
+        queueManager = new QueueManager(MatchManager.GameType.Chess);
+
+        // Set up players
+        p1 = new User("player1", "player1@example.com", "pass1","userID0") {
+            @Override
+            public int getElo() { return 1500; }
+            @Override
+            public String getUsername() { return "player1"; }
+        };
+        p2 = new User("player2", "player2@example.com", "pass2", "userID1") {
+            @Override
+            public int getElo() { return 2000; }
+            @Override
+            public String getUsername() { return "player2"; }
+        };
+        p3 = new User("player3", "player3@example.com", "pass3", "userID2") {
+            @Override
+            public int getElo() { return 2500; }
+            @Override
+            public String getUsername() { return "player3"; }
+        };
+    }
 
     @Test
     testVoidQueue() {
