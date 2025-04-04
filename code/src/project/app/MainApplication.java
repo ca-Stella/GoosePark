@@ -9,6 +9,7 @@ import javafx.stage.WindowEvent;
 import project.app.authentication.LogInController;
 import project.app.games.chess.ChessController;
 import project.net.Client;
+import project.net.Server;
 
 import java.io.IOException;
 
@@ -33,7 +34,7 @@ public class MainApplication extends Application {
 	}
 
 	public static void main(String[] args) {
-		Client.connectToServer("127.0.0.1", 5000);
+		Client.connectToServer("127.0.0.1", Server.getServerPort());
 		launch(args);
 	}
 }
