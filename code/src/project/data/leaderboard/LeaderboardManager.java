@@ -143,8 +143,8 @@ public class LeaderboardManager {
         }
         else {
             users.sort((o1, o2) -> {
-                        int o1Wins = (int) calculateData(o1, GameType, false);
-                        int o2Wins = (int) calculateData(o2, GameType, false);
+                        int o1Wins = (int) calculateGameHistory(o1, GameType, false);
+                        int o2Wins = (int) calculateGameHistory(o2, GameType, false);
 
                         return Integer.compare(o1Wins, o2Wins);
                     }
@@ -172,8 +172,8 @@ public class LeaderboardManager {
         }
         else {
             users.sort((o1, o2) -> {
-                        float o1WinRate = calculateData(o1, GameType, true);
-                        float o2WinRate = calculateData(o2, GameType, true);
+                        float o1WinRate = calculateGameHistory(o1, GameType, true);
+                        float o2WinRate = calculateGameHistory(o2, GameType, true);
 
                         return Float.compare(o1WinRate, o2WinRate);
                     }
@@ -224,10 +224,10 @@ public class LeaderboardManager {
                             leaderboardString.append(user.getElo(gameType) + "\n");
                             break;
                         case WINS:
-                            leaderboardString.append((int)calculateData(user, gameType, false) + "\n");
+                            leaderboardString.append((int) calculateGameHistory(user, gameType, false) + "\n");
                             break;
                         case WINRATE:
-                            float winRate = calculateData(user, gameType, true);
+                            float winRate = calculateGameHistory(user, gameType, true);
                             leaderboardString.append(Float.parseFloat(winRate + "\n")
                             );
                     }
@@ -238,7 +238,15 @@ public class LeaderboardManager {
         }
     }
 
-    private float calculateData(User user, MatchManager.GameType GameType, boolean getWinRate) {
+    /**
+     * Returns a float of either the win rate or number of wins for a specific game. Cast as int when returning number of wins.
+     * @param user the user to get the win rate of
+     * @param GameType the win rate of the specific game
+     * @param getWinRate true to get the win rate, false to get number of wins
+     * @return float of win rate at two decimal places or number of wins
+     * @author Linus Yang, Mekyah Stephenson
+     */
+    public float calculateGameHistory(User user, MatchManager.GameType GameType, boolean getWinRate) {
         ArrayList<GameData> userGames = user.getGameHistory();
 
         int wins = 0;
@@ -263,15 +271,25 @@ public class LeaderboardManager {
         return wins;
     }
 
-    private static int getTotalElo(User user) {
-        int totalElo = user.getElo(MatchManager.GameType.CHESS) +
+    /**
+     * Sums the total elo for all games.
+     * @param user the user to get the total elo for
+     * @return summed int of the three different game types.
+     * @author Linus Yang, Mekyah Stephenson
+     */
+    public int getTotalElo(User user) {
+        return user.getElo(MatchManager.GameType.CHESS) +
                 user.getElo(MatchManager.GameType.CONNECT4) +
                 user.getElo(MatchManager.GameType.TIC_TAC_TOE);
-        return totalElo;
     }
 
-    // Put this towards the bottom as it is a helper method
-    private float calculateWinRate(User user) {
+    /**
+     * Calculates total win rate of all games for the user
+     * @param user the user to calculate win rate on
+     * @return float rounded to two decimal places.
+     * @author Linus Yang, Mekyah Stephenson
+     */
+    public float calculateWinRate(User user) {
         int wins = user.getWinCount();
         int losses = user.getLossCount();
         float winRate = (float) wins / (wins + losses);
