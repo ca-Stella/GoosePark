@@ -38,7 +38,7 @@ public class LeaderboardManager {
 
         setFriendsFalse(); // for all players
 
-        setupLeaderboard(); // !! need the total list of users passed to us for the argument, and the user~
+        // setupLeaderboard(); // !! need the total list of users passed to us for the argument, and the user~
 
         sortLeaderboardByElo(null); // Calculate the player's combined elo across all games.
 

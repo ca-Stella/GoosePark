@@ -3,8 +3,8 @@ package project.data.matchmaking;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import project.data.matchmaking.QueueManager;
-import project.data.matchmaking.MatchManager;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import project.data.authentication.User;
 
 /**
@@ -27,24 +27,24 @@ class QueueManagerTest {
     @BeforeEach
     void setUp() {
         // Create QueueManager
-        queueManager = new QueueManager(MatchManager.GameType.Chess);
+        queueManager = new QueueManager(MatchManager.GameType.CHESS);
 
         // Set up players
         p1 = new User("player1", "player1@example.com", "pass1","userID0") {
-            @Override
-            public int getElo() { return 1500; }
+//            @Override
+//            public int getElo() { return 1500; }
             @Override
             public String getUsername() { return "player1"; }
         };
         p2 = new User("player2", "player2@example.com", "pass2", "userID1") {
-            @Override
-            public int getElo() { return 2000; }
+//            @Override
+//            public int getElo() { return 2000; }
             @Override
             public String getUsername() { return "player2"; }
         };
         p3 = new User("player3", "player3@example.com", "pass3", "userID2") {
-            @Override
-            public int getElo() { return 2500; }
+//            @Override
+//            public int getElo() { return 2500; }
             @Override
             public String getUsername() { return "player3"; }
         };
@@ -55,7 +55,7 @@ class QueueManagerTest {
      * an exception.
      */
     @Test
-    testVoidQueue() {
+    void testVoidQueue() {
         assertThrows(QueueManager.NotInQueueException.class, () -> {
             queueManager.leaveQueue(p1);
         });
@@ -69,8 +69,8 @@ class QueueManagerTest {
      *     them to leave.
      */
     @Test
-    testLeaveQueue() {
-        queueManager.joinQueue(userA);
+    void testLeaveQueue() throws QueueManager.NotInQueueException, QueueManager.InQueueException {
+        queueManager.joinQueue(p3); // p3 was usera
 
         // Test if p2 leaving causes an error
         assertThrows(QueueManager.NotInQueueException.class, () -> {
