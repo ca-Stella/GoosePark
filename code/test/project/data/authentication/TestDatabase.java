@@ -6,9 +6,9 @@ import project.data.authentication.exceptions.UserDoesNotExistException;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Contains tests designed to check if methods in FriendsListManager perform as expected
+ * Contains tests designed to check if methods in Database perform as expected
  *
- * @author Jason Duong
+ * @author Maria Valdes
  */
 
 public class TestDatabase {
