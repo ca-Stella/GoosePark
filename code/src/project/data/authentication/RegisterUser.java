@@ -62,6 +62,9 @@ public class RegisterUser {
         if (username.contains(" ")){
             throw new InvalidUsernameException("Username cannot contain spaces!");
         }
+        if (username.length()>12 || username.length()<6){
+            throw new InvalidUsernameException("Username must be between 6 and 12 characters");
+        }
         // Checks if is username contains enough characters (6), and throws an exception if not
         if (password.length()<6){
             throw new InvalidPasswordException("Password must be 6 or more characters long.");
