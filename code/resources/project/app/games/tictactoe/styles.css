@@ -27,6 +27,9 @@
     -fx-background-color: rgb(210, 210, 210);
 }
 
+.oppturn {
+    -fx-background-color: rgb(255, 224, 224);
+}
 
 .mini-grid {
     -fx-hgap: 2px;
