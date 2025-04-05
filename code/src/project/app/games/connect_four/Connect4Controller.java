@@ -71,7 +71,7 @@ public class Connect4Controller extends AbstractGameController {
         selectedChip = ChipType.GREEN;
         initGameControls();
         //disable ui
-        ui_enabled = false;
+        ui_enabled = true;
         setUI(ui_enabled);
         game.playTurn();
     }
@@ -141,11 +141,23 @@ public class Connect4Controller extends AbstractGameController {
                                 board.placeGravityChip(finalRow, finalCol, true);
                                 gravityChipsLeft--;
                                 gravityChipCounter.setText(String.valueOf(gravityChipsLeft));
+
+                                if (gravityChipsLeft == 0) {
+                                    gravityChipButton.setDisable(true);
+                                    bombChipButton.getParent().requestFocus();
+                                    selectedChip = ChipType.NONE;
+                                }
                             } else {
                                 board.dropPiece(finalCol, selectedChip, true);
                                 if (selectedChip == ChipType.BOMB) {
                                     bombChipsLeft--;
                                     bombChipCounter.setText(String.valueOf(bombChipsLeft));
+
+                                    if (bombChipsLeft == 0){
+                                        bombChipButton.setDisable(true);
+                                        bombChipButton.getParent().requestFocus();
+                                        selectedChip = ChipType.NONE;
+                                    }
                                 }
                             }
                         }
