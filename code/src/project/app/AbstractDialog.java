@@ -23,10 +23,7 @@ public class AbstractDialog<ReturnType> extends AbstractController {
 		dialogStage.setTitle("Edit Profile");
 
 		dialogStage.setScene(new Scene((Parent) load()));
-		dialogStage.showAndWait();
-
-		Dialog<ButtonType> d = new Dialog<>();
-		d.showAndWait();
+		dialogStage.show();
 
 		if (input != null) {
 			return Optional.of(input);
