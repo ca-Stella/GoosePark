@@ -29,6 +29,7 @@ public class Connect4Controller extends AbstractGameController {
     @FXML private Button gravityChipButton;
     @FXML private Button bombChipButton;
     @FXML private Button defaultChipButton;
+    @FXML private Button changeGravity;
 
     //counter labels for special buttons
     @FXML private Label bombChipCounter;
@@ -209,6 +210,7 @@ public class Connect4Controller extends AbstractGameController {
          gravityChipButton.setDisable(!urTurn);
          bombChipButton.setDisable(!urTurn);
          defaultChipButton.setDisable(!urTurn);
+         changeGravity.setDisable(!urTurn);
 
     }
 
@@ -216,6 +218,7 @@ public class Connect4Controller extends AbstractGameController {
         selectedChip = ChipType.NONE;
         board.setGravity(Direction.values()[(int) (Math.random() * 4)]);
         board.packLastMove(Action.GRAVITY_CHANGE,0,0);
+        //TODO: run gravity animation.
     }
 
 
