@@ -209,7 +209,6 @@ public class Connect4Board extends AbstractBoard {
      * @return latest move.
      */
     public String packedMove(){
-        System.out.println(recent_action);
         return this.recent_action;
     }
 
@@ -234,21 +233,26 @@ public class Connect4Board extends AbstractBoard {
 
                 x = Integer.parseInt(move_con[1]);//row
                 y = Integer.parseInt(move_con[2]);//col
+                placeGravityChip(x,y,false);
 
-                //handlePlacementGravityChip(x,y,ChipType.GRAVITY,false);
             }
-            case DEFAULT,BOMB -> {
+            case DEFAULT -> {
 
                 y = Integer.parseInt(move_con[1]);//col
-                //TODO: drop chip animation for when we dont know end_row
-                //dropChipAnimation(y,ChipType.RED);
-                dropChipAnimation(6,1,ChipType.RED,false);
+                dropChipAnimation(y,ChipType.RED,false);
 
             }
+            case BOMB -> {
+
+                y = Integer.parseInt(move_con[1]);//col
+                dropChipAnimation(y,ChipType.BOMB,false);
+            }
+
             case NONE -> {}
             case GRAVITY_CHANGE -> {
                 g = Direction.valueOf(move_con[1]);
                 setGravity(g);
+                applyGravity(g);
             }
 
         }
@@ -342,6 +346,16 @@ public class Connect4Board extends AbstractBoard {
 
     }
 
+    /**
+     * drop chip animation for when you just require the column
+     * @param col
+     * @param chipType
+     * @param isPlayer
+     */
+    public void dropChipAnimation(int col,ChipType chipType,boolean isPlayer){
+            int row = getDropRow(col);
+            dropChipAnimation(row,col,chipType,isPlayer);
+    }
     /***
      * Animate Chip for placing chips: meaning the chip first spawn outside the bopard.
      * @param end_row   end row for the chip.
@@ -410,8 +424,6 @@ public class Connect4Board extends AbstractBoard {
                         packLastMove(a, end_row, end_col);
                     }
                 }
-
-
                 //ALL SPECIAL CHIPS CAN GO HERE
                 switch(chipType){
                     case BOMB -> {
@@ -608,7 +620,7 @@ public class Connect4Board extends AbstractBoard {
         for (int row = ROWS - 1; row >= 0; row--) {
             ChipType chip = board[row][col].getChip();
 
-            if (chip == ChipType.GRAVITY) {
+            if (chip == ChipType.GRAVITY || chip == ChipType.GREEN || chip == ChipType.RED) {
                 //get highest most grav chip
                 topmostGravity = row;
             }

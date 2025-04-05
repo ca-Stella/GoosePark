@@ -139,6 +139,7 @@ public class Connect4Controller extends AbstractGameController {
                             board.storeOnClickCoordinates(finalRow, finalCol);
 
                             if (selectedChip == ChipType.GRAVITY) {
+                                setUI(false);
                                 board.placeGravityChip(finalRow, finalCol, true);
                                 gravityChipsLeft--;
                                 gravityChipCounter.setText(String.valueOf(gravityChipsLeft));
@@ -150,6 +151,7 @@ public class Connect4Controller extends AbstractGameController {
                                 }
                             } else {
                                 if (selectedChip != ChipType.NONE) {
+                                    setUI(false);
                                     board.dropPiece(finalCol, selectedChip, true);
                                     if (selectedChip == ChipType.BOMB) {
                                         bombChipsLeft--;
@@ -177,7 +179,8 @@ public class Connect4Controller extends AbstractGameController {
     public void buttPressed(){
         //tests fake playing moves from "server"
         setUI(!ui_enabled);
-        //board.unpackMove(board.packedMove());
+        board.unpackMove(board.packedMove());
+
     }
 
     public void gravityChipButtonPressed(){
