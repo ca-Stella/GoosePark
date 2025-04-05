@@ -1,10 +1,6 @@
 package project.data.matchmaking;
 
-import project.data.authentication.GameData;
-import project.data.authentication.RegisterUser;
-import project.data.authentication.User;
-import project.data.authentication.UserInformationManager;
-import project.data.authentication.Database;
+import project.data.authentication.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.DisplayName;
@@ -34,6 +30,9 @@ public class MatchTest {
         // Create test users
         testUser1 = RegisterUser.registerAccount("user1", "user1@gmail.com", "123!password");
         testUser2 = RegisterUser.registerAccount("user2", "user2@gmail.com", "!p123assword");
+
+        LogInUser.login("user1@gmail.com","123!password");
+        LogInUser.login("user2@gmail.com","!p123assword");
 
         // Set initial Elo ratings for test users
         UserInformationManager.changeElo(testUser1, 1200, MatchManager.GameType.CHESS);
@@ -65,6 +64,15 @@ public class MatchTest {
             assertEquals(Match.State.NOT_STARTED, match.getState());
             assertTrue(match.getStartingPlayerIndex() == 0 || match.getStartingPlayerIndex() == 1);
             assertTrue(match.isValid());
+        }
+
+        @Test
+        @DisplayName("Constructor with specific starting player index")
+        void constructorWithSpecificStartingPlayer() throws Match.GameIDExistsException {
+            Match match = new Match(validGameID, validPlayers, 1);
+
+            assertEquals(1, match.getStartingPlayerIndex());
+            assertEquals(testUser2, match.getStartingPlayer());
         }
     }
 
