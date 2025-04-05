@@ -148,19 +148,22 @@ public class Connect4Controller extends AbstractGameController {
                                     selectedChip = ChipType.NONE;
                                 }
                             } else {
-                                board.dropPiece(finalCol, selectedChip, true);
-                                if (selectedChip == ChipType.BOMB) {
-                                    bombChipsLeft--;
-                                    bombChipCounter.setText(String.valueOf(bombChipsLeft));
+                                if (selectedChip != ChipType.NONE) {
+                                    board.dropPiece(finalCol, selectedChip, true);
+                                    if (selectedChip == ChipType.BOMB) {
+                                        bombChipsLeft--;
+                                        bombChipCounter.setText(String.valueOf(bombChipsLeft));
 
-                                    if (bombChipsLeft == 0){
-                                        bombChipButton.setDisable(true);
-                                        bombChipButton.getParent().requestFocus();
-                                        selectedChip = ChipType.NONE;
+                                        if (bombChipsLeft == 0) {
+                                            bombChipButton.setDisable(true);
+                                            bombChipButton.getParent().requestFocus();
+                                            selectedChip = ChipType.NONE;
+                                        }
                                     }
                                 }
                             }
                         }
+
                     });
 
                     c4GridPane.add(tile.getStackPane(), col, row);

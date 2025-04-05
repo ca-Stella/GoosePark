@@ -393,14 +393,24 @@ public class Connect4Board extends AbstractBoard {
                 // rmv animated chip
                 parent.getChildren().remove(fallingChip);
                 //set chip
-                board[end_row][end_col].setChip(chipType,isPlayer);
+                board[end_row][end_col].setChip(chipType, isPlayer);
                 Action a = Action.DEFAULT;
-                switch (chipType){
-                    case BOMB ->  a = Action.BOMB;
-                    case GRAVITY -> a =Action.GRAVITY_CHIP;
-                    default -> a = Action.DEFAULT;
+                switch (chipType) {
+                    case BOMB -> {
+                        a = Action.BOMB;
+                        packLastMove(a, end_row, end_col);
+                    }
+                    case GRAVITY -> {
+                        a = Action.GRAVITY_CHIP;
+                        packLastMove(a, end_row, end_col);
+                    }
+                    case HOLLOW -> {}
+                    default -> {
+                        a = Action.DEFAULT;
+                        packLastMove(a, end_row, end_col);
+                    }
                 }
-                packLastMove(a,end_row,end_col);
+
 
                 //ALL SPECIAL CHIPS CAN GO HERE
                 switch(chipType){
