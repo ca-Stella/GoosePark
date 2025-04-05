@@ -70,9 +70,17 @@ public class Connect4GameLogicTest {
     void checkWin1(){
         board.setTile(0,0, ChipType.GREEN, true);
         board.setTile(0,1, ChipType.GREEN, true);
-        board.setTile(0,2, ChipType.GREEN, true);
-        board.setTile(0,3, ChipType.GREEN, true);
-        System.out.println(board);
-        assertTrue(gameLogic.checkWin());
+        board.setTile(0,2, ChipType.GRAVITY, true);
+        board.setTile(0,3, ChipType.BOMB, true);
+        assertEquals(gameLogic.checkWin(), ChipType.GREEN);
+    }
+
+    @Test
+    void checkWin2(){
+        board.setTile(0,4,ChipType.GRAVITY, false);
+        board.setTile(1,3,ChipType.GRAVITY, false);
+        board.setTile(2,2,ChipType.GRAVITY, false);
+        board.setTile(3,1,ChipType.GRAVITY, false);
+        assertEquals(gameLogic.checkWin(), ChipType.RED);
     }
 }

@@ -4,6 +4,8 @@ import project.data.games.AbstractBoard;
 import project.data.games.IGameLogic;
 import project.data.games.WinState;
 
+import javax.print.attribute.standard.PresentationDirection;
+
 public class Connect4GameLogic implements IGameLogic {
 
     private Connect4Board board;
@@ -77,15 +79,31 @@ public class Connect4GameLogic implements IGameLogic {
      * This method is used to check for win on the entire board
      * @return returns true if there is a win for the player, else returns false.
      */
-    public boolean checkWin(){
+    public ChipType checkWin() {
         //gets the board for easier iteration through it
         Connect4Tile[][] grid = board.getBoard();
         for (int i = 0; i < board.getBoardSize(); i++) {        //iterates through all the rows
             for (int j = 0; j < board.getBoardSize(); j++) {    //iterates through each chip
-                if (grid[i][j].getPlayer()){                    //if the chip is player (basically green for us)
-                    int connect = 0;                            //sets connect as 0
-                    int row = i;                                //sets a new variable row that is i, used for checking
-                    int column = j;                             //sets a new variable column that is j, used for checking
+                if (grid[i][j].getPlayer() != null) {//if the chip is player (basically green for us)
+                    Boolean player = grid[i][j].getPlayer();
+                    if (player && checkWin(player, grid)){
+                        return ChipType.GREEN;
+                    }
+                    else if (checkWin(player, grid)){
+                        return ChipType.RED;
+                    }
+                }
+            }
+        }
+        return ChipType.NONE;
+    }
+
+    private boolean checkWin(boolean player, Connect4Tile[][] grid){
+        for (int i = 0; i < board.getBoardSize(); i++) {
+            for (int j = 0; j < board.getBoardSize(); j++) {
+                int connect = 0;                            //sets connect as 0
+                int row = i;                                //sets a new variable row that is i, used for checking
+                int column = j;                             //sets a new variable column that is j, used for checking
                     /*
                     This is a while loop for checking the \ diagonal so rows are -- and column is ++.
                     The first iteration will always run as row and column are i and j which are from the if condition.
@@ -93,71 +111,70 @@ public class Connect4GameLogic implements IGameLogic {
                     If connect == 4, 4 has been connected so returns true.
                     row-- and column++ so checks for the appropriate line.
                      */
-                    while (isValidMove(row, column) && grid[row][column].getPlayer()){
-                        connect++;
-                        if (connect == 4){
-                            return true;
-                        }
-                        row--;
-                        column++;
+                while (isValidMove(row, column) && grid[row][column].getPlayer() != null && grid[row][column].getPlayer() == player){
+                    connect++;
+                    if (connect == 4){
+                        return true;
                     }
+                    row--;
+                    column++;
+                }
                     /*
                     This resets the values.
                      */
-                    connect = 0;
-                    row = i;
-                    column = j;
+                connect = 0;
+                row = i;
+                column = j;
                     /*
                     This checks for the / diagonal.
                     Same logic as above but its row++ and column++.
                     Exits if connect is 4.
                      */
-                    while (isValidMove(row, column) && grid[row][column].getPlayer()){
-                        connect++;
-                        if (connect == 4){
-                            return true;
-                        }
-                        row++;
-                        column++;
+                while (isValidMove(row, column) && grid[row][column].getPlayer() != null && grid[row][column].getPlayer() == player){
+                    connect++;
+                    if (connect == 4){
+                        return true;
                     }
+                    row++;
+                    column++;
+                }
                     /*
                     This resets the values for more checking
                      */
-                    connect = 0;
-                    row = i;
-                    column = j;
+                connect = 0;
+                row = i;
+                column = j;
                     /*
                     This while loop checks for win in a column.
                     It only adds to the rows, so it checks for the same column down the rows.
                     If there are 4 in a row in a column (heh), it returns true.
                      */
-                    while (isValidMove(row, column) && grid[row][column].getPlayer()){
-                        connect++;
-                        if (connect == 4){
-                            return true;
-                        }
-                        row++;
+                while (isValidMove(row, column) && grid[row][column].getPlayer() != null  && grid[row][column].getPlayer() == player){
+                    connect++;
+                    if (connect == 4){
+                        return true;
                     }
+                    row++;
+                }
                     /*
                     This resets connect and row, not column as it checked for te same column
                      */
-                    connect = 0;
-                    row = i;
+                connect = 0;
+                row = i;
                     /*
                     This while loop checks for win in a row by going down the columns.
                     Same logic and exit conditions.
                      */
-                    while (isValidMove(row, column) && grid[row][column].getPlayer()){
-                        connect++;
-                        if (connect == 4){
-                            return true;
-                        }
-                        column++;
+                while (isValidMove(row, column) && grid[row][column].getPlayer() != null  && grid[row][column].getPlayer() == player){
+                    connect++;
+                    if (connect == 4){
+                        return true;
                     }
+                    column++;
                 }
             }
         }
-        return false; //returns false if there are no wins.
+        return false;
     }
 
     /**

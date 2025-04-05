@@ -94,7 +94,7 @@ public class Connect4Tile {
      * @param chip Chip kind.
      * @param isPlayer determines if we access player assets or opponent assets.
      */
-    public void setChip(ChipType chip,boolean isPlayer) {
+    public void setChip(ChipType chip,Boolean isPlayer) {
         //keep player updated whenever you set a piece
         this.isPlayer = isPlayer;
         //select the collection of images to be used.
@@ -153,6 +153,14 @@ public class Connect4Tile {
         return stackPane;
     }
 
+    //getter for chip view for hover function
+    public ImageView getChip_view() {
+        return chip_view;
+    }
+    //getter to get hollow png from array list that is private here
+    public Map<ChipType,Image> getPlayerImages() {
+        return player_imgs;
+    }
 
 
 
