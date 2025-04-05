@@ -59,6 +59,7 @@ public class TicTacToeController extends AbstractGameController {
 
 	public TicTacToeController(Stage stage, Match match) {
 		super(stage, "tictactoe.fxml", match);
+        Client.addObserver(this);
 	    //TODO EDIT LATER
         myPiece = PieceType.O;
         game = new TicTacToeGameLogic(myPiece);
@@ -203,6 +204,7 @@ public class TicTacToeController extends AbstractGameController {
                 moveInfo.setBoard2(swapId2);
             }
         }
+        Client.sendMove(moveInfo);
         updateGame(moveInfo);
     }
 
@@ -210,7 +212,7 @@ public class TicTacToeController extends AbstractGameController {
     public void update(Message message){
         super.update(message);
         if (message.type == MessageType.RECEIVE_MOVE){
-            updateGame((TicTacToeMoveInfo) message.data);
+            playTurnFromMoveInfo((TicTacToeMoveInfo) message.data);
         }
     }
 
@@ -238,7 +240,9 @@ public class TicTacToeController extends AbstractGameController {
             }
         }
         myPiece = (myPiece == PieceType.X ? PieceType.O : PieceType.X);
-        System.out.println(game.getBoard());
+        Client.sendMove(moveInfo);
+
+//        System.out.println(game.getBoard());
     }
 
 

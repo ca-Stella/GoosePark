@@ -57,6 +57,7 @@ public abstract class AbstractGameController extends ListeningWindowController {
 		this.currentPlayer = match.getStartingPlayer();
 		this.opponent = match.getPlayer(0).equals(Client.getUser()) ? match.getPlayer(1) : match.getPlayer(0);
 		setGameResource(gameFXMLPath);
+		Client.addObserver(this);
 	}
 
 	/**

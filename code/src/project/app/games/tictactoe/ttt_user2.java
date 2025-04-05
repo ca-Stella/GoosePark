@@ -6,12 +6,14 @@ import project.data.authentication.Database;
 import project.data.authentication.RegisterUser;
 import project.data.authentication.User;
 import project.data.matchmaking.Match;
+import project.data.matchmaking.MatchManager;
 import project.net.Client;
 
 import java.util.ArrayList;
 
 public class ttt_user2 extends Application {
     public static void main(String[] args) {
+        Client.connectToServer("127.0.0.1", 5000);
         launch(args);
     }
 
@@ -41,8 +43,9 @@ public class ttt_user2 extends Application {
         ArrayList<User> users = new ArrayList<>();
         users.add(user2);
         users.add(user1);
-        Match match = new Match("123", users, 1);
-        TicTacToeController controller = new TicTacToeController(stage, match);
+        String id = new MatchManager().createMatch(MatchManager.GameType.TIC_TAC_TOE, user1, user2);
+        TicTacToeController controller = new TicTacToeController(stage, new MatchManager().getMatch(id));
+
         controller.start();
     }
 }
