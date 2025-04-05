@@ -29,7 +29,7 @@ public class Connect4Controller extends AbstractGameController {
     @FXML private Button gravityChipButton;
     @FXML private Button bombChipButton;
     @FXML private Button defaultChipButton;
-    @FXML private Button changeGravity;
+    @FXML private Button spinButton;
 
     //counter labels for special buttons
     @FXML private Label bombChipCounter;
@@ -175,9 +175,9 @@ public class Connect4Controller extends AbstractGameController {
 
     @FXML
     public void buttPressed(){
-
+        //tests fake playing moves from "server"
         setUI(!ui_enabled);
-        //board.unpackMove("");
+        //board.unpackMove(board.packedMove());
     }
 
     public void gravityChipButtonPressed(){
@@ -210,7 +210,7 @@ public class Connect4Controller extends AbstractGameController {
          gravityChipButton.setDisable(!urTurn);
          bombChipButton.setDisable(!urTurn);
          defaultChipButton.setDisable(!urTurn);
-         changeGravity.setDisable(!urTurn);
+         spinButton.setDisable(!urTurn);
 
     }
 

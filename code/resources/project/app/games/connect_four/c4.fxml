@@ -80,7 +80,7 @@
       </Label>
       <Button fx:id="spinButton" layoutX="308.0" layoutY="440.0" mnemonicParsing="false" onAction="#spinButtonPressed" prefHeight="39.0" prefWidth="64.0">
          <graphic>
-            <ImageView fx:id="changeGravity" fitHeight="57.0" fitWidth="49.0" pickOnBounds="true" preserveRatio="true">
+            <ImageView fitHeight="57.0" fitWidth="49.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@GreenSpin.png" />
                </image>
