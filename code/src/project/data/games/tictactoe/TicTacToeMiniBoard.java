@@ -94,6 +94,7 @@ public class TicTacToeMiniBoard extends AbstractBoard {
      */
     public boolean placePiece(Position pos, PieceType piece){
 
+        System.out.println("The move is being placed");
         // If the move is valid
         if (this.isValidMove(pos)) {
 
@@ -102,6 +103,7 @@ public class TicTacToeMiniBoard extends AbstractBoard {
 
             // Set flags with the new board state
             this.setFlags();
+            System.out.println("It was a valid move in \n" + this + " board in " + pos + " tile");
             return true;        // Returns true when a piece was placed
         }
 

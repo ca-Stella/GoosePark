@@ -80,6 +80,7 @@ public class TicTacToeGameLogic implements IGameLogic {
         PieceType pieceType = move.getPiece();
 
         // This places the piece on the miniBoard
+        System.out.println("The mini board to place piece on is " + miniBoardPos);
         board.getMini(miniBoardPos).placePiece(buttonPos, pieceType);
 
         /*
