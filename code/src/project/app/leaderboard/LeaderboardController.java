@@ -2,6 +2,8 @@ package project.app.leaderboard;
 
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.scene.control.*;
 import javafx.scene.layout.Pane;
@@ -23,6 +25,8 @@ import project.data.leaderboard.LeaderboardManager;
 import project.data.matchmaking.MatchManager;
 
 import java.util.ArrayList;
+import java.util.Observable;
+import java.util.stream.Collectors;
 
 public class LeaderboardController extends ListeningWindowController {
 
@@ -51,10 +55,13 @@ public class LeaderboardController extends ListeningWindowController {
 	@FXML private TableColumn<User, Integer> gamesWoncol;
 	@FXML private TableView leaderboardTableView;
 
-
+	private boolean sortAscending;
+	private String sortCol;
 
 	public LeaderboardController(Stage stage) {
 		super(stage, "leaderboard.fxml");
+		sortAscending = true;
+		sortCol = "username";
 	}
 
 	@Override
@@ -92,6 +99,9 @@ public class LeaderboardController extends ListeningWindowController {
 		// Get all users
 		leaderboardTableView.getItems().addAll(Database.readAllUsersFromDB());
 
+
+		// Update the columns with correct values
+
 		// Username
 		usernameCol.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getUsername()));
 
@@ -115,25 +125,25 @@ public class LeaderboardController extends ListeningWindowController {
 			}
 		});
 
-		//TODO uncomment after fix
 		// Win rate
 		winRateCol.setCellValueFactory(cellData -> {
-//			SimpleObjectProperty<Float> a = null;
-//			User user = cellData.getValue();
-//			if (gamesFilterGroup.getSelectedToggle().equals(allGamesButton)) {
-//				a = new SimpleObjectProperty<>( new LeaderboardManager().calculateWinRate(user));
-//			} else if (gamesFilterGroup.getSelectedToggle().equals(ticTacToeButton)){
-//				a = new SimpleObjectProperty<>(new LeaderboardManager().calculateGameHistory(user, MatchManager.GameType.TIC_TAC_TOE, true ));
-//			} else if (gamesFilterGroup.getSelectedToggle().equals(connect4Button)){
-//				a = new SimpleObjectProperty<>( new LeaderboardManager().calculateGameHistory(user, MatchManager.GameType.CONNECT4, true ));
-//			}else if (gamesFilterGroup.getSelectedToggle().equals(chessButton)){
-//				a = new SimpleObjectProperty<>( new LeaderboardManager().calculateGameHistory(user, MatchManager.GameType.CHESS, true ));
-//			}if (a != null) {
-//				return a;
-//			} else {
+			SimpleObjectProperty<Float> a = null;
+			User user = cellData.getValue();
+			if (gamesFilterGroup.getSelectedToggle().equals(allGamesButton)) {
+				a = new SimpleObjectProperty<>( new LeaderboardManager().calculateWinRate(user));
+			} else if (gamesFilterGroup.getSelectedToggle().equals(ticTacToeButton)){
+				a = new SimpleObjectProperty<>(new LeaderboardManager().calculateGameHistory(user, MatchManager.GameType.TIC_TAC_TOE, true ));
+			} else if (gamesFilterGroup.getSelectedToggle().equals(connect4Button)){
+				a = new SimpleObjectProperty<>( new LeaderboardManager().calculateGameHistory(user, MatchManager.GameType.CONNECT4, true ));
+			}else if (gamesFilterGroup.getSelectedToggle().equals(chessButton)){
+				a = new SimpleObjectProperty<>( new LeaderboardManager().calculateGameHistory(user, MatchManager.GameType.CHESS, true ));
+			}if (a != null) {
+				return a;
+			} else {
 				return new SimpleObjectProperty<Float>((float) 0.0);
-//			}
+			}
 		});
+
 		// Number of games won
 		gamesWoncol.setCellValueFactory(cellData -> {
 			SimpleObjectProperty<Integer> a = null;
@@ -153,6 +163,8 @@ public class LeaderboardController extends ListeningWindowController {
 			}
 		});
 
+		// Sort again after reloading based on sorting chosen via the columns
+		leaderboardTableView.sort();
 	}
 
 

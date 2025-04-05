@@ -34,7 +34,7 @@ public class MainApplication extends Application {
 	}
 
 	public static void main(String[] args) {
-		Client.connectToServer("127.0.0.1", Server.getServerPort());
+		Client.connectToServer("127.0.0.1", 8080);
 		launch(args);
 	}
 }
