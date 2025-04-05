@@ -49,7 +49,7 @@ public class LeaderboardController extends ListeningWindowController {
 	}
 
 	@Override
-	protected void initialize() {
+	protected void connect() {
 		profileButton = (Button) new ProfileButton(getStage(), null).load();
 		profilePane.getChildren().add(profileButton);
 		logoutButton = (Button) new LogoutButton(getStage()).load();

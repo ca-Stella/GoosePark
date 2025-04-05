@@ -18,7 +18,7 @@ public class LogoutButton extends AbstractController {
     }
 
     @Override
-    protected void initialize() {
+    protected void connect() {
 
     }
 

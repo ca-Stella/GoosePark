@@ -65,11 +65,12 @@ public abstract class AbstractGameController extends ListeningWindowController {
 	 * @throws IOException if there is an error loading any FXML file.
 	 */
 	@Override
-	protected void initialize() throws IOException {
+	protected void connect() throws IOException {
 
 		FXMLLoader gameLoader = new FXMLLoader(gameResource);
 		gameLoader.setController(this);
 		gamePane.getChildren().add(gameLoader.load());
+		initialize();
 
 		ChatController chatController = new ChatController(getStage());
 		chatPane.getChildren().add((Node) chatController.load());
@@ -79,6 +80,11 @@ public abstract class AbstractGameController extends ListeningWindowController {
 
 		opponentProfileButton.setDisable(true);
 	}
+
+	/**
+	 * Idk
+	 */
+	protected void initialize(){}
 
 	/**
 	 * Listening for a GameData object indicating that the match has ended.
