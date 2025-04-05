@@ -1,5 +1,6 @@
 package project.net;
 
+import javafx.application.Platform;
 import project.data.authentication.GameData;
 import project.data.authentication.User;
 import project.data.authentication.exceptions.InvalidEmailException;
@@ -12,6 +13,7 @@ import java.io.Serializable;
 import java.net.Socket;
 import java.util.*;
 
+import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.SynchronousQueue;
 
 import jakarta.mail.*;
@@ -111,7 +113,7 @@ public class Client {
             }
         } else {
             for (Observer observer : observerList) {
-                observer.update(response);
+                Platform.runLater(() -> observer.update(response)); // Notify observers of the response
             }
         }
     }

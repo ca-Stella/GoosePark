@@ -1,5 +1,6 @@
 package project.app.games.chess;
 
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.ChoiceDialog;
 import javafx.scene.layout.GridPane;
@@ -10,10 +11,7 @@ import project.data.authentication.User;
 import project.data.games.chess.ChessBoard;
 import project.data.games.chess.PieceType;
 import project.data.matchmaking.Match;
-import project.net.Message;
-import project.net.MessageType;
-import project.net.Observer;
-import project.net.Server;
+import project.net.*;
 
 import java.util.Arrays;
 import java.util.Optional;
@@ -21,6 +19,8 @@ import java.util.Optional;
 public class ChessController extends AbstractGameController {
 	@FXML private Pane gamePane;
 	private ChessBoard board;
+	private Match match;
+	private Stage stage;
 
 	/**
 	 * Create a chess controller.
@@ -28,7 +28,11 @@ public class ChessController extends AbstractGameController {
 	 * @param match The match for this game
 	 */
 	public ChessController(Stage stage, Match match) {
-		super(stage, "chess-view.fxml", match);
+		super(stage, "/project/app/games/chess/chess-view.fxml", match);
+		this.match = match;
+		this.stage = stage;
+		Client.addObserver(this);
+
 	}
 
 	@Override
