@@ -3,6 +3,7 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
@@ -17,12 +18,12 @@
          <VBox prefHeight="200.0" prefWidth="100.0">
             <children>
                <ScrollPane fitToWidth="true" maxHeight="256.0" maxWidth="400.0" minHeight="256.0" minWidth="400.0" prefHeight="256.0" prefWidth="400.0" style="-fx-border-color: #ffffff;">
-                 <content>
-                   <AnchorPane maxHeight="1.7976931348623157E308" maxWidth="380.0" minHeight="256.0" minWidth="380.0" prefWidth="380.0" style="-fx-border-style: none;" />
-                 </content>
                   <VBox.margin>
                      <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
                   </VBox.margin>
+               <content>
+                  <TextArea fx:id="chatTextArea" prefHeight="439.0" prefWidth="382.0" />
+               </content>
                </ScrollPane>
                <AnchorPane maxHeight="32.0" maxWidth="200.0" minHeight="32.0" minWidth="400.0" prefHeight="32.0" prefWidth="200.0">
                   <VBox.margin>
@@ -31,8 +32,8 @@
                   <children>
                      <HBox prefHeight="32.0" prefWidth="400.0" spacing="16.0" style="-fx-background: transparent;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                         <children>
-                           <TextField maxHeight="32.0" maxWidth="304.0" minHeight="32.0" minWidth="304.0" prefHeight="32.0" prefWidth="304.0" style="-fx-border-color: #e2e2e3; -fx-border-radius: 50; -fx-background-color: transparent; -fx-background-radius: 50;" />
-                           <Button maxHeight="32.0" maxWidth="80.0" minHeight="32.0" minWidth="80.0" mnemonicParsing="false" prefHeight="32.0" prefWidth="80.0" style="-fx-border-radius: 100; -fx-background-radius: 100; -fx-background-color: #d1ebea; -fx-border-color: transparent;" text="🪿HONK">
+                           <TextField fx:id="messageTextField" maxHeight="32.0" maxWidth="304.0" minHeight="32.0" minWidth="304.0" prefHeight="32.0" prefWidth="304.0" style="-fx-border-color: #e2e2e3; -fx-border-radius: 50; -fx-background-color: transparent; -fx-background-radius: 50;" />
+                           <Button maxHeight="32.0" maxWidth="80.0" minHeight="32.0" minWidth="80.0" mnemonicParsing="false" onAction="#onSendMessage" prefHeight="32.0" prefWidth="80.0" style="-fx-border-radius: 100; -fx-background-radius: 100; -fx-background-color: #d1ebea; -fx-border-color: transparent;" text="HONK">
                               <HBox.margin>
                                  <Insets />
                               </HBox.margin>

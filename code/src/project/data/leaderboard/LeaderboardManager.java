@@ -1,13 +1,13 @@
 package project.data.leaderboard;
+import project.data.authentication.Database;
 import project.data.authentication.GameData;
 import project.data.authentication.User;
 import project.data.matchmaking.MatchManager;
+import project.net.Client;
 
 import java.util.ArrayList;
 
 /**
- * LeaderboardManager
- *
  * This class is used to manage the setup, sort, and display of users in the form of a leaderboard
  *
  * @author Linus Yang, Mekyah Stephenson
@@ -19,8 +19,6 @@ public class LeaderboardManager {
         ELO, WINRATE, WINS
     }
 
-    boolean friends = false; // if true, only friends will be sorted. if false, all users will be sorted.
-
     MatchManager.GameType gameType = null; // can be either all games, or individual games: chess, ttt, cn4
 
     boolean descending = true; // if true, users with the highest (sortMethod) will be at the top of the leaderboard.
@@ -29,24 +27,19 @@ public class LeaderboardManager {
 
     SortType sortType = SortType.ELO;
 
-    public LeaderboardManager(ArrayList<User> users) {
-        leaderboard = new ArrayList<>(users);
-    }
+    /**
+     * @author Mekyah Stephenson, Linus Yang
+     * @return The list of sorted users, with the format: All Players, All Games, Elo, Descending Order.
+     */
+    public String returnDefaultLeaderboard() {
 
-    public String returnDefaultLeaderboard() { // all players, all games, elo, descending order.
-        sortType = SortType.ELO;
+        createNormalLeaderboard(); // Display Players = All Players (Default)
 
-        setFriendsFalse(); // for all players
+        sortLeaderboardByElo(null); // GameType = All Games (Default) and Sorting Method = Elo (Default)
 
-        // setupLeaderboard(); // !! need the total list of users passed to us for the argument, and the user~
+        setDescendingTrue(); // Ascending or Descending = Descending (Default)
 
-        sortLeaderboardByElo(null); // Calculate the player's combined elo across all games.
-
-        setDescendingTrue(); // sort the arraylist by descending order (most elo = top), and
-
-        returnLeaderboard(); // return the resulting string that is printed.
-
-        return null;
+        return toString(); // returns the complete string.
     }
 
     public void setGameTypeChess() {
@@ -65,48 +58,40 @@ public class LeaderboardManager {
         gameType = null;
     }
 
-    public void setFriendsFalse() {
-        friends = false;
-    }
-
-    public void setFriendsTrue() {
-        friends = true;
+    public void setAscendingTrue() {
+        descending = false;
     }
 
     public void setDescendingTrue() {
         descending = true;
     }
 
-    public void setDescendingFalse() {
-        descending = false;
-    }
 
+
+    public void createNormalLeaderboard() {
+        leaderboard.clear();
+        leaderboard = Database.readAllUsersFromDB();
+    }
     /**
-     *
-     * @param users The group of users that will be displayed, either the user's friends or all users.
-     * @param self The user setting up the leaderboard.
+     * Creates the leaderboard for the user and their friends.
+     * @author Mekyah Stephenson, Linus Yang
      */
-    public void setupLeaderboard(ArrayList<User> users, User self) {
-        if (friends) {
-            // GET THE FRIENDS OF THE CURRENT USER
-            // Something like self.getFriendsList(); which returns a list of Users
-            // We would then go through this and use the for loop for this list instead
-            leaderboard.clear();
-            ArrayList<String> friendsList = self.getFriendsList();
-            for (String friend : friendsList) {
-                for (User user : users) {
-                    if (user.getUsername().equals(friend)) {
-                        leaderboard.add(user);
-                    }
+    public void createFriendsLeaderboard() {
+        leaderboard.clear(); // empties the current leaderboard
+
+        User self = Client.getUser(); // self refers to the user
+        ArrayList<User> users = Database.readAllUsersFromDB(); // all users in the database are in this array list
+
+        ArrayList<String> friendsList = self.getFriendsList();
+        for (String friend : friendsList) {
+            assert users != null;
+            for (User user : users) {
+                if (user.getUsername().equals(friend)) {
+                    leaderboard.add(user);
                 }
             }
-            leaderboard.add(self);
         }
-        else {
-            leaderboard = new ArrayList<>(users); // !! fix, need to get all users into the array list.
-        }
-
-
+        leaderboard.add(self);
     }
 
     /**
@@ -114,7 +99,7 @@ public class LeaderboardManager {
      * @param GameType The type of game that we are developing the leaderboard for.
      * @author Linus Yang, Mekyah Stephenson
      */
-    // Rename this leaderboard into setting up a leaderboard in ascending order
+
     public void sortLeaderboardByElo (MatchManager.GameType GameType) {
         sortType = SortType.ELO;
         ArrayList<User> users = new ArrayList<>(leaderboard);
@@ -156,10 +141,10 @@ public class LeaderboardManager {
                     }
             );
         }
-        else { // need to figure out how to get the amount of wins for a specific game type.
+        else {
             users.sort((o1, o2) -> {
-                        int o1Wins = (int) calculateData(o1, GameType, false);
-                        int o2Wins = (int) calculateData(o2, GameType, false);
+                        int o1Wins = (int) calculateGameHistory(o1, GameType, false);
+                        int o2Wins = (int) calculateGameHistory(o2, GameType, false);
 
                         return Integer.compare(o1Wins, o2Wins);
                     }
@@ -170,7 +155,7 @@ public class LeaderboardManager {
     /**
      * Sorts the leaderboard by Win Rate in a given game.
      * @param GameType The type of game that will be looked at.
-     * @author - Linus Yang, Mekyah Stephenson
+     * @author Linus Yang, Mekyah Stephenson
      */
     public void sortLeaderboardByWinRate (MatchManager.GameType GameType) {
         sortType = SortType.WINRATE;
@@ -187,8 +172,8 @@ public class LeaderboardManager {
         }
         else {
             users.sort((o1, o2) -> {
-                        float o1WinRate = calculateData(o1, GameType, true);
-                        float o2WinRate = calculateData(o2, GameType, true);
+                        float o1WinRate = calculateGameHistory(o1, GameType, true);
+                        float o2WinRate = calculateGameHistory(o2, GameType, true);
 
                         return Float.compare(o1WinRate, o2WinRate);
                     }
@@ -197,11 +182,10 @@ public class LeaderboardManager {
     }
 
     /**
-     * Returns the modified leaderboard.
-     * @return leaderboardUsers
      * @author Linus Yang, Mekyah Stephenson
+     * @return The modified leaderboard
      */
-    public String returnLeaderboard() {
+    public String toString() {
         StringBuilder leaderboardString = new StringBuilder();
         if (descending) {
             // means that we need to assemble the string in the order from [n - 1] to [0] inclusive
@@ -240,10 +224,10 @@ public class LeaderboardManager {
                             leaderboardString.append(user.getElo(gameType) + "\n");
                             break;
                         case WINS:
-                            leaderboardString.append((int)calculateData(user, gameType, false) + "\n");
+                            leaderboardString.append((int) calculateGameHistory(user, gameType, false) + "\n");
                             break;
                         case WINRATE:
-                            float winRate = calculateData(user, gameType, true);
+                            float winRate = calculateGameHistory(user, gameType, true);
                             leaderboardString.append(Float.parseFloat(winRate + "\n")
                             );
                     }
@@ -254,7 +238,15 @@ public class LeaderboardManager {
         }
     }
 
-    private float calculateData(User user, MatchManager.GameType GameType, boolean getWinRate) {
+    /**
+     * Returns a float of either the win rate or number of wins for a specific game. Cast as int when returning number of wins.
+     * @param user the user to get the win rate of
+     * @param GameType the win rate of the specific game
+     * @param getWinRate true to get the win rate, false to get number of wins
+     * @return float of win rate at two decimal places or number of wins
+     * @author Linus Yang, Mekyah Stephenson
+     */
+    public float calculateGameHistory(User user, MatchManager.GameType GameType, boolean getWinRate) {
         ArrayList<GameData> userGames = user.getGameHistory();
 
         int wins = 0;
@@ -279,15 +271,25 @@ public class LeaderboardManager {
         return wins;
     }
 
-    private static int getTotalElo(User user) {
-        int totalElo = user.getElo(MatchManager.GameType.CHESS) +
+    /**
+     * Sums the total elo for all games.
+     * @param user the user to get the total elo for
+     * @return summed int of the three different game types.
+     * @author Linus Yang, Mekyah Stephenson
+     */
+    public int getTotalElo(User user) {
+        return user.getElo(MatchManager.GameType.CHESS) +
                 user.getElo(MatchManager.GameType.CONNECT4) +
                 user.getElo(MatchManager.GameType.TIC_TAC_TOE);
-        return totalElo;
     }
 
-    // Put this towards the bottom as it is a helper method
-    private float calculateWinRate(User user) {
+    /**
+     * Calculates total win rate of all games for the user
+     * @param user the user to calculate win rate on
+     * @return float rounded to two decimal places.
+     * @author Linus Yang, Mekyah Stephenson
+     */
+    public float calculateWinRate(User user) {
         int wins = user.getWinCount();
         int losses = user.getLossCount();
         float winRate = (float) wins / (wins + losses);
@@ -295,5 +297,4 @@ public class LeaderboardManager {
         return winRate;
     }
 
-    // TO DO: Override toString() and format the printing according to how the GUI will output it.
 }
