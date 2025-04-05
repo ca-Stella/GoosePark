@@ -2,19 +2,13 @@ package project.app;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
-import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 import project.app.authentication.LogInController;
 import project.app.games.GameSelectMenuController;
-import project.app.authentication.LogInController;
-import project.app.games.GameSelectMenuController;
 import project.app.leaderboard.LeaderboardController;
-import project.app.profile.ProfileButton;
-import project.app.profile.ProfileController;
-import project.data.authentication.RegisterUser;
-import project.app.authentication.LogInController;
-import project.app.games.GameSelectMenuController;
-import project.app.leaderboard.LeaderboardController;
+import project.data.authentication.Database;
+import project.data.authentication.User;
+import project.net.Client;
 
 /**
  * MainMenuController
@@ -26,26 +20,18 @@ import project.app.leaderboard.LeaderboardController;
  */
 public class MainMenuController extends ListeningWindowController {
 	@FXML private Button playGameButton;
-	@FXML private Pane profilePane;
-	@FXML private Button logoutButton;
-	@FXML private Pane logoutPane;
+	@FXML private Button logOutButton;
 	@FXML private Button profileButton;
 	@FXML private Button viewLeaderboardButton;
 	// get the user from the Client
 
 	public MainMenuController(Stage stage) {
 		super(stage, "main-menu.fxml");
-
-
 	}
 
 	@Override
 	protected void initialize() {
-		profileButton = (Button) new ProfileButton(getStage(), null).load();
-		profilePane.getChildren().add(profileButton);
 //		profileButton = (Button) new ProfileButton(getStage(), Client.getUser()).load();
-		logoutButton = (Button) new LogoutButton(getStage()).load();
-		logoutPane.getChildren().add(logoutButton);
 	}
 
 	/**
@@ -53,9 +39,19 @@ public class MainMenuController extends ListeningWindowController {
 	 */
 	@FXML
 	private void onPlayGame() {
+		User user1 = Database.readUserFromDBWithEmail("test-1@gmail.com");
+		Client.loginUser(user1);
 		switchWindow(new GameSelectMenuController(getStage()));
 	}
 
+	/**
+	 * Return the user to the log in window
+	 */
+	@FXML
+	private void onLogOut() {
+		// do log out things? clientManager stuff idk
+		switchWindow(new LogInController(getStage()));
+	}
 
 	/**
 	 * Send the user to the leaderboard window

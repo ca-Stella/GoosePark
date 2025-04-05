@@ -18,7 +18,7 @@ import java.util.Optional;
  * Eric Moore
  * Tysen Meroniuk
  */
-public class ChessGameLogic implements IGameLogic {
+public class ChessGameLogic {
     ChessBoard board;
     WinState winState = WinState.NONE;
     //write java doc
@@ -120,11 +120,12 @@ public class ChessGameLogic implements IGameLogic {
      * @return boolean
      */
     public boolean checkForCheckmate(ChessBoard board, ArrayList<Piece> activePieces, boolean white){
-        for ( Piece piece : new ArrayList<>(activePieces)){
+        // check if the king is in check and no matter what move is made the king is still in check
+        for (Piece piece : new ArrayList<>(activePieces)){
             ArrayList<ChessTile> validMoves = piece.showValidMoves(board, piece, this);
-            for(ChessTile validMove : validMoves){
+            for(ChessTile validMove : validMoves){ // check all valid moves of pieces
                 int checkStatus1 = checkForCheck(board, piece, validMove.getXtile(), validMove.getYtile());
-                if (white) {
+                if (white) { // if any of the moves do not put the king in check then it is not checkmate
                     if (checkStatus1 == 0 || checkStatus1 == 2) {
                         return false;
                     }
@@ -135,7 +136,7 @@ public class ChessGameLogic implements IGameLogic {
                 }
             }
         }
-
+        //else checkmate
         System.out.println("King is in Checkmate");
         return true;
     }
@@ -153,7 +154,7 @@ public class ChessGameLogic implements IGameLogic {
             ArrayList<ChessTile> validMoves = piece.showValidMoves(board, piece, this);
             for(ChessTile validMove : validMoves){
                 int checkStatus1 = checkForCheck(board, piece, validMove.getXtile(), validMove.getYtile());
-                if (white) {
+                if (white) { // if any of the moves do not put the king in check then it is not stalemate
                     if (checkStatus1 == 0 || checkStatus1 == 2) {
                         return false;
                     }
@@ -164,7 +165,7 @@ public class ChessGameLogic implements IGameLogic {
                 }
             }
         }
-
+        // else stalemate
         System.out.println("King is in Stalemate");
         return true;
     }
@@ -181,15 +182,16 @@ public class ChessGameLogic implements IGameLogic {
      * @return boolean
      */
     public boolean isValidMove(int x, int y, Piece piece, ChessBoard board){
+
         boolean valid;
-        if(x >= board.getBoard().size() || y >= board.getBoard().size() || x < 0 || y < 0){
+        if(x >= board.getBoard().size() || y >= board.getBoard().size() || x < 0 || y < 0){ // check if the move is out of bounds
             valid = false;
         }
-        else if(board.getBoard().get(x).get(y).getPiece() != null && board.getBoard().get(x).get(y).getPiece().isWhite() == piece.isWhite()){
+        else if(board.getBoard().get(x).get(y).getPiece() != null && board.getBoard().get(x).get(y).getPiece().isWhite() == piece.isWhite()){ // check if the move is to a tile with a piece of the same color
 
             valid = false;
         }
-        else{
+        else{ // else true
             valid = true;
         }
 
@@ -215,18 +217,18 @@ public class ChessGameLogic implements IGameLogic {
      * @return Piece
      */
     public Piece promotePiece(Piece piece, ChessBoard board){
-        if (board.whiteTurn && piece.getType() == PieceType.PAWN){
-            if(piece.getX() == 0 && piece.isWhite()){
-               PieceType chosenType = piecePromotionChoice();
+        if (board.whiteTurn && piece.getType() == PieceType.PAWN){ // check if the piece is a pawn and if it is white turn
+            if(piece.getX() == 0 && piece.isWhite()){ // check if the piece is on the last row
+               PieceType chosenType = piecePromotionChoice(); // prompt the user to choose a piece
                 return replacePawn(board,piece, chosenType);
 
-            } else if (piece.getX() == 7 && !piece.isWhite()){
-                PieceType chosenType = piecePromotionChoice();
+            } else if (piece.getX() == 7 && !piece.isWhite()){ // check if the piece is black and on its last row
+                PieceType chosenType = piecePromotionChoice(); // prompt the user to choose a piece
                 return replacePawn(board,piece, chosenType);
 
 
             }
-        } else if (!board.whiteTurn && piece.getType() == PieceType.PAWN){
+        } else if (!board.whiteTurn && piece.getType() == PieceType.PAWN){ // same as above but for black turn
             if(piece.getX() == 7 && piece.isWhite()){
                 PieceType chosenType = piecePromotionChoice();
                 return replacePawn(board,piece, chosenType);
@@ -247,16 +249,18 @@ public class ChessGameLogic implements IGameLogic {
      * @return Piece
      */
     private Piece replacePawn(ChessBoard board, Piece piece, PieceType chosenType) {
+        // Get the coordinates of the piece
         int x = piece.getX();
         int y = piece.getY();
         boolean isWhite = piece.isWhite();
-        board.getBoard().get(x).get(y).setPiece(null);
-
+        board.getBoard().get(x).get(y).setPiece(null); // remove the piece from the board
+        // Remove the piece from the appropriate list
         if (isWhite) {
             board.whitePieces.remove(piece);
         } else {
             board.blackPieces.remove(piece);
         }
+        //depending on the type of piece chosen, create a new piece, falling back on queen
         Piece newPiece;
         switch (chosenType){
             case QUEEN:
@@ -292,15 +296,16 @@ public class ChessGameLogic implements IGameLogic {
      * @return PieceType
      */
     public PieceType piecePromotionChoice(){
+        // Create a dialog to choose the piece type
         ChoiceDialog<String> dialog = new ChoiceDialog<>("Queen", Arrays.asList("Queen", "Rook", "Bishop", "Knight"));
         dialog.setTitle("Pawn Promotion");
         dialog.setHeaderText("Choose a piece for promotion");
         dialog.setContentText("Select piece:");
 
-        Optional<String> result = dialog.showAndWait();
-        if(result.isPresent()){
+        Optional<String> result = dialog.showAndWait(); // show the dialog and wait for a response
+        if(result.isPresent()){ // check if the user made a choice
             String piece = result.get();
-            switch (piece) {
+            switch (piece) { // check the choice and return the corresponding piece type
                 case "Queen":
                     return PieceType.QUEEN;
                 case "Rook":
@@ -321,7 +326,7 @@ public class ChessGameLogic implements IGameLogic {
      * This method checks if the game has ended
      * @return boolean
      */
-    @Override
+
     public boolean checkGameEnd() {
         boolean playerTurn = board.whiteTurn;
 
@@ -329,7 +334,7 @@ public class ChessGameLogic implements IGameLogic {
         ArrayList<Piece> activePieces = playerTurn ? board.whitePieces : board.blackPieces;
 
         // Check if that side is in checkmate
-        if (checkForCheckmate(board, activePieces, !playerTurn)) {
+        if (checkForCheckmate(board, activePieces, !playerTurn) || checkForForcedStalemate(board, activePieces, !playerTurn)) {
             // Possibly set winState to WIN or LOSS, etc.
             this.winState = WinState.WIN;
             return true;
@@ -347,52 +352,9 @@ public class ChessGameLogic implements IGameLogic {
      * This method gets the game end state
      * @return WinState
      */
-    @Override
+
     public WinState getGameEndState() {
         return winState;
     }
 
-    /**
-     * This method gets the game board
-     * @return AbstractBoard
-     */
-    @Override
-    public void updateBoard() {
-
-    }
-
-    /**
-     * This method receives a move
-     * @param board board to receive move
-     */
-    @Override
-    public void receiveMove(AbstractBoard board) {
-
-    }
-
-    /**
-     * This method shows an invalid move
-     */
-    @Override
-    public void showInvalidMove() {
-
-    }
-
-    /**
-     * This method shows a valid move
-     */
-    @Override
-    public AbstractBoard toBoard() {
-        return null;
-    }
-
-    /**
-     * This method sends a move to the network
-     * @param string move to send
-     * @return boolean
-     */
-    @Override
-    public boolean sendToNet(String string) {
-        return false;
-    }
 }

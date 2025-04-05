@@ -10,6 +10,9 @@ import project.data.authentication.User;
 import project.data.games.chess.ChessBoard;
 import project.data.games.chess.PieceType;
 import project.data.matchmaking.Match;
+import project.net.Message;
+import project.net.MessageType;
+import project.net.Observer;
 import project.net.Server;
 
 import java.util.Arrays;
@@ -56,5 +59,14 @@ public class ChessController extends AbstractGameController {
 		ChessBoard board = new ChessBoard(chessGrid);
 		board.initializePieces();
 	}
+
+	@Override
+	public void update(Message message) {
+		if (message.type == MessageType.RECEIVE_MOVE) {
+			ChessBoard.ChessMove move = (ChessBoard.ChessMove) message.data;
+			board.receiveMove(move);
+		}
+	}
+
 
 }

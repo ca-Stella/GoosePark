@@ -1,7 +1,6 @@
 package project.app.games;
 
 import javafx.fxml.FXML;
-import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ToggleGroup;
@@ -12,11 +11,11 @@ import project.app.LogoutButton;
 import project.app.MainMenuController;
 import project.app.authentication.LogInController;
 import project.app.games.chess.ChessController;
-import project.app.games.tictactoe.TicTacToeController;
-import project.app.authentication.LogInController;
 import project.app.matchmaking.ChallengePlayerController;
 import project.app.matchmaking.InQueueController;
 import project.app.profile.ProfileButton;
+import project.data.matchmaking.Match;
+import project.data.matchmaking.MatchManager;
 
 /**
  * GameSelectMenuController
@@ -45,7 +44,7 @@ public class GameSelectMenuController extends ListeningWindowController {
 	@FXML private Button logoutButton;
 	@FXML private Pane logoutPane;
 
-	private String selectedGame; // TODO: use GameType enum
+	private MatchManager.GameType selectedGame; // TODO: use GameType enum
 
 	public GameSelectMenuController(Stage stage) {
 		super(stage, "game-select-menu.fxml");
@@ -66,11 +65,12 @@ public class GameSelectMenuController extends ListeningWindowController {
 	 */
 	@FXML
 	protected void onLogOut() {
-		//TODO ANYTHING
-		//TODO insert logout-button
-
-		// Load login controller{
 		switchWindow(new LogInController(getStage()));
+	}
+
+	@FXML
+	protected void onBack() {
+		switchWindow(new MainMenuController(getStage()));
 	}
 
 	/**
@@ -96,30 +96,17 @@ public class GameSelectMenuController extends ListeningWindowController {
 
 	@FXML
 	protected void onSelectTicTacToe() {
-//		selectedGame = "tictactoe";
-		System.out.println("TicTacToe");
-		// TODO I wrote this just for now to test
-		switchWindow(new TicTacToeController(getStage(), null));
+		selectedGame = MatchManager.GameType.TIC_TAC_TOE;
 	}
 
 	@FXML
 	protected void onSelectConnect4() {
-//		selectedGame = "connect4";
-		System.out.println("C4");
-
+		selectedGame = MatchManager.GameType.CONNECT4;
 	}
 
 	@FXML
 	protected void onSelectChess() {
-//		selectedGame = "chess";
+		selectedGame = MatchManager.GameType.CHESS;
 		switchWindow(new ChessController(getStage(), null));
-		System.out.println("Chess");
-	}
-
-	@FXML
-	protected void onBackButton() {
-		// Load main menu controller
-		MainMenuController mainMenuController = new MainMenuController(getStage());
-		mainMenuController.start();
 	}
 }
