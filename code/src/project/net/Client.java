@@ -1,5 +1,6 @@
 package project.net;
 
+import javafx.application.Platform;
 import project.data.authentication.GameData;
 import project.data.authentication.User;
 import project.data.authentication.exceptions.InvalidEmailException;
@@ -111,7 +112,7 @@ public class Client {
             }
         } else {
             for (Observer observer : observerList) {
-                observer.update(response);
+                Platform.runLater(() -> observer.update(response));
             }
         }
     }
