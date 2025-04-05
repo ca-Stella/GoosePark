@@ -30,17 +30,17 @@ public class Connect4GameLogicTest {
     @Test
     void checkWinTest() {
         // Simulate a horizontal win for 'X'
-        board.dropPiece(0, ChipType.RED);
-        board.dropPiece(1, ChipType.RED);
-        board.dropPiece(2,ChipType.RED);
-        board.dropPiece(3,ChipType.RED);
+        board.dropPiece(0, ChipType.RED,true);
+        board.dropPiece(1, ChipType.RED,true);
+        board.dropPiece(2,ChipType.RED,true);
+        board.dropPiece(3,ChipType.RED,true);
 
         assertSame(WinState.WIN, gameLogic.getGameEndState());
     }
 
     @Test
     void updateBoardTest() {
-        board.dropPiece(0, ChipType.RED);
+        board.dropPiece(0, ChipType.RED,true);
         gameLogic.updateBoard();
         assertNotNull(gameLogic.getBoard().getTile(0, 6));
     }
@@ -52,7 +52,7 @@ public class Connect4GameLogicTest {
         gameLogic.updateBoard();
         Connect4Board old_board = gameLogic.getBoard();
         //change to board
-        board.dropPiece(0, ChipType.RED);
+        board.dropPiece(0, ChipType.RED,true);
         //update changes
         gameLogic.updateBoard();
 
