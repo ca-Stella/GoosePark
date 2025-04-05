@@ -161,6 +161,7 @@ public class Connect4Controller extends AbstractGameController {
     public void buttPressed(){
 
         setUI(!ui_enabled);
+        //board.unpackMove("");
     }
 
     public void gravityChipButtonPressed(){
@@ -177,10 +178,6 @@ public class Connect4Controller extends AbstractGameController {
         } else {
             bombChipButton.setDisable(true);
         }
-    }
-    @FXML
-    public void nopeChipButtonPressed(){
-        selectedChip = ChipType.NOPE;
     }
     @FXML
     public void defaultChipButtonPressed(){
@@ -202,6 +199,8 @@ public class Connect4Controller extends AbstractGameController {
 
     public void spinButtonPressed(){
         selectedChip = ChipType.NONE;
+        board.setGravity(Direction.values()[(int) (Math.random() * 4)]);
+        board.packLastMove(Action.GRAVITY_CHANGE,0,0);
     }
 
 

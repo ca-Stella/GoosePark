@@ -189,7 +189,7 @@ public class Connect4Board extends AbstractBoard {
             case NONE -> {
                 this.recent_action = a.toString();
             }
-            case DEFAULT -> {
+            case DEFAULT, BOMB -> {
                 this.recent_action = String.format("%s,%d", a.toString(),col);
             }
             case GRAVITY_CHANGE -> {
@@ -209,6 +209,7 @@ public class Connect4Board extends AbstractBoard {
      * @return latest move.
      */
     public String packedMove(){
+        System.out.println(recent_action);
         return this.recent_action;
     }
 
@@ -236,7 +237,7 @@ public class Connect4Board extends AbstractBoard {
 
                 //handlePlacementGravityChip(x,y,ChipType.GRAVITY,false);
             }
-            case DEFAULT -> {
+            case DEFAULT,BOMB -> {
 
                 y = Integer.parseInt(move_con[1]);//col
                 //TODO: drop chip animation for when we dont know end_row
@@ -393,6 +394,13 @@ public class Connect4Board extends AbstractBoard {
                 parent.getChildren().remove(fallingChip);
                 //set chip
                 board[end_row][end_col].setChip(chipType,isPlayer);
+                Action a = Action.DEFAULT;
+                switch (chipType){
+                    case BOMB ->  a = Action.BOMB;
+                    case GRAVITY -> a =Action.GRAVITY_CHIP;
+                    default -> a = Action.DEFAULT;
+                }
+                packLastMove(a,end_row,end_col);
 
                 //ALL SPECIAL CHIPS CAN GO HERE
                 switch(chipType){
@@ -647,7 +655,6 @@ public class Connect4Board extends AbstractBoard {
                 }else {
                     dropChipAnimation(row, col, chip, isPlayer);
                 }
-                packLastMove(Action.DEFAULT, row, col);
             }
         }
     }

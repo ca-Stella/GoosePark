@@ -9,5 +9,5 @@ package project.data.games.connect_four;
  * gravity chip requires exact coordinates for row and col while a normal chip only requires col)
  */
 public enum Action {
-    DEFAULT,GRAVITY_CHANGE,GRAVITY_CHIP,NONE
+    DEFAULT,GRAVITY_CHANGE,GRAVITY_CHIP,NONE,BOMB
 }
