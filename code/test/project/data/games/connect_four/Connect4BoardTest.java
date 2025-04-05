@@ -215,7 +215,7 @@ public class Connect4BoardTest {
         assertEquals(ChipType.GREEN, board.getTile(0,0).getChip());
     }
     @Test
-    void placeGravChip_WorksOnHOllow(){
+    void placeGravChip_WorksOnHollow(){
         board.setTile(4, 5, ChipType.HOLLOW, true);
         board.placeGravityChip(4, 5, true);
 
@@ -282,6 +282,17 @@ public class Connect4BoardTest {
         board.setTile(4,2, ChipType.GRAVITY, true);
         int dropRow = board.getDropRow(2);
         //chip should go above grav chip
+        assertEquals(3, dropRow);
+    }
+
+    @Test
+    void getDropRow_placesAboveTopmostGravityChip() {
+        board.setTile(6, 2, ChipType.GRAVITY, true);
+        board.setTile(4, 2, ChipType.GRAVITY, true);
+        board.setTile(3, 2, ChipType.NONE, true);
+        board.setTile(2, 2, ChipType.NONE, true);
+
+        int dropRow = board.getDropRow(2);
         assertEquals(3, dropRow);
     }
 

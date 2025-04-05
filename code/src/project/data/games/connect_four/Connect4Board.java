@@ -582,33 +582,37 @@ public class Connect4Board extends AbstractBoard {
      * @return the row index where the chip can be placed, or -1 if the column is full
      */
     public int getDropRow(int col) {
+        int topmostGravity = -1;
+
+        //find the highest gravity chip in the column
         for (int row = ROWS - 1; row >= 0; row--) {
             ChipType chip = board[row][col].getChip();
 
             if (chip == ChipType.GRAVITY) {
-                //scan upwards from grav to add to next available spot
-                for (int above = row - 1; above >= 0; above--) {
-                    if (board[above][col].isEmpty()) {
-                        return above;
-                    }
-                }
-                //no open tile above grav cannot place
-                return -1;
-            }
-
-            if (chip == ChipType.HOLLOW || chip == ChipType.NONE) {
-                //keep checking to make sure column does not have a gravity chip
-                continue;
+                //get highest most grav chip
+                topmostGravity = row;
             }
         }
-        //no gravity chip in column, return lowest possible row
+
+        // at least one grav chip in column
+        if (topmostGravity != -1) {
+            for (int above = topmostGravity - 1; above >= 0; above--) {
+                if (board[above][col].isEmpty()) {
+                    return above;
+                }
+            }
+            // nothing above the gravity chip is empty
+            return -1;
+        }
+
+        // No gravity chips found — fall to lowest open spot
         for (int row = ROWS - 1; row >= 0; row--) {
             ChipType chip = board[row][col].getChip();
             if (chip == ChipType.NONE || chip == ChipType.HOLLOW) {
                 return row;
             }
         }
-        //column full
+        // column full
         return -1;
     }
 
