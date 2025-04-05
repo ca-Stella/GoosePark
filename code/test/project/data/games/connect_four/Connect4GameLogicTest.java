@@ -19,8 +19,8 @@ public class Connect4GameLogicTest {
     @BeforeEach
     public void setUp(){
 
-        this.board = new Connect4Board(new GridPane(), ChipType.GREEN);
-        this.gameLogic = new Connect4GameLogic(board,"rules bby");
+        this.board = new Connect4Board(new GridPane());
+        this.gameLogic = new Connect4GameLogic(board,"rules bby",true);
     }
     @AfterEach
     public void tearDown(){
