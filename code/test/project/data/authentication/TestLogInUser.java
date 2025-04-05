@@ -32,7 +32,7 @@ public class TestLogInUser {
      */
     @Test
     public void loginMaxedLoginAttempts() {
-        User newUser = RegisterUser.registerAccount(System.currentTimeMillis() + "bob!#@", System.currentTimeMillis() + "bobsemail@gmail.com", "b0b____");
+        User newUser = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13), System.currentTimeMillis() + "bobsemail@gmail.com", "b0b____");
         RuntimeException exceptionThrown = null;
         int maxedNumberOfLoginAttempts = 5;
 
@@ -60,7 +60,7 @@ public class TestLogInUser {
      */
     @Test
     public void testCorrectLogin() {
-        User newUser = RegisterUser.registerAccount(System.currentTimeMillis() + "bob!#@", System.currentTimeMillis() + "bobsemail@gmail.com", "b0b____");
+        User newUser = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13), System.currentTimeMillis() + "bobsemail@gmail.com", "b0b____");
 
         try{
             User loggedInUser = LogInUser.login(newUser.getEmail(), "b0b____");
@@ -82,7 +82,7 @@ public class TestLogInUser {
      */
     @Test
     public void testInvalidEmailException() {
-        User newUser = RegisterUser.registerAccount(System.currentTimeMillis() + "bob!#@", System.currentTimeMillis() + "bobsemail@gmail.com", "b0b____");
+        User newUser = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13), System.currentTimeMillis() + "bobsemail@gmail.com", "b0b____");
 
         try {
             LogInUser.login("", "b0b____");

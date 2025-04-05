@@ -1,5 +1,6 @@
 package project.data.authentication;
 
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -10,6 +11,39 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 
 public class TestUser {
+    /**
+     * Clears the database after each unit test
+     *
+     * @author Jason Duong
+     */
+    @AfterEach
+    public void clearDatabase() {
+        assertTrue(Database.testingOnly_deleteAllUsersFromDB());
+    }
+
+    /**
+     * Tests if User.equals() correctly returns false
+     *
+     * @author Jason Duong
+     */
+    @Test
+    public void testEquals1() {
+        User user = RegisterUser.registerAccount("kpop_enjoyer", "I_LOVE_KPOP@gmail.com", "insert famous k-pop person's name here");
+        assertFalse(user.equals(null));
+    }
+
+    /**
+     * Tests if User.equals() correctly returns false
+     *
+     * @author Jason Duong
+     */
+    @Test
+    public void testEquals2() {
+        User user = RegisterUser.registerAccount("kpop_enjoyer", "I_LOVE_KPOP@gmail.com", "insert famous k-pop person's name here");
+        User user2 = RegisterUser.registerAccount("kpop_!!!!!!", "I_LOVE_KPOP2@gmail.com", "insert famous k-pop person's name here");
+
+        assertFalse(user.equals(user2));
+    }
 
 
     /**
@@ -33,8 +67,17 @@ public class TestUser {
     @Test
     public void testGetLoginAttempts() {
         User user = RegisterUser.registerAccount("emo_man", "emo-man@gmail.com", "123456+");
-        LogInUser.login("emo-man@gmail.com", "");
-        LogInUser.login("emo-man@gmail.com", "");
+
+        try{
+            LogInUser.login(user.getEmail(), "");
+        } catch (RuntimeException e){
+            try{
+                LogInUser.login(user.getEmail(), "");
+            } catch (RuntimeException a){
+                //do nothing
+            }
+        }
+
         assertEquals(2, user.getNumberOfLoginAttempts());
     }
 
@@ -47,6 +90,8 @@ public class TestUser {
     public void testGetWinCount() {
         User user = RegisterUser.registerAccount("hethe", "wawd@wawd.wawdd", "aowijfosijef+++++++++");
         User opponent = RegisterUser.registerAccount("fawfawf", "awodij@aoiwjoaiwjgoijseg.com", "aoijeg+_{{:FLE");
+
+        user = LogInUser.login(user.getEmail(), "aowijfosijef+++++++++");
 
         //--Add wins to user--
         UserInformationManager.changeGameHistory(user, new GameData(GameData.GameResult.WIN, "TTT0", 100, opponent.getUserID()));
@@ -66,9 +111,11 @@ public class TestUser {
         User user = RegisterUser.registerAccount("hethe", "wawd@wddd.wddd", "aowijfosijef+++++++++");
         User opponent = RegisterUser.registerAccount("fawfawf", "awodij@aoiwjoaiwjg.oijseg.com", "aoijeg+_{{:FLE");
 
+        user = LogInUser.login(user.getEmail(), "aowijfosijef+++++++++");
+
         //--Add losses to user--
-        UserInformationManager.changeGameHistory(user, new GameData(GameData.GameResult.DEFEAT, "TTT0", 100, opponent.getUserID()));
-        UserInformationManager.changeGameHistory(user, new GameData(GameData.GameResult.DEFEAT, "TTT1", 100, opponent.getUserID()));
+        UserInformationManager.changeGameHistory(user, new GameData(GameData.GameResult.DEFEAT, "TTT0", -1, opponent.getUserID()));
+        UserInformationManager.changeGameHistory(user, new GameData(GameData.GameResult.DEFEAT, "TTT1", -1, opponent.getUserID()));
         //----------------------
 
         assertEquals(2, user.getLossCount());//Asserts that the number of losses is equal to the number of losses added to the user
@@ -84,7 +131,7 @@ public class TestUser {
         User user = RegisterUser.registerAccount("hethe", "wooo@woo.wawd", "aowijfosijef+++++++++");
         User opponent = RegisterUser.registerAccount("fawfawf", "awodij@aoiwjoaiwjgoijseg.com", "aoijeg+_{{:FLE");
 
-        LogInUser.login("wooo@woo.wawd", "aowijfosijef+++++++++");
+        user = LogInUser.login(user.getEmail(), "aowijfosijef+++++++++");
 
         //--Add draws to user--
         UserInformationManager.changeGameHistory(user, new GameData(GameData.GameResult.DRAW, "TTT0", 100, opponent.getUserID()));

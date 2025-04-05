@@ -390,7 +390,7 @@ public class User implements Serializable {
         }
         //-----------------------------------------
 
-        return false;//Shouldn't reach this point but if it somehow does, returns false to be safe
+        return false;//If the two User objects are not equal
     }
     //--------------------
 }
