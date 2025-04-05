@@ -256,10 +256,10 @@ public class TicTacToeController extends AbstractGameController {
         super.update(message);
         if (message.type == MessageType.RECEIVE_MOVE){
             moveInfo = (TicTacToeMoveInfo) message.data;
-            if (moveInfo.getPiece() != myPiece) {
+ //           if (moveInfo.getPiece() != myPiece) {
                 playTurnFromMoveInfo();
                 enableValidButtons();
-            }
+ //           }
         }
 //        disableAllButtons(false);
     }
@@ -479,12 +479,12 @@ public class TicTacToeController extends AbstractGameController {
         super.switchTurn();
         // clear message field
         if (isPlayersTurn()) {
-            showMessage("Your turn!", "green");
+//            showMessage("Your turn!", "green");
             disableAllButtons(true);
             enableValidButtons();
 
         } else {
-            showMessage("Opponent's turn!", "purple");
+//            showMessage("Opponent's turn!", "purple");
             disableAllButtons(true);
         }
 

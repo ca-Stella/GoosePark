@@ -217,4 +217,12 @@ class TicTacToeGameLogicTest {
         TicTacToeMoveInfo moveInfo2 = new TicTacToeMoveInfo("4 2 0 1 1");
         game.updateBoard(moveInfo2);
     }
+
+    @Test
+    void testTTTGameLogicUpdateBoard2(){
+        board.swapMinis(Position.MID, Position.MIDLEFT);
+        TicTacToeMoveInfo moveInfo1 = new TicTacToeMoveInfo("4 1 1 4 4");
+        game.updateBoard(moveInfo1);
+
+    }
 }
