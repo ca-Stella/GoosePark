@@ -28,6 +28,10 @@
     -fx-font-size: 25px;
 }
 
+#gameName {
+    -fx-font: 96px "Doctor Soos Bold";
+}
+
 /* main-menu */
 /*.menuButtons {*/
 /*    -fx-font: 36px "Doctor Soos Bold";*/

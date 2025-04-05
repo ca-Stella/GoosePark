@@ -24,7 +24,7 @@
                      <HBox alignment="CENTER" maxHeight="180.0" minHeight="180.0" prefHeight="180.0" spacing="13.0">
                         <children>
                            <Button mnemonicParsing="false" prefHeight="180.0" prefWidth="180.0" text="Logo" />
-                           <Label prefHeight="208.0" prefWidth="475.0" text="GOOSE PARK">
+                           <Label fx:id="gameName" prefHeight="208.0" prefWidth="475.0" text="GOOSE PARK">
                               <font>
                                  <Font name="Doctor Soos Bold" size="96.0" />
                               </font>
