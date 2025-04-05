@@ -8,6 +8,7 @@ import project.data.authentication.RegisterUser;
 import project.data.authentication.User;
 import project.data.matchmaking.Match;
 import project.data.matchmaking.MatchManager;
+import project.data.matchmaking.QueueManager;
 import project.net.Client;
 import project.net.Message;
 import project.net.MessageType;
@@ -28,11 +29,11 @@ public class ttt_user2 extends Application implements Observer {
     public void start(Stage stage) throws Exception {
         this.stage = stage;
         Client.addObserver(this);
-        User user1 = Database.readUserFromDBWithEmail("happygoose1@gmail.com");
-        User user2 = Database.readUserFromDBWithEmail("pondismytrack@gmail.com");
+        User user1 = Database.readUserFromDBWithEmail("sillygoose1@hotmail.com");
+        User user2 = Database.readUserFromDBWithEmail("cute.goose@gmail.com");
         if (user1 == null) {
             try {
-                user1 = RegisterUser.registerAccount("HappyGoose", "happygoose1@gmail.com", "Happygoose123!");
+                user1 = RegisterUser.registerAccount("SillyGoose", "sillygoose1@hotmail.com", "Sillygoose123!");
                 Database.updateUserInfoDB(user1);
             } catch (Exception e) {
                 System.out.println(e.getMessage());
@@ -41,7 +42,7 @@ public class ttt_user2 extends Application implements Observer {
         }
         if (user2 == null) {
             try {
-                user2 = RegisterUser.registerAccount("AthleticGoose", "pondismytrack@gmail.com", "Athleticgoose123!");
+                user2 = RegisterUser.registerAccount("CuteGoose", "cute.goose@gmail.com", "Cutegoose123!");
                 Database.updateUserInfoDB(user2);
             } catch (Exception e) {
                 System.out.println(e.getMessage());
@@ -52,6 +53,7 @@ public class ttt_user2 extends Application implements Observer {
         ChatController controller = new ChatController(stage, user2.getUserID());
         controller.start();
         Client.joinQueue(user2, MatchManager.GameType.TIC_TAC_TOE);
+
 //        ArrayList<User> users = new ArrayList<>();
 //        users.add(user2);
 //        users.add(user1);
