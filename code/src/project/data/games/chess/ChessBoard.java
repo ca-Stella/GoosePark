@@ -404,13 +404,15 @@ public class ChessBoard extends AbstractBoard {
     public void receiveMove(ChessMove move) {
         // flip the move received so we the move will be made from the top.
         flipMove(move);
-        Piece piece = board.get(move.startX).get(move.startY).getPiece();
-        movePiece(move.endX, move.endY, piece);
+        Piece piece = board.get(move.startX).get(move.startY).getPiece(); // get piece that is supposed to move
+        movePiece(move.endX, move.endY, piece); // move piece so your board updates
+        // update the highlighting in case of someone in check
         updateHighlightingAfterMove(this, piece, move.endX, move.endY);
     }
 
     public record ChessMove(int startX, int startY, int endX, int endY) implements Serializable {
         public ChessMove(int startX, int startY, int endX, int endY) {
+            // what we are sending to the server, just a record of the start and end coordinates
             this.startX = startX;
             this.startY = startY;
             this.endX = endX;
@@ -420,6 +422,8 @@ public class ChessBoard extends AbstractBoard {
     }
 
     public ChessMove flipMove(ChessMove move) {
+        // when we receive a move, since both players will have their colour at the bottom we need to flip the coordinates
+        // this will ensure the "opponents" pieces will move from the top down
         int flippedStartX = 7 - move.startX;
         int flippedStartY = 7 - move.startY;
         int flippedEndX = 7 - move.endX;
@@ -430,6 +434,7 @@ public class ChessBoard extends AbstractBoard {
     public void updateHighlightingAfterMove(ChessBoard board,Piece piece, int x, int y) {
         int checks = chessGameLogic.checkForCheck(board, piece, x, y);
         // copy logic from clicking a tile. Depending on who's turn it is highlight that king/ unhighlight etc.
+        // as well as checking for end game should be pretty simple
     }
 }
 
