@@ -265,6 +265,9 @@ public class LeaderboardManager {
         }
 
         if (getWinRate) {
+            if (wins == 0 && losses == 0) {
+                return 0.00f;
+            }
             return Float.parseFloat(String.format("%.2f",(float) ( wins / (wins + losses) ) * 100));
         }
 
@@ -292,6 +295,9 @@ public class LeaderboardManager {
     public float calculateWinRate(User user) {
         int wins = user.getWinCount();
         int losses = user.getLossCount();
+        if (wins == 0 && losses == 0) {
+            return 0.00f;
+        }
         float winRate = (float) wins / (wins + losses);
         winRate = Float.parseFloat(String.format("%.2f", winRate));
         return winRate;
