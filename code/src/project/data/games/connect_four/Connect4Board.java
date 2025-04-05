@@ -231,7 +231,7 @@ public class Connect4Board extends AbstractBoard {
                 x = Integer.parseInt(move_con[1]);//row
                 y = Integer.parseInt(move_con[2]);//col
 
-                handlePlacementGravityChip(x,y,ChipType.GRAVITY,false);
+                //handlePlacementGravityChip(x,y,ChipType.GRAVITY,false);
             }
             case DEFAULT -> {
 
@@ -560,6 +560,7 @@ public class Connect4Board extends AbstractBoard {
      * @param col column
      * @return row index of bottom or -1 column full.
      */
+    //TODO: if this is being used when player rotates the board idk if it will work with gravity chip
     public int getBottom(int col) {
         for (int i = size-1; i >= 0 ; i--) {
 
@@ -570,17 +571,61 @@ public class Connect4Board extends AbstractBoard {
         return -1;
     }
 
+    public int getDropRow(int col) {
+        for (int row = ROWS - 1; row >= 0; row--) {
+            ChipType chip = board[row][col].getChip();
 
-    public void dropPiece(int col, ChipType chip){
-        //TODO: Drop the chip in the specified column at the bottom-most open point
+            if (chip == ChipType.GRAVITY) {
+                //scan upwards from grav to add to next available spot
+                for (int above = row - 1; above >= 0; above--) {
+                    if (board[above][col].isEmpty()) {
+                        return above;
+                    }
+                }
+                //no open tile above grav cannot place
+                return -1;
+            }
+
+            if (chip == ChipType.HOLLOW || chip == ChipType.NONE) {
+                //keep checking to make sure column does not have a gravity chip
+                continue;
+            }
+        }
+        //no gravity chip in column, return lowest possible row
+        for (int row = ROWS - 1; row >= 0; row--) {
+            ChipType chip = board[row][col].getChip();
+            if (chip == ChipType.NONE || chip == ChipType.HOLLOW) {
+                return row;
+            }
+        }
+        //column full
+        return -1;
+    }
+
+    public void dropPiece(int col, ChipType chip, boolean isPlayer){
+        //TODO: HANDLE regular/special chips except gravity
+        if (chip != ChipType.GRAVITY) {
+            int row = getDropRow(col);
+            if (row != -1) {
+                dropChipAnimation(row, col, chip, isPlayer);
+                packLastMove(Action.DEFAULT, row, col);
+            }
+        }
+    }
+
+    public void placeGravityChip(int row, int col, boolean isPlayer){
+        if (getTile(row, col).isEmpty()) {
+            setTile(row, col, ChipType.GRAVITY, isPlayer);
+            packLastMove(Action.GRAVITY_CHIP, row, col);
+            storeOnClickCoordinates(row, col);
+        }
     }
 
     boolean isColumnFull(int col){
-        //TODO: this will determine if a column is full when it returns -1, but it will have issues with gravity chips
-        //TODO: IN CASE YOU WANT TO USE IT. ( ◐ o ◑ )
-        int result = getBottom(col);
-        return result == -1;
-        //TODO: Check if chosen column is full
+        if (board[0][col].isEmpty()){
+            return false;
+        }
+        return true;
     }
 
     public void setGravity(Direction dir){
@@ -624,82 +669,27 @@ public class Connect4Board extends AbstractBoard {
        tile.setChip(c,isPlayer);
 
     }
+    //TODO: Special chip EVENTS HERE
 
-    /**
-     * Handles placement of NON anti gravity chip in specified column.
-     * Chip should fall to the lowest available position or stack directly on
-     * of a gravity chip if present.
-     * Special chips such as NOPE, EXPANSION, BOMB are treated like normal chips for placement purposes.
-     *
-     * @param col  the column index where the chip is to be dropped
-     * @param chip the chip type to be dropped (normal or special)
-     * @param isPlayer is this the player or the opponent?
-     */
-    public void handlePlacementNotGravityChip(int col, ChipType chip, boolean isPlayer){
-        //start from bottom of row going up (row 6 to 0)
-        for (int row = ROWS - 1; row >= 0 ; row--) {
-            //checks for empty tile
-            if (board[row][col].isEmpty()) {
-                //case 1: Column contains NO gravity Chip
-                if (row == ROWS - 1 || board[row + 1][col].getChip() != ChipType.GRAVITY) {
-                    dropChipAnimation(row,col,chip,isPlayer);
-                    break;
+    public void applyGravityToColumn(int col){
+        int writeRow = ROWS - 1;
+        for (int readRow = ROWS - 1; readRow >= 0; readRow--) {
+            ChipType chip = board[readRow][col].getChip();
+            boolean player = board[readRow][col].getPlayer();
+
+            //move all chips down EXCEPT gravity and empty ones
+            if (chip != ChipType.GRAVITY && chip != ChipType.HOLLOW && chip != ChipType.NONE) {
+                if (writeRow != readRow) {
+                    setTile(writeRow, col, chip, player);
+                    //clear position of old tile
+                    setTile(readRow, col, ChipType.NONE, true);
                 }
-            } else if (board[row][col].getChip() == ChipType.GRAVITY) {
-                //Case 2: gravity chip in column stack piece on top
-                //check within board dimensions (ie gravity chip isnt in top row)
-                //check piece above chip is empty
-                if((row - 1) >= 0 && board[row - 1][col].isEmpty()){
-                    //add chip above gravity piece
-                    dropChipAnimation(row - 1,col,chip,isPlayer);
-                    //TODO: reminder dropChipAni should work also for anti gravity chip
-                }
+                writeRow--;
+            } else if (chip == ChipType.GRAVITY) {
+                writeRow = readRow - 1;
             }
         }
     }
-
-    /**
-     * Handles placement of a GRAVITY chip (anti-gravity chip) in the specified position.
-     * The gravity chip stays exactly where the user clicks without falling.
-     * It will only place if the tile is empty.
-     *
-     * @param row  the row of the clicked tile
-     * @param col  the column of the clicked tile
-     * @param isPlayer  true if it's the player's chip, false for opponent
-     */
-    public void handlePlacementGravityChip(int row, int col, ChipType chip, boolean isPlayer){
-        storeOnClickCoordinates(row, col);
-
-        //only place piece if tile is empty or hollow chip (from hover feature)
-        if(board[row][col].isEmpty() || board[row][col].getChip() == ChipType.HOLLOW){
-            //place gravity chip
-            board[row][col].setChip(chip, isPlayer);
-        }
-    }
-
-    //TODO: temp name placeChip (i want to call it dropChip but do not want to remove Nicos work)
-    //TODO: Name is different now feel free to change it.
-    /**
-     * Attempts to drop a chip into the given column following the Connect 4 rules.
-     * The chip will fall to the lowest available position.
-     * Returns true if the chip was successfully placed, false if the column is full.
-     *
-     * @param col  the column index where the chip is to be dropped
-     * @param chip the chip type to be dropped (normal or special)
-     * @return true if the chip was placed successfully, false otherwise
-     */
-    public boolean placeChip(int col, ChipType chip, boolean isPlayer) {
-        //TODO: HANDLE regular/special chips except gravity
-        if(chip != ChipType.GRAVITY){
-            handlePlacementNotGravityChip(col, chip,isPlayer);
-            return true;
-        }
-        //TODO: add special chip triggers here ???
-        return false;
-    }
-
-    //TODO: Special chip EVENTS HERE
-
     /**
      * Triggers the Bomb Chip's special effect.
      * When a Bomb chip is placed, it will:
@@ -739,33 +729,30 @@ public class Connect4Board extends AbstractBoard {
                 }
             }
         }
+        //bomb falls if empty tile below it
+        if (bombRow + 1 < ROWS && getTile(bombRow + 1, bombCol).isEmpty()){
+            board[bombRow][bombCol].setChip(ChipType.NONE, isPlayer);
+            board[bombRow + 1][bombCol].setChip(ChipType.BOMB, isPlayer);
 
-        //2. If possible move bomb chip down 1
-//        if (bombRow + 1 < ROWS) {
-//            if (board[bombRow + 1][bombCol].getChip() == ChipType.NONE) {
-//                //move bomb down
-//                board[bombRow][bombCol].setChip(ChipType.NONE);
-//                board[bombRow + 1][bombCol].setChip(ChipType.BOMB);
-//            }
-//        }
+        }
+
+        //pull down chips affected by bomb
+        for (int c = bombCol - 1; c <= bombCol + 1; c++){
+            if (c >= 0 && c < COLS){
+                applyGravityToColumn(c);
+            }
+        }
     }
 
-    //TODO: BUGGGGGGG aftter bomb goes off...it doesnt allow placement of more chips on top(╥﹏╥) in the bomb radius
-    //TODO: sides are okay BUT NOT TOP TT
-
-    private void triggerSpecialChip(int row, int col, ChipType chip, boolean isPlayer){
+    protected void triggerSpecialChip(int row, int col, ChipType chip, boolean isPlayer){
         //trigger bomb if placed chip was bomb
         if (chip == ChipType.BOMB) {
             triggerBomb(row, col, isPlayer);
-        //if a bomb is placed on top of another bomb ... make sure it removes the bomb AND they do not stack
+            //if a bomb is placed on top of another bomb ... make sure it removes the bomb AND they do not stack
             //TODO:this triggers an error when landing at teh bottom row.
         } else if (board[row + 1][col].getChip() == ChipType.BOMB) {
             triggerBomb(row, col, isPlayer);
         }
 
-        //pull pieces down that mightve been affetced by bomb
-        if (chip != ChipType.GRAVITY) {
-            applyGravity(Direction.DOWN);
-        }
     }
 }

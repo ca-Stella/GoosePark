@@ -125,7 +125,7 @@ public class Connect4Tile {
      * @return confirmation T/F if empty
      */
     public boolean isEmpty(){
-        return chip == ChipType.NONE;
+        return chip == ChipType.NONE || chip == ChipType.HOLLOW;
     }
 
     /***
