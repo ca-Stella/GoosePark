@@ -22,8 +22,15 @@ public class Connect4Controller extends AbstractGameController {
 
     @FXML private GridPane c4GridPane;
     @FXML private Button mybutt;
-    @FXML private Button mybutt1;
     @FXML private ChipType selectedChip;
+
+    //Chips buttons
+    @FXML private Button gravityChipButton;
+    @FXML private Button bombChipButton;
+    @FXML private Button defaultChipButton;
+
+    //This controls ui enabled during turn.
+    static private boolean ui_enabled;
 
 
     public Connect4Controller(Stage stage, Match match) {
@@ -52,6 +59,10 @@ public class Connect4Controller extends AbstractGameController {
 
         //TODO: REMEMBER TO UPDATE THIS INITIAL STATE OF THE GAME TO THE CURRENT STARTING PLAYER FROM A MATCH.
         this.game = new Connect4GameLogic(board,rules.toString(),true);
+        selectedChip = ChipType.GREEN;
+        initGameControls();
+        //disable ui
+        ui_enabled = false;
         game.playTurn();
     }
 
@@ -60,140 +71,109 @@ public class Connect4Controller extends AbstractGameController {
         //init internal game requirements
         generateGame();
 
+    }
 
-        //get selected type of chip
-        //TODO: for when we make the lil chip menu thing at the bottom of the board
-        selectedChip = ChipType.GREEN;
+    /****
+     * This function initializes hover + click on the board
+     */
+    private void initGameControls() {
 
-        for (int row = 0; row < board.getBoardSize(); row++){
-            for (int col = 0; col < board.getBoardSize(); col++){
-                Connect4Tile tile = board.getTile(row, col);
+            for (int row = 0; row < board.getBoardSize(); row++) {
+                for (int col = 0; col < board.getBoardSize(); col++) {
+                    Connect4Tile tile = board.getTile(row, col);
 
-                int finalRow = row;
-                int finalCol = col;
+                    int finalRow = row;
+                    int finalCol = col;
 
-                tile.getStackPane().setOnMouseEntered(e -> {
-                    //show hover for non grav chips(bottom most row)
-                    if (selectedChip != ChipType.GRAVITY){
-                        int dropRow = board.getDropRow(finalCol);
-                        if (dropRow != -1){
-                            board.getTile(dropRow, finalCol).setChip(ChipType.HOLLOW, true);
+                    tile.getStackPane().setOnMouseEntered(e -> {
+                        if (ui_enabled) {
+                            //show hover for non grav chips(bottom most row)
+                            if (selectedChip != ChipType.GRAVITY) {
+                                int dropRow = board.getDropRow(finalCol);
+                                if (dropRow != -1) {
+                                    board.getTile(dropRow, finalCol).setChip(ChipType.HOLLOW, true);
+                                }
+                            } else {
+                                //hover for grav chip
+                                if (tile.getChip() == ChipType.NONE) {
+                                    tile.setChip(ChipType.HOLLOW, true);
+                                }
+                            }
+
+                            //column highlight
+                            for (int r = 0; r < board.getBoardSize(); r++) {
+                                board.getTile(r, finalCol).getStackPane().setStyle("-fx-background-color: rgba(0,0,255,0.2)");
+                            }
                         }
-                    } else {
-                        //hover for grav chip
-                        if (tile.getChip() == ChipType.NONE){
-                            tile.setChip(ChipType.HOLLOW, true);
+                    });
+
+                    tile.getStackPane().setOnMouseExited(e -> {
+                        if (ui_enabled) {
+                            //clear hollow chips
+                            for (int r = 0; r < board.getBoardSize(); r++) {
+                                Connect4Tile t = board.getTile(r, finalCol);
+                                if (t.getChip() == ChipType.HOLLOW) {
+                                    t.setChip(ChipType.NONE, true);
+                                }
+
+                                //remove column highluigt
+                                t.getStackPane().setStyle("-fx-background-color: transparent;");
+                            }
                         }
-                    }
+                    });
 
-                    //column highlight
-                    for (int r = 0; r < board.getBoardSize(); r++){
-                        board.getTile(r, finalCol).getStackPane().setStyle("-fx-background-color: rgba(0,0,255,0.2)");
-                    }
-                });
+                    //place grav chip or drop piece in column
+                    tile.getStackPane().setOnMouseClicked(e -> {
+                        if (ui_enabled) {
+                            board.storeOnClickCoordinates(finalRow, finalCol);
 
-                tile.getStackPane().setOnMouseExited(e -> {
-                   //clear hollow chips
-                   for (int r = 0; r < board.getBoardSize(); r++){
-                       Connect4Tile t = board.getTile(r, finalCol);
-                       if (t.getChip() == ChipType.HOLLOW){
-                           t.setChip(ChipType.NONE,true);
-                       }
+                            if (selectedChip == ChipType.GRAVITY) {
+                                board.placeGravityChip(finalRow, finalCol, true);
+                            } else {
+                                board.dropPiece(finalCol, selectedChip, true);
+                            }
+                        }
+                    });
 
-                       //remove column highluigt
-                       t.getStackPane().setStyle("-fx-background-color: transparent;");
-                   }
-                });
-
-                //place grav chip or drop piece in column
-                tile.getStackPane().setOnMouseClicked(e -> {
-                    board.storeOnClickCoordinates(finalRow, finalCol);
-
-                    if (selectedChip == ChipType.GRAVITY){
-                        board.placeGravityChip(finalRow, finalCol, true);
-                    } else {
-                        board.dropPiece(finalCol, selectedChip, true);
-                    }
-                });
-
-                c4GridPane.add(tile.getStackPane(), col, row);
+                    c4GridPane.add(tile.getStackPane(), col, row);
+                }
             }
-        }
+
     }
 
     @FXML
     public void buttPressed(){
 
-        //board.dropChipAnimation(3,ChipType.YELLOW);
-//        System.out.println(board.packedMove());
-//        board.packLastMove(Action.GRAVITY_CHIP,1,0);
-//        board.packLastMove(Action.DEFAULT,1,0);
-//        board.setGravity(Direction.LEFT);
-//        board.packLastMove(Action.GRAVITY_CHANGE,1,0);
-
-//        board.unpackMove("DEFAULT,4");
-//        board.packLastMove(Action.DEFAULT,0,0);
-//        board.unpackMove(board.packedMove());
-//        board.getBoard()[1][6].setChip(ChipType.GREEN);
-
-        //testing bomb implementation
-        board.setTile(6,3,ChipType.RED,false);
-        board.setTile(6,2,ChipType.GREEN,true);
-        board.setTile(6,4,ChipType.GREEN,true);
-        board.setTile(5,4,ChipType.RED,false);
-        board.setTile(4,4,ChipType.RED,false);
-        board.setTile(5,2,ChipType.RED,false);
-        board.setTile(4,2,ChipType.RED,false);
-        //board.handlePlacementNotGravityChip(3,ChipType.GREEN,true);
-
-
-    }
-    @FXML
-    public void buttPressed1() {
-
-        //board.applyGravity(Direction.LEFT);
-        //board.dropChipAnimation(5,1,ChipType.RED,Direction.LEFT);
-
-        //board.dropChipAnimation(3,3,ChipType.RED,Direction.UP);
-
-        //testing bomb implementation
-
-       // board.handlePlacementNotGravityChip(3,ChipType.RED,false);
-        //board.handlePlacementNotGravityChip(3,ChipType.BOMB,false);
+        setUI(!ui_enabled);
     }
 
-
-    //creating buttons for button menu
-
-    @FXML
-    private Button gravityChipButton;
-    @FXML
     public void gravityChipButtonPressed(){
         selectedChip = ChipType.GRAVITY;
     }
-
-    @FXML
-    private Button bombChipButton;
     @FXML
     public void bombChipButtonPressed(){
         selectedChip = ChipType.BOMB;
     }
-
-    @FXML
-    private Button nopeChipButton;
     @FXML
     public void nopeChipButtonPressed(){
         selectedChip = ChipType.NOPE;
     }
-
-
-    //TODO: not sure how we are separating player vs opponent colour schemes
-    @FXML
-    private Button defaultChipButton;
-
     @FXML
     public void defaultChipButtonPressed(){
         selectedChip = ChipType.GREEN;
+    }
+
+    /***
+     * Enable or Disable the ui this will be tracked by player turn
+     * @param urTurn is it your turn?
+     */
+     public void setUI(boolean urTurn){
+        ui_enabled = urTurn;
+        //disable buttons
+         gravityChipButton.setDisable(!urTurn);
+         bombChipButton.setDisable(!urTurn);
+         defaultChipButton.setDisable(!urTurn);
+
     }
 
 }

@@ -79,12 +79,14 @@ public class Connect4Board extends AbstractBoard {
         this.recent_action ="NONE";
         for (int i = 0; i < size ; i++) {
             for (int j = 0; j < size; j++) {
-                this.board[i][j] = new Connect4Tile(i,j,playerChips,opponentChips,tile_img,player_chip);
+                this.board[i][j] = new Connect4Tile(i,j,playerChips,opponentChips,tile_img);
                 int x = i;
                 int y = j;
                 this.board[i][j].getStackPane().setOnMouseClicked(event -> storeOnClickCoordinates(x,y));
             }
         }
+
+
     }
 
     public ChipType getPlayer_chip() {
@@ -742,7 +744,7 @@ public class Connect4Board extends AbstractBoard {
         int writeRow = ROWS - 1;
         for (int readRow = ROWS - 1; readRow >= 0; readRow--) {
             ChipType chip = board[readRow][col].getChip();
-            boolean player = board[readRow][col].getPlayer();
+            Boolean player = board[readRow][col].getPlayer();
 
             //move all chips down EXCEPT gravity and empty ones
             if (chip != ChipType.GRAVITY && chip != ChipType.HOLLOW && chip != ChipType.NONE) {
@@ -834,4 +836,5 @@ public class Connect4Board extends AbstractBoard {
         }
 
     }
+
 }

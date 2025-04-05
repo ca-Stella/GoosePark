@@ -28,8 +28,7 @@
             <RowConstraints maxHeight="-Infinity" minHeight="-Infinity" prefHeight="50.0" vgrow="SOMETIMES" />
         </rowConstraints>
       </GridPane>
-      <Button fx:id="mybutt" layoutX="68.0" layoutY="27.0" mnemonicParsing="false" onAction="#buttPressed" text="Button" />
-      <Button fx:id="mybutt1" layoutX="142.0" layoutY="27.0" mnemonicParsing="false" onAction="#buttPressed1" text="hola" />
+      <Button fx:id="mybutt" layoutX="347.0" layoutY="14.0" mnemonicParsing="false" onAction="#buttPressed" text="Test" />
        <Button fx:id="gravityChipButton" layoutX="27.0" layoutY="450.0" mnemonicParsing="false" onAction="#gravityChipButtonPressed" text="grav" />
        <Button fx:id="bombChipButton" layoutX="100.0" layoutY="450.0" mnemonicParsing="false" onAction="#bombChipButtonPressed" text="bomb" />
        <Button fx:id="defaultChipButton" layoutX="175.0" layoutY="450.0" mnemonicParsing="false" onAction="#defaultChipButtonPressed" text="reg" />

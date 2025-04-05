@@ -34,9 +34,10 @@ public class Connect4Tile {
     private int row;
     private int col;
     private ChipType chip; //current chip on this tile
-    private boolean isPlayer; //player or opponent?
+    private Boolean isPlayer; //player or opponent?
 
-    public Connect4Tile(int row, int col, Map<ChipType,Image> player_images, Map<ChipType,Image> opponent_images, Image tile_img, ChipType player_chip){
+    public Connect4Tile(int row, int col, Map<ChipType,Image> player_images, Map<ChipType,Image> opponent_images, Image tile_img){
+        isPlayer = null;
         this.row = row;
         this.col = col;
 
@@ -67,7 +68,7 @@ public class Connect4Tile {
      *
      * @return true for this is player, false for is opponent;
      */
-    public boolean getPlayer() {
+    public Boolean getPlayer() {
         return isPlayer;
     }
 
@@ -152,14 +153,6 @@ public class Connect4Tile {
         return stackPane;
     }
 
-    //getter for chip view for hover function
-    public ImageView getChip_view() {
-        return chip_view;
-    }
-    //getter to get hollow png from array list that is private here
-    public Map<ChipType,Image> getPlayerImages() {
-        return player_imgs;
-    }
 
 
 

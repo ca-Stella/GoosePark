@@ -16,7 +16,7 @@ public class Connect4TileTest {
         Image chip_red = new Image(Objects.requireNonNull(Connect4TileTest.class.getResourceAsStream("/project/app/games/connect_four/resources/chip_red.png")));
         Image chip_yellow = new Image(Objects.requireNonNull(Connect4TileTest.class.getResourceAsStream("/project/app/games/connect_four/resources/chip_yellow.png")));
         Image tile_img = new Image(Objects.requireNonNull(Connect4TileTest.class.getResourceAsStream("/project/app/games/connect_four/resources/tile.png")));
-        tile = new Connect4Tile(0,0,null,null,tile_img,ChipType.RED);
+        tile = new Connect4Tile(0,0,null,null,tile_img);
     }
 
     @AfterEach
