@@ -63,6 +63,7 @@ public class Connect4Controller extends AbstractGameController {
         initGameControls();
         //disable ui
         ui_enabled = false;
+        setUI(ui_enabled);
         game.playTurn();
     }
 
