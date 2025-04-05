@@ -1,5 +1,6 @@
 package project.app.games.connect_four;
 
+import javafx.scene.control.Label;
 import javafx.stage.Stage;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
@@ -28,6 +29,14 @@ public class Connect4Controller extends AbstractGameController {
     @FXML private Button gravityChipButton;
     @FXML private Button bombChipButton;
     @FXML private Button defaultChipButton;
+
+    //counter labels for special buttons
+    @FXML private Label bombChipCounter;
+    @FXML private Label gravityChipCounter;
+    //counters amount for special buttons
+    private int bombChipsLeft = 2;
+    private int gravityChipsLeft = 1;
+
 
     //This controls ui enabled during turn.
     static private boolean ui_enabled;
@@ -130,8 +139,14 @@ public class Connect4Controller extends AbstractGameController {
 
                             if (selectedChip == ChipType.GRAVITY) {
                                 board.placeGravityChip(finalRow, finalCol, true);
+                                gravityChipsLeft--;
+                                gravityChipCounter.setText(String.valueOf(gravityChipsLeft));
                             } else {
                                 board.dropPiece(finalCol, selectedChip, true);
+                                if (selectedChip == ChipType.BOMB) {
+                                    bombChipsLeft--;
+                                    bombChipCounter.setText(String.valueOf(bombChipsLeft));
+                                }
                             }
                         }
                     });
@@ -149,11 +164,19 @@ public class Connect4Controller extends AbstractGameController {
     }
 
     public void gravityChipButtonPressed(){
-        selectedChip = ChipType.GRAVITY;
+        if (gravityChipsLeft > 0){
+            selectedChip = ChipType.GRAVITY;
+        }else {
+            gravityChipButton.setDisable(true);
+        }
     }
     @FXML
     public void bombChipButtonPressed(){
-        selectedChip = ChipType.BOMB;
+        if (bombChipsLeft > 0) {
+            selectedChip = ChipType.BOMB;
+        } else {
+            bombChipButton.setDisable(true);
+        }
     }
     @FXML
     public void nopeChipButtonPressed(){
@@ -176,5 +199,11 @@ public class Connect4Controller extends AbstractGameController {
          defaultChipButton.setDisable(!urTurn);
 
     }
+
+    public void spinButtonPressed(){
+        selectedChip = ChipType.NONE;
+    }
+
+
 
 }
