@@ -23,6 +23,7 @@ public class Connect4Board extends AbstractBoard {
     private GridPane gripPane;
     private String recent_action;
     private Direction gravity_dir;
+    private boolean isTesting = false;
 
     public int getClk_row() {
         return clk_x;
@@ -571,6 +572,15 @@ public class Connect4Board extends AbstractBoard {
         return -1;
     }
 
+
+    /**
+     * Gets the row index where a chip can be dropped in the specified column.
+     * Takes into account gravity chips. If a gravity chip exists in the column,
+     * the chip will be placed above the gravity chip if space is available.
+     *
+     * @param col the column index to check
+     * @return the row index where the chip can be placed, or -1 if the column is full
+     */
     public int getDropRow(int col) {
         for (int row = ROWS - 1; row >= 0; row--) {
             ChipType chip = board[row][col].getChip();
@@ -602,17 +612,49 @@ public class Connect4Board extends AbstractBoard {
         return -1;
     }
 
+    /**
+     * Sets the testing mode for the board.
+     * When enabled, bypasses animations for chip placement during tests.
+     * literally just for drop piece since i call dropchipanimation
+     *
+     * @param testing true to enable testing mode, false otherwise
+     */
+    public void setTesting(boolean testing){
+        this.isTesting = testing;
+    }
+
+
+    /**
+     * Drops a chip into the specified column according to Connect 4 gravity rules.
+     * If in testing mode, it directly sets the chip without animation.
+     *
+     * @param col      the column index where the chip should be dropped
+     * @param chip     the type of chip being dropped
+     * @param isPlayer true if the chip belongs to the player; false if opponent
+     */
     public void dropPiece(int col, ChipType chip, boolean isPlayer){
-        //TODO: HANDLE regular/special chips except gravity
         if (chip != ChipType.GRAVITY) {
             int row = getDropRow(col);
             if (row != -1) {
-                dropChipAnimation(row, col, chip, isPlayer);
+                if (isTesting){
+                    setTile(row, col, chip, isPlayer);
+                }else {
+                    dropChipAnimation(row, col, chip, isPlayer);
+                }
                 packLastMove(Action.DEFAULT, row, col);
             }
         }
     }
 
+
+    /**
+     * Places a gravity chip at the specified location if the tile is empty.
+     * Also updates the stored coordinates and packs the move for network sending.
+     *
+     * @param row      the row index to place the gravity chip
+     * @param col      the column index to place the gravity chip
+     * @param isPlayer true if the chip belongs to the player; false if opponent
+     */
     public void placeGravityChip(int row, int col, boolean isPlayer){
         if (getTile(row, col).isEmpty()) {
             setTile(row, col, ChipType.GRAVITY, isPlayer);
@@ -621,6 +663,13 @@ public class Connect4Board extends AbstractBoard {
         }
     }
 
+
+    /**
+     * Checks if the specified column is full.
+     *
+     * @param col the column index to check
+     * @return true if the column is full; false otherwise
+     */
     boolean isColumnFull(int col){
         if (board[0][col].isEmpty()){
             return false;
@@ -669,8 +718,22 @@ public class Connect4Board extends AbstractBoard {
        tile.setChip(c,isPlayer);
 
     }
-    //TODO: Special chip EVENTS HERE
 
+    /**Special chip EVENTS HERE
+     * (,,>ヮ<,,)!
+     * ♡⸜(˶˃ ᵕ ˂˶)⸝♡
+     */
+
+
+    /**
+     * Applies vertical gravity to a specific column, causing all non-empty,
+     * non-gravity chips to fall to the lowest available positions in the column.
+     *
+     * Gravity chips remain fixed in their positions and act as barriers — chips
+     * cannot pass through or move past them. Hollow and empty tiles are ignored.
+     *
+     * @param col the index of the column on which gravity should be applied
+     */
     public void applyGravityToColumn(int col){
         int writeRow = ROWS - 1;
         for (int readRow = ROWS - 1; readRow >= 0; readRow--) {
@@ -690,6 +753,8 @@ public class Connect4Board extends AbstractBoard {
             }
         }
     }
+
+
     /**
      * Triggers the Bomb Chip's special effect.
      * When a Bomb chip is placed, it will:
@@ -744,12 +809,22 @@ public class Connect4Board extends AbstractBoard {
         }
     }
 
+    /**
+     * Triggers a special effect when a special chip is placed.
+     *
+     * If the chip is a bomb, it explodes.
+     * If placed on top of a bomb, it also triggers the bomb.
+     *
+     * @param row the row where the chip was placed
+     * @param col the column where the chip was placed
+     * @param chip the type of chip placed
+     * @param isPlayer true if placed by the player, false if by opponent
+     */
     protected void triggerSpecialChip(int row, int col, ChipType chip, boolean isPlayer){
         //trigger bomb if placed chip was bomb
         if (chip == ChipType.BOMB) {
             triggerBomb(row, col, isPlayer);
             //if a bomb is placed on top of another bomb ... make sure it removes the bomb AND they do not stack
-            //TODO:this triggers an error when landing at teh bottom row.
         } else if (board[row + 1][col].getChip() == ChipType.BOMB) {
             triggerBomb(row, col, isPlayer);
         }

@@ -1,4 +1,5 @@
 package project.data.games.connect_four;
+import javafx.scene.layout.GridPane;
 import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -7,10 +8,16 @@ import static org.junit.jupiter.api.Assertions.*;
 public class Connect4BoardTest {
 
     private Connect4Board board;
+    ChipType green = ChipType.GREEN;
+    ChipType red = ChipType.RED;
+    ChipType grav = ChipType.GRAVITY;
+    ChipType bomb = ChipType.BOMB;
+    ChipType none = ChipType.NONE;
 
     @BeforeEach
     public void setUp(){
-        //board = new Connect4Board();
+        this.board = new Connect4Board(new GridPane());
+        board.setTesting(true);
     }
 
     @AfterEach
@@ -19,21 +26,300 @@ public class Connect4BoardTest {
     }
 
     @Test
-    public void testDropPiecePlacement(){
-        board.dropPiece(0, ChipType.RED);
+    void applyGravToColumn_OnlyGravChipNoMovement(){
+        board.setTile(4,6, grav, true);
+        board.applyGravityToColumn(6);
+        assertEquals(grav, board.getTile(4, 6).getChip());
+
     }
 
     @Test
-    public void testIsColumnFull(){
-        assertFalse(board.isColumnFull(7));
+    void applyGravToColumn_MovesChipsDownNoGrav(){
+        board.setTile(2,1, green, true);
+        board.setTile(3,1, green, true);
+        board.setTile(4,1, green, true);
+        board.setTile(5,1, green, true);
+
+        board.applyGravityToColumn(1);
+
+        assertEquals(none, board.getTile(2, 1).getChip());
+        assertEquals(green, board.getTile(3, 1).getChip());
+        assertEquals(green, board.getTile(4, 1).getChip());
+        assertEquals(green, board.getTile(5, 1).getChip());
+        assertEquals(green, board.getTile(6, 1).getChip());
+    }
+    @Test
+    void applyGravToColumn_GravChipWithChipAboveIt(){
+        board.setTile(1,5, green, true);
+        board.setTile(2,5, grav, true);
+        board.setTile(4,5, green, true);
+
+        board.applyGravityToColumn(5);
+
+        assertEquals(green, board.getTile(1, 5).getChip());
+        assertEquals(grav, board.getTile(2, 5).getChip());
+        assertEquals(green, board.getTile(6, 5).getChip());
     }
 
     @Test
-    public void testISValidMoveOnEmptyColumn(){
-        assertTrue(board.isValidMove());
+    void applyGravToColumn_MultipleGravChips(){
+        board.setTile(3, 4, grav, true);
+        board.setTile(4, 4, green, true);
+        board.setTile(5, 4, grav, true);
+        board.setTile(0, 4, red, true);
+
+        board.applyGravityToColumn(4);
+
+        assertEquals(grav, board.getTile(5, 4).getChip());
+        assertEquals(red, board.getTile(2, 4).getChip());
+        assertEquals(grav, board.getTile(3, 4).getChip());
+        assertEquals(green, board.getTile(4, 4).getChip());
     }
 
     @Test
-    public void testSetGravity(){
+    void applyGravToColumn_EmptyColumn(){
+        board.applyGravityToColumn(0);
+        for (int row = 0; row < 7; row++){
+            assertEquals(none, board.getTile(row, 0).getChip());
+        }
     }
+
+    @Test
+    void triggerBomb_RemoveAllSurroundingChip8Total(){
+        board.setTile(6, 2, green, true);
+        board.setTile(5, 2, green, true);
+        board.setTile(4, 2, green, true);
+        board.setTile(6, 3, green, true);
+        board.setTile(5, 4, green, true);
+        board.setTile(4, 4, green, true);
+        board.setTile(6, 4, green, true);
+        board.setTile(5, 3, bomb, true);
+
+        board.triggerBomb(5,3, true);
+
+        assertEquals(bomb, board.getTile(6, 3).getChip());
+
+        for (int row = 4; row < 7; row++){
+            for (int col = 2; col < 3; col++){
+                assertEquals(none, board.getTile(row, col).getChip());
+            }
+
+        }
+        for (int row = 4; row < 7; row++){
+            for (int col = 4; col < 5; col++){
+                assertEquals(none, board.getTile(row, col).getChip());
+            }
+        }
+        assertEquals(none, board.getTile(5, 3).getChip());
+    }
+
+    @Test
+    void triggerBomb_NoChipsToRemove(){
+        board.setTile(6, 3, bomb, true);
+        board.triggerBomb(6, 3, true);
+
+        for (int row = 0; row < 7; row++){
+            for (int col = 0; col < 3; col++){
+                assertEquals(none, board.getTile(row, col).getChip());
+            }
+        }
+        for (int row = 0; row < 6; row++){
+            for (int col = 3; col < 4; col++){
+                assertEquals(none, board.getTile(row, col).getChip());
+            }
+        }
+        assertEquals(bomb, board.getTile(6, 3).getChip());
+
+        for (int row = 0; row < 7; row++){
+            for (int col = 4; col < 7; col++){
+                assertEquals(none, board.getTile(row, col).getChip());
+            }
+        }
+    }
+
+    @Test
+    void triggerBomb_RemovesGravityChip_ChipsAboveFallDown() {
+        board.setTile(6, 1, green, true);
+        board.setTile(5, 1, bomb, true);
+        board.setTile(4, 2, grav, true);
+        board.setTile(3, 2, green, true);
+        board.setTile(2, 2, green, true);
+        board.setTile(1, 2, green, true);
+        board.setTile(1, 0, grav, true);
+
+        board.triggerBomb(5, 1, true);
+
+        assertEquals(grav, board.getTile(1, 0).getChip());
+        assertEquals(bomb, board.getTile(6, 1).getChip());
+        assertEquals(green, board.getTile(5, 2).getChip());
+        assertEquals(green, board.getTile(5, 2).getChip());
+        assertEquals(green, board.getTile(4, 2).getChip());
+        assertEquals(none, board.getTile(3, 2).getChip());
+        assertEquals(none, board.getTile(2, 2).getChip());
+        assertEquals(none, board.getTile(1, 2).getChip());
+        assertEquals(none, board.getTile(1, 5).getChip());
+
+    }
+
+
+    @Test
+    void triggerSpecialChip_triggersOnPlacedBomb() {
+        board.setTile(4, 2, green, true);
+        board.setTile(5, 3, bomb, true);
+        board.setTile(4, 4, green, true);
+        board.setTile(6, 3, bomb, true);
+
+        board.triggerSpecialChip(5, 3, bomb, true);
+
+        for (int row = 0; row < 7; row++){
+            for (int col = 2; col < 3; col++){
+                assertEquals(none, board.getTile(row, col).getChip());
+            }
+        }
+
+        for (int row = 0; row < 6; row++){
+            for (int col = 3; col < 4; col++){
+                assertEquals(none, board.getTile(row, col).getChip());
+            }
+        }
+        assertEquals(bomb, board.getTile(6, 3).getChip());
+
+        for (int row = 0; row < 7; row++){
+            for (int col = 4; col < 5; col++){
+                assertEquals(none, board.getTile(row, col).getChip());
+            }
+        }
+    }
+
+    @Test
+    void isColumnFull_TRUE(){
+        board.setTile(0, 0, green, true);
+        assertTrue(board.isColumnFull(0));
+    }
+    @Test
+    void isColumnFull_False(){
+        board.setTile(5, 6, grav, true);
+        assertFalse(board.isColumnFull(6));
+    }
+
+    @Test
+    void placeGravChip_ValidPlacement(){
+        board.placeGravityChip(3, 3, true);
+        assertEquals(ChipType.GRAVITY, board.getTile(3,3).getChip());
+    }
+    @Test
+    void placeGravChip_OnTileWithChipAlreadyPlaced(){
+        board.setTile(0, 0, ChipType.GREEN, true);
+
+        board.placeGravityChip(0, 0, true);
+        assertEquals(ChipType.GREEN, board.getTile(0,0).getChip());
+    }
+    @Test
+    void placeGravChip_WorksOnHOllow(){
+        board.setTile(4, 5, ChipType.HOLLOW, true);
+        board.placeGravityChip(4, 5, true);
+
+        assertEquals(ChipType.GRAVITY, board.getTile(4,5).getChip());
+    }
+    @Test
+    void testPlaceGravityChip_RecordsClickCoordinates() {
+        board.placeGravityChip(6, 2, true);
+        assertEquals(6, board.getClk_row());
+        assertEquals(2, board.getClk_col());
+    }
+
+    @Test
+    void testPlaceGravityChip_SetsLastMoveToGravityChip() {
+        board.placeGravityChip(0, 3, true);
+        String move = board.packedMove();
+
+        assertEquals("GRAVITY_CHIP,0,3", move);
+    }
+
+    @Test
+    void dropPiece_placesRegularChipAtBottom() {
+        board.dropPiece(3, green, true);
+        assertEquals(green, board.getTile(6, 3).getChip());
+    }
+    @Test
+    void dropPiece_stacksAboveOtherChip() {
+        board.dropPiece(3, green, true);
+        board.dropPiece(3, red, true);
+
+        assertEquals(green, board.getTile(6, 3).getChip());
+        assertEquals(red, board.getTile(5, 3).getChip());
+    }
+    @Test
+    void dropPiece_FullColumn() {
+        for (int row = 0; row < 7; row++) {
+            board.setTile(row, 4, green, true);
+        }
+
+        board.dropPiece(4, red, true);
+
+        assertEquals(green, board.getTile(0, 4).getChip());
+    }
+
+    @Test
+    void dropPiece_ignoresGravityChip() {
+        board.dropPiece(5, grav, true);
+        assertEquals(none, board.getTile(6, 5).getChip());
+    }
+
+    @Test
+    void dropPiece_landsOnTopOfGravityChip() {
+        board.setTile(4, 1, grav, true);
+
+        board.dropPiece(1, green, true);
+
+        assertEquals(green, board.getTile(3, 1).getChip());
+        assertEquals(grav, board.getTile(4, 1).getChip());
+    }
+
+
+    @Test
+    void getDropRow_WithGravityChip(){
+        board.setTile(4,2, ChipType.GRAVITY, true);
+        int dropRow = board.getDropRow(2);
+        //chip should go above grav chip
+        assertEquals(3, dropRow);
+    }
+
+
+    @Test
+    void getDropRow_NoGravityChip(){
+        board.setTile(6,3, ChipType.NONE, true);
+        int row = board.getDropRow(3);
+        assertEquals(6, row);
+    }
+
+    @Test
+    void getDropRow_GravityChipRow0(){
+        board.setTile(0,0, ChipType.GRAVITY, true);
+        int row = board.getDropRow(0);
+        assertEquals(-1, row);
+    }
+
+    @Test
+    void getDropRow_GravityChipWithMoreChipsAbove(){
+        board.setTile(5,5, ChipType.GRAVITY, true);
+        board.setTile(4,5, ChipType.GREEN, true);
+        board.setTile(3,5, ChipType.GREEN, true);
+        int row = board.getDropRow(5);
+        assertEquals(2, row);
+    }
+
+    @Test
+    void getDropRow_FullCol(){
+        board.setTile(0,1, ChipType.GREEN, true);
+        board.setTile(1,1, ChipType.GREEN, true);
+        board.setTile(2,1, ChipType.GREEN, true);
+        board.setTile(3,1, ChipType.GREEN, true);
+        board.setTile(4,1, ChipType.GREEN, true);
+        board.setTile(5,1, ChipType.GREEN, true);
+        board.setTile(6,1, ChipType.GREEN, true);
+        int row = board.getDropRow(1);
+        assertEquals(-1, row);
+    }
+
 }
