@@ -1,23 +1,18 @@
 package project.app.leaderboard;
 
-import javafx.beans.property.SimpleObjectProperty;
-import javafx.beans.property.SimpleStringProperty;
 import javafx.scene.control.*;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 import project.app.ListeningWindowController;
-import project.app.AbstractController;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.image.ImageView;
 import project.app.MainMenuController;
-import project.app.profile.LogoutButton;
+import project.app.authentication.LogoutButton;
 import project.app.profile.ProfileButton;
 import project.data.authentication.User;
-import project.data.matchmaking.MatchManager;
 
 public class LeaderboardController extends ListeningWindowController {
 

@@ -4,18 +4,10 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
-import project.app.authentication.LogInController;
-import project.app.games.GameSelectMenuController;
-import project.app.authentication.LogInController;
 import project.app.games.GameSelectMenuController;
 import project.app.leaderboard.LeaderboardController;
 import project.app.profile.ProfileButton;
-import project.app.profile.LogoutButton;
-import project.app.profile.ProfileController;
-import project.data.authentication.RegisterUser;
-import project.app.authentication.LogInController;
-import project.app.games.GameSelectMenuController;
-import project.app.leaderboard.LeaderboardController;
+import project.app.authentication.LogoutButton;
 
 /**
  * MainMenuController

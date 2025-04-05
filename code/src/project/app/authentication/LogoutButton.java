@@ -1,14 +1,9 @@
-package project.app.profile;
+package project.app.authentication;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
 import javafx.stage.Stage;
 import project.app.AbstractController;
-import project.app.authentication.LogInController;
-import project.data.authentication.User;
 
 public class LogoutButton extends AbstractController {
     @FXML private Button logoutButton;
