@@ -71,7 +71,7 @@ public class Connect4Controller extends AbstractGameController {
         selectedChip = ChipType.GREEN;
         initGameControls();
         //disable ui
-        ui_enabled = true;
+        ui_enabled = false;
         setUI(ui_enabled);
         game.playTurn();
     }
