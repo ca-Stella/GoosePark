@@ -10,12 +10,26 @@ public class Connect4GameLogic implements IGameLogic {
     private String rulesPath;
     private ChipType chip;
     private WinState gameState;
+   private  boolean isPlayer_1; // User id == initial currentPlayer()
 
 
-    public Connect4GameLogic(Connect4Board board, String rulesPath){
+    public Connect4GameLogic(Connect4Board board, String rulesPath,boolean isPlayer_1){
         this.board = board;
         this.rulesPath = rulesPath;
+        this.isPlayer_1 = isPlayer_1;
     }
+
+    public void startGame(){
+
+        if(this.isPlayer_1){
+            //TODO: ENABLE BOARD ACTIONS
+        }else {
+            //TODO: WAITING ON PLAYER ONE TO PLAY (MAYBE SPINNING ANIMATION WHILE WAITING)
+        }
+
+
+    }
+
     /***
      * Purpose: Updates UI with visual indication of invalid move.
      */

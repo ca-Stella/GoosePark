@@ -35,9 +35,9 @@ public class Connect4Controller extends AbstractGameController {
     @FXML
     public void generateGame() {
 
-        board = new Connect4Board(c4GridPane,ChipType.RED);
-        StringBuilder rulezz = new StringBuilder();
-        rulezz.append("Rules:\n")
+        board = new Connect4Board(c4GridPane);
+        StringBuilder rules = new StringBuilder();
+        rules.append("Rules:\n")
                 .append("Win Goal: Be the first to connect 4 discs in a row (vertically, horizontally, or diagonally).\n\n")
                 .append("Setup: Two players take turns dropping discs into a 7x6 grid.\n\n")
                 .append("How to Play:\n")
@@ -50,12 +50,9 @@ public class Connect4Controller extends AbstractGameController {
                 .append("2) Gravity: ignores laws of physics.\n")
                 .append("3) Nope: undos a move (EXPERIMENTAL):\n");
 
-
-        System.out.println(rulezz);
-
-        this.game = new Connect4GameLogic(board,rulezz.toString());
-
-
+        //TODO: REMEMBER TO UPDATE THIS INITIAL STATE OF THE GAME TO THE CURRENT STARTING PLAYER FROM A MATCH.
+        this.game = new Connect4GameLogic(board,rules.toString(),true);
+        game.playTurn();
     }
 
     @Override

@@ -39,8 +39,9 @@ public class Connect4Board extends AbstractBoard {
     private ChipType player_chip;
 
 
-    public Connect4Board(GridPane gp,ChipType player_chip){
-        this.player_chip = player_chip;
+    public Connect4Board(GridPane gp){
+        //local player is always green
+        this.player_chip = ChipType.GREEN;//player_chip;
         //load images
         //images follow same order for player and opponent plus the hollow chip.
         //player chip # = pc_#
