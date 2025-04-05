@@ -22,9 +22,12 @@ public class ChessBoard extends AbstractBoard {
     private GridPane grid;
     private static final int BOARD_SIZE = 8;
     private ArrayList<ArrayList<ChessTile>> board = new ArrayList<>();
-    public ChessBoard(GridPane grid) {
+    public ChessBoard(GridPane grid, boolean white) {
         this.grid = grid;
+        this.whiteTurn = white;
+        this.turn = white;
         initializeBoard();
+
     }
 
     private boolean moveEnabled = false; // if a piece is selected
@@ -38,6 +41,7 @@ public class ChessBoard extends AbstractBoard {
     public boolean flipSide = false; // if the board is flipped
     private boolean endGame = false; // if the game is over
     public Piece lastMovedPiece = null; // the last moved piece
+    public boolean turn = true; // if it is the player's turn
 
     /**
      * Returns the chess board.
@@ -62,154 +66,168 @@ public class ChessBoard extends AbstractBoard {
                 grid.add(tile, j, i); // add the tile to the grid
 
                 tile.addEventHandler(MouseEvent.MOUSE_CLICKED, event -> {
-                    if (!moveEnabled || (tile.getPiece() != null && tile.getPiece().isWhite() == whiteTurn)) { // if a piece is selected
-                        System.out.println("Tile clicked: " + tile.getXtile() + " " + tile.getYtile());
-                        if (tile.getPiece() != null) { // if the tile has a piece
-                            if (tile.getPiece().isWhite() == whiteTurn) { // if the piece is white then reset past valid move hightlighting and show new ones
-                                selectedPiece = tile.getPiece();
-                                if(tile.overlay != null && !tile.isRed){
-                                    tile.resetOverlayTile();
-                                }
-                                if(!validMoves.isEmpty()){
-                                    for(ChessTile validMove : validMoves){
-                                        if(!validMove.hasPiece()) {
-                                            validMove.resetOverlayTile();
+                    if(turn) {
+                        if (!moveEnabled || (tile.getPiece() != null && tile.getPiece().isWhite() == whiteTurn)) { // if a piece is selected
+                            System.out.println("Tile clicked: " + tile.getXtile() + " " + tile.getYtile());
+                            if (tile.getPiece() != null) { // if the tile has a piece
+                                if (tile.getPiece().isWhite() == whiteTurn) { // if the piece is white then reset past valid move hightlighting and show new ones
+                                    selectedPiece = tile.getPiece();
+                                    if (tile.overlay != null && !tile.isRed) {
+                                        tile.resetOverlayTile();
+                                    }
+                                    if (!validMoves.isEmpty()) {
+                                        for (ChessTile validMove : validMoves) {
+                                            if (!validMove.hasPiece()) {
+                                                validMove.resetOverlayTile();
+                                            }
                                         }
                                     }
-                                }
-                                validMoves = selectedPiece.showValidMoves(this, selectedPiece, chessGameLogic); // get the valid moves for the selected piece
-                                moveEnabled = true;
-                                System.out.println("Valid moves: ");
-                                for (ChessTile validMove : validMoves) {
-                                    validMove.setValidMoveOverlay();
-                                    System.out.println(validMove.getXtile() + " " + validMove.getYtile());
+                                    validMoves = selectedPiece.showValidMoves(this, selectedPiece, chessGameLogic); // get the valid moves for the selected piece
+                                    moveEnabled = true;
+                                    System.out.println("Valid moves: ");
+                                    for (ChessTile validMove : validMoves) {
+                                        validMove.setValidMoveOverlay();
+                                        System.out.println(validMove.getXtile() + " " + validMove.getYtile());
+                                    }
                                 }
                             }
-                        }
-                    } else{
-                        for(ChessTile validMove : validMoves) {
-                            if (tile.getXtile() == validMove.getXtile() && tile.getYtile() == validMove.getYtile()) {
-                                //check if the move puts us in check
-                                //loop through kings and remove any highlight
-                                for(Piece whitePiece : whitePieces) {
-                                    if (whitePiece.getType() == PieceType.KING && board.get(whitePiece.getX()).get(whitePiece.getY()).overlay != null) {
-                                        board.get(whitePiece.getX()).get(whitePiece.getY()).resetOverlayTile();
+                        } else {
+                            for (ChessTile validMove : validMoves) {
+                                if (tile.getXtile() == validMove.getXtile() && tile.getYtile() == validMove.getYtile()) {
+                                    //check if the move puts us in check
+                                    //loop through kings and remove any highlight
+                                    for (Piece whitePiece : whitePieces) {
+                                        if (whitePiece.getType() == PieceType.KING && board.get(whitePiece.getX()).get(whitePiece.getY()).overlay != null) {
+                                            board.get(whitePiece.getX()).get(whitePiece.getY()).resetOverlayTile();
 
-                                    }
-                                }
-
-
-                                int checks = chessGameLogic.checkForCheck(this, selectedPiece, tile.getXtile(), tile.getYtile());
-                                int overlayCheck = checks;
-                                if (whiteTurn) {
-                                    if (checks == 1 || checks == 3) {
-                                        //announce puts own king in check
-                                        System.out.println("White king in check cant move there");
-                                    }
-                                    else if (checks == 2) {
-                                        for(Piece whitePiece : whitePieces) {
-                                            if (whitePiece.getType() == PieceType.KING && board.get(whitePiece.getX()).get(whitePiece.getY()).overlay != null) {
-                                                board.get(whitePiece.getX()).get(whitePiece.getY()).resetOverlayTile();
-
-                                            }
-                                        }
-                                        //move is ok
-                                        movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
-                                        selectedPiece.setHasMoved(true);
-
-                                        tile.resetOverlayTile();
-                                        // announce which king in check;
-                                        System.out.println("Black king in check");
-                                        endGame = chessGameLogic.checkGameEnd();
-                                        if (endGame) {
-                                            chessGameLogic.getGameEndState();
-                                            System.out.println("game over");
-                                        }
-                                        //highlight the black king
-                                        for(Piece blackPiece : blackPieces){
-                                            if(blackPiece.getType() == PieceType.KING){
-                                                board.get(blackPiece.getX()).get(blackPiece.getY()).setValidMoveCheck();
-                                            }
-                                        }
-                                        //updateCheckHighlighting(this, overlayCheck);
-                                    }else{
-                                        for(Piece whitePiece : whitePieces) {
-                                            if (whitePiece.getType() == PieceType.KING && board.get(whitePiece.getX()).get(whitePiece.getY()).overlay != null) {
-                                                board.get(whitePiece.getX()).get(whitePiece.getY()).resetOverlayTile();
-
-                                            }
-                                        }
-                                        //move is ok
-                                        movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
-                                        selectedPiece.setHasMoved(true);
-
-                                        //check if you force stalemated the other player
-                                        endGame = chessGameLogic.checkGameEnd();
-                                        if(endGame) {
-                                            System.out.println("game over");
                                         }
                                     }
-                                }else{
-                                    if (checks == 2 || checks == 3) {
-                                        //announce puts own king in check
-                                        System.out.println("Black king in check cant move there");
-                                    }
-                                    else if (checks == 1) {
-                                        for(Piece blackPiece : blackPieces) {
-                                            if (blackPiece.getType() == PieceType.KING && board.get(blackPiece.getX()).get(blackPiece.getY()).overlay != null) {
-                                                board.get(blackPiece.getX()).get(blackPiece.getY()).resetOverlayTile();
 
+
+                                    int checks = chessGameLogic.checkForCheck(this, selectedPiece, tile.getXtile(), tile.getYtile());
+                                    int overlayCheck = checks;
+                                    if (whiteTurn) {
+                                        if (checks == 1 || checks == 3) {
+                                            //announce puts own king in check
+                                            System.out.println("White king in check cant move there");
+                                        } else if (checks == 2) {
+                                            for (Piece whitePiece : whitePieces) {
+                                                if (whitePiece.getType() == PieceType.KING && board.get(whitePiece.getX()).get(whitePiece.getY()).overlay != null) {
+                                                    board.get(whitePiece.getX()).get(whitePiece.getY()).resetOverlayTile();
+
+                                                }
                                             }
-                                        }
-                                        //move is ok
-                                        movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
-                                        selectedPiece.setHasMoved(true);
+                                            //move is ok
+                                            Client.sendMove(new ChessMove(selectedPiece.getX(), selectedPiece.getY(), tile.getXtile(), tile.getYtile()));
+                                            movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
+                                            selectedPiece.setHasMoved(true);
 
-                                        tile.resetOverlayTile();
-                                        // announce which king in check;
-                                        System.out.println("White king in check");
-                                        endGame = chessGameLogic.checkGameEnd();
-                                        if (endGame) {
-                                            chessGameLogic.getGameEndState();
+                                            tile.resetOverlayTile();
+                                            // announce which king in check;
+                                            System.out.println("Black king in check");
+                                            endGame = chessGameLogic.checkGameEnd();
+                                            if (endGame) {
+                                                chessGameLogic.getGameEndState();
+                                                System.out.println("game over");
+                                            }
+                                            //highlight the black king
+                                            for (Piece blackPiece : blackPieces) {
+                                                if (blackPiece.getType() == PieceType.KING) {
+                                                    board.get(blackPiece.getX()).get(blackPiece.getY()).setValidMoveCheck();
+                                                }
+                                            }
+                                            flipBoard();
+                                            turn = !turn;
+                                            whiteTurn = !whiteTurn; // switch turns
+                                            //updateCheckHighlighting(this, overlayCheck);
+                                        } else {
+                                            for (Piece whitePiece : whitePieces) {
+                                                if (whitePiece.getType() == PieceType.KING && board.get(whitePiece.getX()).get(whitePiece.getY()).overlay != null) {
+                                                    board.get(whitePiece.getX()).get(whitePiece.getY()).resetOverlayTile();
+
+                                                }
+                                            }
+                                            //move is ok
+                                            Client.sendMove(new ChessMove(selectedPiece.getX(), selectedPiece.getY(), tile.getXtile(), tile.getYtile()));
+                                            movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
+                                            selectedPiece.setHasMoved(true);
+
+                                            //check if you force stalemated the other player
+                                            endGame = chessGameLogic.checkGameEnd();
+                                            if (endGame) {
+                                                System.out.println("game over");
+                                            }
+                                            flipBoard();
+                                            turn = !turn;
+                                            whiteTurn = !whiteTurn; // switch turns
                                         }
+                                    } else {
+                                        if (checks == 2 || checks == 3) {
+                                            //announce puts own king in check
+                                            System.out.println("Black king in check cant move there");
+                                        } else if (checks == 1) {
+                                            for (Piece blackPiece : blackPieces) {
+                                                if (blackPiece.getType() == PieceType.KING && board.get(blackPiece.getX()).get(blackPiece.getY()).overlay != null) {
+                                                    board.get(blackPiece.getX()).get(blackPiece.getY()).resetOverlayTile();
+
+                                                }
+                                            }
+                                            //move is ok
+                                            Client.sendMove(new ChessMove(selectedPiece.getX(), selectedPiece.getY(), tile.getXtile(), tile.getYtile()));
+                                            movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
+                                            selectedPiece.setHasMoved(true);
+
+                                            tile.resetOverlayTile();
+                                            // announce which king in check;
+                                            System.out.println("White king in check");
+                                            endGame = chessGameLogic.checkGameEnd();
+                                            if (endGame) {
+                                                chessGameLogic.getGameEndState();
+                                            }
 //                                        highlight the white king
-                                        for(Piece whitePiece : whitePieces){
-                                            if(whitePiece.getType() == PieceType.KING){
-                                                board.get(whitePiece.getX()).get(whitePiece.getY()).setValidMoveCheck();
+                                            for (Piece whitePiece : whitePieces) {
+                                                if (whitePiece.getType() == PieceType.KING) {
+                                                    board.get(whitePiece.getX()).get(whitePiece.getY()).setValidMoveCheck();
+                                                }
+                                            }
+                                            flipBoard();
+                                            turn = !turn;
+                                            whiteTurn = !whiteTurn; // switch turns
+                                            //updateCheckHighlighting(this, overlayCheck);
+
+                                        } else {
+                                            for (Piece blackPiece : blackPieces) {
+                                                if (blackPiece.getType() == PieceType.KING && board.get(blackPiece.getX()).get(blackPiece.getY()).overlay != null) {
+                                                    board.get(blackPiece.getX()).get(blackPiece.getY()).resetOverlayTile();
+
+                                                }
+                                            }
+                                            //move is ok
+                                            Client.sendMove(new ChessMove(selectedPiece.getX(), selectedPiece.getY(), tile.getXtile(), tile.getYtile()));
+                                            movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
+                                            selectedPiece.setHasMoved(true);
+
+                                            //check if you force stalemated the other player
+                                            endGame = chessGameLogic.checkGameEnd();
+                                            if (endGame) {
+                                                System.out.println("game over");
+                                            }
+                                            flipBoard();
+                                            turn = !turn;
+                                            whiteTurn = !whiteTurn; // switch turns
+                                        }
+                                    }
+                                    if (validMoves.size() > 0) {
+
+                                        for (ChessTile validMove1 : validMoves) {
+                                            //check if the tile is current highlighted to be in check
+                                            if (validMove1.overlay != null && !validMove1.isRed) {
+                                                validMove1.resetOverlayTile();
                                             }
                                         }
-                                        //updateCheckHighlighting(this, overlayCheck);
-
                                     }
-                                    else{
-                                        for(Piece blackPiece : blackPieces) {
-                                            if (blackPiece.getType() == PieceType.KING && board.get(blackPiece.getX()).get(blackPiece.getY()).overlay != null) {
-                                                board.get(blackPiece.getX()).get(blackPiece.getY()).resetOverlayTile();
-
-                                            }
-                                        }
-                                        //move is ok
-                                        movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
-                                        selectedPiece.setHasMoved(true);
-
-                                        //check if you force stalemated the other player
-                                        endGame = chessGameLogic.checkGameEnd();
-                                        if(endGame) {
-                                            System.out.println("game over");
-                                        }
-
-                                    }
+                                    moveEnabled = false;
                                 }
-                                if(validMoves.size() > 0){
-
-                                    for(ChessTile validMove1 : validMoves){
-                                        //check if the tile is current highlighted to be in check
-                                        if(validMove1.overlay != null && !validMove1.isRed){
-                                            validMove1.resetOverlayTile();
-                                        }
-                                    }
-                                }
-                                moveEnabled = false;
                             }
                         }
                     }
@@ -355,7 +373,6 @@ public class ChessBoard extends AbstractBoard {
         // print out piece in p list
 
         //need to add logic for adding and removing pieces from whitePieces and blackPieces
-        Client.sendMove(new ChessMove(piece.getX(), piece.getY(), targetx, targety));
     }
 
     private void gamblePawn(Piece piece){
@@ -403,11 +420,14 @@ public class ChessBoard extends AbstractBoard {
     }
     public void receiveMove(ChessMove move) {
         // flip the move received so we the move will be made from the top.
+        flipBoard();
         flipMove(move);
         Piece piece = board.get(move.startX).get(move.startY).getPiece(); // get piece that is supposed to move
         movePiece(move.endX, move.endY, piece); // move piece so your board updates
         // update the highlighting in case of someone in check
         updateHighlightingAfterMove(this, piece, move.endX, move.endY);
+        turn = true; // switch turns
+        whiteTurn = !whiteTurn; // switch turns
     }
 
     public record ChessMove(int startX, int startY, int endX, int endY) implements Serializable {

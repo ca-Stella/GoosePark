@@ -21,6 +21,7 @@ public class ChessController extends AbstractGameController {
 	private ChessBoard board;
 	private Match match;
 	private Stage stage;
+	private boolean white;
 
 	/**
 	 * Create a chess controller.
@@ -28,9 +29,11 @@ public class ChessController extends AbstractGameController {
 	 * @param match The match for this game
 	 */
 	public ChessController(Stage stage, Match match) {
-		super(stage, "/project/app/games/chess/chess-view.fxml", match);
+		super(stage, "chess-view.fxml", match);
 		this.match = match;
 		this.stage = stage;
+		this.white = Client.getUser().getUserID().equals(match.getStartingPlayer().getUserID());
+
 		Client.addObserver(this);
 
 	}
@@ -43,6 +46,9 @@ public class ChessController extends AbstractGameController {
 		GridPane chessGrid = new GridPane();
 		// Optionally, set preferred size, style, etc.
 		chessGrid.setPrefSize(400, 400);
+
+		chessGrid.setLayoutX((gamePane.getWidth() - chessGrid.getPrefWidth()) / 2);
+		chessGrid.setLayoutY((gamePane.getHeight() - chessGrid.getPrefHeight()) / 2);
 
 		// Add the chess grid to the gamePane (which is your background Pane)
 		gamePane.getChildren().add(chessGrid);
@@ -60,8 +66,11 @@ public class ChessController extends AbstractGameController {
 
 
 		// Now pass the chessGrid to your ChessBoard so it can add tiles to it.
-		ChessBoard board = new ChessBoard(chessGrid);
+		board = new ChessBoard(chessGrid, this.white);
 		board.initializePieces();
+		if(!white) {
+			board.flipBoard();
+		}
 	}
 
 	@Override
