@@ -1,5 +1,6 @@
 package project.data.games.connect_four;
 
+import javafx.scene.layout.GridPane;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -18,7 +19,7 @@ public class Connect4GameLogicTest {
     @BeforeEach
     public void setUp(){
 
-        //this.board = new Connect4Board();
+        this.board = new Connect4Board(new GridPane(), ChipType.GREEN);
         this.gameLogic = new Connect4GameLogic(board,"rules bby");
     }
     @AfterEach
@@ -65,4 +66,13 @@ public class Connect4GameLogicTest {
         assertSame(WinState.TIE, gameLogic.getGameEndState());
     }
 
+    @Test
+    void checkWin1(){
+        board.setTile(0,0, ChipType.GREEN, true);
+        board.setTile(0,1, ChipType.GREEN, true);
+        board.setTile(0,2, ChipType.GREEN, true);
+        board.setTile(0,3, ChipType.GREEN, true);
+        System.out.println(board);
+        assertTrue(gameLogic.checkWin());
+    }
 }
