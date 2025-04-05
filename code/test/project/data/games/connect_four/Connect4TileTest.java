@@ -25,20 +25,52 @@ public class Connect4TileTest {
     }
 
     @Test
+    void testSetChip1(){
+        tile.setChip(ChipType.GREEN, true);
+        assertEquals(tile.getChip(), ChipType.GREEN);
+        assertTrue(tile.getPlayer());
+    }
+
+    @Test
+    void testSetChip2(){
+        tile.setChip(ChipType.BOMB, true);
+        assertEquals(tile.getChip(), ChipType.BOMB);
+        assertTrue(tile.getPlayer());
+    }
+
+    @Test
     public void testUpdateBoard(){
-        //tile.updateBoard(ChipType.RED);
-        assertEquals(ChipType.RED, tile.getChip());
+        tile.setChip(ChipType.GREEN, true);
+        assertEquals(ChipType.GREEN, tile.getChip());
     }
 
     @Test
     public void testIsEmpty(){
-        assertFalse(tile.isEmpty());
+        assertTrue(tile.isEmpty());
     }
 
     @Test
-    public void testGetChip(){
-        assertEquals(ChipType.RED, tile.getChip());
+    void testGetChip1(){
+        tile.setChip(ChipType.GREEN, true);
+        assertEquals(ChipType.GREEN, tile.getChip());
     }
 
+    @Test
+    void testGetChip2(){
+        tile.setChip(ChipType.RED, false);
+        assertEquals(tile.getChip(), ChipType.RED);
+    }
+
+    @Test
+    void testGetPlayer1(){
+        tile.setChip(ChipType.GREEN, true);
+        assertTrue(tile.getPlayer());
+    }
+
+    @Test
+    void testToString(){
+        String chip = "[0,0,NONE]";
+        assertEquals(tile.toString(), chip);
+    }
 
 }

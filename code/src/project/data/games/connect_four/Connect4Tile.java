@@ -98,7 +98,7 @@ public class Connect4Tile {
         //keep player updated whenever you set a piece
         this.isPlayer = isPlayer;
         //select the collection of images to be used.
-        Map<ChipType, Image> catalog = isPlayer == true ? catalog = player_imgs : opponent_imgs;
+        Map<ChipType, Image> catalog = isPlayer ?  player_imgs : opponent_imgs;     //TODO makes this not null for testing
         this.chip = chip;
         if(isPlayer) {
             switch (chip) {
@@ -135,7 +135,7 @@ public class Connect4Tile {
      */
     public int getRow() {
         return row;
-    }
+    }       //TODO should this be deleted
 
     /***
      *
@@ -143,7 +143,7 @@ public class Connect4Tile {
      */
     public int getCol() {
         return col;
-    }
+    }       //TODO should this be deleted as well
 
     /****
      *
@@ -153,14 +153,6 @@ public class Connect4Tile {
         return stackPane;
     }
 
-    //getter for chip view for hover function
-    public ImageView getChip_view() {
-        return chip_view;
-    }
-    //getter to get hollow png from array list that is private here
-    public Map<ChipType,Image> getPlayerImages() {
-        return player_imgs;
-    }
 
 
 
