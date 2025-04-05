@@ -357,15 +357,4 @@ public class ChessGameLogic {
         return winState;
     }
 
-
-    /**
-     * This method receives a move
-     * @param move board to receive move
-     */
-    public void receiveMove(ChessBoard.ChessMove move) {
-        if (board != null) {
-            ChessBoard chessBoard = (ChessBoard) board;
-            chessBoard.receiveMove(move);
-        }
-    }
 }

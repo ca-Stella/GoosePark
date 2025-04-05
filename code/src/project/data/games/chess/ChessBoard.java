@@ -406,6 +406,7 @@ public class ChessBoard extends AbstractBoard {
         flipMove(move);
         Piece piece = board.get(move.startX).get(move.startY).getPiece();
         movePiece(move.endX, move.endY, piece);
+        updateHighlightingAfterMove(this, piece, move.endX, move.endY);
     }
 
     public record ChessMove(int startX, int startY, int endX, int endY) implements Serializable {
@@ -420,10 +421,15 @@ public class ChessBoard extends AbstractBoard {
 
     public ChessMove flipMove(ChessMove move) {
         int flippedStartX = 7 - move.startX;
-        int flippedStartY = 7 - move.startY();
-        int flippedEndX = 7 - move.endX();
-        int flippedEndY = 7 - move.endY();
+        int flippedStartY = 7 - move.startY;
+        int flippedEndX = 7 - move.endX;
+        int flippedEndY = 7 - move.endY;
         return new ChessMove(flippedStartX, flippedStartY, flippedEndX, flippedEndY);
+    }
+
+    public void updateHighlightingAfterMove(ChessBoard board,Piece piece, int x, int y) {
+        int checks = chessGameLogic.checkForCheck(board, piece, x, y);
+        // copy logic from clicking a tile. Depending on who's turn it is highlight that king/ unhighlight etc.
     }
 }
 
