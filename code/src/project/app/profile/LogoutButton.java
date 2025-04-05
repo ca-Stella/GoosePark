@@ -1,4 +1,4 @@
-package project.app;
+package project.app.profile;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -18,7 +18,7 @@ public class LogoutButton extends AbstractController {
     }
 
     @Override
-    protected void initialize() {
+    protected void connect() {
 
     }
 

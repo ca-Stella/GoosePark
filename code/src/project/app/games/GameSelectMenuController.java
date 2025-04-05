@@ -1,21 +1,22 @@
 package project.app.games;
 
 import javafx.fxml.FXML;
+import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 import project.app.ListeningWindowController;
-import project.app.LogoutButton;
+import project.app.profile.LogoutButton;
+import project.data.matchmaking.MatchManager;
 import project.app.MainMenuController;
 import project.app.authentication.LogInController;
-import project.app.games.chess.ChessController;
+import project.app.games.tictactoe.TicTacToeController;
+import project.app.authentication.LogInController;
 import project.app.matchmaking.ChallengePlayerController;
 import project.app.matchmaking.InQueueController;
 import project.app.profile.ProfileButton;
-import project.data.matchmaking.Match;
-import project.data.matchmaking.MatchManager;
 
 /**
  * GameSelectMenuController
@@ -53,7 +54,7 @@ public class GameSelectMenuController extends ListeningWindowController {
 	}
 
 	@Override
-	protected void initialize() {
+	protected void connect() {
 		profileButton = (Button) new ProfileButton(getStage(), null).load();
 		profilePane.getChildren().add(profileButton);
 		logoutButton = (Button) new LogoutButton(getStage()).load();
@@ -107,6 +108,5 @@ public class GameSelectMenuController extends ListeningWindowController {
 	@FXML
 	protected void onSelectChess() {
 		selectedGame = MatchManager.GameType.CHESS;
-		switchWindow(new ChessController(getStage(), null));
 	}
 }

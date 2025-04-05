@@ -21,8 +21,9 @@ public class ProfileButton extends AbstractController {
 	}
 
 	@Override
-	protected void initialize() {
-		if (user == null){
+	protected void connect() {
+		if (user == null) {
+			profileButton.setText("PROFILE");
 			return;
 		}
 		profileButton.setText(user.getUsername());

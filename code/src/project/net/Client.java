@@ -13,7 +13,6 @@ import java.io.Serializable;
 import java.net.Socket;
 import java.util.*;
 
-import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.SynchronousQueue;
 
 import jakarta.mail.*;
@@ -113,7 +112,7 @@ public class Client {
             }
         } else {
             for (Observer observer : observerList) {
-                Platform.runLater(() -> observer.update(response)); // Notify observers of the response
+                Platform.runLater(() -> observer.update(response));
             }
         }
     }

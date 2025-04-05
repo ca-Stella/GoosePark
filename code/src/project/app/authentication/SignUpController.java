@@ -17,12 +17,22 @@ public class SignUpController extends AbstractController {
 	@FXML private Button logInButton;
 	@FXML private Label passwordsMustMatchLabel;
 
+	@FXML private Label nameDisplay;
+	@FXML private Label emailLabel;
+	@FXML private Label usernameLabel;
+	@FXML private Label passwordLabel;
+	@FXML private Label confirmPasswordLabel;
+
+	public PasswordField getPasswordField1() {
+		return passwordField1;
+	}
+
 	public SignUpController(Stage stage) {
 		super(stage, "sign-up-view.fxml");
 	}
 
 	@Override
-	protected void initialize() {
+	protected void connect() {
 		passwordField1.setOnAction(event ->
 			passwordsMustMatchLabel.setVisible(!passwordField1.getText().equals(passwordField2.getText())));
 	}

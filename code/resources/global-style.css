@@ -19,6 +19,14 @@
     -fx-font-family: "Doctor Soos Bold";
 }
 
+/* log-in-view */
+.loginFields {
+    -fx-font-size: 22px;
+}
+
+.loginLabels {
+    -fx-font-size: 25px;
+}
 
 /* main-menu */
 /*.menuButtons {*/
