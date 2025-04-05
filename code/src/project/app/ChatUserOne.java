@@ -8,34 +8,34 @@ import project.data.authentication.User;
 import project.net.Client;
 
 public class ChatUserOne extends Application {
-    public static void main(String[] args) {
-        launch(args);
-    }
+	public static void main(String[] args) {
+		launch(args);
+	}
 
-    @Override
-    public void start(Stage stage) throws Exception {
-        User user1 = Database.readUserFromDBWithEmail("test-1@gmail.com");
-        User user2 = Database.readUserFromDBWithEmail("test-2@gmail.com");
-        if (user1 == null) {
-            try {
-                user1 = RegisterUser.registerAccount("test-account-1", "test-1@gmail.com", "test-password-1");
-                Database.updateUserInfoDB(user1);
-            } catch (Exception e) {
-                System.out.println(e.getMessage());
-                return;
-            }
-        }
-        if (user2 == null) {
-            try {
-                user2 = RegisterUser.registerAccount("test-account-2", "test-2@gmail.com", "test-password-2");
-                Database.updateUserInfoDB(user2);
-            } catch (Exception e) {
-                System.out.println(e.getMessage());
-                return;
-            }
-        }
-        Client.loginUser(user1);
-        ChatController controller = new ChatController(stage, user2.getUserID());
-        controller.start();
-    }
+	@Override
+	public void start(Stage stage) throws Exception {
+		User user1 = Database.readUserFromDBWithEmail("test-1@gmail.com");
+		User user2 = Database.readUserFromDBWithEmail("test-2@gmail.com");
+		if (user1 == null) {
+			try {
+				user1 = RegisterUser.registerAccount("test-account-1", "test-1@gmail.com", "test-password-1");
+				Database.updateUserInfoDB(user1);
+			} catch (Exception e) {
+				System.out.println(e.getMessage());
+				return;
+			}
+		}
+		if (user2 == null) {
+			try {
+				user2 = RegisterUser.registerAccount("test-account-2", "test-2@gmail.com", "test-password-2");
+				Database.updateUserInfoDB(user2);
+			} catch (Exception e) {
+				System.out.println(e.getMessage());
+				return;
+			}
+		}
+		Client.loginUser(user1);
+		ChatController controller = new ChatController(stage, user2.getUserID());
+		controller.start();
+	}
 }
