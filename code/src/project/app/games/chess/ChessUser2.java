@@ -20,7 +20,7 @@ public class ChessUser2 extends Application implements Observer {
     private Stage stage;
 
     public static void main(String[] args) {
-        Client.connectToServer("127.0.0.1", 5000);
+        Client.connectToServer("127.0.0.1", 8080);
         launch(args);
 
     }

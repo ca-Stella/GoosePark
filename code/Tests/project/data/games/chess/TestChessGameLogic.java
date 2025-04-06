@@ -5,10 +5,7 @@ import javafx.fxml.FXML;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.RowConstraints;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import project.data.games.chess.*;
 
 import java.util.concurrent.Callable;
@@ -23,7 +20,7 @@ public class TestChessGameLogic {
 
     public ChessBoard quickSetUp(Piece... pieces) throws Exception {
         grid = create8x8GridPane();
-        ChessBoard b = new ChessBoard(grid);
+        ChessBoard b = new ChessBoard(grid, true);
         for (Piece piece : pieces) {
             b.getBoard().get(piece.getX()).get(piece.getY()).setPiece(piece);
             //add piece to white or black pieces list
@@ -55,7 +52,7 @@ public class TestChessGameLogic {
     @BeforeEach
     public void setUp() throws Exception {
         grid = create8x8GridPane();
-        new ChessBoard(grid);
+        new ChessBoard(grid, true);
         chessGameLogic = new ChessGameLogic(board);
     }
     @AfterEach

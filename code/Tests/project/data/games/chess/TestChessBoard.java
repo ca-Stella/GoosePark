@@ -19,7 +19,7 @@ public class TestChessBoard {
 
     public ChessBoard quickSetUp(Piece... pieces) throws Exception {
         grid = create8x8GridPane();
-        ChessBoard b = new ChessBoard(grid);
+        ChessBoard b = new ChessBoard(grid, true);
         for (Piece piece : pieces) {
             b.getBoard().get(piece.getX()).get(piece.getY()).setPiece(piece);
         }

@@ -13,7 +13,7 @@ public final class Server {
     private static final ArrayList<ClientHandler> clients = new ArrayList<>();
     private static final MatchManager matchManager = new MatchManager();
     private static final String IP_ADDRESS = "127.0.0.1";
-    private static final int PORT = 5000;
+    private static final int PORT = 8080;
     private static ServerSocket serverSocket;
     private static final HashMap<MatchManager.GameType, QueueManager> queueManagers = new HashMap<>();
 
