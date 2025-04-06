@@ -1,12 +1,18 @@
 package project.net;
 
+
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import project.data.authentication.RegisterUser;
 import project.data.authentication.User;
+import project.data.matchmaking.MatchManager;
+import project.net.*;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import java.util.ArrayList;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 public class ServerTest {
     public static Thread serverThread;
@@ -27,42 +33,59 @@ public class ServerTest {
 
     @Test
     public void testServerLogin() {
-        assertEquals(1, Server.handleRequest("", MessageType.LOGIN));
+        assertEquals(1, Server.handleRequest("", MessageType.LOGIN);
     }
 
     @Test
     public void testServerLogout() {
-        assertEquals(1, Server.handleRequest("", MessageType.LOGOUT));
+        assertEquals(1, Server.handleRequest("", MessageType.LOGOUT);
     }
 
     @Test
-    public void testJoinQueue() {
-        assertEquals(1, Server.handleRequest("", MessageType.JOIN_QUEUE));
+    public void testJoinQueue(){
+        ArrayList<Object> requestData = new ArrayList<>();
+        requestData.add(user); // register user
+        requestData.add(MatchManager.GameType.TIC_TAC_TOE); // add the game they want to join
+
+        Message message = new Message(MessageType.JOIN_QUEUE,requestData);
+        boolean result = Server.handleRequest(message,user.getUserID());
+
+        assertTrue(result,"Joining queue should return true");
     }
 
     @Test
     public void testLeaveQueue() {
-        assertEquals(1, Server.handleRequest("", MessageType.LEAVE_QUEUE));
+        //assertEquals(1, Server.handleRequest("", MessageType.LEAVE_QUEUE);
+
+        ArrayList<Object> requestData = new ArrayList<>();
+        requestData.add(user);
+        requestData.add(MatchManager.GameType.TIC_TAC_TOE); // add the game that we want to leave
+
+        Message message = new Message(MessageType.LEAVE_QUEUE,requestData);
+        boolean result = Server.handleRequest(message,user.getUserID());
+
+        assertTrue(result,"Leaving queue should return true");
+
     }
 
     @Test
     public void testSendMove() {
-        assertEquals(1, Server.handleRequest("", MessageType.SEND_MOVE));
+        assertEquals(1, Server.handleRequest("", MessageType.SEND_MOVE);
     }
 
     @Test
     public void testReceiveMove() {
-        assertEquals(1, Server.handleRequest("", MessageType.RECEIVE_MOVE));
+        assertEquals(1, Server.handleRequest("", MessageType.RECEIVE_MOVE);
     }
 
     @Test
     public void testSendChatMessage() {
-        assertEquals(1, Server.handleRequest("", MessageType.SEND_CHAT));
+        assertEquals(1, Server.handleRequest("", MessageType.SEND_CHAT);
     }
 
     @Test
     public void testReceiveChatMessage() {
-        assertEquals(1, Server.handleRequest("", MessageType.RECEIVE_CHAT));
+        assertEquals(1, Server.handleRequest("", MessageType.RECEIVE_CHAT);
     }
 
     @Test

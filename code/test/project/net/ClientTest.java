@@ -1,6 +1,12 @@
 package project.net;
 
 import org.junit.jupiter.api.Test;
+import project.data.authentication.User;
+import project.*;
+
+import java.util.ArrayList;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 
 public class ClientTest {
