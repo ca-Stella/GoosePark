@@ -16,30 +16,16 @@ import java.util.concurrent.SynchronousQueue;
 
 import jakarta.mail.*;
 import jakarta.mail.internet.*;
+import project.data.matchmaking.MatchManager;
 
 public class Client {
     private static User user;
     private static Socket socket;
-    private static ArrayList<Observer> observerList;
+    private static final ArrayList<Observer> observerList = new ArrayList<>();
     private static ObjectOutputStream oos;
     private static ObjectInputStream ois;
-    private static SynchronousQueue<Object> responseQueue;
+    private static final SynchronousQueue<Object> responseQueue = new SynchronousQueue<>();
 
-    /**
-     * Initializes connection with server and creates input/output
-     * streams for sending and receiving objects.
-     */
-    static {
-        connectToServer("127.0.0.1", 5000);
-
-        try {
-            oos = new ObjectOutputStream(socket.getOutputStream());
-            oos.flush();
-            ois = new ObjectInputStream(socket.getInputStream());
-        } catch (IOException e) {
-            System.out.println("Error connecting client.");
-        }
-    }
 
     /**
      * Attempts to connect the client to the server.
@@ -52,6 +38,11 @@ public class Client {
         if (socket == null) {
             try {
                 socket = new Socket(ip, port);   // Initialize the socket
+                oos = new ObjectOutputStream(socket.getOutputStream());
+                oos.flush();
+                ois = new ObjectInputStream(socket.getInputStream());
+                listenForResponses();
+                System.out.println("Connected to server");
                 return true;
             } catch (IOException e) {
                 System.out.println("Unable to connect to server. Ensure the server has been started and try again.");
@@ -61,15 +52,31 @@ public class Client {
     }
 
     /**
+     * Disconnects the client from the server.
+     */
+    public static void disconnect(){
+        while (!socket.isClosed()) {
+            try {
+                socket.close();
+                System.out.println("Disconnected from server");
+                break;
+            } catch (IOException ignored) {}
+        }
+    }
+
+
+    /**
      * Sends a request to the server to be handled.
-     * @param request: the data of the request
-     * @param type: the type of message being sent to the server
+     *
+     * @param request the data of the request
+     * @param type the type of message being sent to the server
      */
     public static Object sendRequestToServer(Serializable request, MessageType type){
+        System.out.println("Request: " + request.toString() + " type: " + type.toString());
         try {
             if (socket == null || socket.isClosed()) {
                 System.out.println("Unable to connect to server. Ensure the server has been started and try again.");
-                return -1;
+                return null;
             }
 
             // Send the request to server
@@ -87,18 +94,40 @@ public class Client {
         }
     }
 
-    public static  void handleResponse(Message response) {
-        for(Observer observer : observerList){
-            observer.update(response);
+
+    /**
+     * Handles responses that are sent from the server after a request has been sent.
+     *
+     * @param response message sent from the server
+     */
+    public static void handleResponse(Message response) {
+        System.out.println("Response: " + response.data.toString() + " type: " + response.type.toString());
+        if (response.type == MessageType.SYNCHRONOUS_RESPONSE || response.type == MessageType.ACKNOWLEDGEMENT) {
+            try {
+                responseQueue.put(response.data);
+            } catch (InterruptedException e) {
+                System.out.println("Unable to receive synchronous response from server.");
+                System.out.println(e);
+            }
+        } else {
+            for (Observer observer : observerList) {
+                observer.update(response);
+            }
         }
     }
 
-    public User getUser() {
-        return null;
+
+    /**
+     * Getter method for user
+     */
+    public static User getUser() {
+        return user;
     }
+
 
     /**
      * Validates the recipients email address, sends an email to the recipient with the given subject and body.
+     *
      * @param recipient The recipient's email address
      * @param subject The subject of the email
      * @param body The body of the email
@@ -138,11 +167,11 @@ public class Client {
         }
     }
 
+
     /**
-     *This methods removes an observer from the observerList
-     *@param observer
-     *@return void
+     * Adds an observer to the observerList
      *
+     * @param observer the observer to add
      **/
     public static void addObserver(Observer observer) {
         if(observer != null && !observerList.contains(observer)){ // Check if the user account exist
@@ -151,10 +180,9 @@ public class Client {
 
     }
 
+
     /**
      * Continuously listens for responses from the server in a background thread.
-     * @return void
-     *
      */
     public static void listenForResponses() {
         Thread listenerThread = new Thread(() -> {
@@ -164,14 +192,15 @@ public class Client {
                 try {
                     obj = ois.readObject();
                 } catch (IOException | ClassNotFoundException e) {
-                    throw new RuntimeException(e);
+                    disconnect();
                 }
                 if (obj instanceof Message) {
                     // cast to Message
                     Message response = (Message) obj;
 
-                    // for knathan: currently just printing, other stuff implement here!
                     System.out.println("Received response: " + response);
+
+                    handleResponse(response);
 
                 }
             }
@@ -179,58 +208,151 @@ public class Client {
         listenerThread.start();
     }
 
+
     /**
-     *This methods removes an observer from the observerList
-     *@param observer
-     *@return void
+     * Removes an observer from the observerList
      *
+     * @param observer the observer to remove
      **/
 
     public static void removeObserver(Observer observer) {
         observerList.remove(observer);                          //Remove observer from the observer list
     }
 
+
     /**
      * Sends a login request to the server
+     *
      * @param user to login
      * @return true if login was successful, false otherwise
      */
     public static boolean loginUser(User user) {
-        Object req = sendRequestToServer(user, MessageType.LOGIN);
-        return req != null; // true if request was processed
+        if (Boolean.TRUE.equals(sendRequestToServer(user, MessageType.LOGIN))) {
+            Client.user = user;
+            return true;
+        } else {
+            return false;
+        }
     }
+
 
     /**
      * Sends a logout request to the server
+     *
      * @return true if logout of client was successful, false otherwise
      */
     public static boolean logoutUser() {
-        Object req = sendRequestToServer(user, MessageType.LOGOUT);
-        return req != null; // true if request was processed
+        return Boolean.TRUE.equals(sendRequestToServer(user, MessageType.LOGOUT));  // true if request was processed
     }
 
+
+    public record FriendRequest(String senderID, String targetID) implements Serializable {}
+
+
     /**
-     * @param friendRequestData
+     * Sends a request to the server for the client to send another player a friend request
+     *
+     * @param friendRequest the friend request to send
      * @return true if friend request is successful and false if not
      */
-    public static boolean sendFriendRequest(Serializable friendRequestData){
-        Object req = sendRequestToServer(friendRequestData, MessageType.SEND_FRIEND_REQUEST);
-        return req != null;
+    public static boolean sendFriendRequest(FriendRequest friendRequest){
+        return Boolean.TRUE.equals(sendRequestToServer(friendRequest, MessageType.SEND_FRIEND_REQUEST));
+    }
+
+
+    /**
+     * Sends a request to the server to end a match
+     *
+     * @param gameID the gameID of the match to end
+     * @param winnerID the userID of the winner, null if there is a tie
+     * @return true if end game is successful and false if not
+     */
+    public static boolean endGame(String gameID, String winnerID){
+        ArrayList<Object> data = new ArrayList<>();
+        data.add(gameID);
+        data.add(winnerID);
+        return Boolean.TRUE.equals(sendRequestToServer(data, MessageType.END_GAME));
+    }
+
+
+    /**
+     * Sends a request to join a queue of a game
+     *
+     * @param gameType type of game to join queue of
+     * @return true if the player joined the queue, false otherwise
+     */
+    public static boolean joinQueue(User user, MatchManager.GameType gameType){
+        ArrayList<Object> objects = new ArrayList<>();
+        objects.add(user);
+        objects.add(gameType);
+        return Boolean.TRUE.equals(sendRequestToServer(objects, MessageType.JOIN_QUEUE));
+    }
+
+
+    /**
+     * Sends a request to leave a queue of a game
+     *
+     * @param gameType type of game to leave  queue of
+     * @return true if the player left the queue, false otherwise
+     */
+    public static boolean leaveQueue(User user, MatchManager.GameType gameType){
+        ArrayList<Object> objects = new ArrayList<>();
+        objects.add(user);
+        objects.add(gameType);
+        return Boolean.TRUE.equals(sendRequestToServer(objects, MessageType.LEAVE_QUEUE));
+    }
+
+
+    /**
+     * Getter method for all users currently online
+     *
+     * @return array list of all online users
+     */
+    public static ArrayList<User> getOnlineUsers(){
+        ArrayList<User> response = (ArrayList<User>) sendRequestToServer(false, MessageType.GET_ONLINE_USERS);
+        if(response != null){
+            return response;
+        }
+        return new ArrayList<>();
+    }
+
+    public record ChallengeRequest(String senderID, String targetID, MatchManager.GameType gameType) implements Serializable {}
+
+
+    /**
+     * Sends a request to server to challenge another player
+     *
+     * @param challengeRequest challenge request type
+     * @return true if the challenge was successful, false otherwise
+     */
+    public static boolean challengePlayer(ChallengeRequest challengeRequest) {
+        return Boolean.TRUE.equals(sendRequestToServer(challengeRequest, MessageType.CHALLENGE_PLAYER));
     }
 
     /**
-     * @param gameID the gameID of the match to end
-     * @param winner the winner (player1 = 0, player2 = 1, draw = -1)
-     * @return true if end game is successful and false if not
+     * Sends a request to the server to update move information
+     *
+     * @param moveUpdate the move data to send
+     * @return true if data is sent successfully and false if not
      */
-    public static boolean endGame(String gameID, int winner){
-        ArrayList<Object> data = new ArrayList<>();
-        data.add(gameID);
-        data.add(winner);
-        Object req = sendRequestToServer(data, MessageType.END_GAME);
-        return req != null;
+    public static boolean sendMove(Serializable moveUpdate){
+        return Boolean.TRUE.equals(sendRequestToServer(moveUpdate, MessageType.SEND_MOVE));
     }
 
+    public record ChatMessage(User sender, String message, HashSet<String> recipientIDs) implements Serializable{
+        @Override
+        public String toString() {
+            return String.format("%-16s > %s", sender.getUsername(), message);
+        }
+    }
 
-
+    /**
+     * Sends a request to the server to send a chat message
+     *
+     * @param chatMessage the chat message to send
+     * @return true if the chat message is sent successfully and false if not
+     */
+    public static boolean sendChatMessage(ChatMessage chatMessage){
+        return Boolean.TRUE.equals(sendRequestToServer(chatMessage, MessageType.SEND_CHAT_MESSAGE));
+    }
 }

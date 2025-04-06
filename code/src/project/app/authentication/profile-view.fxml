@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.Scene?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<Scene xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.ProfileViewController">
+    <AnchorPane maxHeight="336.0" maxWidth="432.0" minHeight="336.0" minWidth="432.0" prefHeight="336.0" prefWidth="432.0" style="-fx-background-color: #ffffff;">
+        <children>
+
+            <!-- Back Button -->
+            <Button layoutX="342.0" layoutY="30.0" maxHeight="32.0" maxWidth="64.0" minHeight="32.0" minWidth="64.0"
+                    mnemonicParsing="false" onAction="#onBackToLogin"
+                    prefHeight="32.0" prefWidth="64.0"
+                    style="-fx-border-radius: 100; -fx-background-radius: 100; -fx-background-color: #d1ebea; -fx-border-color: transparent;"
+                    text="BACK">
+                <font>
+                    <Font name="Comic Sans MS" size="10.0"/>
+                </font>
+            </Button>
+
+            <!-- Page Title -->
+            <Label layoutX="31.0" layoutY="30.0" text="USER PROFILE">
+                <font>
+                    <Font name="Doctor Soos Bold" size="24.0"/>
+                </font>
+            </Label>
+
+            <!-- Username -->
+            <Label layoutX="31.0" layoutY="80.0" text="Username: ">
+                <font>
+                    <Font name="Comic Sans MS" size="16.0"/>
+                </font>
+            </Label>
+            <Label fx:id="usernameLabel" layoutX="150.0" layoutY="80.0" text="Loading..." />
+
+            <!-- Email -->
+            <Label layoutX="31.0" layoutY="120.0" text="Email: ">
+                <font>
+                    <Font name="Comic Sans MS" size="16.0"/>
+                </font>
+            </Label>
+            <Label fx:id="emailLabel" layoutX="150.0" layoutY="120.0" text="Loading..." />
+
+            <!-- Password (masked) -->
+            <Label layoutX="31.0" layoutY="160.0" text="Password: ">
+                <font>
+                    <Font name="Comic Sans MS" size="16.0"/>
+                </font>
+            </Label>
+            <Label fx:id="passwordLabel" layoutX="150.0" layoutY="160.0" text="••••••••" />
+
+            <!-- Edit Profile Button -->
+            <Button fx:id="editProfileButton" layoutX="31.0" layoutY="220.0" maxHeight="32.0" maxWidth="120.0" minHeight="32.0" minWidth="90.0"
+                    mnemonicParsing="false" onAction="#onEditProfile"
+                    prefHeight="32.0" prefWidth="120.0"
+                    style="-fx-border-radius: 100; -fx-background-radius: 100; -fx-background-color: #d1ebea; -fx-border-color: transparent;"
+                    text="EDIT PROFILE">
+                <font>
+                    <Font name="Comic Sans MS" size="10.0"/>
+                </font>
+            </Button>
+
+        </children>
+    </AnchorPane>
+</Scene>

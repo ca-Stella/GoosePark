@@ -4,8 +4,10 @@ import project.data.authentication.GameData;
 import project.data.authentication.User;
 import project.data.authentication.UserInformationManager;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.Random;
 
 /**
  * Match
@@ -19,6 +21,7 @@ public class Match implements Serializable {
     private ArrayList<User> players;
     private final String gameID;
     private State state;
+    private int startingPlayerIndex; // Index of the starting player (0 or 1)
 
     /**
      * Enum representing the possible states of a match
@@ -58,6 +61,7 @@ public class Match implements Serializable {
      * - Match is created with initial state NOT_STARTED
      * - Players are stored in the match
      * - GameID is assigned to the match
+     * - Starting player is randomly selected
      *
      * @param gameID the unique identifier for this match
      * @param players the list of users participating in this match
@@ -66,6 +70,33 @@ public class Match implements Serializable {
      * @throws IllegalArgumentException if the number of players is not exactly 2
      */
     public Match(String gameID, ArrayList<User> players) throws GameIDExistsException, NullPointerException, IllegalArgumentException {
+        this(gameID, players, new Random().nextInt(2));
+    }
+
+    /**
+     * Constructor for creating a new match with specified starting player
+     *
+     * @pre
+     * - gameID must not be null
+     * - players must not be null
+     * - exactly 2 players must be provided
+     * - gameID must be unique in the system
+     * - startingPlayerIndex must be either 0 or 1
+     *
+     * @post
+     * - Match is created with initial state NOT_STARTED
+     * - Players are stored in the match
+     * - GameID is assigned to the match
+     * - Starting player is set to the specified index
+     *
+     * @param gameID the unique identifier for this match
+     * @param players the list of users participating in this match
+     * @param startingPlayerIndex the index of the starting player (0 or 1)
+     * @throws GameIDExistsException if the game ID already exists in the system
+     * @throws NullPointerException if gameID or players is null
+     * @throws IllegalArgumentException if the number of players is not exactly 2 or if startingPlayerIndex is invalid
+     */
+    public Match(String gameID, ArrayList<User> players, int startingPlayerIndex) throws GameIDExistsException, NullPointerException, IllegalArgumentException {
         if (gameID == null) {
             throw new NullPointerException("Game ID cannot be null");
         }
@@ -78,12 +109,44 @@ public class Match implements Serializable {
             throw new IllegalArgumentException("Match must have exactly 2 players");
         }
 
+        if (startingPlayerIndex != 0 && startingPlayerIndex != 1) {
+            throw new IllegalArgumentException("Starting player index must be either 0 or 1");
+        }
+
         // Here you would check if gameID already exists in some repository
         // For example: if (GameRepository.exists(gameID)) throw new GameIDExistsException("Game ID " + gameID + " already exists");
 
         this.gameID = gameID;
         this.players = new ArrayList<>(players);
         this.state = State.NOT_STARTED; // Initial state is NOT_STARTED
+        this.startingPlayerIndex = startingPlayerIndex;
+    }
+
+    /**
+     * Gets the starting player of the match
+     *
+     * @pre None
+     * @post
+     * - Returns the user who starts the match
+     * - Returned user is one of the two players in the match
+     *
+     * @return the user who starts the match
+     */
+    public User getStartingPlayer() {
+        return players.get(startingPlayerIndex);
+    }
+
+    /**
+     * Gets the index of the starting player
+     *
+     * @pre None
+     * @post
+     * - Returns the index of the starting player (0 or 1)
+     *
+     * @return the index of the starting player
+     */
+    public int getStartingPlayerIndex() {
+        return startingPlayerIndex;
     }
 
     /**
@@ -261,11 +324,11 @@ public class Match implements Serializable {
      * - Each player's Elo rating is updated
      * - Returns true if match was successfully completed
      *
-     * @param winner The index of the winning player (0 for player 1, 1 for player 2), -1 for a draw
+     * @param winnerID The userID of the winning player
      * @return true if the match was successfully completed
      * @throws InvalidStateException if the match is not in progress
      */
-    public boolean completeMatch(int winner) throws InvalidStateException {
+    public boolean completeMatch(String winnerID) throws InvalidStateException {
         if (this.state != State.IN_PROGRESS) {
             throw new InvalidStateException("Match must be in progress to complete it");
         }
@@ -276,6 +339,14 @@ public class Match implements Serializable {
         try {
             User player1 = players.get(0);
             User player2 = players.get(1);
+
+            // get the index of the winner
+            int winner = -1; // default to a tie
+            if (player1.getUserID().equals(winnerID)) {
+                winner = 0;
+            } else if (player2.getUserID().equals(winnerID)) {
+                winner = 1;
+            }
 
             // Get current Elo ratings
             MatchManager.GameType gameType = convertGameTypeString(getGameType());
@@ -388,7 +459,7 @@ public class Match implements Serializable {
      * @pre None
      * @post
      * - Returns a string with match details
-     * - String includes gameID, game type, state, and player information
+     * - String includes gameID, game type, state, player information, and starting player
      *
      * @return a string with match details
      */
@@ -401,7 +472,11 @@ public class Match implements Serializable {
         sb.append("Players: ").append(players.size()).append("\n");
 
         for (int i = 0; i < players.size(); i++) {
-            sb.append("  ").append(i + 1).append(". ").append(players.get(i)).append("\n");
+            sb.append("  ").append(i + 1).append(". ").append(players.get(i));
+            if (i == startingPlayerIndex) {
+                sb.append(" (Starting Player)");
+            }
+            sb.append("\n");
         }
 
         return sb.toString();

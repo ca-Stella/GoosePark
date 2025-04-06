@@ -1,116 +1,109 @@
 package project.app.leaderboard;
 
+import javafx.scene.control.*;
+import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
-import project.app.AbstractController;
+import project.app.ListeningWindowController;
+import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.ToggleButton;
+import javafx.scene.image.ImageView;
+import project.app.MainMenuController;
+import project.app.authentication.LogoutButton;
+import project.app.profile.ProfileButton;
+import project.data.authentication.User;
 
-import java.util.ArrayList;
+public class LeaderboardController extends ListeningWindowController {
 
-public class LeaderboardController extends AbstractController {
+	// up to the leaderboard team to fill out
+	@FXML private ToggleButton allGamesButton;
+
+	@FXML private Button backButton;
+	@FXML private ToggleButton chessButton;
+	@FXML private ToggleButton connect4Button;
+
+	@FXML private ToggleButton friendsButton;
+
+	@FXML private ToggleButton globalButton;
+
+	@FXML private ToggleGroup gamesFilterGroup;
+
+	@FXML private ToggleGroup regionFilterGroup;
+	@FXML private Pane profilePane;
+	@FXML private Button logoutButton;
+	@FXML private Pane logoutPane;
+	@FXML private Button profileButton;
+
+	@FXML private ImageView profileImageView;
+
+	@FXML private Label profileLabel;
+
+	@FXML private Button refreshButton;
+
+	@FXML private ToggleButton ticTacToeButton;
+
+
+
+	@FXML private TableColumn<User, Integer> rankCol;
+	@FXML private TableColumn<User, String> usernameCol;
+	@FXML private TableColumn<User, Integer> eloCol;
+	@FXML private TableColumn<User, Integer> winRateCol;
+	@FXML private TableColumn<User, Integer> gamesWoncol;
+
+
+
+
 	public LeaderboardController(Stage stage) {
-		super(stage, "");
+		super(stage, "leaderboard.fxml");
 	}
 
-	/**
-	 * Initializes the leaderboard view and populates initial data
-	 * Called when the leaderboard scene is first loaded
-	 */
-	public void initialize() {
-		// TODO: Set up initial leaderboard view
-		// - Load FXML
-		// - Set up table columns
-		// - Populate initial leaderboard data
+	@Override
+	protected void initialize() {
+		profileButton = (Button) new ProfileButton(getStage(), null).load();
+		profilePane.getChildren().add(profileButton);
+		logoutButton = (Button) new LogoutButton(getStage()).load();
+		logoutPane.getChildren().add(logoutButton);
+//		// Username
+//		usernameCol.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getUsername()));
+//
+//		// Elo
+//		eloCol.setCellValueFactory(cellData -> {
+//			SimpleObjectProperty<Integer> a = new SimpleObjectProperty<>( cellData.getValue().getElo(MatchManager.GameType.TIC_TAC_TOE));
+//			if (a != null) {
+//				return a;
+//			} else {
+//				return new SimpleObjectProperty<Integer>(0);
+//			}
+//		});
+//		// Win rate
+//		//TODO CALCULATE WIN RATE?
+//		winRateCol.setCellValueFactory(cellData -> {
+//			SimpleObjectProperty<Integer> a = new SimpleObjectProperty<>( cellData.getValue().getWinCount());
+//			if (a != null) {
+//				return a;
+//			} else {
+//				return new SimpleObjectProperty<Integer>(0);
+//			}
+//		});
+//		// Number of games won
+////		gamesWoncol.setCellValueFactory(cellData -> {
+////			SimpleObjectProperty<Integer> a = new SimpleObjectProperty<>( cellData.getValue().getWinCount());
+////			if (a != null) {
+////				return a;
+////			} else {
+////				return new SimpleObjectProperty<Integer>(0);
+////			}
+////		});
+//
+//		tester();
 	}
 
-	/**
-	 * Fetches and displays top players ranked by ELO score
-	 *
-	 * @param limit Maximum number of players to display (e.g., top 10, top 100)
-	 */
-	public void loadTopPlayersByElo(int limit) {
-		// TODO:
-		// - Retrieve top players from database/service
-		// - Sort players by ELO in descending order
-		// - Update table view with results
-	}
-
-	/**
-	 * Fetches and displays top players ranked by win count
-	 *
-	 * @param limit Maximum number of players to display
-	 */
-	public void loadTopPlayersByWins(int limit) {
-		// TODO:
-		// - Retrieve players from database/service
-		// - Sort players by win count in descending order
-		// - Update table view with results
-	}
-
-	/**
-	 * Filters leaderboard based on game type
-	 *
-	 * @param gameType Type of game to filter (e.g., "chess", "tictactoe", "connect4")
-	 */
-	public void filterLeaderboardByGame(String gameType) {
-		// TODO:
-		// - Filter current leaderboard data by specified game type
-		// - Update table view to show only relevant players
-	}
-
-	/**
-	 * Filters leaderboard based on friends
-	 *
-	 * @param friendsList the friendsList of the user to filer
-	 */
-	public void filterLeaderboardByFriends(ArrayList<Integer> friendsList) {
-		// TODO:
-		// - Filter current leaderboard data by friends in the friendsList
-		// - Update table view to show only relevant players
-	}
-
-	/**
-	 * Searches for a specific player in the leaderboard
-	 *
-	 * @param username Username to search for
-	 */
-	public void searchPlayer(String username) {
-		// TODO:
-		// - Search through leaderboard data
-		// - Highlight or filter to show matching player(s)
-		// - Handle cases where player is not found
-	}
-
-	/**
-	 * Refreshes the leaderboard data
-	 * Typically called to get the most up-to-date rankings
-	 */
-	public void refreshLeaderboard() {
-		// TODO:
-		// - Reload leaderboard data from source
-		// - Update UI with latest rankings
-	}
-
-	/**
-	 * Handles user interaction to change leaderboard sorting
-	 *
-	 * @param sortColumn Column to sort by (e.g., "elo", "wins", "winrate")
-	 * @param ascending Whether to sort in ascending or descending order
-	 */
-	public void changeSorting(String sortColumn, boolean ascending) {
-		// TODO:
-		// - Implement sorting logic for different columns
-		// - Update table view to reflect new sorting
-	}
-
-	/**
-	 * Handles navigation or additional details about a selected player
-	 *
-	 * @param username Username of the selected player
-	 */
-	public void showPlayerDetails(String username) {
-		// TODO:
-		// - Open a detailed view for the selected player
-		// - Display additional statistics
-		// - Potentially navigate to player profile
+	@FXML
+	void onBackButton() {
+		// Load main menu controller
+		MainMenuController mainMenuController = new MainMenuController(getStage());
+		mainMenuController.start();
 	}
 
 }

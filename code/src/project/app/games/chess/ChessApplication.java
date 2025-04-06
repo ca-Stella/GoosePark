@@ -10,7 +10,7 @@ import java.io.IOException;
 public class ChessApplication extends Application {
 	@Override
 	public void start(Stage stage) throws IOException {
-		ChessController controller = new ChessController(stage, null, null);
+		ChessController controller = new ChessController(stage, null);
 		FXMLLoader fxmlLoader = new FXMLLoader(controller.getGameResource());
 		fxmlLoader.setController(controller);
 		Scene scene = new Scene(fxmlLoader.load(), 400, 400);

@@ -1,7 +1,7 @@
 package project.app;
 
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.stage.Stage;
@@ -44,9 +44,16 @@ public abstract class AbstractController {
 	 * It then shows the completed scene.
 	 */
 	public void start() {
-		Scene node = (Scene) load();
+		Scene node;
+
+		try {
+			node = (Scene) load();
+		} catch (ClassCastException e) {
+			node = new Scene((Parent) load());
+		}
 
 		if (node != null) {
+			node.getStylesheets().add("global-style.css");
 			stage.setScene(node);
 			stage.show();
 		}
@@ -64,7 +71,7 @@ public abstract class AbstractController {
 		try {
 			fxmlLoader.setController(this);
 			obj = fxmlLoader.load();
-			connect();
+			initialize();
 		} catch (IOException e) {
 			createErrAlert(e, "Failed to load scene");
 			return null;
@@ -75,10 +82,14 @@ public abstract class AbstractController {
 
 	/**
 	 * If the child class needs to connect components this method should be overridden
-	 * Connects extra components after the parent controller has been loaded.
+	 * Intializes extra components after the parent controller has been loaded.
 	 * @throws IOException if there is an issue loading an FXML file or connecting components.
 	 */
-	protected void connect() throws IOException {}
+	protected void initialize() throws IOException {}
+
+	protected void switchWindow(AbstractController controller) {
+		controller.start();
+	}
 
 	/**
 	 * Creates an alert dialog when an error occurs so that the user knows when something has gone wrong.
@@ -90,6 +101,7 @@ public abstract class AbstractController {
 		alert.setTitle("Failure");
 		alert.setHeaderText(headerText);
 		alert.setContentText("The following error was thrown:\n" + err.getMessage());
+		err.printStackTrace();
 		alert.showAndWait();
 	}
 
