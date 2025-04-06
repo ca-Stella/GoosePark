@@ -1,6 +1,7 @@
 package project.data.games.chess;
 
 import javafx.scene.control.ChoiceDialog;
+import javafx.scene.image.Image;
 import project.app.games.chess.ChessController;
 import project.data.games.AbstractBoard;
 import project.data.games.IGameLogic;
@@ -219,22 +220,22 @@ public class ChessGameLogic {
     public Piece promotePiece(Piece piece, ChessBoard board){
         if (board.whiteTurn && piece.getType() == PieceType.PAWN){ // check if the piece is a pawn and if it is white turn
             if(piece.getX() == 0 && piece.isWhite()){ // check if the piece is on the last row
-               PieceType chosenType = piecePromotionChoice(); // prompt the user to choose a piece
+               PieceType chosenType = piecePromotionChoice(piece.isWhite()); // prompt the user to choose a piece
                 return replacePawn(board,piece, chosenType);
 
             } else if (piece.getX() == 7 && !piece.isWhite()){ // check if the piece is black and on its last row
-                PieceType chosenType = piecePromotionChoice(); // prompt the user to choose a piece
+                PieceType chosenType = piecePromotionChoice(piece.isWhite()); // prompt the user to choose a piece
                 return replacePawn(board,piece, chosenType);
 
 
             }
         } else if (!board.whiteTurn && piece.getType() == PieceType.PAWN){ // same as above but for black turn
             if(piece.getX() == 7 && piece.isWhite()){
-                PieceType chosenType = piecePromotionChoice();
+                PieceType chosenType = piecePromotionChoice(piece.isWhite());
                 return replacePawn(board,piece, chosenType);
 
             } else if (piece.getX() == 0 && !piece.isWhite()){
-                PieceType chosenType = piecePromotionChoice();
+                PieceType chosenType = piecePromotionChoice(piece.isWhite());
                 return replacePawn(board,piece, chosenType);
             }
         }
@@ -295,30 +296,13 @@ public class ChessGameLogic {
      * This method prompts the player to choose a piece for promotion
      * @return PieceType
      */
-    public PieceType piecePromotionChoice(){
+    public PieceType piecePromotionChoice(boolean isWhite){
         // Create a dialog to choose the piece type
-        ChoiceDialog<String> dialog = new ChoiceDialog<>("Queen", Arrays.asList("Queen", "Rook", "Bishop", "Knight"));
-        dialog.setTitle("Pawn Promotion");
-        dialog.setHeaderText("Choose a piece for promotion");
-        dialog.setContentText("Select piece:");
+        PiecePromotionDialog dialog = new PiecePromotionDialog(isWhite);
+        Optional<PieceType> result = dialog.showAndWait();
 
-        Optional<String> result = dialog.showAndWait(); // show the dialog and wait for a response
-        if(result.isPresent()){ // check if the user made a choice
-            String piece = result.get();
-            switch (piece) { // check the choice and return the corresponding piece type
-                case "Queen":
-                    return PieceType.QUEEN;
-                case "Rook":
-                    return PieceType.ROOK;
-                case "Bishop":
-                    return PieceType.BISHOP;
-                case "Knight":
-                    return PieceType.KNIGHT;
-                default:
-                    return PieceType.QUEEN;
-            }
-        }
-        return PieceType.QUEEN;
+        // Return the chosen type (default to QUEEN if they cancel, for example)
+        return result.orElse(PieceType.QUEEN);
     }
 
 
