@@ -206,7 +206,7 @@ public class TicTacToeController extends AbstractGameController {
 
                 // TODO CHECK GAME WIN?
                 /// Update TTTMoveInfo's board swap ID
-                moveInfo.setBoard2(swapPos2);
+//                moveInfo.setBoard2(swapPos2);
             } else {
                 Client.sendMove(moveInfo);
                 switchTurn();
@@ -286,6 +286,7 @@ public class TicTacToeController extends AbstractGameController {
         // If there is a swap to be made, trigger swap
         swapping = false;
         if (swapId1 != swapId2) {
+
             System.out.println("swap swap!! ");
             swapping = true;
             showMessage("Opponent swapped:" + swapId1.toString() +
@@ -362,10 +363,17 @@ public class TicTacToeController extends AbstractGameController {
      */
     private void triggerSwap() {
         // Get random position to swap with and assign to ID, Pos, and Grid variables
+        swapId2 = game.getRandMiniPosition(swapId1);
+
+        moveInfo.setBoard1(swapId1);
+        moveInfo.setBoard2(swapId2);
         swapPos1 = miniIdToPos.get(swapId1);
         swapPos2 = miniIdToPos.get(swapId2);
-        swapGrid1 = getPane(swapPos1, tttGrid);
-        swapGrid2 = getPane(swapPos2, tttGrid);
+        swapGrid1 = miniPosToGrid.get(swapPos1);
+        swapGrid2 = miniPosToGrid.get(swapPos2);
+        // Get the pane and add the highlight/styles
+        swapGrid1.getStyleClass().add("grid-1");
+        swapGrid2.getStyleClass().add("grid-2");
 
         // Update swap button's text to show pos2
         swapButton.setText("Swap with " + swapPos2.toString() + " mini board");
@@ -380,9 +388,7 @@ public class TicTacToeController extends AbstractGameController {
 //            System.out.println(mini);
 //            mini.getStyleClass().removeAll("grid-1", "grid-2");
 //        }
-        // Get the pane and add the highlight/styles
-        swapGrid1.getStyleClass().add("grid-1");
-        swapGrid2.getStyleClass().add("grid-2");
+
     }
 
 
@@ -397,7 +403,6 @@ public class TicTacToeController extends AbstractGameController {
 
     @FXML
     private void onSwapClicked() {
-        swapId2 = game.getRandMiniPosition(swapId1);
 
         // Show message
         showMessage("Swapped!", "green");
@@ -420,22 +425,24 @@ public class TicTacToeController extends AbstractGameController {
      * in the correct positions.
      */
     private void swap() {
+        // Replace the stack panes in the id-to-pos dictionary (miniIdToPos)
 
+        miniIdToPos.replace(swapId1, swapPos2);
+        miniIdToPos.replace(swapId2, swapPos1);
         // Get the stack panes that are being swapped
-        swapGrid1 = getPane(swapPos1, tttGrid);
-        swapGrid2 = getPane(swapPos2, tttGrid);
+        swapGrid1 = miniPosToGrid.get(swapPos1);
+        swapGrid2 = miniPosToGrid.get(swapPos2);
+        // Replace the stack panes in the pos-to-stackpane dictionary (miniPosToGrid)
+        miniPosToGrid.replace(swapPos1, swapGrid2);
+        miniPosToGrid.replace(swapPos2, swapGrid1);
 
         // Swap boards in the game
         game.getBoard().swapMinis(swapId1, swapId2);
 
-        // Replace the stack panes in the pos-to-stackpane dictionary (miniPosToGrid)
-        miniPosToGrid.replace(swapPos1, swapGrid2);
-        miniPosToGrid.replace(swapPos2, swapGrid1);
+
         System.out.println(swapPos1);
         System.out.println(swapPos2);
-        // Replace the stack panes in the id-to-pos dictionary (miniIdToPos)
-        miniIdToPos.replace(swapId1, swapPos2);
-        miniIdToPos.replace(swapId2, swapPos1);
+
         // Clear the main grid
         tttGrid.getChildren().clear();
         // Add stack panes again
