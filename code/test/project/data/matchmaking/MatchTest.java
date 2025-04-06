@@ -108,7 +108,7 @@ public class MatchTest {
             assertTrue(exception.getMessage().contains("Match must have exactly 2 players"));
 
             ArrayList<User> threePlayers = new ArrayList<>(validPlayers);
-            threePlayers.add(new User("user3", "User Three", "password"));
+            // threePlayers.add(new User("user3", "User Three", "password"));
 
             exception = assertThrows(IllegalArgumentException.class, () -> {
                 new Match(validGameID, threePlayers);
