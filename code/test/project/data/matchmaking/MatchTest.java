@@ -74,6 +74,65 @@ public class MatchTest {
             assertEquals(1, match.getStartingPlayerIndex());
             assertEquals(testUser2, match.getStartingPlayer());
         }
+
+        @Test
+        @DisplayName("Constructor throws NullPointerException when gameID is null")
+        void constructorThrowsExceptionWhenGameIDIsNull() {
+            Exception exception = assertThrows(NullPointerException.class, () -> {
+                new Match(null, validPlayers);
+            });
+
+            assertTrue(exception.getMessage().contains("Game ID cannot be null"));
+        }
+
+        @Test
+        @DisplayName("Constructor throws NullPointerException when players list is null")
+        void constructorThrowsExceptionWhenPlayersIsNull() {
+            Exception exception = assertThrows(NullPointerException.class, () -> {
+                new Match(validGameID, null);
+            });
+
+            assertTrue(exception.getMessage().contains("Players list cannot be null"));
+        }
+
+        @Test
+        @DisplayName("Constructor throws IllegalArgumentException when player count is not 2")
+        void constructorThrowsExceptionWhenPlayerCountIsInvalid() {
+            ArrayList<User> singlePlayer = new ArrayList<>();
+            singlePlayer.add(testUser1);
+
+            Exception exception = assertThrows(IllegalArgumentException.class, () -> {
+                new Match(validGameID, singlePlayer);
+            });
+
+            assertTrue(exception.getMessage().contains("Match must have exactly 2 players"));
+
+            ArrayList<User> threePlayers = new ArrayList<>(validPlayers);
+            threePlayers.add(new User("user3", "User Three", "password"));
+
+            exception = assertThrows(IllegalArgumentException.class, () -> {
+                new Match(validGameID, threePlayers);
+            });
+
+            assertTrue(exception.getMessage().contains("Match must have exactly 2 players"));
+        }
+
+        @Test
+        @DisplayName("Constructor throws IllegalArgumentException when starting player index is invalid")
+        void constructorThrowsExceptionWhenStartingPlayerIndexIsInvalid() {
+            Exception exception = assertThrows(IllegalArgumentException.class, () -> {
+                new Match(validGameID, validPlayers, -1);
+            });
+
+            assertTrue(exception.getMessage().contains("Starting player index must be either 0 or 1"));
+
+            exception = assertThrows(IllegalArgumentException.class, () -> {
+                new Match(validGameID, validPlayers, 2);
+            });
+
+            assertTrue(exception.getMessage().contains("Starting player index must be either 0 or 1"));
+        }
+
     }
 
 }
