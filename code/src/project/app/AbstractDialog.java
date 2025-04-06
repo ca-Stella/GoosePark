@@ -20,10 +20,9 @@ public class AbstractDialog<ReturnType> extends AbstractController {
 
 	public Optional<ReturnType> showAndWait() {
 		dialogStage.initModality(Modality.APPLICATION_MODAL);
-		dialogStage.setTitle("Edit Profile");
 
 		dialogStage.setScene(new Scene((Parent) load()));
-		dialogStage.show();
+		dialogStage.showAndWait();
 
 		if (input != null) {
 			return Optional.of(input);
