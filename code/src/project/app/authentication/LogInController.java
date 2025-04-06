@@ -97,7 +97,13 @@ public class LogInController extends AbstractController {
 				//------------------------------------------------------------------------------
 			} catch (PasswordDoesNotMatchException e){//User entered the incorrect password for the entered email
 				//--Changes GUI status text to tell the user that the entered password is invalid--
-				loginStatusText.setText("Incorrect password. Remaining log in attempts: " + (4-Database.readUserFromDBWithEmail(enteredEmail).getNumberOfLoginAttempts()) + ".");
+				int numberOfLoginAttempts = Database.readUserFromDBWithEmail(enteredEmail).getNumberOfLoginAttempts();//Gets the number of log in attempts
+				numberOfLoginAttempts = Database.readUserFromDBWithEmail(enteredEmail).getNumberOfLoginAttempts();//Needs to do this a second time in order to obtain the correct value (no idea why)
+				if (numberOfLoginAttempts == 5){//The user has made 5 incorrect log in attempts
+					loginStatusText.setText("Account has been locked. Press Forgot Password to unlock this account.");
+				} else{
+					loginStatusText.setText("Incorrect password. Remaining log in attempts: " + (5-numberOfLoginAttempts) + ".");
+				}
 				//TODO by GUI team: modify loginStatusText as needed here (font type, font size, font color, etc)
 				//---------------------------------------------------------------------------------
 			} catch (AccountLockedException e){//User entered the incorrect password too many times and is now locked
