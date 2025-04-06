@@ -131,6 +131,7 @@ public class Database {
             docData.put("CHE_elo", user.getElo(MatchManager.GameType.CHESS));
             docData.put("CT4_elo", user.getElo(MatchManager.GameType.CONNECT4));
             docData.put("TTT_elo", user.getElo(MatchManager.GameType.TIC_TAC_TOE));
+            docData.put("isLoggedin", user.getLoginStatus());
 
             ArrayList<String> gameStringArr = new ArrayList<>();
 
@@ -196,6 +197,7 @@ public class Database {
                 user.setElo(MatchManager.GameType.CHESS, Math.toIntExact((long)resp.get("CHE_elo")));
                 user.setElo(MatchManager.GameType.CONNECT4, Math.toIntExact((long)resp.get("CT4_elo")));
                 user.setElo(MatchManager.GameType.TIC_TAC_TOE, Math.toIntExact((long)resp.get("TTT_elo")));
+                user.setLoginStatus((boolean)resp.get("isLoggedin"));
 
 
                 ArrayList<String> historyList = (ArrayList<String>) resp.get("history");
@@ -277,6 +279,7 @@ public class Database {
                 user.setElo(MatchManager.GameType.CHESS, ((Long) resp.get("CHE_elo")).intValue());
                 user.setElo(MatchManager.GameType.CONNECT4, ((Long) resp.get("CT4_elo")).intValue());
                 user.setElo(MatchManager.GameType.TIC_TAC_TOE, ((Long) resp.get("TTT_elo")).intValue());
+                user.setLoginStatus((boolean)resp.get("isLoggedin"));
 
 
                 ArrayList<String> historyList = (ArrayList<String>) resp.get("history");
@@ -373,6 +376,7 @@ public class Database {
             docData.put("CHE_elo", user.getElo(MatchManager.GameType.CHESS));
             docData.put("CT4_elo", user.getElo(MatchManager.GameType.CONNECT4));
             docData.put("TTT_elo", user.getElo(MatchManager.GameType.TIC_TAC_TOE));
+            docData.put("isLoggedin", user.getLoginStatus());
 
             ArrayList<String> gameStringArr = new ArrayList<>();
 
