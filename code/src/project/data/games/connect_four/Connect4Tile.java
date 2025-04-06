@@ -34,6 +34,7 @@ public class Connect4Tile {
     private int row;
     private int col;
     private ChipType chip; //current chip on this tile
+
     private Boolean isPlayer; //player or opponent?
 
     public Connect4Tile(int row, int col, Map<ChipType,Image> player_images, Map<ChipType,Image> opponent_images, Image tile_img){

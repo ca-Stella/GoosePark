@@ -1,4 +1,5 @@
 package project.data.games.connect_four;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
@@ -16,7 +17,7 @@ public class Connect4BoardTest {
 
     @BeforeEach
     public void setUp(){
-        this.board = new Connect4Board(new GridPane());
+        this.board = new Connect4Board(new GridPane(),new ImageView());
         board.setTesting(true);
     }
 

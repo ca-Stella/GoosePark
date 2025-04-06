@@ -1,5 +1,6 @@
 package project.data.games.connect_four;
 
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -19,7 +20,7 @@ public class Connect4GameLogicTest {
     @BeforeEach
     public void setUp(){
 
-        this.board = new Connect4Board(new GridPane());
+        this.board = new Connect4Board(new GridPane(),new ImageView());
         this.gameLogic = new Connect4GameLogic(board,"rules bby",true);
     }
     @AfterEach

@@ -1,6 +1,9 @@
 package project.app.games.connect_four;
 
+import javafx.geometry.Insets;
 import javafx.scene.control.Label;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
@@ -22,6 +25,7 @@ public class Connect4Controller extends AbstractGameController {
     private User player;
 
     @FXML private GridPane c4GridPane;
+    @FXML private ImageView boardImgView;
     @FXML private Button mybutt;
     @FXML private ChipType selectedChip;
 
@@ -51,8 +55,10 @@ public class Connect4Controller extends AbstractGameController {
 
     @FXML
     public void generateGame() {
-
-        board = new Connect4Board(c4GridPane);
+        c4GridPane.setVgap(0);
+        c4GridPane.setHgap(0);
+        c4GridPane.setPadding(Insets.EMPTY);
+        board = new Connect4Board(c4GridPane,boardImgView);
         StringBuilder rules = new StringBuilder();
         rules.append("Rules:\n")
                 .append("Win Goal: Be the first to connect 4 discs in a row (vertically, horizontally, or diagonally).\n\n")
@@ -178,20 +184,39 @@ public class Connect4Controller extends AbstractGameController {
     @FXML
     public void buttPressed(){
         //tests fake playing moves from "server"
-        setUI(!ui_enabled);
+        setUI(/*!ui_enabled*/true);
         board.unpackMove(board.packedMove());
 
+
+
+    }
+    @FXML
+    public void buttPressed1(){
+
+        //board.applyGravityRotation();
+        board.dropChipAnimation(2,2,4,2,ChipType.RED,false,true);
+        //board.dropChipAnimation(1,1,4,1,ChipType.RED,false,true);
+        //board.dropChipAnimation(3,3,6,3,ChipType.RED,false,true);
+        //board.dropChipAnimation(2,6,4,6,ChipType.RED,false,true);
+
+
+    }
+    @FXML
+    public void printBoard(){
+        System.out.println(board.packFullBoard());
     }
 
     public void gravityChipButtonPressed(){
         if (gravityChipsLeft > 0){
             selectedChip = ChipType.GRAVITY;
         }else {
-            gravityChipButton.setDisable(true);
+            gravityChipButton.setDisable(false);
         }
     }
     @FXML
     public void bombChipButtonPressed(){
+        boardImgView.setVisible(true);
+        boardImgView.setImage(null);
         if (bombChipsLeft > 0) {
             selectedChip = ChipType.BOMB;
         } else {
