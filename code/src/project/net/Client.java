@@ -260,6 +260,10 @@ public class Client {
         return Boolean.TRUE.equals(sendRequestToServer(friendRequest, MessageType.SEND_FRIEND_REQUEST));
     }
 
+    public static boolean removeFriendRequest(FriendRequest friendRequest){
+        return Boolean.TRUE.equals(sendRequestToServer(friendRequest, MessageType.SEND_REVOKE_FRIEND_REQUEST));
+    }
+
 
     /**
      * Sends a request to the server to end a match

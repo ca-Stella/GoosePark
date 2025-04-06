@@ -168,6 +168,9 @@ public final class Server {
             case MATCH_REQUEST:
                 Client.ChallengeRequest matchRequest = (Client.ChallengeRequest) request.data;
                 return requestMatch(matchRequest);
+            case SEND_REVOKE_FRIEND_REQUEST:
+                Client.FriendRequest revokeRequest = (Client.FriendRequest) request.data;
+                return revokeFriendRequest(revokeRequest);
             default:
                 return false;
         }
@@ -332,6 +335,15 @@ public final class Server {
             return false; // client not in server or not online
         }
         recipientHandler.sendResponse(new Message(MessageType.RECEIVE_FRIEND_REQUEST, friendRequest));
+        return true;
+    }
+
+    private static boolean revokeFriendRequest(Client.FriendRequest friendRequest) {
+        ClientHandler recipientHandler = getClientHandlerByID(friendRequest.targetID()); // get the client handler for the recipient
+        if (recipientHandler == null) {
+            return false; // client not in server or not online
+        }
+        recipientHandler.sendResponse(new Message(MessageType.RECEIVE_REVOKE_FRIEND_REQUEST, friendRequest));
         return true;
     }
 
