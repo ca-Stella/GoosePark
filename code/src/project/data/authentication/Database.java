@@ -132,6 +132,8 @@ public class Database {
             docData.put("CT4_elo", user.getElo(MatchManager.GameType.CONNECT4));
             docData.put("TTT_elo", user.getElo(MatchManager.GameType.TIC_TAC_TOE));
             docData.put("isLoggedin", user.getLoginStatus());
+            docData.put("currentAvatar", user.getCurrentAvatar());
+            docData.put("numberOfLoginAttempts", user.getNumberOfLoginAttempts());
 
             ArrayList<String> gameStringArr = new ArrayList<>();
 
@@ -198,6 +200,16 @@ public class Database {
                 user.setElo(MatchManager.GameType.CONNECT4, Math.toIntExact((long)resp.get("CT4_elo")));
                 user.setElo(MatchManager.GameType.TIC_TAC_TOE, Math.toIntExact((long)resp.get("TTT_elo")));
                 user.setLoginStatus((boolean)resp.get("isLoggedin"));
+                switch ((String)resp.get("currentAvatar")){
+                    case "GOOSE_TOKEN_BLUE": user.setProfileAvatar(ProfileAvatar.GOOSE_TOKEN_BLUE);
+                    case "GOOSE_KNIFE": user.setProfileAvatar(ProfileAvatar.GOOSE_KNIFE);
+                    case "GOOSE_GLASSES": user.setProfileAvatar(ProfileAvatar.GOOSE_GLASSES);
+                    case "BLUSHY": user.setProfileAvatar(ProfileAvatar.BLUSHY);
+                    case "BENT_NECK_GOOSE_BLUSH": user.setProfileAvatar(ProfileAvatar.BENT_NECK_GOOSE_BLUSH);
+                    case "BENT_NECK_GOOSE": user.setProfileAvatar(ProfileAvatar.BENT_NECK_GOOSE);
+                    default: user.setProfileAvatar(ProfileAvatar.GOOSE_TOKEN_BLUE);
+                }
+                user.setNumberOfLoginAttempts(((Long) resp.get("numberOfLoginAttempts")).intValue());
 
 
                 ArrayList<String> historyList = (ArrayList<String>) resp.get("history");
@@ -280,7 +292,16 @@ public class Database {
                 user.setElo(MatchManager.GameType.CONNECT4, ((Long) resp.get("CT4_elo")).intValue());
                 user.setElo(MatchManager.GameType.TIC_TAC_TOE, ((Long) resp.get("TTT_elo")).intValue());
                 user.setLoginStatus((boolean)resp.get("isLoggedin"));
-
+                switch ((String)resp.get("currentAvatar")){
+                    case "GOOSE_TOKEN_BLUE": user.setProfileAvatar(ProfileAvatar.GOOSE_TOKEN_BLUE);
+                    case "GOOSE_KNIFE": user.setProfileAvatar(ProfileAvatar.GOOSE_KNIFE);
+                    case "GOOSE_GLASSES": user.setProfileAvatar(ProfileAvatar.GOOSE_GLASSES);
+                    case "BLUSHY": user.setProfileAvatar(ProfileAvatar.BLUSHY);
+                    case "BENT_NECK_GOOSE_BLUSH": user.setProfileAvatar(ProfileAvatar.BENT_NECK_GOOSE_BLUSH);
+                    case "BENT_NECK_GOOSE": user.setProfileAvatar(ProfileAvatar.BENT_NECK_GOOSE);
+                    default: user.setProfileAvatar(ProfileAvatar.GOOSE_TOKEN_BLUE);
+                }
+                user.setNumberOfLoginAttempts(((Long) resp.get("numberOfLoginAttempts")).intValue());
 
                 ArrayList<String> historyList = (ArrayList<String>) resp.get("history");
                 for (String game : historyList) {
@@ -377,6 +398,8 @@ public class Database {
             docData.put("CT4_elo", user.getElo(MatchManager.GameType.CONNECT4));
             docData.put("TTT_elo", user.getElo(MatchManager.GameType.TIC_TAC_TOE));
             docData.put("isLoggedin", user.getLoginStatus());
+            docData.put("currentAvatar", user.getCurrentAvatar());
+            docData.put("numberOfLoginAttempts", user.getNumberOfLoginAttempts());
 
             ArrayList<String> gameStringArr = new ArrayList<>();
 
