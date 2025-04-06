@@ -165,6 +165,9 @@ public final class Server {
             case CHALLENGE_PLAYER:
                 Client.ChallengeRequest challengeRequest = (Client.ChallengeRequest) request.data;
                 return challengePlayer(challengeRequest);
+            case MATCH_REQUEST:
+                Client.ChallengeRequest matchRequest = (Client.ChallengeRequest) request.data;
+                return requestMatch(matchRequest);
             default:
                 return false;
         }
@@ -346,6 +349,26 @@ public final class Server {
         }
         recipientHandler.sendResponse(new Message(MessageType.CHALLENGE_PLAYER, challengeRequest));
         return true;
+    }
+
+    /**
+     * creates a match from a challenge request
+     * @param challengeRequest
+     * @return
+     */
+    private static boolean requestMatch(Client.ChallengeRequest challengeRequest){
+        ClientHandler senderHandler = getClientHandlerByID(challengeRequest.senderID());
+        ClientHandler targetHandler = getClientHandlerByID(challengeRequest.targetID());
+        try {
+            String matchID = matchManager.createMatch(challengeRequest.gameType(), senderHandler.getUser(), targetHandler.getUser());
+            Match match = matchManager.getMatch(matchID);
+            match.startMatch();
+            senderHandler.sendResponse(new Message(MessageType.MATCH_CREATED, match));
+            targetHandler.sendResponse(new Message(MessageType.MATCH_CREATED, match));
+            return true;
+        }catch (Exception e){
+            return false;
+        }
     }
 
 }

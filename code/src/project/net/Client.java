@@ -356,4 +356,8 @@ public class Client {
     public static boolean sendChatMessage(ChatMessage chatMessage){
         return Boolean.TRUE.equals(sendRequestToServer(chatMessage, MessageType.SEND_CHAT_MESSAGE));
     }
+
+    public static boolean createMatchRequest(ChallengeRequest challengeRequest){
+        return Boolean.TRUE.equals(sendRequestToServer(challengeRequest, MessageType.MATCH_REQUEST));
+    }
 }

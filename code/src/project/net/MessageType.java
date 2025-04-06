@@ -26,4 +26,5 @@ public enum MessageType implements Serializable {
     USER_INFORMATION_UPDATED,
     GET_ONLINE_USERS,
     CHALLENGE_PLAYER,
+    MATCH_REQUEST
 }
