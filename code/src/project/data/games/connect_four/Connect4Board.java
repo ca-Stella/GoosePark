@@ -507,7 +507,7 @@ public class Connect4Board extends AbstractBoard {
                     // Set the chip to the new position
                     setTile(row, col, chip, isPlayer);
                     //make chip invisible
-                    if(rotatedBoard[row][col].getChip() != ChipType.NONE && rotatedBoard[row][col].getChip() != ChipType.GRAVITY) {
+                    if(rotatedBoard[row][col].getChip() != ChipType.NONE && rotatedBoard[row][col].getChip() != ChipType.GRAVITY && row > 6 ) {
                         getTile(row, col).getStackPane().getChildren().get(1).setVisible(false);
                     }
                 }
@@ -553,7 +553,8 @@ public class Connect4Board extends AbstractBoard {
 
                 if(board[row][col].getChip() != ChipType.NONE && board[row][col].getChip() != ChipType.GRAVITY){
                     int end_row = getDropRow(col);
-                    if(end_row < 0){
+                    //ensure chips that will go against physics or outside of board are never animated
+                    if(end_row < 0 || end_row < row ){
                         end_row = row;
                     }
                     //setChip
@@ -562,8 +563,12 @@ public class Connect4Board extends AbstractBoard {
 
                     board[end_row][col].getStackPane().getChildren().get(1).setVisible(false);
 
-                    System.out.println(board[row][col].getCol() + " " + board[row][col].getRow() +  "Player: " +board[row][col].getPlayer().toString());
-                    dropChipAnimation(row,col,end_row,col,board[row][col].getChip(),board[row][col].getPlayer(),true);
+                    System.out.println(board[row][col].getRow() + " " + board[row][col].getCol() +  "Player: " +board[row][col].getPlayer().toString());
+                    //do not animate chips which are already at the bottom
+                    if(row != end_row) {
+                        dropChipAnimation(row, col, end_row, col, board[row][col].getChip(), board[row][col].getPlayer(), true);
+                    }
+                    else{board[end_row][col].getStackPane().getChildren().get(1).setVisible(true);}
 
                 }
 
