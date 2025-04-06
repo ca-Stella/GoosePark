@@ -10,12 +10,6 @@ import project.app.AbstractDialog;
 import project.data.authentication.ProfileAvatar;
 import project.net.Client;
 
-import java.io.File;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Random;
-
 public class SelectAvatarController extends AbstractDialog<ProfileAvatar> {
 	@FXML private FlowPane avatarFlowPane;
 	private final ToggleGroup group = new ToggleGroup();

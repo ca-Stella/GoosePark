@@ -7,20 +7,24 @@ import javafx.scene.image.ImageView;
 import javafx.stage.Stage;
 import project.app.AbstractDialog;
 import project.data.authentication.ProfileAvatar;
+import project.data.authentication.User;
+import project.data.authentication.UserInformationManager;
+import project.net.Client;
 
 import java.util.Objects;
 
 public class EditProfileController extends AbstractDialog<Boolean> {
-	@FXML TextField usernameField;
-	@FXML TextField emailField;
-	@FXML TextField passwordShownField;
-	@FXML PasswordField passwordHiddenField;
-	@FXML ToggleButton toggleVisibility;
-	@FXML ImageView visibilityImage;
-	@FXML ImageView avatarImage;
-	Image openIcon;
-	Image closedIcon;
-	ProfileAvatar avatar;
+	private final User user = Client.getUser();
+	private final String initUsername = user.getUsername();
+	private final String initEmail = user.getEmail();
+	private final ProfileAvatar initAvatar = user.getCurrentAvatar();
+
+	@FXML private TextField usernameField;
+	@FXML private TextField emailField;
+	@FXML private ToggleButton toggleVisibility;
+	@FXML private ImageView visibilityImage;
+	@FXML private ImageView avatarImage;
+	private ProfileAvatar avatar;
 
 	public EditProfileController(Stage stage) {
 		super(stage, "edit-profile.fxml");
@@ -29,29 +33,7 @@ public class EditProfileController extends AbstractDialog<Boolean> {
 
 	@Override
 	protected void initialize() {
-		try {
-			openIcon = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/assets/images/open_eye.png")));
-			closedIcon = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/assets/images/closed_eye.png")));
-		} catch (Exception e) {
-			createErrAlert(e, "Failed to load visibility icons.");
-		}
-
-		// Bind the text between fields
-		passwordShownField.managedProperty().bind(toggleVisibility.selectedProperty());
-		passwordShownField.visibleProperty().bind(toggleVisibility.selectedProperty());
-
-		passwordHiddenField.managedProperty().bind(toggleVisibility.selectedProperty().not());
-		passwordHiddenField.visibleProperty().bind(toggleVisibility.selectedProperty().not());
-
-		passwordShownField.textProperty().bindBidirectional(passwordHiddenField.textProperty());
-
-		toggleVisibility.setOnAction(e -> {
-			if (toggleVisibility.isSelected()) {
-				visibilityImage.setImage(closedIcon);
-			} else {
-				visibilityImage.setImage(openIcon);
-			}
-		});
+		onReset();
 	}
 
 	@FXML
@@ -66,16 +48,43 @@ public class EditProfileController extends AbstractDialog<Boolean> {
 	}
 
 	@FXML
+	private void onResetPassword() {
+		// TODO: reset password
+	}
+
+	@FXML
 	private void onSave() {
 		boolean fieldsModified = false;
-		// TODO: validate changes
+		try {
+			if (! user.getEmail().equals(emailField.getText())) {
+				fieldsModified = true;
+				UserInformationManager.changeEmail(user, emailField.getText());
+			}
+			if (! user.getUsername().equals(usernameField.getText())) {
+				fieldsModified = true;
+				UserInformationManager.changeUsername(user, usernameField.getText());
+			}
+			if (user.getCurrentAvatar() != avatar) {
+				fieldsModified = true;
+				UserInformationManager.changeAvatar(user, avatar);
+			}
+		} catch (Exception e) {
+			createErrAlert(e, "Failed to modify the user information.");
+			onReset();
+		}
 
 		closeAndReturn(fieldsModified);
 	}
 
 	@FXML
 	private void onReset() {
-		// TODO: set the field to the initial values
+		usernameField.setText(initUsername);
+		emailField.setText(initEmail);
+		avatarImage.setImage(initAvatar.getImage());
+
+		UserInformationManager.changeUsername(user, initUsername);
+		UserInformationManager.changeEmail(user, initEmail);
+		UserInformationManager.changeAvatar(user, initAvatar);
 	}
 
 	@FXML
