@@ -10,6 +10,7 @@ import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import project.app.AbstractController;
+import project.app.MainApplication;
 import project.app.MainMenuController;
 import javafx.scene.input.InputMethodEvent;
 import javafx.animation.FadeTransition;
@@ -19,6 +20,7 @@ import project.data.authentication.LogInUser;
 import project.data.authentication.RegisterUser;
 import project.data.authentication.User;
 import project.data.authentication.exceptions.*;
+import project.net.Client;
 
 import java.awt.event.ActionEvent;
 
@@ -36,6 +38,13 @@ public class LogInController extends AbstractController {
 	@FXML private Label loginStatusText;//Text that should sit somewhere on the GUI. Tells the user if their login information is incorrect
 	public LogInController(Stage stage) {
 		super(stage, "log-in-view.fxml");
+		//TODO once testing is concluded -> Delete the below lines of code
+		String testUsername = ("" + System.currentTimeMillis()).substring(1,13);
+		String testEmail = System.currentTimeMillis() + "billybobby@yahoo.ca";
+		String testPassword = "yahoosecureaccount__";
+		RegisterUser.registerAccount(testUsername, testEmail, testPassword);
+		System.out.println("Test User Information:\nUsername: " + testUsername + "\nEmail: " + testEmail + "\nPassword: " + testPassword);
+		//TODO end
 	}
 	private User user;//Holds the reference to the user's object (initialized after successful login or registration)
 
@@ -49,30 +58,57 @@ public class LogInController extends AbstractController {
 		String enteredEmail = emailTextField.getText();//Grabs the user's entered email
 		String enteredPassword = passwordField.getText();//Grabs the user's entered password
 
-		try{
-			user = LogInUser.login(enteredEmail, enteredPassword);//Attempts to log the user in
+		if (!MainApplication.getConnection()){//If the user is not connected to the server
+			//--Changes GUI status text to tell the user that they're not connected to the server--
+			loginStatusText.setText("Cannot connect to server. Please reconnect and try again.");
+			//TODO by GUI team: modify loginStatusText as needed here (font type, font size, font color, etc)
+			//-------------------------------------------------------------------------------------
+		} else{
+			try{
+				user = LogInUser.login(enteredEmail, enteredPassword);//Attempts to log the user in
 
-			//--Sends the user an email to verify their identity before allowing them access to the system--
-			//TODO by ath team: Add MFA code here
-			//TODO note for ath team -> if user does not input OTP correctly, do "user.logOut()"
-			//TODO note for ath team -> if user inputs OTP correctly, do "MainMenuController mainMenuController = new MainMenuController(getStage());//Takes the user to the main menu after successfully logging in"
-			//----------------------------------------------------------------------------------------------
-		} catch (InvalidEmailException e){//User entered an email that is not in the database
-			//--Changes GUI status text to tell the user that the entered email is invalid--
-			loginStatusText.setText("Invalid email. Please try again");
-			//TODO by GUI team: modify loginStatusText as needed here (font type, font size, font color, etc)
-			//------------------------------------------------------------------------------
-		} catch (PasswordDoesNotMatchException e){//User entered the incorrect password for the entered email
-			//--Changes GUI status text to tell the user that the entered password is invalid--
-			loginStatusText.setText("Incorrect password. Remaining log in attempts: " + (5-Database.readUserFromDBWithEmail(enteredEmail).getNumberOfLoginAttempts()));
-			//TODO by GUI team: modify loginStatusText as needed here (font type, font size, font color, etc)
-			//---------------------------------------------------------------------------------
-		} catch (AccountLockedException e){//User entered the incorrect password too many times and is now locked
-			//--Changes GUI status text to tell the user that their account is locked--
-			loginStatusText.setText("Account has been locked. Press Forgot Password to unlock this account.");
-			//TODO by GUI team: modify loginStatusText as needed here (font type, font size, font color, etc)
-			//-------------------------------------------------------------------------
+				//--Sends the user an email to verify their identity before allowing them access to the system--
+				//TODO by ath team: Add MFA code here
+				//TODO note for ath team -> if user does not input OTP correctly, do "user.logOut()"
+				//TODO note for ath team -> if user inputs OTP correctly, then V
+				MainMenuController mainMenuController = new MainMenuController(getStage());//Takes the user to the main menu after successfully logging in"
+				//TODO note to any applicable team -> MainMenuController mainMenuController = new MainMenuController(getStage(), user);? Should the user object be passed for profile viewing later?
+				//TODO note to any applicable team -> where is "Client.setUser(user);"? Method does not exist in Client.java
+				mainMenuController.start();//Starts the main menu
+
+				//--GUI formatting--
+				captchaAnchorPane.setVisible(true);
+				FadeTransition fadeIn = new FadeTransition(
+						Duration.millis(100)
+				);
+				fadeIn.setNode(captchaAnchorPane);
+
+				fadeIn.setFromValue(0.0);
+				fadeIn.setToValue(1.0);
+				fadeIn.setCycleCount(1);
+				fadeIn.setAutoReverse(false);
+				fadeIn.play();
+				//------------------
+				//----------------------------------------------------------------------------------------------
+			} catch (InvalidEmailException e){//User entered an email that is not in the database
+				//--Changes GUI status text to tell the user that the entered email is invalid--
+				loginStatusText.setText("Invalid email. Please try again.");
+				//TODO by GUI team: modify loginStatusText as needed here (font type, font size, font color, etc)
+				//------------------------------------------------------------------------------
+			} catch (PasswordDoesNotMatchException e){//User entered the incorrect password for the entered email
+				//--Changes GUI status text to tell the user that the entered password is invalid--
+				loginStatusText.setText("Incorrect password. Remaining log in attempts: " + (4-Database.readUserFromDBWithEmail(enteredEmail).getNumberOfLoginAttempts()) + ".");
+				//TODO by GUI team: modify loginStatusText as needed here (font type, font size, font color, etc)
+				//---------------------------------------------------------------------------------
+			} catch (AccountLockedException e){//User entered the incorrect password too many times and is now locked
+				//--Changes GUI status text to tell the user that their account is locked--
+				loginStatusText.setText("Account has been locked. Press Forgot Password to unlock this account.");
+				//TODO by GUI team: modify loginStatusText as needed here (font type, font size, font color, etc)
+				//-------------------------------------------------------------------------
+			}
 		}
+
+
 
 		/* TODO:
 		* check for valid username and password
@@ -152,13 +188,21 @@ public class LogInController extends AbstractController {
 	 */
 
 
+	/**
+	 * Send the user to another window to create an account
+	 */
 	@FXML
 	private void onSignUp() {
 		SignUpController signUpController = new SignUpController(getStage());
 		signUpController.start();
 	}
+
+	/**
+	 * Send the user to another window to reset their password
+	 */
 	@FXML
 	private void onForgotPassword() {
-		//TODO
+		ResetPasswordController resetPassController = new ResetPasswordController(getStage());
+		resetPassController.start();
 	}
 }
