@@ -31,15 +31,17 @@ public class FriendsListManager {
         }
         //--------------------------------
 
-        //--Checks if the player is logged in--
-        if (!player.getAccountLockedStatus()){//Player is not logged in
-            throw new NotLoggedInException("");
+        //--Checks if the playerToAdd is logged in--
+        if (!playerToAdd.getLoginStatus()){//Player is not logged in
+            throw new NotLoggedInException("playerToAdd not logged in");
         }
         //-------------------------------------
 
         //--playerToAdd sends a friend request to player--
         player.addFriendRequest(playerToAdd.getUserID());
         //------------------------------------------------
+
+        Database.updateUserInfoDB(player);//Updates the user in the database
     }
 
     /**
@@ -62,7 +64,7 @@ public class FriendsListManager {
         //--------------------------------
 
         //--Checks if the player is logged in--
-        if (!player.getAccountLockedStatus()){//Player is not logged in
+        if (!player.getLoginStatus()){//Player is not logged in
             throw new NotLoggedInException("");
         }
         //-------------------------------------
@@ -76,6 +78,8 @@ public class FriendsListManager {
         //--player rejects playerToReject's friend request--
         player.removeFriendRequest(playerToReject.getUserID());
         //--------------------------------------------------
+
+        Database.updateUserInfoDB(player);//Updates the user in the database
     }
 
     /**
@@ -98,7 +102,7 @@ public class FriendsListManager {
         //--------------------------------
 
         //--Checks if the player is logged in--
-        if (!player.getAccountLockedStatus()){//Player is not logged in
+        if (!player.getLoginStatus()){//Player is not logged in
             throw new NotLoggedInException("");
         }
         //-------------------------------------
@@ -112,6 +116,8 @@ public class FriendsListManager {
         //--player accepts playerToAccept's friend request--
         player.addFriend(playerToAccept.getUserID());
         //--------------------------------------------------
+
+        Database.updateUserInfoDB(player);//Updates the user in the database
     }
 
     /**
@@ -134,7 +140,7 @@ public class FriendsListManager {
         //--------------------------------
 
         //--Checks if the player is logged in--
-        if (!player.getAccountLockedStatus()){//Player is not logged in
+        if (!player.getLoginStatus()){//Player is not logged in
             throw new NotLoggedInException("");
         }
         //-------------------------------------
@@ -148,5 +154,7 @@ public class FriendsListManager {
         //--player deletes playerToDelete from their friends list--
         player.removeFriend(playerToDelete.getUserID());
         //---------------------------------------------------------
+
+        Database.updateUserInfoDB(player);//Updates the user in the database
     }
 }

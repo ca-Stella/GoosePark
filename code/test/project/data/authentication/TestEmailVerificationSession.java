@@ -7,7 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Contains tests designed to check if methods in ResetPasswordSession perform as expected
+ * Contains tests designed to check if methods in EmailVerificationSession perform as expected
  *
  * @author Jason Duong, Mohammad Hashmi
  */
@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 public class TestEmailVerificationSession {
 
     /**
-     * Tests if ResetPasswordSession.sendEmailOTP() correctly sends an OTP to the provided email
+     * Tests if EmailVerificationSession.sendEmailOTP() correctly sends an OTP to the provided email
      *
      * @author Jason Duong
      */
@@ -32,7 +32,7 @@ public class TestEmailVerificationSession {
     }
 
     /**
-     * Tests if ResetPasswordSession.sendEmailOTP() correctly throws an InvalidEmailException
+     * Tests if EmailVerificationSession.sendEmailOTP() correctly throws an InvalidEmailException
      *
      * @author Jason Duong
      */
@@ -50,7 +50,7 @@ public class TestEmailVerificationSession {
     }
 
     /**
-     * Tests if ResetPasswordSession.validateOTP() correctly returns true
+     * Tests if EmailVerificationSession.validateOTP() correctly returns true
      *
      * @author Jason Duong
      */
@@ -68,7 +68,7 @@ public class TestEmailVerificationSession {
     }
 
     /**
-     * Tests if ResetPasswordSession.validateOTP() correctly returns false
+     * Tests if EmailVerificationSession.validateOTP() correctly returns false
      *
      * @author Jason Duong
      */
