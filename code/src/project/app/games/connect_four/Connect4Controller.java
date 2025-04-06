@@ -69,7 +69,7 @@ public class Connect4Controller extends AbstractGameController {
                 .append("Win: The first player to connect 4 in a row wins.\n")
                 .append("Draw: If the grid is full and nobody has 4 in a row, it’s a draw.\n")
                 .append("Special Chips:\n")
-                .append("1) Bomb: explodes surrounding chips.\n")
+                .append("1) Bomb: explodes surrounding chips when it falls.\n")
                 .append("2) Gravity: ignores laws of physics.\n")
                 .append("3) Nope: undos a move (EXPERIMENTAL):\n");
 
