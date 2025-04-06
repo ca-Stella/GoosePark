@@ -32,9 +32,7 @@ import project.net.*;
 import project.data.matchmaking.Match;
 import javafx.scene.control.Button;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.Collectors;
 
 
@@ -208,7 +206,7 @@ public class TicTacToeController extends AbstractGameController {
 
                 // TODO CHECK GAME WIN?
                 /// Update TTTMoveInfo's board swap ID
-                moveInfo.setBoard2(swapId2);
+                moveInfo.setBoard2(swapPos2);
             } else {
                 Client.sendMove(moveInfo);
                 switchTurn();
@@ -272,7 +270,7 @@ public class TicTacToeController extends AbstractGameController {
 
     private void playTurnFromMoveInfo() {
         // Get information from move
-        Position miniPos = moveInfo.getBoardIndex();
+        Position miniId = moveInfo.getBoardIndex();
         Position buttonPos = moveInfo.getMiniBoardIndex();
         PieceType pieceType = moveInfo.getPiece();
         swapId1 = moveInfo.getBoard1();
@@ -282,20 +280,15 @@ public class TicTacToeController extends AbstractGameController {
         swapGrid1 = miniPosToGrid.get(swapPos1);
         swapGrid2 = miniPosToGrid.get(swapPos2);
 
-        // Set the text and update button as played
-        Button button = (Button) ((GridPane) miniPosToGrid.get(miniIdToPos.get(miniPos)).getChildren()
-                .get(1)).getChildren().get(buttonPos.getInd());
-        button.setText(pieceType.toString());
-
         // Get label
-        Label label = (Label)  miniPosToGrid.get(miniIdToPos.get(miniPos)).getChildren().get(0);
+        Label label = (Label)  miniPosToGrid.get(miniIdToPos.get(miniId)).getChildren().get(0);
 
         // If there is a swap to be made, trigger swap
         swapping = false;
         if (swapId1 != swapId2) {
             System.out.println("swap swap!! ");
             swapping = true;
-            showMessage("Opponent's move led to a swap between: " + swapId1.toString() +
+            showMessage("Opponent swapped:" + swapId1.toString() +
                     " & " + swapId2.toString(), "purple");
             // If mini board is now won (i.e., this is the wining move for the mini board), add styling
             // Get the pane and add the highlight/styles
@@ -306,6 +299,11 @@ public class TicTacToeController extends AbstractGameController {
 
             label.getStyleClass().add("won-" + pieceType.toString());
         }
+
+        // Set the text and update button as played
+        Button button = (Button) ((GridPane) miniPosToGrid.get(miniIdToPos.get(miniId)).getChildren()
+                .get(1)).getChildren().get(buttonPos.getInd());
+        button.setText(pieceType.toString());
 
 
         // Simply disable button, set button as taken and style button accordingly
@@ -434,15 +432,21 @@ public class TicTacToeController extends AbstractGameController {
         miniPosToGrid.replace(swapPos1, swapGrid2);
         miniPosToGrid.replace(swapPos2, swapGrid1);
         System.out.println(swapPos1);
+        System.out.println(swapPos2);
         // Replace the stack panes in the id-to-pos dictionary (miniIdToPos)
         miniIdToPos.replace(swapId1, swapPos2);
         miniIdToPos.replace(swapId2, swapPos1);
         // Clear the main grid
         tttGrid.getChildren().clear();
         // Add stack panes again
-        for (Map.Entry<Position, StackPane> ent : miniPosToGrid.entrySet()) {
-            tttGrid.add(ent.getValue(), ent.getKey().getCol(), ent.getKey().getRow());
+        // Sort first - code adapted from:
+        // https://stackoverflow.com/questions/922528/how-can-i-sort-map-values-by-key-in-java
+        SortedSet<Position> keys = new TreeSet<>(miniPosToGrid.keySet());
+        for (Position key : keys) {
+            StackPane stack = miniPosToGrid.get(key);
+            tttGrid.add(stack, key.getCol(), key.getRow());
         }
+
 
         // Animate the two grids fade in/out
         FadeTransition out1 = swapOutAnimate(swapGrid1);
