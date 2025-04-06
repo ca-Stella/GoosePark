@@ -3,8 +3,10 @@ package project.data.games.connect_four;
 import javafx.animation.RotateTransition;
 import javafx.animation.ScaleTransition;
 import javafx.animation.TranslateTransition;
+import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.scene.SnapshotParameters;
+import javafx.scene.SnapshotResult;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.image.WritableImage;
@@ -389,8 +391,11 @@ public class Connect4Board extends AbstractBoard {
         SnapshotParameters param = new SnapshotParameters();
         //transparent background
         param.setFill(Color.TRANSPARENT);
-
+        gridPane.setVisible(true);
+        gridPane.layout();
+        Platform.runLater(()-> {
         WritableImage snapshot = gridPane.snapshot(param,null);
+        gridPane.setVisible(false);
         boardImgView.setImage(snapshot);
 
         switch (dir){
@@ -413,6 +418,7 @@ public class Connect4Board extends AbstractBoard {
                 rotateBoardClockwise(180);
             }
         }
+        });
 
     }
 
@@ -520,6 +526,8 @@ public class Connect4Board extends AbstractBoard {
 
             gridPane.setVisible(true);
             imageView.setImage(null);
+            //reset image view rotation for a new rotation
+            imageView.setRotate(0);
             animateGravityDown();
         });
 
@@ -527,14 +535,15 @@ public class Connect4Board extends AbstractBoard {
         rotateTransition.play();
     }
     private void animateGravityDown(){
-        System.out.println(packFullBoard());
+        System.out.println();
         //Bottom up always
         for (int row = size-1; row >= 0; row--) {
             for (int col = 0; col < size; col++) {
 
                 if(board[row][col].getChip() != ChipType.NONE && board[row][col].getChip() != ChipType.GRAVITY){
                     int end_row = getDropRow(col);
-                    board[row][col].setChip(board[row][col].getChip(),board[row][col].getPlayer());
+                    board[end_row][col].setChip(board[row][col].getChip(),board[row][col].getPlayer());
+                    System.out.println(packFullBoard());
                     board[row][col].getStackPane().getChildren().get(1).setVisible(false);
                     System.out.println(board[row][col].getCol() + " " + board[row][col].getRow() +  "Player: " +board[row][col].getPlayer().toString());
                     dropChipAnimation(row,col,end_row,col,board[row][col].getChip(),board[row][col].getPlayer(),true);
