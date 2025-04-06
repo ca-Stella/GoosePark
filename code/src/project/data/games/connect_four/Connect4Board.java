@@ -716,14 +716,6 @@ public class Connect4Board extends AbstractBoard {
         this.gravity_dir = dir;
     }
 
-    protected boolean isValidMove(){
-        //TODO: this could be shown with UI since you are already implementing it just dont highlight columns that
-        //TODO: are full.
-        return true;
-        //TODO: return true if move is allowed
-    }
-
-
     public int getBoardSize(){
         return this.size;
     }
