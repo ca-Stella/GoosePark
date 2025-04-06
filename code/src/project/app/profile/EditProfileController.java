@@ -6,6 +6,7 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.stage.Stage;
 import project.app.AbstractDialog;
+import project.data.authentication.ProfileAvatar;
 
 import java.util.Objects;
 
@@ -16,8 +17,10 @@ public class EditProfileController extends AbstractDialog<Boolean> {
 	@FXML PasswordField passwordHiddenField;
 	@FXML ToggleButton toggleVisibility;
 	@FXML ImageView visibilityImage;
+	@FXML ImageView avatarImage;
 	Image openIcon;
 	Image closedIcon;
+	ProfileAvatar avatar;
 
 	public EditProfileController(Stage stage) {
 		super(stage, "edit-profile.fxml");
@@ -53,7 +56,13 @@ public class EditProfileController extends AbstractDialog<Boolean> {
 
 	@FXML
 	private void onSelectAvatar() {
+		SelectAvatarController dialog = new SelectAvatarController(getStage());
+		dialog.showAndWait().ifPresent(this::setAvatarImage);
+	}
 
+	private void setAvatarImage(ProfileAvatar avatar) {
+		this.avatar = avatar;
+		avatarImage.setImage(avatar.getImage());
 	}
 
 	@FXML
