@@ -50,7 +50,7 @@
                </image>
             </ImageView>
          </graphic></Button>
-      <Label layoutX="55.0" layoutY="502.0" text="∞">
+      <Label layoutX="55.0" layoutY="502.0" text="∞" textFill="#1b2eae">
          <font>
             <Font size="14.0" />
          </font>
@@ -83,7 +83,7 @@
             <Font name="Comic Sans MS" size="14.0" />
          </font>
       </Label>
-      <Button fx:id="spinButton" layoutX="308.0" layoutY="440.0" mnemonicParsing="false" onAction="#spinButtonPressed" prefHeight="39.0" prefWidth="64.0">
+      <Button fx:id="spinButton" layoutX="308.0" layoutY="440.0" mnemonicParsing="false" onAction="#spinButtonPressed" prefHeight="39.0" prefWidth="36.0">
          <graphic>
             <ImageView fitHeight="57.0" fitWidth="49.0" pickOnBounds="true" preserveRatio="true">
                <image>
