@@ -12,11 +12,11 @@ package project.data.games.connect_four;
  */
 public enum ChipType {
 
-    RED, GREEN, NONE, BOMB, NOPE, GRAVITY, RAINBOW, HOLLOW;
+    RED, GREEN, NONE, BOMB, NOPE, GRAVITY, HOLLOW;
 
     //Helper method to check if it is a special chip
     public boolean isSpecial(){
-        return (this == BOMB) || (this == GRAVITY) || (this == RAINBOW) || (this == NOPE);
+        return (this == BOMB) || (this == GRAVITY) || (this == NOPE);
     }
 
     //Helper method to check if its a regular/player chip

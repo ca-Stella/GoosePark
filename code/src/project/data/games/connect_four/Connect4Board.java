@@ -251,13 +251,17 @@ public class Connect4Board extends AbstractBoard {
             case DEFAULT -> {
 
                 y = Integer.parseInt(move_con[1]);//col
-                dropChipAnimation(y,ChipType.RED,false);
+                if(!isColumnFull(y)) {
+                    dropChipAnimation(y, ChipType.RED, false);
+                }
 
             }
             case BOMB -> {
 
                 y = Integer.parseInt(move_con[1]);//col
-                dropChipAnimation(y,ChipType.BOMB,false);
+                if(!isColumnFull(y)) {
+                    dropChipAnimation(y, ChipType.BOMB, false);
+                }
             }
 
             case NONE -> {}
@@ -265,7 +269,6 @@ public class Connect4Board extends AbstractBoard {
                 g = Direction.valueOf(move_con[1]);
                 setGravity(g);
                 applyGravityRotation(g);
-                //applyGravity(g);
             }
 
         }
@@ -387,38 +390,42 @@ public class Connect4Board extends AbstractBoard {
      * after gravity is set it rotates the board so that the
      */
     public void applyGravityRotation(Direction dir){
-        //create snapshot
-        SnapshotParameters param = new SnapshotParameters();
-        //transparent background
-        param.setFill(Color.TRANSPARENT);
-        gridPane.setVisible(true);
-        gridPane.layout();
-        Platform.runLater(()-> {
-        WritableImage snapshot = gridPane.snapshot(param,null);
-        gridPane.setVisible(false);
-        boardImgView.setImage(snapshot);
+        if(dir != Direction.DOWN) {
+            //create snapshot
+            SnapshotParameters param = new SnapshotParameters();
+            //transparent background
+            param.setFill(Color.TRANSPARENT);
+            gridPane.setVisible(true);
+            gridPane.layout();
+            Platform.runLater(() -> {
+                WritableImage snapshot = gridPane.snapshot(param, null);
+                gridPane.setVisible(false);
+                boardImgView.setImage(snapshot);
 
-        switch (dir){
-            case RIGHT -> {
-                rotateBoardClockwise(90);
-                animateRotation(boardImgView,90.0);
+                switch (dir) {
+                    case RIGHT -> {
+                        rotateBoardClockwise(90);
+                        animateRotation(boardImgView, 90.0);
 
-                //animateGravityDown();
-            }
-            case LEFT -> {
-                animateRotation(boardImgView, -90.0);
-                rotateBoardClockwise(270);
-            }
-            case DOWN -> {
-                boardImgView.setImage(null);
-                animateGravityDown();
-            }//no rotation
-            case UP -> {
-                animateRotation(boardImgView, 180.0);
-                rotateBoardClockwise(180);
-            }
+                        //animateGravityDown();
+                    }
+                    case LEFT -> {
+                        rotateBoardClockwise(270);
+                        animateRotation(boardImgView, -90.0);
+
+                    }
+                    case DOWN -> {
+                        //boardImgView.setImage(null);
+                        //animateGravityDown();
+                    }//no rotation
+                    case UP -> {
+                        rotateBoardClockwise(180);
+                        animateRotation(boardImgView, 180.0);
+
+                    }
+                }
+            });
         }
-        });
 
     }
 
@@ -499,6 +506,10 @@ public class Connect4Board extends AbstractBoard {
 
                     // Set the chip to the new position
                     setTile(row, col, chip, isPlayer);
+                    //make chip invisible
+                    if(rotatedBoard[row][col].getChip() != ChipType.NONE && rotatedBoard[row][col].getChip() != ChipType.GRAVITY) {
+                        getTile(row, col).getStackPane().getChildren().get(1).setVisible(false);
+                    }
                 }
             }
         System.out.println(packFullBoard());
@@ -535,16 +546,22 @@ public class Connect4Board extends AbstractBoard {
         rotateTransition.play();
     }
     private void animateGravityDown(){
-        System.out.println();
+
         //Bottom up always
         for (int row = size-1; row >= 0; row--) {
             for (int col = 0; col < size; col++) {
 
                 if(board[row][col].getChip() != ChipType.NONE && board[row][col].getChip() != ChipType.GRAVITY){
                     int end_row = getDropRow(col);
+                    if(end_row < 0){
+                        end_row = row;
+                    }
+                    //setChip
                     board[end_row][col].setChip(board[row][col].getChip(),board[row][col].getPlayer());
                     System.out.println(packFullBoard());
-                    board[row][col].getStackPane().getChildren().get(1).setVisible(false);
+
+                    board[end_row][col].getStackPane().getChildren().get(1).setVisible(false);
+
                     System.out.println(board[row][col].getCol() + " " + board[row][col].getRow() +  "Player: " +board[row][col].getPlayer().toString());
                     dropChipAnimation(row,col,end_row,col,board[row][col].getChip(),board[row][col].getPlayer(),true);
 
