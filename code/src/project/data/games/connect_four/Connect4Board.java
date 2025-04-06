@@ -644,8 +644,14 @@ public class Connect4Board extends AbstractBoard {
         AnchorPane parent = (AnchorPane) gridPane.getParent();
         parent.getChildren().add(fallingChip);
         fallingChip.toBack();
+        //calculate distance and correct time to apply gravity
+
+        double distance_2 = Math.abs((end_row *tile_size)-tile_size - (str_row * tile_size)-tile_size);
+        double acceleration = 9.81*tile_size;
+        double time = Math.sqrt((2*distance_2) / acceleration);
+
         //init transition
-        TranslateTransition drop = new TranslateTransition(Duration.millis(800), fallingChip);
+        TranslateTransition drop = new TranslateTransition(Duration.seconds(time), fallingChip);
         if (str_row == -1 && str_col == -1) {
             drop.setToY(tile_size + (end_row * tile_size));
         } else {
@@ -654,50 +660,66 @@ public class Connect4Board extends AbstractBoard {
 
 
         drop.setOnFinished(e -> {
-            // lil bounce
-            ScaleTransition bounce = new ScaleTransition(Duration.millis(150), fallingChip);
-            bounce.setFromY(1.0);
-            bounce.setToY(1.2);
-            //resets scale to initial value so: 1.0 -> 1.2 -> 1.0
-            bounce.setAutoReverse(true);
-            //repeat animation twice
-            bounce.setCycleCount(2);
 
-            bounce.setOnFinished(ev -> {
-                // rmv animated chip
-                parent.getChildren().remove(fallingChip);
-                //set chip
-                board[end_row][end_col].setChip(chipType, isPlayer);
-                if(!isGravityAnimation) {
-                    Action a = Action.DEFAULT;
+            TranslateTransition bounceUpwards = new TranslateTransition(Duration.seconds((time/4) ), fallingChip);
+
+            bounceUpwards.setToY(distance_2 - (distance_2 / ((end_row-str_row) * tile_size)-90));      // Ending Y position
+            bounceUpwards.setCycleCount(2);  // Run only once
+            bounceUpwards.setAutoReverse(true);  // No reverse motion
+
+
+            bounceUpwards.setOnFinished(e_b -> {
+
+                // lil bounce
+                ScaleTransition bounce = new ScaleTransition(Duration.millis(150), fallingChip);
+                bounce.setFromY(1.0);
+                bounce.setToY(1.2);
+                //resets scale to initial value so: 1.0 -> 1.2 -> 1.0
+                bounce.setAutoReverse(true);
+                //repeat animation twice
+                bounce.setCycleCount(2);
+
+                bounce.setOnFinished(ev -> {
+                    // rmv animated chip
+                    parent.getChildren().remove(fallingChip);
+                    //set chip
+                    board[end_row][end_col].setChip(chipType, isPlayer);
+                    if (!isGravityAnimation) {
+                        Action a = Action.DEFAULT;
+                        switch (chipType) {
+                            case BOMB -> {
+                                a = Action.BOMB;
+                                packLastMove(a, end_row, end_col);
+                            }
+                            case GRAVITY -> {
+                                a = Action.GRAVITY_CHIP;
+                                packLastMove(a, end_row, end_col);
+                            }
+                            case HOLLOW -> {
+                            }
+                            default -> {
+                                a = Action.DEFAULT;
+                                packLastMove(a, end_row, end_col);
+                            }
+                        }
+
+                    //ALL SPECIAL CHIPS CAN GO HERE
                     switch (chipType) {
                         case BOMB -> {
-                            a = Action.BOMB;
-                            packLastMove(a, end_row, end_col);
-                        }
-                        case GRAVITY -> {
-                            a = Action.GRAVITY_CHIP;
-                            packLastMove(a, end_row, end_col);
-                        }
-                        case HOLLOW -> {
-                        }
-                        default -> {
-                            a = Action.DEFAULT;
-                            packLastMove(a, end_row, end_col);
+                            triggerSpecialChip(end_row, end_col, chipType, isPlayer);
                         }
                     }
-                }
-                else {board[end_row][end_col].getStackPane().getChildren().get(1).setVisible(true);}
-                //ALL SPECIAL CHIPS CAN GO HERE
-                switch(chipType){
-                    case BOMB -> {
-                        triggerSpecialChip(end_row, end_col, chipType, isPlayer);
+
+                    } else {
+                        board[end_row][end_col].getStackPane().getChildren().get(1).setVisible(true);
                     }
-                }
+
+                });
+
+                bounce.play();
 
             });
-
-            bounce.play();
+            bounceUpwards.play();
         });
 
         drop.play();
