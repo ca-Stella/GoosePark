@@ -2,7 +2,6 @@ package project.data.authentication;
 
 import project.data.matchmaking.MatchManager;
 
-import java.io.Serial;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -22,7 +21,7 @@ public class User implements Serializable {
     private String user;
     private String email;
     private String password;
-    private HashMap<MatchManager.GameType, Integer> elo = new HashMap<>(); //Stores elo rankings for each of the three games
+    private HashMap<MatchManager.GameType, Integer> elo = new HashMap<>();//Stores elo rankings for each of the three games
     private ArrayList<GameData> gameHistory;
     private boolean isLoggedin;
     private ArrayList<String> friendsList;
@@ -71,7 +70,7 @@ public class User implements Serializable {
      * @author Nick Holt
      */
     protected void setAccountLockedStatus(boolean isLocked){
-        this.accountLocked = true;
+        this.accountLocked = isLocked;
     }
 
 
@@ -351,6 +350,22 @@ public class User implements Serializable {
         }
         return losses;
     }
+
+    /**
+     * Returns the user's draw count
+     *
+     * @return Draw count as an int
+     * @author Nick Holt
+     */
+    public int getDrawCount(){
+        int draws = 0;
+        for(GameData game : gameHistory){
+            if (game.getGameResult() == GameData.GameResult.DRAW){
+                draws += 1;
+            }
+        }
+        return draws;
+    }
     //----END OF CLASS GETTERS----
 
     //--OVERRIDE METHODS--
@@ -375,7 +390,7 @@ public class User implements Serializable {
         }
         //-----------------------------------------
 
-        return false;//Shouldn't reach this point but if it somehow does, returns false to be safe
+        return false;//If the two User objects are not equal
     }
     //--------------------
 }
