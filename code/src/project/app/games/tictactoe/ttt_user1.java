@@ -8,17 +8,14 @@ import project.data.authentication.RegisterUser;
 import project.data.authentication.User;
 import project.data.matchmaking.Match;
 import project.data.matchmaking.MatchManager;
-import project.net.Client;
-import project.net.Message;
-import project.net.MessageType;
-import project.net.Observer;
+import project.net.*;
 
 import java.util.ArrayList;
 
 public class ttt_user1 extends Application implements Observer {
     private Stage stage;
     public static void main(String[] args) {
-        Client.connectToServer("127.0.0.1", 5000);
+        Client.connectToServer("127.0.0.1", Server.getServerPort());
         launch(args);
     }
 

@@ -13,7 +13,7 @@ public final class Server {
     private static final ArrayList<ClientHandler> clients = new ArrayList<>();
     private static final MatchManager matchManager = new MatchManager();
     private static final String IP_ADDRESS = "127.0.0.1";
-    private static int PORT = 5000;
+    private static int PORT = 3333;
     private static final String PORT_FILE = "target/port";
     private static ServerSocket serverSocket;
     private static final HashMap<MatchManager.GameType, QueueManager> queueManagers = new HashMap<>();
@@ -27,9 +27,9 @@ public final class Server {
 
     private static void setServerPort() throws IOException {
 
-        serverSocket = new ServerSocket(0);
 
         PORT = serverSocket.getLocalPort(); // Get assigned port
+        serverSocket = new ServerSocket(3333);
 
         // Write port number to a file
         try (FileWriter writer = new FileWriter(PORT_FILE)) {
