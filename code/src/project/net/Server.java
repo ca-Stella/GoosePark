@@ -310,12 +310,12 @@ public final class Server {
             for (User player : players) {
                 ClientHandler playerClientHandler = getClientHandlerByID(player.getUserID());
                 if (playerClientHandler != null) {
-                    playerClientHandler.sendResponse(new Message(MessageType.END_GAME, null));
-                    playerClientHandler.sendResponse(new Message(MessageType.USER_INFORMATION_UPDATED, null));
+                    playerClientHandler.sendResponse(new Message(MessageType.END_GAME, winnerID));
+                    playerClientHandler.sendResponse(new Message(MessageType.USER_INFORMATION_UPDATED, winnerID));
                 }
             }
             matchManager.removeMatch(gameID);
-        } catch (Match.InvalidStateException e) {
+        } catch (Exception e) {
             System.out.println(e);
             return false;
         }
