@@ -249,7 +249,7 @@ public class ChessGameLogic {
      * @param chosenType type of piece to replace with
      * @return Piece
      */
-    private Piece replacePawn(ChessBoard board, Piece piece, PieceType chosenType) {
+    public Piece replacePawn(ChessBoard board, Piece piece, PieceType chosenType) {
         // Get the coordinates of the piece
         int x = piece.getX();
         int y = piece.getY();

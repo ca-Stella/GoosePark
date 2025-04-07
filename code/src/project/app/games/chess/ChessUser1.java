@@ -29,11 +29,11 @@ public class ChessUser1 extends Application implements Observer {
     public void start(Stage stage) throws Exception {
         this.stage = stage;
         Client.addObserver(this);
-        User user1 = Database.readUserFromDBWithEmail("sillygoose1@hotmail.com");
-        User user2 = Database.readUserFromDBWithEmail("cute.goose@gmail.com");
+        User user1 = Database.readUserFromDBWithEmail("sillygoose2@hotmail.com");
+        User user2 = Database.readUserFromDBWithEmail("cute.goose1@gmail.com");
         if (user1 == null) {
             try {
-                user1 = RegisterUser.registerAccount("SillyGoose", "sillygoose1@hotmail.com", "Sillygoose123!");
+                user1 = RegisterUser.registerAccount("SillyGoose2", "sillygoose2@hotmail.com", "Sillygoose1!");
                 Database.updateUserInfoDB(user1);
             } catch (Exception e) {
                 System.out.println(e.getMessage());
@@ -42,7 +42,7 @@ public class ChessUser1 extends Application implements Observer {
         }
         if (user2 == null) {
             try {
-                user2 = RegisterUser.registerAccount("CuteGoose", "cute.goose@gmail.com", "Cutegoose123!");
+                user2 = RegisterUser.registerAccount("CuteGoose1", "cute.goose1@gmail.com", "Cutegoose1!");
                 Database.updateUserInfoDB(user2);
             } catch (Exception e) {
                 System.out.println(e.getMessage());
