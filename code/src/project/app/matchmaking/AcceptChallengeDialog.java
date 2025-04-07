@@ -21,7 +21,7 @@ public class AcceptChallengeDialog extends AbstractDialog<Boolean> {
         super(stage, "challengeDialog.fxml");
         this.opponent = opponent;
         this.gameType = game;
-        this.profileImage.setGraphic();
+        this.profileImage.setGraphic(null);
         this.challengerName.setText(opponent.getUsername());
     }
 
