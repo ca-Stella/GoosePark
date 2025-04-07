@@ -30,10 +30,12 @@ public class ChessBoard extends AbstractBoard {
         this.turn = white;
         this.topGrid = topGrid;
         this.bottomGrid = bottomGrid;
+        this.whitePlayer = white;
         initializeBoard();
 
     }
 
+    private boolean whitePlayer = false; // if the player is white
     private boolean moveEnabled = false; // if a piece is selected
     private Piece selectedPiece; // the piece that is selected
     public boolean whiteTurn = true; // if it is white's turn
@@ -142,7 +144,7 @@ public class ChessBoard extends AbstractBoard {
                                                 }
                                             }
                                             //move is ok
-                                            Client.sendMove(new ChessMove(selectedPiece.getX(), selectedPiece.getY(), tile.getXtile(), tile.getYtile()));
+                                            Client.sendMove(new ChessMove(selectedPiece.getX(), selectedPiece.getY(), tile.getXtile(), tile.getYtile(),true));
                                             confirmPiece = true;
                                             movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
                                             confirmPiece = false;
@@ -156,12 +158,7 @@ public class ChessBoard extends AbstractBoard {
                                                 chessGameLogic.getGameEndState();
                                                 System.out.println("game over");
                                             }
-                                            //highlight the black king
-                                            for (Piece blackPiece : blackPieces) {
-                                                if (blackPiece.getType() == PieceType.KING) {
-                                                    board.get(blackPiece.getX()).get(blackPiece.getY()).setValidMoveCheck();
-                                                }
-                                            }
+
                                             flipBoard();
                                             turn = !turn;
                                             whiteTurn = !whiteTurn; // switch turns
@@ -174,7 +171,7 @@ public class ChessBoard extends AbstractBoard {
                                                 }
                                             }
                                             //move is ok
-                                            Client.sendMove(new ChessMove(selectedPiece.getX(), selectedPiece.getY(), tile.getXtile(), tile.getYtile()));
+                                            Client.sendMove(new ChessMove(selectedPiece.getX(), selectedPiece.getY(), tile.getXtile(), tile.getYtile(),false));
                                             confirmPiece = true;
                                             movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
                                             confirmPiece = false;
@@ -201,7 +198,7 @@ public class ChessBoard extends AbstractBoard {
                                                 }
                                             }
                                             //move is ok
-                                            Client.sendMove(new ChessMove(selectedPiece.getX(), selectedPiece.getY(), tile.getXtile(), tile.getYtile()));
+                                            Client.sendMove(new ChessMove(selectedPiece.getX(), selectedPiece.getY(), tile.getXtile(), tile.getYtile(),true));
                                             confirmPiece = true;
                                             movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
                                             confirmPiece = false;
@@ -214,12 +211,7 @@ public class ChessBoard extends AbstractBoard {
                                             if (endGame) {
                                                 chessGameLogic.getGameEndState();
                                             }
-//                                        highlight the white king
-                                            for (Piece whitePiece : whitePieces) {
-                                                if (whitePiece.getType() == PieceType.KING) {
-                                                    board.get(whitePiece.getX()).get(whitePiece.getY()).setValidMoveCheck();
-                                                }
-                                            }
+
                                             flipBoard();
                                             turn = !turn;
                                             whiteTurn = !whiteTurn; // switch turns
@@ -233,7 +225,7 @@ public class ChessBoard extends AbstractBoard {
                                                 }
                                             }
                                             //move is ok
-                                            Client.sendMove(new ChessMove(selectedPiece.getX(), selectedPiece.getY(), tile.getXtile(), tile.getYtile()));
+                                            Client.sendMove(new ChessMove(selectedPiece.getX(), selectedPiece.getY(), tile.getXtile(), tile.getYtile(),false));
                                             confirmPiece = true;
                                             movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
                                             confirmPiece = false;
@@ -480,7 +472,7 @@ public class ChessBoard extends AbstractBoard {
             // Replace the pawn with the promoted piece using the promotion type from the move.
             chessGameLogic.replacePawn(this, piece, promotionMove.promotionType());
             // Update board state (flip board, switch turns, update highlighting) as needed.
-            updateHighlightingAfterMove(this, piece, promotionMove.endX, promotionMove.endY);
+
 
             turn = true;
             whiteTurn = !whiteTurn;
@@ -494,13 +486,13 @@ public class ChessBoard extends AbstractBoard {
             movePiece(pieceMove.endX, pieceMove.endY, piece); // move piece so your board updates
             confirmPiece = false;
             // update the highlighting in case of someone in check
-            updateHighlightingAfterMove(this, piece, pieceMove.endX, pieceMove.endY);
+            updateHighlightingAfterMove(pieceMove.check);
             turn = true; // switch turns
             whiteTurn = !whiteTurn; // switch turns
         }
     }
 
-    public record ChessMove(int startX, int startY, int endX, int endY) implements Serializable {
+    public record ChessMove(int startX, int startY, int endX, int endY, boolean check) implements Serializable {
     }
 
     public record PromotionMove(int startX, int startY, int endX, int endY, PieceType promotionType) implements Serializable {
@@ -514,11 +506,29 @@ public class ChessBoard extends AbstractBoard {
         int flippedStartY = 7 - move.startY;
         int flippedEndX = 7 - move.endX;
         int flippedEndY = 7 - move.endY;
-        return new ChessMove(flippedStartX, flippedStartY, flippedEndX, flippedEndY);
+        return new ChessMove(flippedStartX, flippedStartY, flippedEndX, flippedEndY, move.check);
     }
 
-    public void updateHighlightingAfterMove(ChessBoard board,Piece piece, int x, int y) {
-        int checks = chessGameLogic.checkForCheck(board, piece, x, y);
+    public void updateHighlightingAfterMove(Boolean check) {
+        if(check){
+            if(whitePlayer){
+                //highlight white king
+                for (Piece whitePiece : whitePieces) {
+                    if (whitePiece.getType() == PieceType.KING) {
+                        board.get(whitePiece.getX()).get(whitePiece.getY()).setValidMoveCheck();
+                    }
+                }
+            }else{
+                //highlight black king
+                for (Piece blackPiece : blackPieces) {
+                    if (blackPiece.getType() == PieceType.KING) {
+                        board.get(blackPiece.getX()).get(blackPiece.getY()).setValidMoveCheck();
+                    }
+                }
+            }
+
+        }
+
         // copy logic from clicking a tile. Depending on who's turn it is highlight that king/ unhighlight etc.
         // as well as checking for end game should be pretty simple
     }
