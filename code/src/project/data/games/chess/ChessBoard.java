@@ -51,6 +51,7 @@ public class ChessBoard extends AbstractBoard {
     public ArrayList<Piece> capturedWhitePieces = new ArrayList<>(); // the captured white pieces
     public ArrayList<Piece> capturedBlackPieces = new ArrayList<>(); // the captured black pieces
     public boolean confirmPiece = false; // if the piece is confirmed moving
+    boolean piecePromoted = false; // if the piece is promoted
 
     /**
      * Returns the chess board.
@@ -129,7 +130,9 @@ public class ChessBoard extends AbstractBoard {
                                         }
                                     }
 
-
+                                    if(chessGameLogic.promotePiece(selectedPiece, this).getType() != PieceType.PAWN){
+                                        piecePromoted = true;
+                                    }
                                     int checks = chessGameLogic.checkForCheck(this, selectedPiece, tile.getXtile(), tile.getYtile());
                                     int overlayCheck = checks;
                                     if (whiteTurn) {
@@ -144,7 +147,8 @@ public class ChessBoard extends AbstractBoard {
                                                 }
                                             }
                                             //move is ok
-                                            Client.sendMove(new ChessMove(selectedPiece.getX(), selectedPiece.getY(), tile.getXtile(), tile.getYtile(),true));
+                                            Client.sendMove(new ChessMove(selectedPiece.getX(), selectedPiece.getY(), tile.getXtile(), tile.getYtile(), true, piecePromoted, selectedPiece.getType()));
+                                            piecePromoted = false;
                                             confirmPiece = true;
                                             movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
                                             confirmPiece = false;
@@ -170,8 +174,10 @@ public class ChessBoard extends AbstractBoard {
 
                                                 }
                                             }
+
                                             //move is ok
-                                            Client.sendMove(new ChessMove(selectedPiece.getX(), selectedPiece.getY(), tile.getXtile(), tile.getYtile(),false));
+                                            Client.sendMove(new ChessMove(selectedPiece.getX(), selectedPiece.getY(), tile.getXtile(), tile.getYtile(), false, piecePromoted, selectedPiece.getType()));
+                                            piecePromoted = false;
                                             confirmPiece = true;
                                             movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
                                             confirmPiece = false;
@@ -198,7 +204,8 @@ public class ChessBoard extends AbstractBoard {
                                                 }
                                             }
                                             //move is ok
-                                            Client.sendMove(new ChessMove(selectedPiece.getX(), selectedPiece.getY(), tile.getXtile(), tile.getYtile(),true));
+                                            Client.sendMove(new ChessMove(selectedPiece.getX(), selectedPiece.getY(), tile.getXtile(), tile.getYtile(), true, piecePromoted, selectedPiece.getType()));
+                                            piecePromoted = false;
                                             confirmPiece = true;
                                             movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
                                             confirmPiece = false;
@@ -224,8 +231,11 @@ public class ChessBoard extends AbstractBoard {
 
                                                 }
                                             }
+                                            //check for promote piece
+
                                             //move is ok
-                                            Client.sendMove(new ChessMove(selectedPiece.getX(), selectedPiece.getY(), tile.getXtile(), tile.getYtile(),false));
+                                            Client.sendMove(new ChessMove(selectedPiece.getX(), selectedPiece.getY(), tile.getXtile(), tile.getYtile(), false, piecePromoted, selectedPiece.getType()));
+                                            piecePromoted = false;
                                             confirmPiece = true;
                                             movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
                                             confirmPiece = false;
@@ -466,18 +476,10 @@ public class ChessBoard extends AbstractBoard {
         }
     }
     public void receiveMove(Object move) {
-        if (move instanceof PromotionMove promotionMove){
-            Piece piece = board.get(promotionMove.startX()).get(promotionMove.startY()).getPiece();
-            movePiece(promotionMove.endX(), promotionMove.endY(), piece);
-            // Replace the pawn with the promoted piece using the promotion type from the move.
-            chessGameLogic.replacePawn(this, piece, promotionMove.promotionType());
-            // Update board state (flip board, switch turns, update highlighting) as needed.
-
-
-            turn = true;
-            whiteTurn = !whiteTurn;
-        } else if (move instanceof ChessMove pieceMove) {
-
+         if (move instanceof ChessMove pieceMove) {
+            if(pieceMove.promotion){
+                chessGameLogic.replacePawn(this, board.get(pieceMove.startX).get(pieceMove.startY).getPiece(), pieceMove.promotionType);
+            }
             // flip the move received so we the move will be made from the top.
             flipBoard();
             flipMove(pieceMove);
@@ -492,11 +494,9 @@ public class ChessBoard extends AbstractBoard {
         }
     }
 
-    public record ChessMove(int startX, int startY, int endX, int endY, boolean check) implements Serializable {
+    public record ChessMove(int startX, int startY, int endX, int endY, boolean check, boolean promotion, PieceType promotionType) implements Serializable {
     }
 
-    public record PromotionMove(int startX, int startY, int endX, int endY, PieceType promotionType) implements Serializable {
-    }
 
 
     public ChessMove flipMove(ChessMove move) {
@@ -506,7 +506,7 @@ public class ChessBoard extends AbstractBoard {
         int flippedStartY = 7 - move.startY;
         int flippedEndX = 7 - move.endX;
         int flippedEndY = 7 - move.endY;
-        return new ChessMove(flippedStartX, flippedStartY, flippedEndX, flippedEndY, move.check);
+        return new ChessMove(flippedStartX, flippedStartY, flippedEndX, flippedEndY, move.check, move.promotion, move.promotionType);
     }
 
     public void updateHighlightingAfterMove(Boolean check) {
