@@ -29,20 +29,12 @@
                                     <padding>
                                        <Insets top="-2.0" />
                                     </padding></Label>
-                                 <HBox maxHeight="80.0" minHeight="80.0" prefHeight="80.0" prefWidth="200.0" spacing="16.0">
-                                    <children>
-                                       <Button fx:id="opponentProfileButton" mnemonicParsing="false" prefHeight="80.0" prefWidth="80.0" text="Button" />
-                                       <Label maxHeight="80.0" maxWidth="230.0" minHeight="80.0" minWidth="320.0" prefHeight="80.0" prefWidth="320.0" text="Label">
-                                          <font>
-                                             <Font name="Doctor Soos Bold" size="32.0" />
-                                          </font></Label>
-                                    </children>
-                                 </HBox>
+                                 <Pane fx:id="profilePane" maxHeight="80.0" maxWidth="432.0" minHeight="80.0" minWidth="432.0" prefHeight="80.0" prefWidth="432.0" />
                               </children>
                            </VBox>
                         </children>
                      </HBox>
-                     <Pane fx:id="chatPane" maxHeight="336.0" maxWidth="432.0" minHeight="336.0" minWidth="432.0" prefHeight="336.0" prefWidth="432.0" style="-fx-background-color: lightgray;" />
+                     <Pane fx:id="chatPane" maxHeight="345.0" maxWidth="432.0" minHeight="345.0" minWidth="432.0" prefHeight="345.0" prefWidth="432.0" style="-fx-background-color: lightgray;" />
                      <HBox alignment="CENTER" maxHeight="64.0" maxWidth="432.0" minHeight="64.0" minWidth="432.0" prefHeight="64.0" prefWidth="432.0" spacing="16.0">
                         <children>
                            <Button fx:id="forfeitButton" maxHeight="48.0" maxWidth="196.0" minHeight="48.0" minWidth="196.0" mnemonicParsing="false" onAction="#onForfeit" prefHeight="48.0" prefWidth="196.0" styleClass="selectableButtons" text="FORFEIT">

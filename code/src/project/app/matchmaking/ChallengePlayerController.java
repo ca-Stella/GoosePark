@@ -42,7 +42,7 @@ public class ChallengePlayerController extends ListeningWindowController impleme
 	}
 
 	@Override
-	protected void initialize() throws IOException {
+	protected void connect() throws IOException {
 		updatePlayerView();
 	}
 
