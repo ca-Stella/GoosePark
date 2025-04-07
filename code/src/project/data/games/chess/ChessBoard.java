@@ -6,6 +6,7 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.paint.Color;
 import project.data.games.AbstractBoard;
 import project.net.Client;
+import project.net.MessageType;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -134,11 +135,9 @@ public class ChessBoard extends AbstractBoard {
                                         piecePromoted = true;
                                     }
                                     int checks = chessGameLogic.checkForCheck(this, selectedPiece, tile.getXtile(), tile.getYtile());
-                                    int overlayCheck = checks;
                                     if (whiteTurn) {
                                         if (checks == 1 || checks == 3) {
                                             //announce puts own king in check
-                                            System.out.println("White king in check cant move there");
                                         } else if (checks == 2) {
                                             for (Piece whitePiece : whitePieces) {
                                                 if (whitePiece.getType() == PieceType.KING && board.get(whitePiece.getX()).get(whitePiece.getY()).overlay != null) {
@@ -156,10 +155,7 @@ public class ChessBoard extends AbstractBoard {
 
                                             tile.resetOverlayTile();
                                             // announce which king in check;
-                                            System.out.println("Black king in check");
-                                            endGame = chessGameLogic.checkGameEnd();
-                                            if (endGame) {
-                                                chessGameLogic.getGameEndState();
+                                            if (chessGameLogic.checkGameEnd()){
                                                 System.out.println("game over");
                                             }
 
@@ -195,7 +191,6 @@ public class ChessBoard extends AbstractBoard {
                                     } else {
                                         if (checks == 2 || checks == 3) {
                                             //announce puts own king in check
-                                            System.out.println("Black king in check cant move there");
                                         } else if (checks == 1) {
                                             for (Piece blackPiece : blackPieces) {
                                                 if (blackPiece.getType() == PieceType.KING && board.get(blackPiece.getX()).get(blackPiece.getY()).overlay != null) {
@@ -213,12 +208,9 @@ public class ChessBoard extends AbstractBoard {
 
                                             tile.resetOverlayTile();
                                             // announce which king in check;
-                                            System.out.println("White king in check");
-                                            endGame = chessGameLogic.checkGameEnd();
-                                            if (endGame) {
-                                                chessGameLogic.getGameEndState();
+                                            if (chessGameLogic.checkGameEnd()){
+                                                System.out.println("game over");
                                             }
-
                                             flipBoard();
                                             turn = !turn;
                                             whiteTurn = !whiteTurn; // switch turns
@@ -528,9 +520,6 @@ public class ChessBoard extends AbstractBoard {
             }
 
         }
-
-        // copy logic from clicking a tile. Depending on who's turn it is highlight that king/ unhighlight etc.
-        // as well as checking for end game should be pretty simple
     }
 }
 

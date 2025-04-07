@@ -223,20 +223,12 @@ public class ChessGameLogic {
                PieceType chosenType = piecePromotionChoice(piece.isWhite()); // prompt the user to choose a piece
                 return replacePawn(board,piece, chosenType);
 
-            } else if (piece.getX() == 7 && !piece.isWhite()){ // check if the piece is black and on its last row
-                PieceType chosenType = piecePromotionChoice(piece.isWhite()); // prompt the user to choose a piece
-                return replacePawn(board,piece, chosenType);
-
-
             }
         } else if (!board.whiteTurn && piece.getType() == PieceType.PAWN){ // same as above but for black turn
-            if(piece.getX() == 7 && piece.isWhite()){
+            if(piece.getX() == 0 && !piece.isWhite()){
                 PieceType chosenType = piecePromotionChoice(piece.isWhite());
                 return replacePawn(board,piece, chosenType);
 
-            } else if (piece.getX() == 0 && !piece.isWhite()){
-                PieceType chosenType = piecePromotionChoice(piece.isWhite());
-                return replacePawn(board,piece, chosenType);
             }
         }
         return piece;
