@@ -70,9 +70,19 @@ public class LeaderboardManager {
         return leaderboard;
     }
 
+    /**
+     * Creates the leaderboard for users that have played at least one match
+     * @author Mekyah Stephenson, Linus Yang
+     */
     public void createNormalLeaderboard() {
+        ArrayList<User> users = Database.readAllUsersFromDB();
         leaderboard.clear();
-        leaderboard = Database.readAllUsersFromDB();
+
+        for (User u : users) {
+            if (!u.getGameHistory().isEmpty()) {
+                leaderboard.add(u);
+            }
+        }
     }
     /**
      * Creates the leaderboard for the user and their friends.
@@ -88,7 +98,7 @@ public class LeaderboardManager {
         for (String friend : friendsList) {
             assert users != null;
             for (User user : users) {
-                if (user.getUsername().equals(friend)) {
+                if (user.getUsername().equals(friend) && !user.getGameHistory().isEmpty()) {
                     leaderboard.add(user);
                 }
             }
