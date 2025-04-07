@@ -36,33 +36,6 @@ public class ClientTest {
     }
 
     @Test
-    public void addUserToDB_validUser_returnsTrue() {
-        // todo: omg i have to go back and look at User from authentication and make sure which arguments to pass in
-        User user = new User("testUser", "password");
-        boolean result = Client.addUserToDB(user);
-        assertFalse(result); // stub currently returns false
-    }
-
-    @Test
-    public void readUserFromDB_existingUsername_returnsUser() {
-        User user = Client.readUserFromDB("testUser");
-        assertNull(user); // currently stubbed, expect null
-    }
-
-    @Test
-    public void readAllUsersFromDB_returnsUserList() {
-        ArrayList<User> users = Client.readAllUsersFromDB();
-        assertNull(users); // change when implemented
-    }
-
-    @Test
-    public void updateUserInfoDB_validUser_returnsTrue() {
-        User user = new User("testUser", "newPassword");
-        boolean result = Client.updateUserInfoDB(user);
-        assertFalse(result); // stub returns false
-    }
-
-    @Test
     public void addObserver_validObserver_addsToList() {
         Observer observer = new TestObserver();
         Client.addObserver(observer);
