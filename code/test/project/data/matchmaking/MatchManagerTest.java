@@ -237,6 +237,7 @@ public class MatchManagerTest {
     @Test
     void getOpponentUserIDTest_valid2() throws Match.GameIDExistsException {
         Match testMatch = new Match("CHS1", players);
+        testMatchManager.addMatch(testMatch);
         String oppID = testMatchManager.getOpponentUserID("userID1");
         assertEquals(oppID, "userID0");
     }
