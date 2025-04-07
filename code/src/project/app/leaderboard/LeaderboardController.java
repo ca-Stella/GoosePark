@@ -1,19 +1,18 @@
 package project.app.leaderboard;
 
-import javafx.scene.control.ToggleGroup;
+import javafx.scene.control.*;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 import project.app.ListeningWindowController;
-import project.app.AbstractController;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.image.ImageView;
 import project.app.MainMenuController;
-import project.app.profile.LogoutButton;
+import project.app.authentication.LogoutButton;
 import project.app.profile.ProfileButton;
+import project.data.authentication.User;
 
 public class LeaderboardController extends ListeningWindowController {
 
@@ -44,6 +43,17 @@ public class LeaderboardController extends ListeningWindowController {
 
 	@FXML private ToggleButton ticTacToeButton;
 
+
+
+	@FXML private TableColumn<User, Integer> rankCol;
+	@FXML private TableColumn<User, String> usernameCol;
+	@FXML private TableColumn<User, Integer> eloCol;
+	@FXML private TableColumn<User, Integer> winRateCol;
+	@FXML private TableColumn<User, Integer> gamesWoncol;
+
+
+
+
 	public LeaderboardController(Stage stage) {
 		super(stage, "leaderboard.fxml");
 	}
@@ -54,6 +64,39 @@ public class LeaderboardController extends ListeningWindowController {
 		profilePane.getChildren().add(profileButton);
 		logoutButton = (Button) new LogoutButton(getStage()).load();
 		logoutPane.getChildren().add(logoutButton);
+//		// Username
+//		usernameCol.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getUsername()));
+//
+//		// Elo
+//		eloCol.setCellValueFactory(cellData -> {
+//			SimpleObjectProperty<Integer> a = new SimpleObjectProperty<>( cellData.getValue().getElo(MatchManager.GameType.TIC_TAC_TOE));
+//			if (a != null) {
+//				return a;
+//			} else {
+//				return new SimpleObjectProperty<Integer>(0);
+//			}
+//		});
+//		// Win rate
+//		//TODO CALCULATE WIN RATE?
+//		winRateCol.setCellValueFactory(cellData -> {
+//			SimpleObjectProperty<Integer> a = new SimpleObjectProperty<>( cellData.getValue().getWinCount());
+//			if (a != null) {
+//				return a;
+//			} else {
+//				return new SimpleObjectProperty<Integer>(0);
+//			}
+//		});
+//		// Number of games won
+////		gamesWoncol.setCellValueFactory(cellData -> {
+////			SimpleObjectProperty<Integer> a = new SimpleObjectProperty<>( cellData.getValue().getWinCount());
+////			if (a != null) {
+////				return a;
+////			} else {
+////				return new SimpleObjectProperty<Integer>(0);
+////			}
+////		});
+//
+//		tester();
 	}
 
 	@FXML

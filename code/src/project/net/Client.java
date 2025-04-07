@@ -102,7 +102,11 @@ public class Client {
      * @param response message sent from the server
      */
     public static void handleResponse(Message response) {
-        System.out.println("Response: " + response.data.toString() + " type: " + response.type.toString());
+        if (response.data != null) {
+            System.out.println("Response: " + response.data + " type: " + response.type.toString());
+        } else {
+            System.out.println("Response: null type: " + response.type.toString());
+        }
         if (response.type == MessageType.SYNCHRONOUS_RESPONSE || response.type == MessageType.ACKNOWLEDGEMENT) {
             try {
                 responseQueue.put(response.data);
@@ -260,6 +264,10 @@ public class Client {
         return Boolean.TRUE.equals(sendRequestToServer(friendRequest, MessageType.SEND_FRIEND_REQUEST));
     }
 
+    public static boolean removeFriendRequest(FriendRequest friendRequest){
+        return Boolean.TRUE.equals(sendRequestToServer(friendRequest, MessageType.SEND_REVOKE_FRIEND_REQUEST));
+    }
+
 
     /**
      * Sends a request to the server to end a match
@@ -355,5 +363,9 @@ public class Client {
      */
     public static boolean sendChatMessage(ChatMessage chatMessage){
         return Boolean.TRUE.equals(sendRequestToServer(chatMessage, MessageType.SEND_CHAT_MESSAGE));
+    }
+
+    public static boolean createMatchRequest(ChallengeRequest challengeRequest){
+        return Boolean.TRUE.equals(sendRequestToServer(challengeRequest, MessageType.MATCH_REQUEST));
     }
 }

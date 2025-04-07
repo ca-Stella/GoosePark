@@ -11,6 +11,7 @@ import project.app.games.chess.ChessController;
 import project.data.authentication.Database;
 import project.data.authentication.User;
 import project.net.Client;
+import project.net.Server;
 
 import java.io.IOException;
 
@@ -29,13 +30,17 @@ public class MainApplication extends Application {
 		controller.start();
 
 		stage.setOnCloseRequest((WindowEvent event) -> {
-			Client.disconnect();
+			try {
+				Client.disconnect();
+			} catch (NullPointerException e) {
+				System.out.println("Client was not connected to server.");
+			}
 			System.exit(0);
 		});
 	}
 
 	public static void main(String[] args) {
-		Client.connectToServer("127.0.0.1", 8080);
+		Client.connectToServer("127.0.0.1", Server.getServerPort());
 		launch(args);
 	}
 }
