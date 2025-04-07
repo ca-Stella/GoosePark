@@ -251,45 +251,47 @@ public class ChessGameLogic {
      */
     public Piece replacePawn(ChessBoard board, Piece piece, PieceType chosenType) {
         // Get the coordinates of the piece
-        int x = piece.getX();
-        int y = piece.getY();
-        boolean isWhite = piece.isWhite();
-        board.getBoard().get(x).get(y).setPiece(null); // remove the piece from the board
-        // Remove the piece from the appropriate list
-        if (isWhite) {
-            board.whitePieces.remove(piece);
-        } else {
-            board.blackPieces.remove(piece);
+        if (piece != null && piece.getType() == PieceType.PAWN) {
+            int x = piece.getX();
+            int y = piece.getY();
+            boolean isWhite = piece.isWhite();
+            board.getBoard().get(x).get(y).setPiece(null); // remove the piece from the board
+            // Remove the piece from the appropriate list
+            if (isWhite) {
+                board.whitePieces.remove(piece);
+            } else {
+                board.blackPieces.remove(piece);
+            }
+            //depending on the type of piece chosen, create a new piece, falling back on queen
+            Piece newPiece;
+            switch (chosenType) {
+                case QUEEN:
+                    newPiece = new Queen(isWhite, x, y);
+                    break;
+                case ROOK:
+                    newPiece = new Rook(isWhite, x, y);
+                    break;
+                case BISHOP:
+                    newPiece = new Bishop(isWhite, x, y);
+                    break;
+                case KNIGHT:
+                    newPiece = new Knight(isWhite, x, y);
+                    break;
+                default:
+                    // Fallback to queen
+                    newPiece = new Queen(isWhite, x, y);
+                    break;
+            }
+            board.getBoard().get(x).get(y).setPiece(newPiece);
+            // Add to the appropriate list
+            if (isWhite) {
+                board.whitePieces.add(newPiece);
+            } else {
+                board.blackPieces.add(newPiece);
+            }
+            return newPiece;
         }
-        //depending on the type of piece chosen, create a new piece, falling back on queen
-        Piece newPiece;
-        switch (chosenType){
-            case QUEEN:
-                newPiece = new Queen(isWhite, x, y);
-                break;
-            case ROOK:
-                newPiece = new Rook(isWhite, x, y);
-                break;
-            case BISHOP:
-                newPiece = new Bishop(isWhite, x, y);
-                break;
-            case KNIGHT:
-                newPiece = new Knight(isWhite, x, y);
-                break;
-            default:
-                // Fallback to queen
-                newPiece = new Queen(isWhite, x, y);
-                break;
-        }
-        board.getBoard().get(x).get(y).setPiece(newPiece);
-        // Add to the appropriate list
-        if (isWhite) {
-            board.whitePieces.add(newPiece);
-        } else {
-            board.blackPieces.add(newPiece);
-        }
-
-        return newPiece;
+        return piece;
     }
 
     /**

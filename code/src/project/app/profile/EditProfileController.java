@@ -30,11 +30,11 @@ public class EditProfileController extends AbstractDialog<Boolean> {
 		super(stage, "edit-profile.fxml");
 
 	}
-
-	@Override
-	protected void initialize() {
-		onReset();
-	}
+//
+//	@Override
+//	protected void initialize() {
+//		onReset();
+//	}
 
 	@FXML
 	private void onSelectAvatar() {
