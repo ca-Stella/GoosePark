@@ -345,11 +345,11 @@ public class ChessBoard extends AbstractBoard {
             if(board.get(targetx).get(targety).getPiece().isWhite()){
                 whitePieces.remove(board.get(targetx).get(targety).getPiece());
                 //add to captured pieces list
-                capturedWhitePieces.add(board.get(targetx).get(targety).getPiece());
                 //add to top grid for displaying captured pieces
                 //depending on size of captured pieces list, place a tile in the correct place of top grid and set the piece
                 //set the tile to the correct piece
                 if(confirmPiece) {
+                    capturedWhitePieces.add(board.get(targetx).get(targety).getPiece());
                     ChessTile capturedTile = new ChessTile(capturedWhitePieces.size() - 1, 0);
                     capturedTile.setPiece(board.get(targetx).get(targety).getPiece());
                     topGrid.add(capturedTile, capturedWhitePieces.size() - 1, 0);
@@ -359,9 +359,9 @@ public class ChessBoard extends AbstractBoard {
             }else{
                 blackPieces.remove(board.get(targetx).get(targety).getPiece());
                 //add to captured pieces list
-                capturedBlackPieces.add(board.get(targetx).get(targety).getPiece());
                 //add to bottom grid for displaying captured pieces
                 if(confirmPiece) {
+                    capturedBlackPieces.add(board.get(targetx).get(targety).getPiece());
                     ChessTile capturedTile = new ChessTile(capturedBlackPieces.size() - 1, 0);
                     capturedTile.setPiece(board.get(targetx).get(targety).getPiece());
                     bottomGrid.add(capturedTile, capturedBlackPieces.size() - 1, 0);
