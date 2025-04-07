@@ -14,10 +14,7 @@ import javafx.scene.control.Label;
 import javafx.scene.effect.InnerShadow;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
-import javafx.scene.layout.Background;
-import javafx.scene.layout.BackgroundFill;
-import javafx.scene.layout.GridPane;
-import javafx.scene.layout.StackPane;
+import javafx.scene.layout.*;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import javafx.scene.text.TextAlignment;
@@ -38,7 +35,8 @@ import java.util.stream.Collectors;
 
 
 public class TicTacToeController extends AbstractGameController {
-    @FXML public GridPane tttGrid;
+    @FXML private AnchorPane ttt;
+    @FXML private GridPane tttGrid;
     private Position swapPos1;
     private Position swapPos2;
     private StackPane swapGrid1;
@@ -74,6 +72,25 @@ public class TicTacToeController extends AbstractGameController {
 
     @Override
     protected void initialize() {
+        if (isPlayersTurn()) {
+            showMessage("Your turn!", "green");
+            ttt.setStyle("-fx-background-color: rgb(246,234,197)");
+//        if (Client.getUser().getUserID().equals(this.match.getStartingPlayer().getUserID())) {
+            System.out.println("client get user: " + Client.getUser());
+            System.out.println("client get user id: " + Client.getUser().getUserID());
+            System.out.println("get starting player: " + this.match.getStartingPlayer());
+            System.out.println("get starting player id: " + this.match.getStartingPlayer().getUserID());
+            disableAllButtons(false);
+        } else {
+            disableAllButtons(true);
+            showMessage("Opponent's turn!", "purple");
+            ttt.setStyle("-fx-background-color: rgb(225,246,250)");
+        }
+
+        startGame();
+    }
+
+    protected void startGame() {
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 3; j++) {
                 // Set up the stack pane to place at (i, j) position in main grid
@@ -160,18 +177,7 @@ public class TicTacToeController extends AbstractGameController {
             }
         }
 
-        if (isPlayersTurn()) {
-            showMessage("Your turn!", "green");
-//        if (Client.getUser().getUserID().equals(this.match.getStartingPlayer().getUserID())) {
-            System.out.println("client get user: " + Client.getUser());
-            System.out.println("client get user id: " + Client.getUser().getUserID());
-            System.out.println("get starting player: " + this.match.getStartingPlayer());
-            System.out.println("get starting player id: " + this.match.getStartingPlayer().getUserID());
-            disableAllButtons(false);
-        } else {
-            disableAllButtons(true);
-            showMessage("Opponent's turn!", "purple");
-        }
+
     }
 
     /**
@@ -233,7 +239,7 @@ public class TicTacToeController extends AbstractGameController {
         } else {
             // end game based on win state
             if (game.getGameEndState() == WinState.WIN) {
-                endGame(moveInfo.getPiece() == myPiece ? Client.getUser() : getOpponent());
+                endGame(game.getGameEndState() == WinState.WIN ? Client.getUser() : getOpponent());
             } else if (game.getGameEndState() == WinState.LOSE) {
                 endGame(moveInfo.getPiece() == myPiece ? getOpponent() : Client.getUser());
             } else {
@@ -289,7 +295,7 @@ public class TicTacToeController extends AbstractGameController {
 
             System.out.println("swap swap!! ");
             swapping = true;
-            showMessage("Opponent swapped:" + swapId1.toString() +
+            showMessage("Opponent swapped: " + swapId1.toString() +
                     " & " + swapId2.toString(), "purple");
             // If mini board is now won (i.e., this is the wining move for the mini board), add styling
             // Get the pane and add the highlight/styles
