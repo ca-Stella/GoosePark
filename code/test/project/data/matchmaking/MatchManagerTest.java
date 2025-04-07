@@ -208,11 +208,15 @@ public class MatchManagerTest {
      * Test to make sure the generateGame behaves correctly, when matches are removed from the activeMatches array.
      */
     @Test
-    void generateGameIDTest_3() throws Match.GameIDExistsException {
+    void generateGameIDTest_3() throws Match.GameIDExistsException, Match.InvalidStateException {
         String gameID1 = testMatchManager.createMatch(CHESS, player1, player2);
         String gameID2 = testMatchManager.createMatch(CHESS, player1, player2);
         String gameID3 = testMatchManager.createMatch(CHESS, player1, player2);
+        testMatchManager.getMatch(gameID1).setState(IN_PROGRESS);
+        testMatchManager.getMatch(gameID1).setState(COMPLETE);
         testMatchManager.removeMatch(gameID1);
+        testMatchManager.getMatch(gameID3).setState(IN_PROGRESS);
+        testMatchManager.getMatch(gameID3).setState(COMPLETE);
         testMatchManager.removeMatch(gameID3);
         String gameID4 = testMatchManager.createMatch(CHESS, player1, player2);
         assertEquals(gameID4, "CHS3");
