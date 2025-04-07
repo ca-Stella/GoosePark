@@ -13,16 +13,16 @@ public class AcceptChallengeDialog extends AbstractDialog<Boolean> {
     private URL resource;
     private User opponent;
     private MatchManager.GameType gameType;
-    @FXML private Button acceptButton;
-    @FXML private Button denyButton;
     @FXML private Label profileImage;
+    @FXML private Label challengerName;
 
 
     public AcceptChallengeDialog(Stage stage, User opponent, MatchManager.GameType game) {
         super(stage, "challengeDialog.fxml");
         this.opponent = opponent;
         this.gameType = game;
-        profileImage.setGraphic(null);
+        this.profileImage.setGraphic();
+        this.challengerName.setText(opponent.getUsername());
     }
 
     @FXML
