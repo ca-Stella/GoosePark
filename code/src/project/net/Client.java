@@ -102,7 +102,11 @@ public class Client {
      * @param response message sent from the server
      */
     public static void handleResponse(Message response) {
-        System.out.println("Response: " + response.data.toString() + " type: " + response.type.toString());
+        if (response.data != null) {
+            System.out.println("Response: " + response.data + " type: " + response.type.toString());
+        } else {
+            System.out.println("Response: null type: " + response.type.toString());
+        }
         if (response.type == MessageType.SYNCHRONOUS_RESPONSE || response.type == MessageType.ACKNOWLEDGEMENT) {
             try {
                 responseQueue.put(response.data);
