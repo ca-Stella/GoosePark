@@ -241,6 +241,7 @@ public class MatchManagerTest {
         assertEquals(oppID, "userID0");
     }
 
+
     /**
      * @author Hayden Dusyk
      * Tests that the getOpponentUserID method returns null when passed an invalid input.
@@ -274,6 +275,9 @@ public class MatchManagerTest {
         testMatch.setState(COMPLETE);
         testMatchManager.addMatch(testMatch);
         String oppID = testMatchManager.getOpponentUserID("userID1");
+        assertEquals(oppID, "userID0");
+        testMatchManager.removeMatch(testMatch);
+        oppID = testMatchManager.getOpponentUserID("userID1");
         assertNull(oppID);
     }
 
