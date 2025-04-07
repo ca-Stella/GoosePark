@@ -4,7 +4,7 @@ import java.io.Serializable;
 
 /**
  * Enum for types of message that can be sent to the Server and back to the Client.
- *
+ * <p>
  * If there is a type of message you believe is missing for your purposes, you can
  * add one.
  */
@@ -24,4 +24,9 @@ public enum MessageType implements Serializable {
     SYNCHRONOUS_RESPONSE,
     ACKNOWLEDGEMENT,
     USER_INFORMATION_UPDATED,
+    GET_ONLINE_USERS,
+    CHALLENGE_PLAYER,
+    MATCH_REQUEST,
+    SEND_REVOKE_FRIEND_REQUEST,
+    RECEIVE_REVOKE_FRIEND_REQUEST
 }

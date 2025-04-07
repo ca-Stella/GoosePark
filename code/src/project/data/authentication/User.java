@@ -2,6 +2,7 @@ package project.data.authentication;
 
 import project.data.matchmaking.MatchManager;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -21,21 +22,22 @@ public class User implements Serializable {
     private String user;
     private String email;
     private String password;
-    private HashMap<MatchManager.GameType, Integer> elo;//Stores elo rankings for each of the three games
+    private HashMap<MatchManager.GameType, Integer> elo = new HashMap<>(); //Stores elo rankings for each of the three games
     private ArrayList<GameData> gameHistory;
     private boolean isLoggedin;
     private ArrayList<String> friendsList;
     private ArrayList<String> pendingFriendRequests;
     private final String USER_ID;
+    private ProfileAvatar currentAvatar = ProfileAvatar.GOOSE_TOKEN_BLUE;//The default avatar
     //---END OF ATTRIBUTES---
 
     /**
-     * Creates an instance of User. Should not be used to instantiate a user directly
+     * Creates an instance of User. Should not be used to instantiate a user directly. See RegisterUser.registerAccount() to create an instance of User
      *
      * @param  user Username
      * @param  email Email
      * @param  pass Password
-     * @param  userID Unique identifier for the user
+     * @param  userID UserID of the player
      * @author Nick Holt
      */
     protected User(String user, String email, String pass, String userID){
@@ -63,7 +65,7 @@ public class User implements Serializable {
 
     //--------CLASS SETTERS-------
     /**
-     * Changes the user's account locked status. Should not be used to update username directly
+     * Changes the user's account locked status. Should not be used to update account status directly
      *
      * @param  isLocked True if account is locked, false otherwise
      * @author Nick Holt
@@ -74,7 +76,7 @@ public class User implements Serializable {
 
 
     /**
-     * Changes the user's number of login attempts. Should not be used to update username directly
+     * Changes the user's number of login attempts. Should not be used to update the number of log in attempts directly
      *
      * @param  newNumber New number for login attempts
      * @author Nick Holt
@@ -84,7 +86,7 @@ public class User implements Serializable {
     }
 
     /**
-     * Changes the user's username. Should not be used to update username directly
+     * Changes the user's username. Should not be used to update username directly. See UserInformationManager.changeUsername()
      *
      * @param  newUser New username of user
      * @author Nick Holt
@@ -94,7 +96,7 @@ public class User implements Serializable {
     }
 
     /**
-     * Changes the user's email. Should not be used to update email directly
+     * Changes the user's email. Should not be used to update email directly. See UserInformationManager.changeEmail()
      *
      * @param  newEmail New email of user
      * @author Nick Holt
@@ -104,7 +106,7 @@ public class User implements Serializable {
     }
 
     /**
-     * Changes the user's password. Should not be used to update password directly
+     * Changes the user's password. Should not be used to update password directly. See UserInformationManager.changePassword()
      *
      * @param  newPass New password of user
      * @author Nick Holt
@@ -114,7 +116,7 @@ public class User implements Serializable {
     }
 
     /**
-     * Changes the user's elo. Should not be used to update elo directly
+     * Changes the user's elo. Should not be used to update elo directly. See UserInformationManager.changeElo()
      *
      * @param  newElo New elo of user
      * @param  gameType The game in which the elo ranking will change in
@@ -125,7 +127,7 @@ public class User implements Serializable {
     }
 
     /**
-     * Add data to a user's game history. Should not be used to update it directly
+     * Add data to a user's game history. Should not be used to update it directly. See UserInformationManager.changeGameHistory()
      *
      * @param  data New game history data to add onto existing data
      * @author Nick Holt
@@ -145,37 +147,38 @@ public class User implements Serializable {
     }
 
     /**
-     * Removes a friend from the user's friends list. Should not be used to update it directly
+     * Removes a friend from the user's friends list. Should not be used to update it directly. See FriendsListManager.deleteFriend()
      *
      * @param  friendID ID of friend to remove
      * @author Nick Holt
      */
-    protected void removeFriend(int friendID){
+    protected void removeFriend(String friendID){
         this.friendsList.remove(friendID);
     }
 
     /**
-     * Removes a friend to the user's friends list. Should not be used to update it directly
+     * Adds a friend to the user's friends list. Should not be used to update it directly. See FriendsListManager.acceptFriendRequest()
      *
      * @param  playerID ID of player to add as a friend
-     * @author Nick Holt
+     * @author Nick Holt, Jason Duong
      */
     protected void addFriend(String playerID){
         this.friendsList.add(playerID);
-    }
-
-    /**
-     * Removes a player from the user's friend requests. Should not be used to update it directly
-     *
-     * @param  playerID ID of player to remove from friend requests
-     * @author Nick Holt
-     */
-    protected void removeFriendRequest(int playerID){
         this.pendingFriendRequests.remove(playerID);
     }
 
     /**
-     * Adds a player to the user's friend requests. Should not be used to update it directly
+     * Removes a player from the user's friend requests. Should not be used to update it directly. See FriendsListManager.rejectFriendRequest()
+     *
+     * @param  playerID ID of player to remove from friend requests
+     * @author Nick Holt
+     */
+    protected void removeFriendRequest(String playerID){
+        this.pendingFriendRequests.remove(playerID);
+    }
+
+    /**
+     * Adds a player to the user's friend requests. Should not be used to update it directly. See FriendsListManager.sendFriendRequest()
      *
      * @param  playerID ID of player to add to friend requests
      * @author Nick Holt
@@ -183,9 +186,29 @@ public class User implements Serializable {
     protected void addFriendRequest(String playerID){
         pendingFriendRequests.add(playerID);
     }
+
+    /**
+     * Changes the avatar of the user. Should not be used to update it directly. See UserInformationManager.changeAvatar()
+     *
+     * @param  newAvatar Enum of the new avatar to replace the current one
+     * @author Jason Duong
+     */
+    protected void setProfileAvatar(ProfileAvatar newAvatar){
+        this.currentAvatar = newAvatar;
+    }
     //----END OF CLASS SETTERS----
 
     //--------CLASS GETTERS-------
+    /**
+     * Returns user's current avatar in the form of an enum
+     *
+     * @return An enum that represents the user's current avatar
+     * @author Jason Duong
+     */
+    public ProfileAvatar getCurrentAvatar(){
+        return this.currentAvatar;
+    }
+
     /**
      * Returns user's number of login attempts
      *
@@ -290,7 +313,7 @@ public class User implements Serializable {
     /**
      * Returns the user's ID
      *
-     * @return userID as an Integer
+     * @return userID as a String
      * @author Nick Holt
      */
     public String getUserID(){
@@ -329,4 +352,30 @@ public class User implements Serializable {
         return losses;
     }
     //----END OF CLASS GETTERS----
+
+    //--OVERRIDE METHODS--
+    /**
+     * Determines if the User object is equal to another User object
+     *
+     * @param  otherUser The other User object that will be compared with this one
+     * @return True if both objects are equal (their userID are the same), false otherwise
+     * @author Jason Duong
+     */
+    @Override
+    public boolean equals(Object otherUser){
+        //--Checks if otherUser is an instance of the User class--
+        if (!(otherUser instanceof User)){
+            return false;//otherUser isn't a User object
+        }
+        //--------------------------------------------------------
+
+        //--Checks if otherUser matches in userID--
+        if (this.getUserID().equals(((User) otherUser).getUserID())){
+            return true;
+        }
+        //-----------------------------------------
+
+        return false;//Shouldn't reach this point but if it somehow does, returns false to be safe
+    }
+    //--------------------
 }
