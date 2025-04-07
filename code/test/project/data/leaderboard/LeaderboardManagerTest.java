@@ -1,17 +1,19 @@
 package project.data.leaderboard;
 
 import org.junit.jupiter.api.BeforeEach;
-import project.data.authentication.User;
+import project.data.authentication.*;
 import org.junit.jupiter.api.Test;
 import project.data.matchmaking.MatchManager;
 
 import java.sql.Array;
 import java.util.ArrayList;
+import java.util.Arrays;
 
 public class LeaderboardManagerTest {
     private LeaderboardManager testLeaderboardManager;
-    private User player1;
-    private User player2;
+    private User user1;
+    private User user2;
+    private User user3;
 
     ArrayList<User> players = new ArrayList<>();
 
@@ -20,24 +22,49 @@ public class LeaderboardManagerTest {
      */
     @BeforeEach
     void setUp() {
-        // Mock User creation (since User class is not fully implemented)
-        player1 = new User("player1", "player1@example.com", "pass1", "id1") {
-            @Override
-            public int getElo(MatchManager.GameType gameType) { return 1727; }
-            @Override
-            public String getUsername() { return "player1"; }
-        };
+        // Create test users
+        user1 = RegisterUser.registerAccount("user1", "user1@gmail.com", "pass1");
+        user2 = RegisterUser.registerAccount("user2", "user2@gmail.com", "pass2");
+        user3 = RegisterUser.registerAccount("user3", "user3@gmail.com", "pass3");
 
-        player2 = new User("player2", "player2@example.com", "pass2", "id2") {
-            @Override
-            public int getElo(MatchManager.GameType gameType) { return 1505; }
-            @Override
-            public String getUsername() { return "player2"; }
-        };
+        LogInUser.login("user1@gmail.com","pass1");
+        LogInUser.login("user2@gmail.com","pass2");
+        LogInUser.login("user3@gmail.com", "pass3");
 
-        players = new ArrayList<>();
-        players.add(player1);
-        players.add(player2);
+        // Set initial Elo ratings for test users
+        UserInformationManager.changeElo(user1, 800, MatchManager.GameType.CHESS);
+        UserInformationManager.changeElo(user2, 1600, MatchManager.GameType.CHESS);
+        UserInformationManager.changeElo(user3, 0, MatchManager.GameType.CHESS);
+        UserInformationManager.changeElo(user1, 1000, MatchManager.GameType.TIC_TAC_TOE);
+        UserInformationManager.changeElo(user2, 1100, MatchManager.GameType.TIC_TAC_TOE);
+        UserInformationManager.changeElo(user3, 800, MatchManager.GameType.TIC_TAC_TOE);
+        UserInformationManager.changeElo(user1, 1300, MatchManager.GameType.CONNECT4);
+        UserInformationManager.changeElo(user2, 1250, MatchManager.GameType.CONNECT4);
+        UserInformationManager.changeElo(user3, 800, MatchManager.GameType.CONNECT4);
+
+        // Create valid player list
+        players = new ArrayList<>(Arrays.asList(user1, user2, user3));
+
+        // Chess Elo and game history
+        GameData gameData = new GameData(GameData.GameResult.WIN, MatchManager.GameType.CHESS.getPrefix() + 1, 400, user3.getUserID());
+        UserInformationManager.changeGameHistory(user1, gameData);
+
+        gameData = new GameData(GameData.GameResult.WIN, MatchManager.GameType.CHESS.getPrefix() + 2, 400, user3.getUserID());
+        UserInformationManager.changeGameHistory(user2, gameData);
+
+        gameData = new GameData(GameData.GameResult.DEFEAT, MatchManager.GameType.CHESS.getPrefix() + 1, 400, user1.getUserID());
+        UserInformationManager.changeGameHistory(user3, gameData);
+
+        gameData = new GameData(GameData.GameResult.DEFEAT, MatchManager.GameType.CHESS.getPrefix() + 2, 400, user2.getUserID());
+        UserInformationManager.changeGameHistory(user3, gameData);
+
+        gameData = new GameData(GameData.GameResult.DEFEAT, MatchManager.GameType.CHESS.getPrefix() + 3, 400, user2.getUserID());
+        UserInformationManager.changeGameHistory(user1, gameData);
+
+        gameData = new GameData(GameData.GameResult.WIN, MatchManager.GameType.CHESS.getPrefix() + 3, 400, user1.getUserID());
+        UserInformationManager.changeGameHistory(user2, gameData);
+
+
     }
 
 
