@@ -223,5 +223,31 @@ public class ChessTile extends StackPane {
         this.x = x;
         this.y = y;
         }
+
+    /**
+     * Creates a new ChessTile object specifically for showing captured pieces.
+     *
+     * @param x the x-coordinate of the tile
+     * @param y the y-coordinate of the tile
+     */
+    public ChessTile(int x, int y) {
+        //create a new tile and set its dimensions and colors
+        tile = new Rectangle();
+        tile.setWidth(25);
+        tile.setHeight(25);
+        tile.setFill(Color.web(LIGHT_TLE));
+        getChildren().add(tile);
+
+        pieceImageView = new ImageView();
+        pieceImageView.setFitWidth(25);  // Adjust these values as needed.
+        pieceImageView.setFitHeight(25);
+        // Add the ImageView on top of the tile.
+        getChildren().add(pieceImageView);
+
+        this.x = x;
+        this.y = y;
+    }
 }
+
+
 

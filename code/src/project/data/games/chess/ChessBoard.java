@@ -20,12 +20,16 @@ import java.util.ArrayList;
  */
 public class ChessBoard extends AbstractBoard {
     private GridPane grid;
+    private GridPane topGrid;
+    private GridPane bottomGrid;
     private static final int BOARD_SIZE = 8;
     private ArrayList<ArrayList<ChessTile>> board = new ArrayList<>();
-    public ChessBoard(GridPane grid, boolean white) {
+    public ChessBoard(GridPane grid, boolean white, GridPane topGrid, GridPane bottomGrid) {
         this.grid = grid;
         this.whiteTurn = white;
         this.turn = white;
+        this.topGrid = topGrid;
+        this.bottomGrid = bottomGrid;
         initializeBoard();
 
     }
@@ -42,6 +46,9 @@ public class ChessBoard extends AbstractBoard {
     private boolean endGame = false; // if the game is over
     public Piece lastMovedPiece = null; // the last moved piece
     public boolean turn = true; // if it is the player's turn
+    public ArrayList<Piece> capturedWhitePieces = new ArrayList<>(); // the captured white pieces
+    public ArrayList<Piece> capturedBlackPieces = new ArrayList<>(); // the captured black pieces
+    public boolean confirmPiece = false; // if the piece is confirmed moving
 
     /**
      * Returns the chess board.
@@ -58,6 +65,23 @@ public class ChessBoard extends AbstractBoard {
      */
     @FXML
     public void initializeBoard() {
+        //initialize top grid with 1 row 16 columns and fill it with chess tiles
+        topGrid.setGridLinesVisible(true);
+        topGrid.setStyle("-fx-background-color: #582; -fx-border-color: #582; -fx-border-width: 2px;");
+        bottomGrid.setGridLinesVisible(true);
+        bottomGrid.setStyle("-fx-background-color: #582; -fx-border-color: #582; -fx-border-width: 2px;");
+        for (int i = 0; i < 1; i++) { // rows
+            for (int j = 0; j < 16; j++) { // columns
+                ChessTile tile = new ChessTile(i, j); // create a new tile
+                topGrid.add(tile, j, i); // add the tile to the grid
+            }
+        }
+        for (int i = 0; i < 1; i++) { // rows
+            for (int j = 0; j < 16; j++) { // columns
+                ChessTile tile = new ChessTile(i, j); // create a new tile
+                bottomGrid.add(tile, j, i); // add the tile to the grid
+            }
+        }
         for (int i = 0; i < BOARD_SIZE; i++) { // rows
             board.add(new ArrayList<>()); // create a new row
             for (int j = 0; j < BOARD_SIZE; j++) { // columns
@@ -119,7 +143,9 @@ public class ChessBoard extends AbstractBoard {
                                             }
                                             //move is ok
                                             Client.sendMove(new ChessMove(selectedPiece.getX(), selectedPiece.getY(), tile.getXtile(), tile.getYtile()));
+                                            confirmPiece = true;
                                             movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
+                                            confirmPiece = false;
                                             selectedPiece.setHasMoved(true);
 
                                             tile.resetOverlayTile();
@@ -149,7 +175,9 @@ public class ChessBoard extends AbstractBoard {
                                             }
                                             //move is ok
                                             Client.sendMove(new ChessMove(selectedPiece.getX(), selectedPiece.getY(), tile.getXtile(), tile.getYtile()));
+                                            confirmPiece = true;
                                             movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
+                                            confirmPiece = false;
                                             selectedPiece.setHasMoved(true);
 
                                             //check if you force stalemated the other player
@@ -174,7 +202,9 @@ public class ChessBoard extends AbstractBoard {
                                             }
                                             //move is ok
                                             Client.sendMove(new ChessMove(selectedPiece.getX(), selectedPiece.getY(), tile.getXtile(), tile.getYtile()));
+                                            confirmPiece = true;
                                             movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
+                                            confirmPiece = false;
                                             selectedPiece.setHasMoved(true);
 
                                             tile.resetOverlayTile();
@@ -204,7 +234,9 @@ public class ChessBoard extends AbstractBoard {
                                             }
                                             //move is ok
                                             Client.sendMove(new ChessMove(selectedPiece.getX(), selectedPiece.getY(), tile.getXtile(), tile.getYtile()));
+                                            confirmPiece = true;
                                             movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
+                                            confirmPiece = false;
                                             selectedPiece.setHasMoved(true);
 
                                             //check if you force stalemated the other player
@@ -312,15 +344,38 @@ public class ChessBoard extends AbstractBoard {
         if(board.get(targetx).get(targety).getPiece() != null){
             if(board.get(targetx).get(targety).getPiece().isWhite()){
                 whitePieces.remove(board.get(targetx).get(targety).getPiece());
+                //add to captured pieces list
+                capturedWhitePieces.add(board.get(targetx).get(targety).getPiece());
+                //add to top grid for displaying captured pieces
+                //depending on size of captured pieces list, place a tile in the correct place of top grid and set the piece
+                //set the tile to the correct piece
+                if(confirmPiece) {
+                    ChessTile capturedTile = new ChessTile(capturedWhitePieces.size() - 1, 0);
+                    capturedTile.setPiece(board.get(targetx).get(targety).getPiece());
+                    topGrid.add(capturedTile, capturedWhitePieces.size() - 1, 0);
+                }
+
+
             }else{
                 blackPieces.remove(board.get(targetx).get(targety).getPiece());
+                //add to captured pieces list
+                capturedBlackPieces.add(board.get(targetx).get(targety).getPiece());
+                //add to bottom grid for displaying captured pieces
+                if(confirmPiece) {
+                    ChessTile capturedTile = new ChessTile(capturedBlackPieces.size() - 1, 0);
+                    capturedTile.setPiece(board.get(targetx).get(targety).getPiece());
+                    bottomGrid.add(capturedTile, capturedBlackPieces.size() - 1, 0);
+                }
+
             }
         }
         //remove piece from white or black pieces list
         if(piece.isWhite()){
             whitePieces.remove(piece);
+            //add to captured pieces list
         }else{
             blackPieces.remove(piece);
+            //add to captured pieces list
         }
 
         board.get(targetx).get(targety).setPiece(piece);
@@ -434,8 +489,10 @@ public class ChessBoard extends AbstractBoard {
             // flip the move received so we the move will be made from the top.
             flipBoard();
             flipMove(pieceMove);
+            confirmPiece = true;
             Piece piece = board.get(pieceMove.startX).get(pieceMove.startY).getPiece(); // get piece that is supposed to move
             movePiece(pieceMove.endX, pieceMove.endY, piece); // move piece so your board updates
+            confirmPiece = false;
             // update the highlighting in case of someone in check
             updateHighlightingAfterMove(this, piece, pieceMove.endX, pieceMove.endY);
             turn = true; // switch turns

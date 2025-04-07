@@ -52,6 +52,22 @@ public class ChessController extends AbstractGameController {
 		// Add the chess grid to the gamePane (which is your background Pane)
 		gamePane.getChildren().add(chessGrid);
 
+		// now I want to add 2 grid panes, one above and one below our chess grid, each each one row 16 columns
+		GridPane topGrid = new GridPane();
+		GridPane bottomGrid = new GridPane();
+
+		topGrid.setPrefSize(400, 25);
+		bottomGrid.setPrefSize(400, 25);
+		topGrid.layoutXProperty().bind(gamePane.widthProperty().subtract(topGrid.widthProperty()).divide(2));
+		topGrid.layoutYProperty().bind(chessGrid.layoutYProperty().subtract(topGrid.heightProperty()));
+
+		bottomGrid.layoutXProperty().bind(gamePane.widthProperty().subtract(bottomGrid.widthProperty()).divide(2));
+		bottomGrid.layoutYProperty().bind(chessGrid.layoutYProperty().add(chessGrid.heightProperty()));
+		// Add the top and bottom grids to the gamePane
+		gamePane.getChildren().add(topGrid);
+		gamePane.getChildren().add(bottomGrid);
+
+
 //		gamePane.getChildren().add(chessGrid);
 //		gamePane.widthProperty().addListener((obs, oldVal, newVal) -> {
 //			double paneWidth = newVal.doubleValue();
@@ -67,7 +83,7 @@ public class ChessController extends AbstractGameController {
 
 
 		// Now pass the chessGrid to your ChessBoard so it can add tiles to it.
-		board = new ChessBoard(chessGrid, this.white);
+		board = new ChessBoard(chessGrid, this.white, topGrid, bottomGrid);
 		board.initializePieces();
 		if(!white) {
 			board.flipBoard();
