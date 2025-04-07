@@ -3,64 +3,99 @@
     src: url("assets/fonts/DoctorSoosBold.ttf");
 }
 
+* {
+   -fx-menu-button-color: rgba(209, 235, 235, 1);
+   -fx-menu-button-color-hover: rgba(70, 147, 147, 1);
+    -fx-menu-button-text-color-hover: white;
+    -fx-logout-button-color: rgba(194, 203, 204, 1);
+    -fx-logout-button-color-hover: rgba(96, 102, 103, 1);
+    -fx-logout-button-text-color-hover: white;
+    -fx-play-options-button-color: rgba(239, 242, 255, 1);
+    -fx-play-options-button-color-hover: rgba(135, 144, 185, 1);
+    -fx-play-options-button-text-color-hover: white;
+}
+
 .root {
     -fx-font-family: "Doctor Soos Bold";
 }
 
+/* log-in-view */
+.loginFields {
+    -fx-font-size: 22px;
+}
+
+.loginLabels {
+    -fx-font-size: 25px;
+}
+
+#gameName {
+    -fx-font: 96px "Doctor Soos Bold";
+}
+
+/* main-menu */
+/*.menuButtons {*/
+/*    -fx-font: 36px "Doctor Soos Bold";*/
+/*    -fx-background-color: rgba(200, 224, 223, 0.5);*/
+/*}*/
+
+/*.menuButtons:hover {*/
+/*    -fx-background-color: rgba(200, 224, 223, 1) !important;*/
+/*}*/
+
+
 
 /* main-menu */
 .menuButtons {
-    -fx-font: 24px "Doctor Soos Bold";
-    -fx-background-color: rgba(200, 224, 223, 0.5);
+    -fx-font: 36px "Doctor Soos Bold";
+    -fx-background-color: -fx-menu-button-color;
+
 }
 
 .menuButtons:hover {
-    -fx-background-color: rgba(200, 224, 223, 1) !important;
+    -fx-background-color: -fx-menu-button-color-hover;
+    -fx-text-fill: -fx-menu-button-text-color-hover;
 }
 
-.selectableButtons:hover {
-    -fx-background-color: rgb(239, 230, 183);
-}
+
+/*.selectableButtons:hover {*/
+/*    -fx-background-color: rgb(239, 230, 183);*/
+/*}*/
 
 .profileName {
     -fx-font: 30px "Doctor Soos Bold";
 }
 
-.logOutButton {
-    -fx-font: 24px "Doctor Soos Bold";
-    -fx-background-color: rgb(194, 203, 204);
+#logoutButton {
+    -fx-font: 18px "Doctor Soos Bold";
+    -fx-background-color: -fx-logout-button-color;
 }
 
-.logOutButton:hover {
-    -fx-background-color: rgb(96, 102, 103);
-    -fx-text-fill: white;
+#logoutButton:hover {
+    -fx-background-color: -fx-logout-button-color-hover;
+    -fx-text-fill: -fx-logout-button-text-color-hover;
 }
-
 
 /* game-select */
 .playOptionButtons {
     -fx-font: 24px "Doctor Soos Bold";
-    -fx-background-color: rgb(239, 242, 255);
+    -fx-background-color: -fx-play-options-button-color;
 }
 
-.playOptionButtons:selected {
-    -fx-background-color: rgb(163, 170, 199);
-}
-
-.playOptionButtons:hover {
-    -fx-background-color: rgb(163, 170, 199);
+.playOptionButtons:selected, .playOptionButtons:hover {
+    -fx-background-color: -fx-play-options-button-color-hover;
+    -fx-text-fill: -fx-play-options-button-text-color-hover;
 }
 
 #playChessButton {
-    -fx-background-color: rgba(252, 176, 122, 0.3);
+    -fx-background-color: rgba(248, 150, 80, 0.2);
 }
 
 #playConnect4Button {
-    -fx-background-color: rgba(231, 159, 173, 0.3);
+    -fx-background-color: rgba(238, 93, 121, 0.2);
 }
 
 #playTicTacToeButton {
-    -fx-background-color: rgba(229, 214, 137, 0.3);
+    -fx-background-color: rgba(231, 203, 64, 0.2);
 }
 
 #playTicTacToeButton:selected, #playConnect4Button:selected, #playChessButton:selected {
@@ -69,15 +104,18 @@
 
 
 #playChessButton:hover, #playChessButton:selected {
-    -fx-background-color: rgb(252, 176, 122);
+    -fx-background-color: rgb(248, 150, 80);
+    -fx-text-fill: white;
 }
 
 #playConnect4Button:hover, #playConnect4Button:selected {
-    -fx-background-color: rgb(231, 159, 173);
+    -fx-background-color: rgb(238, 93, 121);
+    -fx-text-fill: white;
 }
 
 #playTicTacToeButton:hover, #playTicTacToeButton:selected {
-    -fx-background-color: rgb(241, 220, 113);
+    -fx-background-color: rgb(231, 203, 64);
+    -fx-text-fill: white;
 }
 
 
@@ -90,10 +128,28 @@
     -fx-font-size: 24px;
 }
 
-.loginChoicesButtons {
-    -fx-font-size: 20px;
+#captchaAnchorPane {
+
 }
 
+#captchaCheckBox > .box {
+    -fx-padding: 6px;
+    -fx-border-radius: 20px;
+    -fx-background-radius: 20px;
+    -fx-border-color: white;
+}
+
+#captchaCheckBox:selected > .box {
+    -fx-background-color: #b2f69a;
+}
+
+#captchaCheckBox > .box > .mark {
+    -fx-padding: 8px;
+}
+
+#captchaAnchorPane {
+    -fx-background-image: url("assets/CAPTCHA_background.png");
+}
 
 
 /* chat */
@@ -101,16 +157,36 @@
 
 }
 
+#sendButton {
+    -fx-border-radius: 100;
+    -fx-background-radius: 100;
+    -fx-border-color: transparent;
+    -fx-background-color: -fx-menu-button-color;
+}
+
+#sendButton:selected, #sendButton:hover {
+    -fx-background-color: -fx-menu-button-color-hover;
+    -fx-text-fill: -fx-play-options-button-text-color-hover;
+}
+
+#chatText {
+    -fx-font-size: 16px;
+}
+
+#chatTextBox {
+
+}
+
 
 /* game-view */
 #forfeitButton {
-    -fx-background-color: rgba(209, 235, 235, 1);
+    -fx-background-color: -fx-menu-button-color;
     -fx-background-radius: 100;
     -fx-border-radius: 100;
     fx-border-color: transparent;
 }
 
 #forfeitButton:hover {
-    -fx-background-color: rgb(70, 147, 147);
-    -fx-text-fill: white;
+    -fx-background-color: -fx-menu-button-color-hover;
+    -fx-text-fill: -fx-menu-button-text-color-hover;
 }

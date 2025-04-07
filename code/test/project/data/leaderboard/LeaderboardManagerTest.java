@@ -64,9 +64,25 @@ public class LeaderboardManagerTest {
         gameData = new GameData(GameData.GameResult.WIN, MatchManager.GameType.CHESS.getPrefix() + 3, 400, user1.getUserID());
         UserInformationManager.changeGameHistory(user2, gameData);
 
-
     }
 
+    /**
+     * @author Mekyah Stephenson,
+     * Attempts to set up the leaderboard.
+     */
+    @Test
+    void setupLeaderboardTest() {
+//        testLeaderboardManager.setupLeaderboard(players, player1);
+    }
+
+    /**
+     * @author Mekyah Stephenson,
+     * Attempts to set up the leaderboard assuming the user wants to compare rankings between their friends.
+     */
+    @Test
+    void setupLeaderboardFriendsTest() {
+//        testLeaderboardManager.setupLeaderboard(players, player1);
+    }
 
     /**
      * @author Mekyah Stephenson,

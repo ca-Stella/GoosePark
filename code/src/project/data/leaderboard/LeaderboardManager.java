@@ -66,7 +66,9 @@ public class LeaderboardManager {
         descending = true;
     }
 
-
+    public ArrayList<User> getLeaderboardUsers() {
+        return leaderboard;
+    }
 
     public void createNormalLeaderboard() {
         leaderboard.clear();
