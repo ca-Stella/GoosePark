@@ -5,6 +5,7 @@ import project.data.authentication.exceptions.CaptchaIncorrectException;
 import javax.imageio.ImageIO;
 import java.awt.*;
 import java.awt.image.BufferedImage;
+import java.io.BufferedReader;
 import java.io.File;
 import java.io.IOException;
 import java.util.Random;
@@ -25,18 +26,23 @@ public class Captcha2 {
 
     private final String code;
 
-
+    private final BufferedImage captcha;
     private static final int WIDTH = 500;   // Width of the CAPTCHA image
     private static final int HEIGHT = 200;   // Height of the CAPTCHA image
     private static final String CHARACTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabdefghijmnqrty0123456789";  // Possible CAPTCHA characters
 
 
-    protected Captcha2(){
-        this.attempts = 0;
-        this.code = getCode();
+    public String getCode() {
+        return code;
     }
 
-    private static String getCode() {
+    protected Captcha2(){
+        this.attempts = 0;
+        this.code = makeCode();
+        this.captcha = generateCaptchaImage(this.code);
+    }
+
+    private static String makeCode() {
         StringBuilder captchaText = new StringBuilder();
         Random random = new Random();
         for (int i = 0; i < 5; i++) {
@@ -47,7 +53,7 @@ public class Captcha2 {
     }
 
 
-    public static BufferedImage generateCaptchaImage(String captchaText) throws IOException {
+    public static BufferedImage generateCaptchaImage(String captchaText){
         BufferedImage image = new BufferedImage(WIDTH, HEIGHT, BufferedImage.TYPE_INT_RGB);
         Graphics2D g = image.createGraphics();
         Random random = new Random();
@@ -111,12 +117,11 @@ public class Captcha2 {
 
         g.dispose();
         // Save image to package
-        ImageIO.write(image, "png", new File("code/captcha/captcha2"));
         return image;
     }
 
 
-    public boolean verify_input(String input){
+    public boolean verifyInput(String input){
         // Check if input equals captcha
         if (input.equals(code)){
             return true;
