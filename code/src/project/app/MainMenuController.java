@@ -5,14 +5,6 @@ import javafx.scene.control.Button;
 import javafx.stage.Stage;
 import project.app.authentication.LogInController;
 import project.app.games.GameSelectMenuController;
-import project.app.authentication.LogInController;
-import project.app.games.GameSelectMenuController;
-import project.app.leaderboard.LeaderboardController;
-import project.app.profile.ProfileButton;
-import project.app.profile.ProfileController;
-import project.data.authentication.RegisterUser;
-import project.app.authentication.LogInController;
-import project.app.games.GameSelectMenuController;
 import project.app.leaderboard.LeaderboardController;
 
 /**
@@ -35,8 +27,7 @@ public class MainMenuController extends ListeningWindowController {
 	}
 
 	@Override
-	protected void connect() {
-		profileButton = (Button) new ProfileButton(getStage(), null).load();
+	protected void initialize() {
 //		profileButton = (Button) new ProfileButton(getStage(), Client.getUser()).load();
 	}
 

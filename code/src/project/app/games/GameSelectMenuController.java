@@ -1,23 +1,15 @@
 package project.app.games;
 
 import javafx.fxml.FXML;
-import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.ToggleGroup;
 import javafx.stage.Stage;
 import project.app.ListeningWindowController;
 import project.app.MainMenuController;
 import project.app.authentication.LogInController;
-import project.app.games.connect_four.Connect4Controller;
-import project.app.games.tictactoe.TicTacToeController;
-import project.app.authentication.LogInController;
 import project.app.matchmaking.ChallengePlayerController;
 import project.app.matchmaking.InQueueController;
-import project.data.authentication.User;
-import project.data.matchmaking.Match;
-
-import java.util.ArrayList;
+import project.data.matchmaking.MatchManager;
 
 /**
  * GameSelectMenuController
@@ -38,15 +30,11 @@ public class GameSelectMenuController extends ListeningWindowController {
 	@FXML private Button chessButton;
 	@FXML private Button connect4Button;
 	@FXML private Label usernameLabel;
-	@FXML private ToggleGroup gameSelectGroup;
-	@FXML private ToggleGroup playOptionGroup;
 
-	private String selectedGame; // TODO: use GameType enum
+	private MatchManager.GameType selectedGame; // TODO: use GameType enum
 
 	public GameSelectMenuController(Stage stage) {
 		super(stage, "game-select-menu.fxml");
-
-
 	}
 
 	/**
@@ -54,11 +42,12 @@ public class GameSelectMenuController extends ListeningWindowController {
 	 */
 	@FXML
 	protected void onLogOut() {
-		//TODO ANYTHING
-		//TODO insert logout-button
-
-		// Load login controller{
 		switchWindow(new LogInController(getStage()));
+	}
+
+	@FXML
+	protected void onBack() {
+		switchWindow(new MainMenuController(getStage()));
 	}
 
 	/**
@@ -84,30 +73,16 @@ public class GameSelectMenuController extends ListeningWindowController {
 
 	@FXML
 	protected void onSelectTicTacToe() {
-//		selectedGame = "tictactoe";
-		System.out.println("TicTacToe");
-		// TODO I wrote this just for now to test
-		switchWindow(new TicTacToeController(getStage(), null));
+		selectedGame = MatchManager.GameType.TIC_TAC_TOE;
 	}
 
 	@FXML
 	protected void onSelectConnect4() {
-//		selectedGame = "connect4";
-
-		System.out.println("C4");
-		switchWindow(new Connect4Controller(getStage(), null));
+		selectedGame = MatchManager.GameType.CONNECT4;
 	}
 
 	@FXML
 	protected void onSelectChess() {
-//		selectedGame = "chess";
-		System.out.println("Chess");
-	}
-
-	@FXML
-	protected void onBackButton() {
-		// Load main menu controller
-		MainMenuController mainMenuController = new MainMenuController(getStage());
-		mainMenuController.start();
+		selectedGame = MatchManager.GameType.CHESS;
 	}
 }

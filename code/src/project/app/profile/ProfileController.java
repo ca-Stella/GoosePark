@@ -1,35 +1,20 @@
 package project.app.profile;
 
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.image.ImageView;
 import javafx.scene.shape.Circle;
-import javafx.fxml.FXML;
 import javafx.stage.Stage;
-import project.app.AbstractController;
 import project.app.ListeningWindowController;
 import project.app.authentication.EditProfileController;
 import project.app.authentication.LogInController;
 import project.data.authentication.GameData;
-import project.app.authentication.EditProfileController;
-import project.app.authentication.LogInController;
-import project.data.authentication.GameData;
 import project.data.authentication.User;
+import project.net.Client;
 
 public class ProfileController extends ListeningWindowController {
-
-	@FXML private Button backButton; //TODO - GUI (will insert and change later)
-
-	@FXML private Label numLossLabel; // TODO label to edit with number of losses
-
-	@FXML private Label numRankLabel; // TODO label to edit with rank number
-
-	@FXML private Label numWinsLabel; // TODO label to edit with number of wins
-
-
 	@FXML private Label statusLabel;
 	@FXML private Circle statusCircle;
 	@FXML private Label usernameLabel;
@@ -47,7 +32,7 @@ public class ProfileController extends ListeningWindowController {
 	}
 
 	@Override
-	protected void connect() {
+	protected void initialize() {
 		/* TODO:
 		 * set the username
 		 * set the status // this will have to be checked periodically to be up to date
@@ -55,18 +40,18 @@ public class ProfileController extends ListeningWindowController {
 		 * set the game history view
 		 * set the friends list view
 		 */
-//		if (user.equals(Client.getUser())) {
-//			profileButton.setText("Edit Profile");
-//			profileButton.setOnAction(event -> onEditProfile());
-//		} else {
-//			if (Client.getUser().getFriendsList().contains(user)) {
-//				profileButton.setText("Remove Friend");
-//				profileButton.setOnAction(event -> onRemoveFriend());
-//			} else {
-//				profileButton.setText("Add Friend");
-//				profileButton.setOnAction(event -> onAddFriend());
-//			}
-//		}
+		if (user.equals(Client.getUser())) {
+			profileButton.setText("Edit Profile");
+			profileButton.setOnAction(event -> onEditProfile());
+		} else {
+			if (Client.getUser().getFriendsList().contains(user)) {
+				profileButton.setText("Remove Friend");
+				profileButton.setOnAction(event -> onRemoveFriend());
+			} else {
+				profileButton.setText("Add Friend");
+				profileButton.setOnAction(event -> onAddFriend());
+			}
+		}
 	}
 
 	@FXML
@@ -90,15 +75,9 @@ public class ProfileController extends ListeningWindowController {
 
 	@FXML
 	private void onLogOut() {
-		// TODO: log the player out
 		// TODO: set the player status to offline
+		Client.logoutUser();
 
 		switchWindow(new LogInController(getStage()));
-	}
-
-	//TODO GUI - will delete later
-	@FXML
-	void onBackButton() {
-
 	}
 }

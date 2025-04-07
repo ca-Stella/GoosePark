@@ -7,18 +7,28 @@ package project.data.games.tictactoe;
 import project.data.games.AbstractBoard;
 import project.data.games.IGameLogic;
 import project.data.games.WinState;
+import project.net.Message;
+import project.net.Observer;
 
-
-public class TicTacToeGameLogic implements IGameLogic {
-
+public class TicTacToeGameLogic implements IGameLogic, Observer {
     private String rulesPath;
-    private boolean ourTurn;
+
+    /**
+     * This method sees if the move made by a player is invalid or not.
+     *
+     * @return true if the move valid, else returns false.
+     */
+    @Override
+    public void showInvalidMove() {
+        //TODO CODE IMPLEMENTATION
+    }
 
     /**
      * This method checks for win for all the games.
      *
      * @return true if the game results a win for any of the player, else returns false.
      */
+    @Override
     public boolean checkGameEnd() {
         return false;
 
@@ -35,39 +45,65 @@ public class TicTacToeGameLogic implements IGameLogic {
         return null;
     }
 
+
+    /**
+     * This method is responsible for receiving the moves of the opponent.
+     *
+     * @param message is the board after a move has been by the opponent.
+     *              This is useful as making a move doesn't necessarily mean they ended their turn
+     *              as they could use a "power-up" to manipulate the board in some way too. Just something
+     *              we might execute.
+     */
+    @Override
+    public void update(Message message){
+
+    }
+
     /**
      * This method is used to update the player's board after a move has been made by either of the players.
      */
-    public void updateBoard(TicTacToeMoveInfo move) {
+    @Override
+    public void updateBoard() {
         //TODO CODE IMPLEMENTATION
     }
 
     /**
-     * This method is used to check if a move is valid.
-      * @param pos is the position to check for the valid move.
-     * @param board is the board that the position is checked on.
-     * @return true if it is a valid move, else return false.
+     * This method is responsible for receiving the moves of the opponent.
+     *
+     * @param board is the board after a move has been by the opponent.
+     *              This is useful as making a move doesn't necessarily mean they ended their turn
+     *              as they could use a "power-up" to manipulate the board in some way too. Just something
+     *              we might execute.
      */
-    public boolean isValidMove(Position pos, TicTacToeMiniBoard board){
-        return false;
+    @Override
+    public void receiveMove(AbstractBoard board) {
+        //TODO CODE IMPLEMENTATION
     }
 
     /**
-     * Update timer, etc. that we might add
+     * Create string version of the board
      */
-    public void playTurn(){
-        //TODO EDIT COMMENT when decided what we are going to do
-    }
-
     @Override
-    public void receiveMove(AbstractBoard board) {
-
+    public String toString() {
+        return "";
     }
 
+    /**
+     * Create board from string
+     */
+    @Override
+    public AbstractBoard toBoard() {
+        return null;
+    }
 
-             /*
-        O O O
-        X X X
-        _ _ _
-      */
+    /**
+     * Send the current board (in string) to network.
+     *
+     * @param string String representation of the board
+     * @return true if successful; false otherwise
+     */
+    @Override
+    public boolean sendToNet(String string) {
+        return false;
+    }
 }
