@@ -11,7 +11,7 @@ import java.io.*;
 
 public final class Server {
     private static final ArrayList<ClientHandler> clients = new ArrayList<>();
-    private static final MatchManager matchManager = new MatchManager();
+    static final MatchManager matchManager = new MatchManager();
     private static final String IP_ADDRESS = "127.0.0.1";
     private static int PORT = 5000;
     private static final String PORT_FILE = "target/port";
