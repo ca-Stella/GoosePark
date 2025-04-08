@@ -84,18 +84,13 @@ public class Connect4Controller extends AbstractGameController {
         c4GridPane.setPadding(Insets.EMPTY);
         selectedChip = ChipType.GREEN;
         initGameControls();
-        //disable ui
 
-        ui_enabled = false;
-        setUI(ui_enabled);
+        //disable ui... Wait until p1 completes turn
+        setUI(isPlayersTurn());
 
-        if(isPlayersTurn()){
-            setUI(true);
-        }
-        else{
-            //disable ui... Wait until p1 completes turn
-            setUI(true);
-        }
+        System.out.println("Opponent: " + getOpponent());
+        System.out.println("Player: " + isPlayersTurn());
+        //start gane logic
         game.startGame();
         startGame();
     }
@@ -171,6 +166,7 @@ public class Connect4Controller extends AbstractGameController {
                                 setUI(false);
                                 game.getBoard().placeGravityChip(finalRow, finalCol, true);
                                 Client.sendMove(game.getBoard().packedMove());
+                                switchTurn();
                                 gravityChipsLeft--;
                                 gravityChipCounter.setText(String.valueOf(gravityChipsLeft));
 
@@ -183,8 +179,7 @@ public class Connect4Controller extends AbstractGameController {
                                 if (selectedChip != ChipType.NONE) {
                                     setUI(false);
                                     game.getBoard().dropPiece(finalCol, selectedChip, true);
-                                        //Client.sendMove(game.getBoard().packedMove());
-
+                                    switchTurn();
 
                                     if (selectedChip == ChipType.BOMB) {
                                         bombChipsLeft--;
@@ -282,6 +277,9 @@ public class Connect4Controller extends AbstractGameController {
         setUI(false);
         //send packed move to server
         Client.sendMove(game.getBoard().packedMove());
+        //update current player turn.
+        switchTurn();
+
     }
 
     @Override
