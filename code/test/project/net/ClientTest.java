@@ -37,9 +37,8 @@ public class ClientTest {
 
     @Test
     public void sendValidRequestToServer() {
-        Client.sendRequestToServer(user, MessageType.LOGIN); // our individual methods test these do we need to test it separately lol
-
-
+        Object response = Client.sendRequestToServer(user, MessageType.LOGIN);
+        assertEquals(new Message(MessageType.LOGIN, user), response); // Dipti double check this
     }
 
     @Test
