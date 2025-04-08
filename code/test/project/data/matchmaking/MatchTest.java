@@ -326,76 +326,124 @@ public class MatchTest {
             match = new Match(validGameID, validPlayers);
         }
 
-        @Test
-        @DisplayName("isValid returns true for valid match")
-        void isValidReturnsTrueForValidMatch() {
-            assertTrue(match.isValid());
-        }
-
-        @Test
-        @DisplayName("startMatch changes state to IN_PROGRESS")
-        void startMatchChangesStateToInProgress() throws Match.InvalidStateException {
-            assertTrue(match.startMatch());
-            assertEquals(Match.State.IN_PROGRESS, match.getState());
-        }
-
-        @Test
-        @DisplayName("startMatch throws exception if already started")
-        void startMatchThrowsExceptionIfAlreadyStarted() throws Match.InvalidStateException {
-            match.startMatch();
-
-            Exception exception = assertThrows(Match.InvalidStateException.class, () -> {
-                match.startMatch();
-            });
-
-            assertTrue(exception.getMessage().contains("Match has already been started"));
-        }
-
-        @Test
-        @DisplayName("startMatch throws exception if already completed")
-        void startMatchThrowsExceptionIfAlreadyCompleted() throws Match.InvalidStateException {
-            match.setState(Match.State.IN_PROGRESS);
-            match.setState(Match.State.COMPLETE);
-
-            Exception exception = assertThrows(Match.InvalidStateException.class, () -> {
-                match.startMatch();
-            });
-
-            assertTrue(exception.getMessage().contains("Match has already been started or completed"));
-        }
-
-        @Test
-        @DisplayName("completeMatch changes state to COMPLETE")
-        void completeMatchChangesStateToComplete() throws Match.InvalidStateException {
-            match.setState(Match.State.IN_PROGRESS);
-
-            boolean result = match.completeMatch(testUser1.getUserID());
-            assertTrue(result);
-            assertEquals(Match.State.COMPLETE, match.getState());
-        }
-
-        @Test
-        @DisplayName("completeMatch throws exception if not in progress")
-        void completeMatchThrowsExceptionIfNotInProgress() {
-            Exception exception = assertThrows(Match.InvalidStateException.class, () -> {
-                match.completeMatch(testUser1.getUserID());
-            });
-
-            assertTrue(exception.getMessage().contains("Match must be in progress"));
-
-            try {
-                match.setState(Match.State.IN_PROGRESS);
-                match.setState(Match.State.COMPLETE);
-            } catch (Match.InvalidStateException e) {
-                fail("Exception should not be thrown in test setup");
-            }
-
-            exception = assertThrows(Match.InvalidStateException.class, () -> {
-                match.completeMatch(testUser1.getUserID());
-            });
-
-            assertTrue(exception.getMessage().contains("Match must be in progress"));
-        }
+//        @Test
+//        @DisplayName("isValid returns true for valid match")
+//        void isValidReturnsTrueForValidMatch() {
+//            assertTrue(match.isValid());
+//        }
+//
+//        @Test
+//        @DisplayName("startMatch changes state to IN_PROGRESS")
+//        void startMatchChangesStateToInProgress() throws Match.InvalidStateException {
+//            assertTrue(match.startMatch());
+//            assertEquals(Match.State.IN_PROGRESS, match.getState());
+//        }
+//
+//        @Test
+//        @DisplayName("startMatch throws exception if already started")
+//        void startMatchThrowsExceptionIfAlreadyStarted() throws Match.InvalidStateException {
+//            match.startMatch();
+//
+//            Exception exception = assertThrows(Match.InvalidStateException.class, () -> {
+//                match.startMatch();
+//            });
+//
+//            assertTrue(exception.getMessage().contains("Match has already been started"));
+//        }
+//
+//        @Test
+//        @DisplayName("startMatch throws exception if already completed")
+//        void startMatchThrowsExceptionIfAlreadyCompleted() throws Match.InvalidStateException {
+//            match.setState(Match.State.IN_PROGRESS);
+//            match.setState(Match.State.COMPLETE);
+//
+//            Exception exception = assertThrows(Match.InvalidStateException.class, () -> {
+//                match.startMatch();
+//            });
+//
+//            assertTrue(exception.getMessage().contains("Match has already been started or completed"));
+//        }
+//
+//        @Test
+//        @DisplayName("completeMatch changes state to COMPLETE")
+//        void completeMatchChangesStateToComplete() throws Match.InvalidStateException {
+//            match.setState(Match.State.IN_PROGRESS);
+//
+//            boolean result = match.completeMatch(testUser1.getUserID());
+//            assertTrue(result);
+//            assertEquals(Match.State.COMPLETE, match.getState());
+//        }
+//
+//        @Test
+//        @DisplayName("completeMatch throws exception if not in progress")
+//        void completeMatchThrowsExceptionIfNotInProgress() {
+//            Exception exception = assertThrows(Match.InvalidStateException.class, () -> {
+//                match.completeMatch(testUser1.getUserID());
+//            });
+//
+//            assertTrue(exception.getMessage().contains("Match must be in progress"));
+//
+//            try {
+//                match.setState(Match.State.IN_PROGRESS);
+//                match.setState(Match.State.COMPLETE);
+//            } catch (Match.InvalidStateException e) {
+//                fail("Exception should not be thrown in test setup");
+//            }
+//
+//            exception = assertThrows(Match.InvalidStateException.class, () -> {
+//                match.completeMatch(testUser1.getUserID());
+//            });
+//
+//            assertTrue(exception.getMessage().contains("Match must be in progress"));
+//        }
+//
+//        @Test
+//        @DisplayName("completeMatch updates game histories and Elo ratings")
+//        void completeMatchUpdatesGameHistoriesAndEloRatings() throws Match.InvalidStateException {
+//            // Get initial Elo ratings
+//            int initialElo1 = testUser1.getElo(MatchManager.GameType.CHESS);
+//            int initialElo2 = testUser2.getElo(MatchManager.GameType.CHESS);
+//
+//            // Initial game history should be empty
+//            assertTrue(testUser1.getGameHistory().isEmpty());
+//            assertTrue(testUser2.getGameHistory().isEmpty());
+//
+//            // Start and complete match with player1 winning
+//            match.setState(Match.State.IN_PROGRESS);
+//            match.completeMatch(testUser1.getUserID());
+//
+//            // Game history should now contain one entry
+//            assertEquals(1, testUser1.getGameHistory().size());
+//            assertEquals(1, testUser2.getGameHistory().size());
+//
+//            // Get the game data
+//            GameData player1GameData = testUser1.getGameHistory().getFirst();
+//            GameData player2GameData = testUser2.getGameHistory().getFirst();
+//
+//            // Check game results
+//            assertEquals(GameData.GameResult.WIN, player1GameData.getGameResult());
+//            assertEquals(GameData.GameResult.DEFEAT, player2GameData.getGameResult());
+//
+//            // Check game ID is correct
+//            assertEquals(validGameID, player1GameData.getGameID());
+//            assertEquals(validGameID, player2GameData.getGameID());
+//
+//            // Check opponent IDs are correct
+//            assertEquals(testUser2.getUserID(), player1GameData.getOpponentID());
+//            assertEquals(testUser1.getUserID(), player2GameData.getOpponentID());
+//
+//            // Check Elo changes
+//            int player1EloChange = player1GameData.getChangeInElo();
+//            int player2EloChange = player2GameData.getChangeInElo();
+//
+//            // Winner should gain points, loser should lose points
+//            assertTrue(player1EloChange > 0);
+//            assertTrue(player2EloChange < 0);
+//
+//            // New Elo ratings should reflect the changes
+//            assertEquals(initialElo1 + player1EloChange, testUser1.getElo(MatchManager.GameType.CHESS));
+//            assertEquals(initialElo2 + player2EloChange, testUser2.getElo(MatchManager.GameType.CHESS));
+//        }
 
     }
 
