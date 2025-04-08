@@ -225,6 +225,7 @@ public class Connect4Controller extends AbstractGameController {
     }
     @FXML
     public void printBoard(){
+        game.getBoard().applyGravityRotation(Direction.RIGHT);
         System.out.println(game.getBoard().packFullBoard());
     }
 
@@ -277,9 +278,25 @@ public class Connect4Controller extends AbstractGameController {
         setUI(false);
         //send packed move to server
         Client.sendMove(game.getBoard().packedMove());
+        chekEndGame();
+
         //update current player turn.
         switchTurn();
 
+    }
+
+    public void chekEndGame(){
+        if(game.checkWin() != ChipType.NONE){
+            if(game.checkWin() == ChipType.RED){
+                endGame(getOpponent());
+            }
+            else if(game.checkWin() == ChipType.GREEN){
+                endGame(Client.getUser());
+            }
+            else
+
+
+        }
     }
 
     @Override

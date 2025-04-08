@@ -4,6 +4,7 @@ import javafx.application.Application;
 import javafx.stage.Stage;
 import project.app.ChatController;
 import project.app.games.tictactoe.TicTacToeController;
+import project.data.authentication.Database;
 import project.data.authentication.RegisterUser;
 import project.data.authentication.User;
 import project.data.matchmaking.Match;
@@ -21,39 +22,23 @@ public class c4_user2 extends Application implements Observer{
         public void start(Stage stage) throws Exception {
             this.stage = stage;
             Client.addObserver(this);
-//        User user1 = Database.readUserFromDBWithEmail("cheerfulgoose@hotmail.com");
-//        User user2 = Database.readUserFromDBWithEmail("frustratedg@gmail.com");
-//        if (user1 == null) {
-//            try {
-//                user1 = RegisterUser.registerAccount("CheerfulGoose", "cheerfulgoose@hotmail.com", "Password123!");
-//                Database.updateUserInfoDB(user1);
-//            } catch (Exception e) {
-//                System.out.println(e.getMessage());
-//                return;
-//            }
-//        }
-//        if (user2 == null) {
-//            try {
-//                user2 = RegisterUser.registerAccount("FrustratedGoose", "goose.frstrtd@gmail.com", "Grrr01!");
-//                Database.updateUserInfoDB(user2);
-//            } catch (Exception e) {
-//                System.out.println(e.getMessage());
-//                return;
-//            }
-//        }
-            User user1 = RegisterUser.registerAccount("CuriousGoose2", "CG2@gmail.com", "Password124!");
+            //is this adding a user to the dtb?
+
+            User user1 = Database.readUserFromDBWithEmail("Connect4_2@gmail.com");
+            if (user1 == null) {
+                try {
+                    user1 = RegisterUser.registerAccount("Bomba", "Connect4_2@gmail.com", "Password124!");
+                    Database.updateUserInfoDB(user1);
+                } catch (Exception e) {
+                    System.out.println(e.getMessage());
+                    return;
+                }
+            }
 
             Client.loginUser(user1);
             ChatController controller = new ChatController(stage, user1.getUserID());
             controller.start();
             Client.joinQueue(user1, MatchManager.GameType.CONNECT4);
-//        ArrayList<User> users = new ArrayList<>();
-//        users.add(user1);
-//        users.add(user2);
-//        Client.challengePlayer(new Client.ChallengeRequest(user1.getUserID(), user2.getUserID(), MatchManager.GameType.TIC_TAC_TOE));
-//        String id = new MatchManager().createMatch(MatchManager.GameType.TIC_TAC_TOE, user1, user2);
-
-//        controller.start();
         }
 
     @Override
