@@ -83,7 +83,9 @@ public class RegisterUser {
         }
         // Hashes password before storing in database
         String hashed_password = PasswordUtility.hashPassword(password);
+        User user = new User(username, email, hashed_password, Database.generateUserID());
+        Database.addUserToDB(user);
         // Returns new constructed User
-        return new User(username, email, hashed_password, Database.generateUserID());
+        return user;
     }
 }

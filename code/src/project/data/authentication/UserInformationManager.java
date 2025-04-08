@@ -35,6 +35,12 @@ public class UserInformationManager {
         }
         //--------------------------------
 
+        //--Check if the user's username is the same--
+        if (player.getUsername().equals(newUsername)) {
+            return;
+        }
+        //--------------------------------------------
+
         //--Checks if the player is logged in--
         if (!player.getAccountLockedStatus()){//Player is not logged in
             throw new NotLoggedInException("");
@@ -92,6 +98,12 @@ public class UserInformationManager {
         }
         //--------------------------------
 
+        //--Check if the user's email is the same--
+        if (player.getEmail().equals(newEmail)) {
+            return;
+        }
+        //-----------------------------------------
+
         //--Checks if the player is logged in--
         if (!player.getAccountLockedStatus()){//Player is not logged in
             throw new NotLoggedInException("");
@@ -137,6 +149,12 @@ public class UserInformationManager {
             throw new UserDoesNotExistException("User is null");
         }
         //--------------------------------
+
+        //--Check if the user's password is the same--
+        if (player.getPassword().equals(newPassword)) {
+            return;
+        }
+        //--------------------------------------------
 
         //--Checks if the player is logged in--
         if (!player.getAccountLockedStatus()){//Player is not logged in
@@ -184,6 +202,12 @@ public class UserInformationManager {
         }
         //--------------------------------
 
+        //--Check if the user's elo is the same--
+        if (player.getElo(gameType) == newElo) {
+            return;
+        }
+        //---------------------------------------
+
         //--Checks if the player is logged in--
         if (!player.getAccountLockedStatus()){//Player is not logged in
             throw new NotLoggedInException("");
@@ -221,6 +245,12 @@ public class UserInformationManager {
             throw new UserDoesNotExistException("User is null");
         }
         //--------------------------------
+
+        //--Check if the user already has this game in their history--
+        if (player.getGameHistory().contains(data)) {
+            return;
+        }
+        //------------------------------------------------------------
 
         //--Checks if the player is logged in--
         if (!player.getAccountLockedStatus()){//Player is not logged in
@@ -276,6 +306,12 @@ public class UserInformationManager {
             throw new UserDoesNotExistException("User is null");
         }
         //--------------------------------
+
+        //--Check if the user's avatar is the same--
+        if (player.getCurrentAvatar().equals(newAvatar)) {
+            return;
+        }
+        //------------------------------------------
 
         //--Checks if the player is logged in--
         if (!player.getAccountLockedStatus()){//Player is not logged in
