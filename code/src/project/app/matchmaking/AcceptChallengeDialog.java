@@ -17,7 +17,7 @@ public class AcceptChallengeDialog extends AbstractDialog<Boolean> {
 
 
     public AcceptChallengeDialog(Stage stage, User opponent, MatchManager.GameType game) {
-        super(stage, "challengeDialog.fxml");
+        super(stage, "challenge-dialog.fxml");
 
         // Set game name
         if (game == MatchManager.GameType.TIC_TAC_TOE) {
