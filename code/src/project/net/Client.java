@@ -142,7 +142,7 @@ public class Client {
     public static void sendEmail(String recipient, String subject, String body) throws InvalidEmailException {
         // Login credentials for verification email account
         final String gmailUsername = "omgverify300@gmail.com";
-        final String gmailPassword = "seng300-is-interesting";
+        final String gmailPassword = "ozqe mbld etqc luil";
 
         // Set up the email properties ensuring security (TLS) and authentication
         Properties props = new Properties();
@@ -169,7 +169,7 @@ public class Client {
 
         // Catch any exceptions and throw an InvalidEmailException
         } catch (MessagingException e) {
-            throw new InvalidEmailException("Invalid email address");
+            throw new InvalidEmailException("Invalid email address" + e);
         }
     }
 

@@ -195,6 +195,7 @@ public class Database {
                 User user = new User((String)resp.get("user_name"), (String)resp.get("email"), (String)resp.get("password"),
                         (String)userID);
 
+
                 user.setAccountLockedStatus((boolean)resp.get("locked_out"));
                 user.setElo(MatchManager.GameType.CHESS, Math.toIntExact((long)resp.get("CHE_elo")));
                 user.setElo(MatchManager.GameType.CONNECT4, Math.toIntExact((long)resp.get("CT4_elo")));
@@ -214,7 +215,7 @@ public class Database {
 
                 ArrayList<String> historyList = (ArrayList<String>) resp.get("history");
                 for (String game : historyList) {
-                    String[] historySplit = game.split("|");
+                    String[] historySplit = game.split("\\|");
 
                     GameData.GameResult gameResult = null;
 
