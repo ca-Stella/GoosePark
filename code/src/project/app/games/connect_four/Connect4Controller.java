@@ -292,6 +292,7 @@ public class Connect4Controller extends AbstractGameController {
              String packet = String.valueOf(message.data);
              //play the move received
              game.getBoard().unpackMove(packet);
+             System.out.println("Message fro server: " + packet);
              //enable UI
             setUI(true);
          }
