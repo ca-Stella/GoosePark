@@ -185,7 +185,7 @@ public final class Server {
      * @param userID ID of user
      * @return ClientHandler of user, null if user not found
      */
-    private static ClientHandler getClientHandlerByID(String userID) {
+     static ClientHandler getClientHandlerByID(String userID) {
         for (int i = 0; i < clients.size(); i++) {
             ClientHandler handler = clients.get(i);
             User user = handler.getUser();
