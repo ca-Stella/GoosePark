@@ -65,6 +65,8 @@ public abstract class ListeningWindowController extends AbstractController imple
 				Optional<Boolean> response = challengeRequestDialog.showAndWait();
 
 				if (response.isPresent() && response.get() == Boolean.TRUE) { // TODO: if they accepted tell the match manager to put them and the opponent into a match idk
+					System.out.println("Challenge accepted");
+
 					ChallengePlayerController controller = new ChallengePlayerController(getStage(), request.gameType());
 					controller.waitingForResponse();
 					switchWindow(controller);
