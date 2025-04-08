@@ -45,7 +45,7 @@ public class ChallengePlayerController extends ListeningWindowController impleme
 				// preferably open a dialog box telling the user this before sending them back
 				Platform.runLater(() -> updatePlayerView());
 			}
-		}, 5000, 5000);
+		}, 5000, 10000);
 	}
 
 	@Override
@@ -70,10 +70,12 @@ public class ChallengePlayerController extends ListeningWindowController impleme
 	}
 
 	private void updatePlayerView() {
-		playersListView.getItems().clear();
 		ArrayList<User> onlinePlayers = Client.getOnlineUsers();
 		onlinePlayers.remove(Client.getUser());
-		playersListView.getItems().addAll(Client.getOnlineUsers());
+		if (!playersListView.getItems().equals(onlinePlayers)) {
+			playersListView.getItems().clear();
+			playersListView.getItems().addAll(onlinePlayers);
+		}
 	}
 
 	@FXML
@@ -118,7 +120,6 @@ public class ChallengePlayerController extends ListeningWindowController impleme
 	public void waitingForResponse() {
 		challengePane.setVisible(false);
 		waitingPane.setVisible(true);
-		//TODO: switch the screen to be some loading gif and disable/invisible everything else
 		timeoutTimer.schedule(new TimerTask() {
 			@Override
 			public void run() {
