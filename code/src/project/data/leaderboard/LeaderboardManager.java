@@ -132,7 +132,6 @@ public class LeaderboardManager {
                     }
             );
         }
-        leaderboard = users;
     }
 
     /**
@@ -161,7 +160,6 @@ public class LeaderboardManager {
                     }
             );
         }
-        leaderboard = users;
 
     }
 
@@ -191,7 +189,6 @@ public class LeaderboardManager {
                     }
             );
         }
-        leaderboard = users;
 
     }
 
