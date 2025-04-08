@@ -326,44 +326,44 @@ public class MatchTest {
             match = new Match(validGameID, validPlayers);
         }
 
-//        @Test
-//        @DisplayName("isValid returns true for valid match")
-//        void isValidReturnsTrueForValidMatch() {
-//            assertTrue(match.isValid());
-//        }
-//
-//        @Test
-//        @DisplayName("startMatch changes state to IN_PROGRESS")
-//        void startMatchChangesStateToInProgress() throws Match.InvalidStateException {
-//            assertTrue(match.startMatch());
-//            assertEquals(Match.State.IN_PROGRESS, match.getState());
-//        }
-//
-//        @Test
-//        @DisplayName("startMatch throws exception if already started")
-//        void startMatchThrowsExceptionIfAlreadyStarted() throws Match.InvalidStateException {
-//            match.startMatch();
-//
-//            Exception exception = assertThrows(Match.InvalidStateException.class, () -> {
-//                match.startMatch();
-//            });
-//
-//            assertTrue(exception.getMessage().contains("Match has already been started"));
-//        }
-//
-//        @Test
-//        @DisplayName("startMatch throws exception if already completed")
-//        void startMatchThrowsExceptionIfAlreadyCompleted() throws Match.InvalidStateException {
-//            match.setState(Match.State.IN_PROGRESS);
-//            match.setState(Match.State.COMPLETE);
-//
-//            Exception exception = assertThrows(Match.InvalidStateException.class, () -> {
-//                match.startMatch();
-//            });
-//
-//            assertTrue(exception.getMessage().contains("Match has already been started or completed"));
-//        }
-//
+        @Test
+        @DisplayName("isValid returns true for valid match")
+        void isValidReturnsTrueForValidMatch() {
+            assertTrue(match.isValid());
+        }
+
+        @Test
+        @DisplayName("startMatch changes state to IN_PROGRESS")
+        void startMatchChangesStateToInProgress() throws Match.InvalidStateException {
+            assertTrue(match.startMatch());
+            assertEquals(Match.State.IN_PROGRESS, match.getState());
+        }
+
+        @Test
+        @DisplayName("startMatch throws exception if already started")
+        void startMatchThrowsExceptionIfAlreadyStarted() throws Match.InvalidStateException {
+            match.startMatch();
+
+            Exception exception = assertThrows(Match.InvalidStateException.class, () -> {
+                match.startMatch();
+            });
+
+            assertTrue(exception.getMessage().contains("Match has already been started"));
+        }
+
+        @Test
+        @DisplayName("startMatch throws exception if already completed")
+        void startMatchThrowsExceptionIfAlreadyCompleted() throws Match.InvalidStateException {
+            match.setState(Match.State.IN_PROGRESS);
+            match.setState(Match.State.COMPLETE);
+
+            Exception exception = assertThrows(Match.InvalidStateException.class, () -> {
+                match.startMatch();
+            });
+
+            assertTrue(exception.getMessage().contains("Match has already been started or completed"));
+        }
+
 //        @Test
 //        @DisplayName("completeMatch changes state to COMPLETE")
 //        void completeMatchChangesStateToComplete() throws Match.InvalidStateException {
