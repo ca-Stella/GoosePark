@@ -117,9 +117,7 @@ public class ChessBoard extends AbstractBoard {
                                     }
                                     if (!validMoves.isEmpty()) {
                                         for (ChessTile validMove : validMoves) {
-                                            if (!validMove.hasPiece()) {
-                                                validMove.resetOverlayTile();
-                                            }
+                                            validMove.resetOverlayTile();
                                         }
                                     }
                                     validMoves = selectedPiece.showValidMoves(this, selectedPiece, chessGameLogic); // get the valid moves for the selected piece
@@ -471,14 +469,10 @@ public class ChessBoard extends AbstractBoard {
         }
 
 
-        if (validMoves.size() > 0) {
+        if (!validMoves.isEmpty()) {
             for (ChessTile validMove1 : validMoves) {
                 //check if the tile is current highlighted to be in check
-                if (validMove1.overlay != null) {
                     validMove1.resetOverlayTile();
-
-
-                }
             }
         }
     }
