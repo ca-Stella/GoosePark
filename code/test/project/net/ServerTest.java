@@ -59,7 +59,6 @@ public class ServerTest {
 
     @Test
     public void testLeaveQueue() {
-        //assertEquals(1, Server.handleRequest("", MessageType.LEAVE_QUEUE);
 
         ArrayList<Object> requestData = new ArrayList<>();
         requestData.add(user);
@@ -73,14 +72,23 @@ public class ServerTest {
     }
 
     @Test
-    public void testSendMove() {
-        assertEquals(1, Server.handleRequest(new Message(MessageType.SEND_MOVE, ""), ""));
+    public void testSendMove() throws Exception{
+        // create an opponent
+        User opponent = RegisterUser.registerAccount("Opponent", "opponent@abc.com", "123456!");
+        Client.connectToServer("127.0.0.1", 5000);
+        Client.loginUser(opponent);
+        Client.loginUser(user);
 
-    }
+        // manually simulate a match between them
+        Server.matchManager.createMatch(MatchManager.GameType.TIC_TAC_TOE, user, opponent);
 
-    @Test
-    public void testReceiveMove() {
-        assertEquals(1, Server.handleRequest(new Message(MessageType.RECEIVE_MOVE, ""), ""));
+        // prepare move data
+        String moveData = "move-X-at-0-0";
+        Message moveMessage = new Message(MessageType.SEND_MOVE, moveData);
+
+        boolean result = Server.handleRequest(moveMessage, user.getUserID());
+
+        assertTrue(result, "SEND_MOVE should return true if opponent receives the move.");
     }
 
     @Test
