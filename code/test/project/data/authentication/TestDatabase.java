@@ -1,7 +1,9 @@
 package project.data.authentication;
 
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import project.data.authentication.exceptions.UserDoesNotExistException;
+import project.data.matchmaking.MatchManager;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -26,6 +28,42 @@ public class TestDatabase {
 
         assertEquals(true, test);
     }
+
+    /**
+     * Tests if updateUserInfoDB updates the user info correctly
+     *
+     * @author Maria Valdes
+     */
+    @Test
+    public void testUpdateUser() {
+        String uID = Database.generateUserID();
+
+        User newUser = new User(("" + System.currentTimeMillis()).substring(1,13), System.currentTimeMillis() + "bob2semail@gmail.com", "b0b____", uID);
+        Database.addUserToDB(newUser);
+
+        newUser.setLoginStatus(true);
+        newUser.setElo(MatchManager.GameType.CHESS, 2000);
+        newUser.setProfileAvatar(ProfileAvatar.BENT_NECK_GOOSE);
+        Database.updateUserInfoDB(newUser);
+
+        User userFromDB = Database.readUserFromDBWithUID(newUser.getUserID());
+
+        assertEquals(newUser, userFromDB);
+    }
+
+
+//    /**
+//     * Deletes all users in the DB
+//     *
+//     * @author Maria Valdes
+//     */
+//    @Disabled
+//    @Test
+//    public void deleteAllUsersFromDBTest() {
+//        boolean test = Database.testingOnly_deleteAllUsersFromDB();
+//
+//        assertEquals(true, test);
+//    }
 
     /**
      * Tests read user functionality

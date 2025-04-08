@@ -6,8 +6,10 @@ import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 import project.app.games.GameSelectMenuController;
 import project.app.leaderboard.LeaderboardController;
+import project.app.profile.EditProfileController;
 import project.app.profile.ProfileButton;
 import project.app.authentication.LogoutButton;
+import project.app.profile.ProfileController;
 
 /**
  * MainMenuController
@@ -34,11 +36,13 @@ public class MainMenuController extends ListeningWindowController {
 
 	@Override
 	protected void initialize() {
-		profileButton = (Button) new ProfileButton(getStage(), null).load();
-		profilePane.getChildren().add(profileButton);
+		//TODO by any applicable team -> fix the below code. It breaks when LogInController.onLogin() calls "mainMenuController.start()"
+//		profileButton = (Button) new ProfileButton(getStage(), null).load();
+//		profilePane.getChildren().add(profileButton);
 //		profileButton = (Button) new ProfileButton(getStage(), Client.getUser()).load();
-		logoutButton = (Button) new LogoutButton(getStage()).load();
-		logoutPane.getChildren().add(logoutButton);
+//		logoutButton = (Button) new LogoutButton(getStage()).load();
+//		logoutPane.getChildren().add(logoutButton);
+		//TODO end (read the above)
 	}
 
 	/**
@@ -56,5 +60,13 @@ public class MainMenuController extends ListeningWindowController {
 	@FXML
 	private void onViewLeaderboard() {
 		switchWindow(new LeaderboardController(getStage()));
+	}
+
+	/**
+	 * Send the user to another window to view/edit their profile
+	 */
+	@FXML
+	private void onViewProfile() {
+		//TODO by auth team -> use "switchWindow(new ProfileController(getStage(), user));" but figure out how to pass the User object, "user"
 	}
 }

@@ -9,7 +9,6 @@ import javafx.stage.WindowEvent;
 import project.app.authentication.LogInController;
 import project.app.games.chess.ChessController;
 import project.net.Client;
-import project.net.Server;
 
 import java.io.IOException;
 
@@ -21,6 +20,9 @@ import java.io.IOException;
  * @author Fred Dilger
  */
 public class MainApplication extends Application {
+
+	static private boolean isConnectedToServer;//Used to check if the client is connected to the server
+
 	@Override
 	public void start(Stage stage) throws IOException {
 		// start at the login screen
@@ -28,17 +30,17 @@ public class MainApplication extends Application {
 		controller.start();
 
 		stage.setOnCloseRequest((WindowEvent event) -> {
-			try {
-				Client.disconnect();
-			} catch (NullPointerException e) {
-				System.out.println("Client was not connected to server.");
-			}
+			Client.disconnect();
 			System.exit(0);
 		});
 	}
 
 	public static void main(String[] args) {
-		Client.connectToServer("127.0.0.1", Server.getServerPort());
+		isConnectedToServer = Client.connectToServer("127.0.0.1", 5000);
 		launch(args);
+	}
+
+	static public boolean getConnection(){
+		return isConnectedToServer;
 	}
 }
