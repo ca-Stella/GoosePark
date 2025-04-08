@@ -125,6 +125,12 @@ public final class Server {
             case CHALLENGE_PLAYER:
                 Client.ChallengeRequest challengeRequest = (Client.ChallengeRequest) request.data;
                 return challengePlayer(challengeRequest);
+            case MATCH_REQUEST:
+                Client.ChallengeRequest matchRequest = (Client.ChallengeRequest) request.data;
+                return requestMatch(matchRequest);
+            case SEND_REVOKE_FRIEND_REQUEST:
+                Client.FriendRequest revokeRequest = (Client.FriendRequest) request.data;
+                return revokeFriendRequest(revokeRequest);
             default:
                 return false;
         }
@@ -264,12 +270,12 @@ public final class Server {
             for (User player : players) {
                 ClientHandler playerClientHandler = getClientHandlerByID(player.getUserID());
                 if (playerClientHandler != null) {
-                    playerClientHandler.sendResponse(new Message(MessageType.END_GAME, null));
-                    playerClientHandler.sendResponse(new Message(MessageType.USER_INFORMATION_UPDATED, null));
+                    playerClientHandler.sendResponse(new Message(MessageType.END_GAME, winnerID));
+                    playerClientHandler.sendResponse(new Message(MessageType.USER_INFORMATION_UPDATED, winnerID));
                 }
             }
             matchManager.removeMatch(gameID);
-        } catch (Match.InvalidStateException e) {
+        } catch (Exception e) {
             System.out.println(e);
             return false;
         }
@@ -292,6 +298,15 @@ public final class Server {
         return true;
     }
 
+    private static boolean revokeFriendRequest(Client.FriendRequest friendRequest) {
+        ClientHandler recipientHandler = getClientHandlerByID(friendRequest.targetID()); // get the client handler for the recipient
+        if (recipientHandler == null) {
+            return false; // client not in server or not online
+        }
+        recipientHandler.sendResponse(new Message(MessageType.RECEIVE_REVOKE_FRIEND_REQUEST, friendRequest));
+        return true;
+    }
+
 
     /**
      * Handles a request to challenge a player.
@@ -306,6 +321,26 @@ public final class Server {
         }
         recipientHandler.sendResponse(new Message(MessageType.CHALLENGE_PLAYER, challengeRequest));
         return true;
+    }
+
+    /**
+     * creates a match from a challenge request
+     * @param challengeRequest
+     * @return
+     */
+    private static boolean requestMatch(Client.ChallengeRequest challengeRequest){
+        ClientHandler senderHandler = getClientHandlerByID(challengeRequest.senderID());
+        ClientHandler targetHandler = getClientHandlerByID(challengeRequest.targetID());
+        try {
+            String matchID = matchManager.createMatch(challengeRequest.gameType(), senderHandler.getUser(), targetHandler.getUser());
+            Match match = matchManager.getMatch(matchID);
+            match.startMatch();
+            senderHandler.sendResponse(new Message(MessageType.MATCH_CREATED, match));
+            targetHandler.sendResponse(new Message(MessageType.MATCH_CREATED, match));
+            return true;
+        }catch (Exception e){
+            return false;
+        }
     }
 
 }
