@@ -1,7 +1,7 @@
 package project.data.games.chess;
 
-import com.google.gson.stream.JsonToken;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
 import javafx.scene.paint.Color;
@@ -27,20 +27,22 @@ public class ChessBoard extends AbstractBoard {
     private GridPane bottomGrid;
     private static final int BOARD_SIZE = 8;
     private ArrayList<ArrayList<ChessTile>> board = new ArrayList<>();
-    public ChessBoard(GridPane grid, boolean white, GridPane topGrid, GridPane bottomGrid) {
+    private Button gambleButton;
+    public ChessBoard(GridPane grid, boolean white, GridPane topGrid, GridPane bottomGrid, Button gambleButton) {
         this.grid = grid;
         this.whiteTurn = white;
         this.turn = white;
         this.topGrid = topGrid;
         this.bottomGrid = bottomGrid;
         this.whitePlayer = white;
+        this.gambleButton = gambleButton;
         initializeBoard();
 
     }
 
     private boolean whitePlayer = false; // if the player is white
     private boolean moveEnabled = false; // if a piece is selected
-    private Piece selectedPiece; // the piece that is selected
+    public Piece selectedPiece; // the piece that is selected
     public boolean whiteTurn = true; // if it is white's turn
     private ArrayList<ChessTile> validMoves = new ArrayList<>() ; // the valid moves for the selected piece
     private ArrayList<int[]> kingPositions = new ArrayList<>(); // the positions of the kings
@@ -55,7 +57,8 @@ public class ChessBoard extends AbstractBoard {
     public ArrayList<Piece> capturedBlackPieces = new ArrayList<>(); // the captured black pieces
     public boolean confirmPiece = false; // if the piece is confirmed moving
     boolean piecePromoted = false; // if the piece is promoted
-    public boolean isCheckingCurrently= false; // if the player is in check
+    private boolean check = false;
+    public boolean isCheckingCurrently= false;// if the player is in check
 
     /**
      * Returns the chess board.
@@ -103,6 +106,11 @@ public class ChessBoard extends AbstractBoard {
                             if (tile.getPiece() != null) { // if the tile has a piece
                                 if (tile.getPiece().isWhite() == whiteTurn) { // if the piece is white then reset past valid move hightlighting and show new ones
                                     selectedPiece = tile.getPiece();
+                                    if (selectedPiece != null && selectedPiece.getType() == PieceType.PAWN) {
+                                        gambleButton.setVisible(true);
+                                    } else {
+                                        gambleButton.setVisible(false);
+                                    }
                                     if (tile.overlay != null && !tile.isRed) {
                                         tile.resetOverlayTile();
                                     }
@@ -149,10 +157,12 @@ public class ChessBoard extends AbstractBoard {
 
                                                 }
                                             }
+                                            check = true;
                                             //move is ok
-                                            Client.sendMove(new ChessMove(selectedPiece.getX(), selectedPiece.getY(), tile.getXtile(), tile.getYtile(), true, piecePromoted, selectedPiece.getType()));
+                                            Client.sendMove(new ChessMove(selectedPiece.getX(), selectedPiece.getY(), tile.getXtile(), tile.getYtile(), check, piecePromoted, selectedPiece.getType()));
                                             piecePromoted = false;
                                             confirmPiece = true;
+                                            gambleButton.setVisible(false);
                                             movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
                                             confirmPiece = false;
                                             selectedPiece.setHasMoved(true);
@@ -174,12 +184,13 @@ public class ChessBoard extends AbstractBoard {
 
                                                 }
                                             }
+                                            check = false;
 
                                             //move is ok
-                                            Client.sendMove(new ChessMove(selectedPiece.getX(), selectedPiece.getY(), tile.getXtile(), tile.getYtile(), false, piecePromoted, selectedPiece.getType()));
+                                            Client.sendMove(new ChessMove(selectedPiece.getX(), selectedPiece.getY(), tile.getXtile(), tile.getYtile(), check, piecePromoted, selectedPiece.getType()));
                                             piecePromoted = false;
                                             confirmPiece = true;
-                                            System.out.println("made it here");
+                                            gambleButton.setVisible(false);
                                             movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
                                             confirmPiece = false;
                                             selectedPiece.setHasMoved(true);
@@ -203,10 +214,12 @@ public class ChessBoard extends AbstractBoard {
 
                                                 }
                                             }
+                                            check = true;
                                             //move is ok
-                                            Client.sendMove(new ChessMove(selectedPiece.getX(), selectedPiece.getY(), tile.getXtile(), tile.getYtile(), true, piecePromoted, selectedPiece.getType()));
+                                            Client.sendMove(new ChessMove(selectedPiece.getX(), selectedPiece.getY(), tile.getXtile(), tile.getYtile(), check, piecePromoted, selectedPiece.getType()));
                                             piecePromoted = false;
                                             confirmPiece = true;
+                                            gambleButton.setVisible(false);
                                             movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
                                             confirmPiece = false;
                                             selectedPiece.setHasMoved(true);
@@ -229,11 +242,12 @@ public class ChessBoard extends AbstractBoard {
                                                 }
                                             }
                                             //check for promote piece
-
+                                            check = false;
                                             //move is ok
-                                            Client.sendMove(new ChessMove(selectedPiece.getX(), selectedPiece.getY(), tile.getXtile(), tile.getYtile(), false, piecePromoted, selectedPiece.getType()));
+                                            Client.sendMove(new ChessMove(selectedPiece.getX(), selectedPiece.getY(), tile.getXtile(), tile.getYtile(), check, piecePromoted, selectedPiece.getType()));
                                             piecePromoted = false;
                                             confirmPiece = true;
+                                            gambleButton.setVisible(false);
                                             movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
                                             confirmPiece = false;
                                             selectedPiece.setHasMoved(true);
@@ -252,7 +266,7 @@ public class ChessBoard extends AbstractBoard {
 
                                         for (ChessTile validMove1 : validMoves) {
                                             //check if the tile is current highlighted to be in check
-                                            if (validMove1.overlay != null && !validMove1.isRed) {
+                                            if (validMove1.overlay != null) {
                                                 validMove1.resetOverlayTile();
                                             }
                                         }
@@ -429,8 +443,27 @@ public class ChessBoard extends AbstractBoard {
         //need to add logic for adding and removing pieces from whitePieces and blackPieces
     }
 
-    private void gamblePawn(Piece piece){
+    public void gamblePawn(Piece piece) {
+        if (chessGameLogic.gambleSuccess()) {
+            piecePromoted = true;
+            PieceType pieceType = chessGameLogic.piecePromotionChoice(piece.isWhite());
+            selectedPiece = chessGameLogic.replacePawn(this, piece, pieceType);
+            turn =! turn;
+        }
+        Client.sendMove(new ChessMove(selectedPiece.getX(), selectedPiece.getY(), selectedPiece.getX(), selectedPiece.getY(), check, piecePromoted, selectedPiece.getType()));
+        piecePromoted = false;
+        moveEnabled = false;
 
+        if (validMoves.size() > 0) {
+            for (ChessTile validMove1 : validMoves) {
+                //check if the tile is current highlighted to be in check
+                if (validMove1.overlay != null) {
+                    validMove1.resetOverlayTile();
+
+
+                }
+            }
+        }
     }
 
     /**
@@ -484,12 +517,18 @@ public class ChessBoard extends AbstractBoard {
             flipMove(pieceMove);
             confirmPiece = true;
             Piece piece = board.get(pieceMove.startX).get(pieceMove.startY).getPiece(); // get piece that is supposed to move
-            movePiece(pieceMove.endX, pieceMove.endY, piece); // move piece so your board updates
-            confirmPiece = false;
+            if (pieceMove.startX != pieceMove.endX || pieceMove.startY != pieceMove.endY) {
+                movePiece(pieceMove.endX, pieceMove.endY, piece); // move piece so your board updates
+            } else{
+                flipBoard();
+                whiteTurn = ! whiteTurn;
+
+            }
+                confirmPiece = false;
             // update the highlighting in case of someone in check
             updateHighlightingAfterMove(pieceMove.check);
             turn = true; // switch turns
-            whiteTurn = !whiteTurn; // switch turns
+             whiteTurn = ! whiteTurn;
         }
     }
 

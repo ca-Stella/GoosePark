@@ -2,6 +2,7 @@ package project.app.games.chess;
 
 import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceDialog;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
@@ -22,6 +23,8 @@ public class ChessController extends AbstractGameController {
 	private Match match;
 	private Stage stage;
 	private boolean white;
+	public Button gamblePawnButton;
+
 
 	/**
 	 * Create a chess controller.
@@ -66,24 +69,22 @@ public class ChessController extends AbstractGameController {
 		// Add the top and bottom grids to the gamePane
 		gamePane.getChildren().add(topGrid);
 		gamePane.getChildren().add(bottomGrid);
-
-
-//		gamePane.getChildren().add(chessGrid);
-//		gamePane.widthProperty().addListener((obs, oldVal, newVal) -> {
-//			double paneWidth = newVal.doubleValue();
-//			double gridWidth = chessGrid.getPrefWidth();
-//			chessGrid.setLayoutX((paneWidth - gridWidth) / 2);
-//		});
-//
-//		gamePane.heightProperty().addListener((obs, oldVal, newVal) -> {
-//			double paneHeight = newVal.doubleValue();
-//			double gridHeight = chessGrid.getPrefHeight();
-//			chessGrid.setLayoutY((paneHeight - gridHeight) / 2);
-//		});
-
-
 		// Now pass the chessGrid to your ChessBoard so it can add tiles to it.
-		board = new ChessBoard(chessGrid, this.white, topGrid, bottomGrid);
+		gamblePawnButton = new Button("Gamble Pawn");
+		gamePane.getChildren().add(gamblePawnButton);
+
+		gamblePawnButton.setVisible(false);
+
+		gamblePawnButton.setOnAction(event -> {
+			board.gamblePawn(board.selectedPiece);
+		});
+
+		gamblePawnButton.layoutXProperty().bind(bottomGrid.layoutXProperty().add(bottomGrid.widthProperty().divide(2)).subtract(gamblePawnButton.widthProperty().divide(2))
+		);
+// Place the button just a bit below the bottomGrid (adjust the "10" for more/less spacing).
+		gamblePawnButton.layoutYProperty().bind(bottomGrid.layoutYProperty().add(bottomGrid.heightProperty()).add(2)  // 10px margin below the grid
+		);
+		board = new ChessBoard(chessGrid, this.white, topGrid, bottomGrid, gamblePawnButton);
 		board.initializePieces();
 		if(!white) {
 			board.flipBoard();

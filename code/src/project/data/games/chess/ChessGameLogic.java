@@ -22,6 +22,7 @@ import java.util.Optional;
 public class ChessGameLogic {
     ChessBoard board;
     WinState winState = WinState.NONE;
+    double gambleSuccess = 1.0;
     //write java doc
     //main function to help us test
 
@@ -172,6 +173,9 @@ public class ChessGameLogic {
         return true;
     }
     public boolean gambleSuccess(){
+        if (Math.random() < gambleSuccess){
+            return true;
+        }
         return false;
     }
 
