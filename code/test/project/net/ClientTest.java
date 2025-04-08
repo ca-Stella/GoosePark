@@ -1,21 +1,60 @@
 package project.net;
 
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import project.data.authentication.RegisterUser;
 import project.data.authentication.User;
 import project.*;
 import project.data.matchmaking.MatchManager;
 
-import java.util.ArrayList;
+import java.net.ServerSocket;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 
 public class ClientTest {
+
+    public static Thread serverThread;
+    public static User user;
+    private static final int PORT_TEST = 5000;
+    private static ServerSocket serverSocketTest;
+
+    @BeforeAll
+    public static void setup() {
+        serverThread = new Thread(() -> Server.main(new String[0]));
+        serverThread.start();
+        user = RegisterUser.registerAccount("Test", "abc123@abc.ca", "123456!");
+        boolean connected = Client.connectToServer("127.0.0.1", PORT_TEST);
+        assertTrue(connected); // test connection
+    }
+
     @Test
-    public void testClient1() {
+    public void connectToServerAlreadyConnected() {
+        assertFalse(Client.connectToServer("127.0.0.1", PORT_TEST)); // attempt to connect when already connected
 
     }
+
+//    @Test
+//    public void sendValidRequestToServer() {
+//        Client.sendRequestToServer(user, MessageType.LOGIN); // our individual methods test these do we need to test it separately lol
+//
+//    }
+
+
+    @Test
+    public void clientLoginValidUser() {
+        assertTrue(Client.loginUser(user));
+        assertEquals(Client.getUser(), user);
+    }
+
+    @Test
+    public void clientLogoutValidUser() {
+        Client.loginUser(user);
+        assertTrue(Client.logoutUser());
+        assertNull(Client.getUser());
+    }
+
+
 
     /**
      * A test to check if the client can send an email
