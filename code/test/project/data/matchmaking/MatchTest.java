@@ -53,7 +53,7 @@ public class MatchTest {
 
 
     @AfterEach
-    void cleanDatabase() {
+    void logOutUsers() {
         testUser1.logOut();
         testUser2.logOut();
 
