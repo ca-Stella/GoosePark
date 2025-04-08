@@ -169,6 +169,44 @@ public class MatchTest {
         void getGameIDReturnsCorrectValue() {
             assertEquals(validGameID, match.getGameID());
         }
+
+        @Test
+        @DisplayName("getGameType correctly identifies game type from ID")
+        void getGameTypeCorrectlyIdentifiesGameType() {
+            Match chessMatch = null;
+            Match tttMatch = null;
+            Match connect4Match = null;
+            Match unknownMatch = null;
+
+            try {
+                chessMatch = new Match("CHS123", validPlayers);
+                tttMatch = new Match("TTT456", validPlayers);
+                connect4Match = new Match("CT4789", validPlayers);
+                unknownMatch = new Match("XYZ123", validPlayers);
+            } catch (Match.GameIDExistsException e) {
+                fail("Exception should not be thrown in test setup");
+            }
+
+            assertEquals("chess", chessMatch.getGameType());
+            assertEquals("tictactoe", tttMatch.getGameType());
+            assertEquals("connect4", connect4Match.getGameType());
+            assertEquals("unknown", unknownMatch.getGameType());
+        }
+
+        @Test
+        @DisplayName("getPlayers returns a copy of the players list")
+        void getPlayersReturnsACopy() {
+            ArrayList<User> playersCopy = match.getPlayers();
+
+            // Should be equal but not the same reference
+            assertEquals(validPlayers.size(), playersCopy.size());
+            assertEquals(validPlayers.get(0), playersCopy.get(0));
+            assertEquals(validPlayers.get(1), playersCopy.get(1));
+
+            // Modify the copy and verify original is unchanged
+            playersCopy.clear();
+            assertEquals(2, match.getPlayers().size());
+        }
     }
 
 }
