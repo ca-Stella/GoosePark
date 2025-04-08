@@ -5,11 +5,13 @@ import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.stage.Stage;
 import project.app.AbstractDialog;
+import project.data.authentication.Database;
 import project.data.authentication.User;
 import project.data.matchmaking.MatchManager;
 
 import javafx.scene.image.ImageView;
 
+import java.io.IOException;
 import java.net.URL;
 
 public class AcceptChallengeDialog extends AbstractDialog<Boolean> {
@@ -17,11 +19,18 @@ public class AcceptChallengeDialog extends AbstractDialog<Boolean> {
     @FXML private ImageView profileImage;
     @FXML private Label challengerName;
     @FXML private Label gameName;
+    private final MatchManager.GameType game;
+    private final User opponent;
 
 
-    public AcceptChallengeDialog(Stage stage, User opponent, MatchManager.GameType game) {
+    public AcceptChallengeDialog(Stage stage, String opponentID, MatchManager.GameType game) {
         super(stage, "challenge-dialog.fxml");
+        this.game = game;
+        this.opponent = Database.readUserFromDBWithUID(opponentID);
+    }
 
+    @Override
+    protected void initialize() throws IOException {
         // Set game name
         if (game == MatchManager.GameType.TIC_TAC_TOE) {
             this.gameName.setText("Tic-Tac-Toe");
@@ -31,6 +40,9 @@ public class AcceptChallengeDialog extends AbstractDialog<Boolean> {
             this.gameName.setText("Chess");
         }
 
+        if (opponent == null) {
+            return;
+        }
         this.profileImage.setImage(opponent.getCurrentAvatar().getImage());
         this.challengerName.setText(opponent.getUsername());
     }
@@ -44,17 +56,4 @@ public class AcceptChallengeDialog extends AbstractDialog<Boolean> {
     private void onDeny() {
         closeAndReturn(Boolean.FALSE);
     }
-
-    private void setResource(String path) {
-        this.resource = getClass().getResource(path);
-        assert resource != null;
-    }
-
-    /**
-     * @return The resource path for the FXML file of this controller.
-     */
-    public URL getResource() {
-        return resource;
-    }
-
 }

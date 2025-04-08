@@ -58,22 +58,20 @@ public abstract class ListeningWindowController extends AbstractController imple
 				return;
 			}
 
-			try {
-				AbstractDialog<Boolean> challengeRequestDialog = new AcceptChallengeDialog(getStage(),
-						Database.readUserFromDBWithUID(request.senderID()), request.gameType());
+			AbstractDialog<Boolean> challengeRequestDialog = new AcceptChallengeDialog(getStage(),
+					request.senderID(), request.gameType());
 
-				Optional<Boolean> response = challengeRequestDialog.showAndWait();
-
-				if (response.isPresent() && response.get() == Boolean.TRUE) { // TODO: if they accepted tell the match manager to put them and the opponent into a match idk
+			challengeRequestDialog.showAndWait().ifPresent(response -> {
+				if (response) {
 					System.out.println("Challenge accepted");
-
 					ChallengePlayerController controller = new ChallengePlayerController(getStage(), request.gameType());
-					controller.waitingForResponse();
 					switchWindow(controller);
+					controller.waitingForResponse();
+					Client.requestMatch(request);
+				} else {
+					System.out.println("Challenge rejected");
 				}
-			} catch (Exception e) {
-				System.out.println(e);
-			}
+			});
 		}
 	}
 }

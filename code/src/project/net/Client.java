@@ -73,7 +73,8 @@ public class Client {
      * @param type the type of message being sent to the server
      */
     public static Object sendRequestToServer(Serializable request, MessageType type){
-        System.out.println("Request: " + request.toString() + " type: " + type.toString());
+
+        System.out.println("Request: " + request + " type: " + type.toString());
         try {
             if (socket == null || socket.isClosed()) {
                 System.out.println("Unable to connect to server. Ensure the server has been started and try again.");
@@ -336,6 +337,16 @@ public class Client {
      */
     public static boolean challengePlayer(ChallengeRequest challengeRequest) {
         return Boolean.TRUE.equals(sendRequestToServer(challengeRequest, MessageType.CHALLENGE_PLAYER));
+    }
+
+    /**
+     * Sends a request to server to challenge another player
+     *
+     * @param challengeRequest challenge request type
+     * @return true if the challenge was successful, false otherwise
+     */
+    public static boolean requestMatch(ChallengeRequest challengeRequest) {
+        return Boolean.TRUE.equals(sendRequestToServer(challengeRequest, MessageType.MATCH_REQUEST));
     }
 
     /**

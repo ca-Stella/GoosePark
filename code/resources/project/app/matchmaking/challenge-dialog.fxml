@@ -10,26 +10,18 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-
 <AnchorPane minHeight="160.0" minWidth="320.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <HBox alignment="CENTER" layoutX="16.0" layoutY="16.0" minHeight="148.0" spacing="12.0" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="20.0">
          <children>
-            <Label fx:id="profileImage" alignment="CENTER" contentDisplay="CENTER" minHeight="96.0" minWidth="96.0">
-               <HBox.margin>
-                  <Insets />
-               </HBox.margin>
-               <graphic>
-                  <ImageView fitHeight="96.0" fitWidth="96.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../assets/images/avatars/goose_glasses.png" />
-                     </image>
-                  </ImageView>
-               </graphic>
-            </Label>
-            <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="112.0" prefWidth="160.0">
+            <ImageView fx:id="profileImage" fitHeight="96.0" fitWidth="96.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../../../assets/images/avatars/goose_glasses.png" />
+               </image>
+            </ImageView>
+            <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity">
                <children>
-                  <VBox maxWidth="178.0" prefWidth="178.0">
+                  <VBox>
                      <children>
                         <Label fx:id="challengerName" alignment="CENTER" maxWidth="1.7976931348623157E308" text="(Name)" textAlignment="CENTER">
                            <font>

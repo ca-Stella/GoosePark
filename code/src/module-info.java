@@ -31,8 +31,8 @@ module project.app {
 	exports project.app.games.tictactoe;
 	exports project.app.games.connect_four;
 	exports project.app.leaderboard;
+	exports project.app.matchmaking;
 	exports project.app.profile;
-
 
 	// Open packages to FXMLLoader
 	opens project.app to javafx.fxml;
@@ -43,5 +43,5 @@ module project.app {
 	opens project.app.games.connect_four to javafx.fxml;
 	opens project.app.leaderboard to javafx.fxml;
 	opens project.app.profile to javafx.fxml;
+	opens project.app.matchmaking to javafx.fxml;
 }
-
