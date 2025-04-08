@@ -9,6 +9,7 @@ import project.app.leaderboard.LeaderboardController;
 import project.app.profile.EditProfileController;
 import project.app.profile.ProfileButton;
 import project.app.authentication.LogoutButton;
+import project.app.profile.ProfileSearchController;
 import project.app.profile.ProfileController;
 
 /**
@@ -36,13 +37,11 @@ public class MainMenuController extends ListeningWindowController {
 
 	@Override
 	protected void initialize() {
-		//TODO by any applicable team -> fix the below code. It breaks when LogInController.onLogin() calls "mainMenuController.start()"
-//		profileButton = (Button) new ProfileButton(getStage(), null).load();
-//		profilePane.getChildren().add(profileButton);
+		profileButton = (Button) new ProfileButton(getStage(), null).load();
+		profilePane.getChildren().add(profileButton);
 //		profileButton = (Button) new ProfileButton(getStage(), Client.getUser()).load();
-//		logoutButton = (Button) new LogoutButton(getStage()).load();
-//		logoutPane.getChildren().add(logoutButton);
-		//TODO end (read the above)
+		logoutButton = (Button) new LogoutButton(getStage()).load();
+		logoutPane.getChildren().add(logoutButton);
 	}
 
 	/**
@@ -62,11 +61,21 @@ public class MainMenuController extends ListeningWindowController {
 		switchWindow(new LeaderboardController(getStage()));
 	}
 
+    //TODO: we don't need this because the profile button at the top serves as a way of getting to the profile page
+    //TODO: they can also search their name in the search profile if they want too
+//	/**
+//	 * Send the user to another window to view/edit their profile
+//	 */
+//	@FXML
+//	private void onViewProfile() {
+//		//TODO by auth team -> use "switchWindow(new ProfileController(getStage(), user));" but figure out how to pass the User object, "user"
+//	}
+
 	/**
-	 * Send the user to another window to view/edit their profile
+	 * Send the user to the profile page
 	 */
 	@FXML
-	private void onViewProfile() {
-		//TODO by auth team -> use "switchWindow(new ProfileController(getStage(), user));" but figure out how to pass the User object, "user"
+	private void onSearchProfile() {
+		switchWindow(new ProfileSearchController(getStage()));
 	}
 }

@@ -13,6 +13,8 @@
     -fx-play-options-button-color: rgba(239, 242, 255, 1);
     -fx-play-options-button-color-hover: rgba(135, 144, 185, 1);
     -fx-play-options-button-text-color-hover: white;
+    -fx-font-family: "Doctor Soos Bold";
+
 }
 
 .root {
