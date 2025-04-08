@@ -12,6 +12,7 @@ import project.net.*;
 import java.io.IOException;
 import java.net.ServerSocket;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -92,14 +93,26 @@ public class ServerTest {
     }
 
     @Test
-    public void testSendChatMessage() {
-        assertEquals(1, Server.handleRequest(new Message(MessageType.SEND_CHAT_MESSAGE, ""), ""));
+    public void testSendChatMessage() throws Exception{
+        User opponent = RegisterUser.registerAccount("ChatMate", "chatmate@abc.com", "123456!");
+        Client.connectToServer("127.0.0.1", 5000);
+        Client.loginUser(opponent);
+        Client.loginUser(user);
+
+        Server.matchManager.createMatch(MatchManager.GameType.TIC_TAC_TOE, user, opponent);
+
+        HashSet<String> recipientIDs = new HashSet<>();
+        recipientIDs.add(opponent.getUserID());
+
+        // prepare chat message
+        Client.ChatMessage chat = new Client.ChatMessage(user, "Hello!", recipientIDs);
+        Message chatMessage = new Message(MessageType.SEND_CHAT_MESSAGE, chat);
+
+        boolean result = Server.handleRequest(chatMessage, user.getUserID());
+
+        assertTrue(result, "SEND_CHAT_MESSAGE should return true if opponent receives the message.");
     }
 
-    @Test
-    public void testReceiveChatMessage() {
-        assertEquals(1, Server.handleRequest(new Message(MessageType.RECEIVE_CHAT_MESSAGE, ""), ""));
-    }
 
     @Test
     public void testOnlineUsersListContainsLoggedInUser() throws IOException {
