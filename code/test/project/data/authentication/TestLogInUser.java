@@ -1,0 +1,96 @@
+package project.data.authentication;
+
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Test;
+import project.data.authentication.exceptions.AccountLockedException;
+import project.data.authentication.exceptions.InvalidEmailException;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+
+/**
+ * Contains tests designed to check if methods in LogInUser perform as expected
+ *
+ * @author Jason Duong
+ */
+
+public class TestLogInUser {
+    /**
+     * Clears the database after each unit test
+     *
+     * @author Jason Duong
+     */
+    @AfterEach
+    public void clearDatabase() {
+        assertTrue(Database.testingOnly_deleteAllUsersFromDB());
+    }
+
+    /**
+     * Tests if LogInUser.login() correctly throws an AccountLockedException and locks the user's account
+     *
+     * @author Jason Duong
+     */
+    @Test
+    public void loginMaxedLoginAttempts() {
+        User newUser = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13), System.currentTimeMillis() + "bobsemail@gmail.com", "b0b____");
+        RuntimeException exceptionThrown = null;
+        int maxedNumberOfLoginAttempts = 5;
+
+        for (int i = 0; i <= maxedNumberOfLoginAttempts; i++){//For loop that'll loop the expected number of times until the user should be locked out (6 times, 5 to lock the user, 1 more time to throw locked exception)
+            try{
+                LogInUser.login(newUser.getEmail(), "notb0b");
+            } catch (AccountLockedException e) {
+                exceptionThrown = e;
+            } catch (RuntimeException e){
+                exceptionThrown = e;
+            }
+        }
+
+        if (exceptionThrown instanceof AccountLockedException){
+            assertTrue(newUser.getAccountLockedStatus());//Checks if the account is correctly locked
+        } else{
+            assert false;
+        }
+    }
+
+    /**
+     * Tests if LogInUser.login() correctly logs the user in
+     *
+     * @author Jason Duong
+     */
+    @Test
+    public void testCorrectLogin() {
+        User newUser = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13), System.currentTimeMillis() + "bobsemail@gmail.com", "b0b____");
+
+        try{
+            User loggedInUser = LogInUser.login(newUser.getEmail(), "b0b____");
+
+            if (!loggedInUser.getLoginStatus()){//User is not logged in
+                assert false;//Intentionally will cause the test to fail (user must be logged in)
+            }
+
+            assertTrue(loggedInUser.equals(newUser));//Asserts that these two objects are equal (should be)
+        } catch (RuntimeException e){
+            assert false;//Intentionally will cause the test to fail (not expected to throw any exceptions)
+        }
+    }
+
+    /**
+     * Tests if LogInUser.login() correctly throws an InvalidEmailException
+     *
+     * @author Jason Duong
+     */
+    @Test
+    public void testInvalidEmailException() {
+        User newUser = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13), System.currentTimeMillis() + "bobsemail@gmail.com", "b0b____");
+
+        try {
+            LogInUser.login("", "b0b____");
+            assert false;//Expecting to throw an error
+        } catch (InvalidEmailException e){
+            assert true;//Expected exception was thrown
+        } catch (RuntimeException e){
+            assert false;//Intentionally will cause the test to fail (not expected to throw any exceptions)
+        }
+    }
+}

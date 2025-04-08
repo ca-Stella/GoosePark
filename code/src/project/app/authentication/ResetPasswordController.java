@@ -9,4 +9,6 @@ public class ResetPasswordController  extends AbstractController {
 	}
 
 	// up to the authentication team to fill out
+	//TODO by ath team -> do it ^
+	//TODO by GUI team -> make the fxml for this (if not already. I couldn't find it idk)
 }

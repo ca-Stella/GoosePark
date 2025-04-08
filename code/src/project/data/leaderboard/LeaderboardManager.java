@@ -70,9 +70,19 @@ public class LeaderboardManager {
         return leaderboard;
     }
 
+    /**
+     * Creates the leaderboard for users that have played at least one match
+     * @author Mekyah Stephenson, Linus Yang
+     */
     public void createNormalLeaderboard() {
+        ArrayList<User> users = Database.readAllUsersFromDB();
         leaderboard.clear();
-        leaderboard = Database.readAllUsersFromDB();
+
+        for (User u : users) {
+            if (!u.getGameHistory().isEmpty()) {
+                leaderboard.add(u);
+            }
+        }
     }
     /**
      * Creates the leaderboard for the user and their friends.
@@ -88,7 +98,7 @@ public class LeaderboardManager {
         for (String friend : friendsList) {
             assert users != null;
             for (User user : users) {
-                if (user.getUsername().equals(friend)) {
+                if (user.getUsername().equals(friend) && !user.getGameHistory().isEmpty()) {
                     leaderboard.add(user);
                 }
             }
@@ -104,9 +114,8 @@ public class LeaderboardManager {
 
     public void sortLeaderboardByElo (MatchManager.GameType GameType) {
         sortType = SortType.ELO;
-        ArrayList<User> users = new ArrayList<>(leaderboard);
         if (GameType == null) {
-            users.sort((o1, o2) -> {
+            leaderboard.sort((o1, o2) -> {
                 int o1TotalElo = getTotalElo(o1);
 
                 int o2TotalElo = getTotalElo(o2);
@@ -116,7 +125,7 @@ public class LeaderboardManager {
             );
         }
         else {
-            users.sort((o1, o2) -> {
+            leaderboard.sort((o1, o2) -> {
                         int o1Elo = o1.getElo(GameType);
                         int o2Elo = o2.getElo(GameType);
                         return Integer.compare(o2Elo, o1Elo);
@@ -133,9 +142,8 @@ public class LeaderboardManager {
      */
     public void sortLeaderboardByWins (MatchManager.GameType GameType) {
         sortType = SortType.WINS;
-        ArrayList<User> users = new ArrayList<>(leaderboard);
         if (GameType == null) {
-            users.sort((o1, o2) -> {
+            leaderboard.sort((o1, o2) -> {
                         int o1Wins = o1.getWinCount();
 
                         int o2Wins = o2.getWinCount();
@@ -145,7 +153,7 @@ public class LeaderboardManager {
             );
         }
         else {
-            users.sort((o1, o2) -> {
+            leaderboard.sort((o1, o2) -> {
                         int o1Wins = (int) calculateGameHistory(o1, GameType, false);
                         int o2Wins = (int) calculateGameHistory(o2, GameType, false);
 
@@ -164,9 +172,8 @@ public class LeaderboardManager {
      */
     public void sortLeaderboardByWinRate (MatchManager.GameType GameType) {
         sortType = SortType.WINRATE;
-        ArrayList<User> users = new ArrayList<>(leaderboard);
         if (GameType == null) {
-            users.sort((o1, o2) -> {
+            leaderboard.sort((o1, o2) -> {
                         float o1OverallWinRate = calculateWinRate(o1);
 
                         float o2OverallWinRate = calculateWinRate(o2);
@@ -176,7 +183,7 @@ public class LeaderboardManager {
             );
         }
         else {
-            users.sort((o1, o2) -> {
+            leaderboard.sort((o1, o2) -> {
                         float o1WinRate = calculateGameHistory(o1, GameType, true);
                         float o2WinRate = calculateGameHistory(o2, GameType, true);
 

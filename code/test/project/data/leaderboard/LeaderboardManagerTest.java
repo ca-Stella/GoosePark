@@ -1,61 +1,176 @@
 package project.data.leaderboard;
 
+import org.apache.commons.logging.Log;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
-import project.data.authentication.User;
+import project.data.authentication.*;
 import org.junit.jupiter.api.Test;
 import project.data.matchmaking.MatchManager;
+import project.net.Client;
 
-import java.sql.Array;
 import java.util.ArrayList;
+import java.util.Arrays;
 
+/**
+ * Unit test class for LeaderboardManagerTest.java
+ *
+ * @author Linus Yang, Mekyah Stephenson
+ */
 public class LeaderboardManagerTest {
     private LeaderboardManager testLeaderboardManager;
-    private User player1;
-    private User player2;
+    private User p1 = null;
+    private User p2 = null;
+    private User p3 = null;
+    private User p4 = null;
 
     ArrayList<User> players = new ArrayList<>();
+
+    LeaderboardManager leaderboard;
 
     /**
      * Copied from MatchTest.java
      */
     @BeforeEach
     void setUp() {
-        // Mock User creation (since User class is not fully implemented)
-        player1 = new User("player1", "player1@example.com", "pass1", "id1") {
-            @Override
-            public int getElo(MatchManager.GameType gameType) { return 1727; }
-            @Override
-            public String getUsername() { return "player1"; }
-        };
+        // Create test users
+        p1 = Database.readUserFromDBWithEmail("player1@example.com");
+        p2 = Database.readUserFromDBWithEmail("player2@example.com");
+        p3 = Database.readUserFromDBWithEmail("player3@example.com");
+        p4 = Database.readUserFromDBWithEmail("player4@example.com");
 
-        player2 = new User("player2", "player2@example.com", "pass2", "id2") {
-            @Override
-            public int getElo(MatchManager.GameType gameType) { return 1505; }
-            @Override
-            public String getUsername() { return "player2"; }
-        };
+        if (p1 == null || p2 == null || p3 == null || p4 == null) {
+            p1 = RegisterUser.registerAccount("player1", "player1@example.com", "pass");
+            p2 = RegisterUser.registerAccount("player2", "player2@example.com", "pass");
+            p3 = RegisterUser.registerAccount("player3", "player3@example.com", "pass");
+            p4 = RegisterUser.registerAccount("player4", "player4@example.com", "pass");
+        }
+        // Log in players
+        LogInUser.login("player1@example.com", "pass");
+        LogInUser.login("player2@example.com", "pass");
+        LogInUser.login("player3@example.com", "pass");
+        LogInUser.login("player4@example.com", "pass");
 
-        players = new ArrayList<>();
-        players.add(player1);
-        players.add(player2);
+        // Set initial Elo ratings for test users
+        UserInformationManager.changeElo(p1, 800, MatchManager.GameType.CHESS);
+        UserInformationManager.changeElo(p2, 1600, MatchManager.GameType.CHESS);
+        UserInformationManager.changeElo(p3, 0, MatchManager.GameType.CHESS);
+        UserInformationManager.changeElo(p4, 1000, MatchManager.GameType.CHESS);
+
+        UserInformationManager.changeElo(p1, 1000, MatchManager.GameType.TIC_TAC_TOE);
+        UserInformationManager.changeElo(p2, 1100, MatchManager.GameType.TIC_TAC_TOE);
+        UserInformationManager.changeElo(p3, 800, MatchManager.GameType.TIC_TAC_TOE);
+        UserInformationManager.changeElo(p4, 100, MatchManager.GameType.TIC_TAC_TOE);
+
+        UserInformationManager.changeElo(p1, 1300, MatchManager.GameType.CONNECT4);
+        UserInformationManager.changeElo(p2, 1250, MatchManager.GameType.CONNECT4);
+        UserInformationManager.changeElo(p3, 800, MatchManager.GameType.CONNECT4);
+        UserInformationManager.changeElo(p4, 100, MatchManager.GameType.CONNECT4);
+
+        // Create valid player list
+        players = new ArrayList<>(Arrays.asList(p1, p2, p3, p4));
+
+        // Chess
+        GameData gameData = new GameData(GameData.GameResult.WIN, MatchManager.GameType.CHESS.getPrefix() + 1, 400, p3.getUserID());
+        UserInformationManager.changeGameHistory(p1, gameData);
+
+        gameData = new GameData(GameData.GameResult.WIN, MatchManager.GameType.CHESS.getPrefix() + 2, 400, p3.getUserID());
+        UserInformationManager.changeGameHistory(p2, gameData);
+
+        gameData = new GameData(GameData.GameResult.DEFEAT, MatchManager.GameType.CHESS.getPrefix() + 1, 400, p1.getUserID());
+        UserInformationManager.changeGameHistory(p3, gameData);
+
+        gameData = new GameData(GameData.GameResult.DEFEAT, MatchManager.GameType.CHESS.getPrefix() + 2, 400, p2.getUserID());
+        UserInformationManager.changeGameHistory(p3, gameData);
+
+        gameData = new GameData(GameData.GameResult.DEFEAT, MatchManager.GameType.CHESS.getPrefix() + 3, 400, p2.getUserID());
+        UserInformationManager.changeGameHistory(p1, gameData);
+
+        gameData = new GameData(GameData.GameResult.WIN, MatchManager.GameType.CHESS.getPrefix() + 3, 400, p1.getUserID());
+        UserInformationManager.changeGameHistory(p2, gameData);
+
+        // Connect4
+        gameData = new GameData(GameData.GameResult.WIN, MatchManager.GameType.CONNECT4.getPrefix() + 1, 300, p3.getUserID());
+        UserInformationManager.changeGameHistory(p1, gameData);
+
+        gameData = new GameData(GameData.GameResult.DEFEAT, MatchManager.GameType.CONNECT4.getPrefix() + 1, 300, p3.getUserID());
+        UserInformationManager.changeGameHistory(p3, gameData);
+
+        gameData = new GameData(GameData.GameResult.DEFEAT, MatchManager.GameType.CONNECT4.getPrefix() + 2, 200, p2.getUserID());
+        UserInformationManager.changeGameHistory(p1, gameData);
+
+        gameData = new GameData(GameData.GameResult.WIN, MatchManager.GameType.CONNECT4.getPrefix() + 2, 200, p1.getUserID());
+        UserInformationManager.changeGameHistory(p2, gameData);
+
+        gameData = new GameData(GameData.GameResult.DEFEAT, MatchManager.GameType.CONNECT4.getPrefix() + 3, 200, p1.getUserID());
+        UserInformationManager.changeGameHistory(p3, gameData);
+
+        gameData = new GameData(GameData.GameResult.WIN, MatchManager.GameType.CONNECT4.getPrefix() + 3, 200, p3.getUserID());
+        UserInformationManager.changeGameHistory(p1, gameData);
+
+        // TicTacToe
+        gameData = new GameData(GameData.GameResult.WIN, MatchManager.GameType.TIC_TAC_TOE.getPrefix() + 1, 400, p1.getUserID());
+        UserInformationManager.changeGameHistory(p3, gameData);
+
+        gameData = new GameData(GameData.GameResult.DEFEAT, MatchManager.GameType.TIC_TAC_TOE.getPrefix() + 1, 400, p3.getUserID());
+        UserInformationManager.changeGameHistory(p1, gameData);
+
+        gameData = new GameData(GameData.GameResult.DEFEAT, MatchManager.GameType.TIC_TAC_TOE.getPrefix() + 2, 200, p2.getUserID());
+        UserInformationManager.changeGameHistory(p1, gameData);
+
+        gameData = new GameData(GameData.GameResult.WIN, MatchManager.GameType.TIC_TAC_TOE.getPrefix() + 2, 200, p1.getUserID());
+        UserInformationManager.changeGameHistory(p2, gameData);
+
+        gameData = new GameData(GameData.GameResult.DEFEAT, MatchManager.GameType.TIC_TAC_TOE.getPrefix() + 3, 200, p1.getUserID());
+        UserInformationManager.changeGameHistory(p3, gameData);
+
+        gameData = new GameData(GameData.GameResult.WIN, MatchManager.GameType.TIC_TAC_TOE.getPrefix() + 3, 200, p3.getUserID());
+        UserInformationManager.changeGameHistory(p1, gameData);
+
+        // Add Friend
+        FriendsListManager.sendFriendRequest(p1, p2);
+        FriendsListManager.acceptFriendRequest(p1, p2);
+
+        // Overriding database
+        leaderboard = new LeaderboardManager() {
+            @Override
+            public void createNormalLeaderboard() {
+                ArrayList<User> users = new ArrayList<>(players);
+                leaderboard.clear();
+
+                for (User u : users) {
+                    if (!u.getGameHistory().isEmpty()) {
+                        leaderboard.add(u);
+                    }
+                }
+            }
+
+            @Override
+            public void createFriendsLeaderboard() {
+                leaderboard.clear(); // empties the current leaderboard
+
+                User self = p1; // self refers to the user
+                ArrayList<User> users = new ArrayList<>(players); // all users in the database are in this array list
+
+                ArrayList<String> friendsList = self.getFriendsList();
+                for (String friend : friendsList) {
+                    assert users != null;
+                    for (User user : users) {
+                        if (user.getUsername().equals(friend) && !user.getGameHistory().isEmpty()) {
+                            leaderboard.add(user);
+                        }
+                    }
+                }
+                leaderboard.add(self);
+            }
+        };
     }
 
-    /**
-     * @author Mekyah Stephenson,
-     * Attempts to set up the leaderboard.
-     */
-    @Test
-    void setupLeaderboardTest() {
-//        testLeaderboardManager.setupLeaderboard(players, player1);
-    }
-
-    /**
-     * @author Mekyah Stephenson,
-     * Attempts to set up the leaderboard assuming the user wants to compare rankings between their friends.
-     */
-    @Test
-    void setupLeaderboardFriendsTest() {
-//        testLeaderboardManager.setupLeaderboard(players, player1);
+    @AfterEach
+    void logOutUsers() {
+        p1.logOut();
+        p2.logOut();
+        p3.logOut();
+        p4.logOut();
     }
 
     /**

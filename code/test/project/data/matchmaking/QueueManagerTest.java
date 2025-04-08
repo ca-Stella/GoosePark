@@ -1,70 +1,142 @@
 package project.data.matchmaking;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-
-import project.data.matchmaking.QueueManager;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import project.data.authentication.User;
+import project.data.authentication.RegisterUser;
+import project.data.authentication.LogInUser;
+import project.data.authentication.UserInformationManager;
 
+import java.util.ArrayList;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+/**
+ * Tests the QueueManager class.
+ * @author Spike Mellino
+ */
 class QueueManagerTest {
-    /*
-    private final queueManager = new QueueManager();
+    private QueueManager queueManager;
 
-    // I'm not sure how users work since we didn't implement
-    // them yet.Feel free to update this stub once we've sorted that out. - Spike
-    private final userA = new User("user A","user A email",0,null);
+    private User p1;
 
-    private final userA = new User("user B","user B email",0,null);
+    private User p2;
 
-    private final userC = new User("user C","user C email",5,null);
+    private User p3;
 
+
+    /**
+     * Setup copied partly from MatchManagerTest.
+     */
+    @BeforeEach
+    void setUp() {
+        // Create QueueManager
+        queueManager = new QueueManager(MatchManager.GameType.CHESS);
+
+        // Set up players
+        p1 = RegisterUser.registerAccount("player1", "player1@example.com", "pass");
+        p2 = RegisterUser.registerAccount("player2", "player2@example.com", "pass");
+        p3 = RegisterUser.registerAccount("player3", "player3@example.com", "pass");
+
+        // Log in players
+        LogInUser.login("player1@example.com", "pass");
+        LogInUser.login("player2@example.com", "pass");
+        LogInUser.login("player3@example.com", "pass");
+
+        // Set elos
+        UserInformationManager.changeElo(p1, 1000, MatchManager.GameType.CHESS);
+        UserInformationManager.changeElo(p1, 1500, MatchManager.GameType.CHESS);
+        UserInformationManager.changeElo(p1, 2000, MatchManager.GameType.CHESS);
+    }
+
+    /**
+     * Ensures that having a player leave an empty queue yields
+     * an exception.
+     */
     @Test
-    testVoidQueue() {
+    void testVoidQueue() {
         assertThrows(QueueManager.NotInQueueException.class, () -> {
-            queueManager.leaveQueue(userA);
+            queueManager.leaveQueue(p1);
         });
     }
 
+    /**
+     * Ensures that:
+     * --- 1. Having a player leave a queue with other players in it,
+     *     of which they are not in, will return an error
+     * --- 2. Having a player leave a queue they were in actually causes
+     *     them to leave.
+     */
     @Test
-    testJoinQueue() {
-        queueManager.joinQueue(userA);
+    void testLeaveQueue() throws QueueManager.NotInQueueException, QueueManager.InQueueException {
+        queueManager.joinQueue(p3); // p3 was userA
 
-        // Test duplicate joins, and if userA is in the queue
+        // Test if p2 leaving causes an error
+        assertThrows(QueueManager.NotInQueueException.class, () -> {
+            queueManager.leaveQueue(p2);
+        });
+
+        // Make p1 leave twice--see if the second time causes a NotInQueueException
+        queueManager.leaveQueue(p1);
+        assertThrows(QueueManager.NotInQueueException.class, () -> {
+            queueManager.leaveQueue(p1);
+        });
+    }
+    
+    /**
+     * Tests if joinQueue enqueues a user, and that duplicate joins are not possible.
+     */
+    @Test
+    void testJoinQueue() throws QueueManager.InQueueException {
+        queueManager.joinQueue(p1);
+
+        // Test duplicate joins, and if p1 is in the queue
         assertThrows(QueueManager.InQueueException.class, () -> {
-            queueManager.joinQueue(userA);
+            queueManager.joinQueue(p1);
         });
 
         // no matches should be possible
-        assertEquals(queueManager.isMatchPossible(), false);
+        assertFalse(queueManager.isMatchPossible(1000));
     }
 
-    @test
-    testIsMatchPossible() {
-        queueManager.joinQueue(userA);
-        queueManager.joinQueue(userC);
+    /**
+     * Test the isMatchPossible function, and QueueManager.popMatch returning
+     * exceptions when a match is not possible.
+     */
+    @Test
+    void testIsMatchPossible() throws QueueManager.InQueueException {
+        queueManager.joinQueue(p1);
+        queueManager.joinQueue(p3);
 
-        // no matches should be possible, the users have a different elo
-        assertEquals(queueManager.isMatchPossible(), false);
+        // no matches should be possible, the users have too much of different elo
+        assertFalse(queueManager.isMatchPossible(512));
         assertThrows(QueueManager.MatchNotPossibleException.class, () -> {
-            queueManager.popMatch();
+            queueManager.popMatch(512);
         });
 
-        // now matches should be possible!
-        queueManager.joinQueue(userB);
-        assertEquals(queueManager.isMatchPossible(), true);
+        // But this *should* be possible, if we increase our tolerance level...
+        assertFalse(queueManager.isMatchPossible(1024));
+
+        // Now matches should be possible (with our earlier tolerance level)!
+        queueManager.joinQueue(p2);
+        assertTrue(queueManager.isMatchPossible(512));
     }
 
-    @test
-    testMatchmaking() {
+
+    /**
+     * Tests to make sure popMatch() returns two users, with the right tolerance level.
+     */
+    @Test
+    void testMatchmaking() throws QueueManager.InQueueException, QueueManager.MatchNotPossibleException {
         // add two users with the same elo
-        queueManager.joinQueue(userA);
-        queueManager.joinQueue(userC);
-        queueManager.joinQueue(userB);
+        queueManager.joinQueue(p1);
+        queueManager.joinQueue(p2);
+        queueManager.joinQueue(p3);
 
         // Assert match order is in FIFO order for the queue
-        Match match = queueManager.popMatch();
-        assertEquals(match.getPlayer(0), userA);
-        assertEquals(match.getPlayer(1), userB);
+        ArrayList<User> match = queueManager.popMatch(512);
+        assertEquals(match.get(0), p1);
+        assertEquals(match.get(1), p2);
     }
-    */
+
 }

@@ -71,9 +71,8 @@ public class Database {
         try {
             db = initDB();
 
-            DocumentReference docRef = db.collection(DB_NAME).document(userID);
-            // asynchronously retrieve the document
-            docRef.delete();
+            ApiFuture<WriteResult> writeResult = db.collection(DB_NAME).document(userID).delete();
+            System.out.println("Document deleted at: " + writeResult.get().getUpdateTime());
 
             return userID;
         } catch (Exception e) {
@@ -224,7 +223,7 @@ public class Database {
                         case "D"-> gameResult = GameData.GameResult.DRAW;
                     }
 
-                    GameData gameData = new GameData(gameResult, historySplit[0], (int) Long.parseLong(historySplit[2]),
+                    GameData gameData = new GameData(gameResult, historySplit[0], Integer.parseInt(historySplit[2]),
                             historySplit[3]);
 
                     user.setGameHistory(gameData);
@@ -288,9 +287,9 @@ public class Database {
                         (String)userID);
 
                 user.setAccountLockedStatus((boolean)resp.get("locked_out"));
-                user.setElo(MatchManager.GameType.CHESS, (int) (long) resp.get("CHE_elo"));
-                user.setElo(MatchManager.GameType.CONNECT4, (int) (long) resp.get("CT4_elo"));
-                user.setElo(MatchManager.GameType.TIC_TAC_TOE, (int) (long) resp.get("TTT_elo"));
+                user.setElo(MatchManager.GameType.CHESS, ((Long) resp.get("CHE_elo")).intValue());
+                user.setElo(MatchManager.GameType.CONNECT4, ((Long) resp.get("CT4_elo")).intValue());
+                user.setElo(MatchManager.GameType.TIC_TAC_TOE, ((Long) resp.get("TTT_elo")).intValue());
                 user.setLoginStatus((boolean)resp.get("isLoggedin"));
                 switch ((String)resp.get("currentAvatar")){
                     case "GOOSE_TOKEN_BLUE": user.setProfileAvatar(ProfileAvatar.GOOSE_TOKEN_BLUE);
@@ -318,7 +317,7 @@ public class Database {
                             gameResult = GameData.GameResult.DRAW;
                     }
 
-                    GameData gameData = new GameData(gameResult, historySplit[0], (int) Long.parseLong(historySplit[2]),
+                    GameData gameData = new GameData(gameResult, historySplit[0], Integer.parseInt(historySplit[2]),
                             historySplit[3]);
 
                     user.setGameHistory(gameData);

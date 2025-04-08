@@ -113,9 +113,6 @@ public class Match implements Serializable {
             throw new IllegalArgumentException("Starting player index must be either 0 or 1");
         }
 
-        // Here you would check if gameID already exists in some repository
-        // For example: if (GameRepository.exists(gameID)) throw new GameIDExistsException("Game ID " + gameID + " already exists");
-
         this.gameID = gameID;
         this.players = new ArrayList<>(players);
         this.state = State.NOT_STARTED; // Initial state is NOT_STARTED
