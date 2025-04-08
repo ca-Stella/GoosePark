@@ -207,6 +207,20 @@ public class MatchTest {
             playersCopy.clear();
             assertEquals(2, match.getPlayers().size());
         }
+
+        @Test
+        @DisplayName("getPlayer returns correct player at index")
+        void getPlayerReturnsCorrectPlayer() {
+            assertEquals(testUser1, match.getPlayer(0));
+            assertEquals(testUser2, match.getPlayer(1));
+        }
+
+        @Test
+        @DisplayName("getPlayer throws exception with invalid index")
+        void getPlayerThrowsExceptionWithInvalidIndex() {
+            assertThrows(IndexOutOfBoundsException.class, () -> match.getPlayer(-1));
+            assertThrows(IndexOutOfBoundsException.class, () -> match.getPlayer(2));
+        }
     }
 
 }
