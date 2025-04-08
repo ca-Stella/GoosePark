@@ -1,25 +1,17 @@
 package project.app.authentication;
 
-import javafx.animation.PauseTransition;
-import javafx.animation.SequentialTransition;
 import javafx.fxml.FXML;
-import javafx.scene.chart.PieChart;
 import javafx.scene.control.*;
 import javafx.scene.image.ImageView;
-import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import project.app.AbstractController;
 import project.app.MainApplication;
 import project.app.MainMenuController;
-import javafx.scene.input.InputMethodEvent;
 import javafx.animation.FadeTransition;
 import javafx.util.Duration;
 import project.data.authentication.*;
 import project.data.authentication.exceptions.*;
-import project.net.Client;
-
-import java.awt.event.ActionEvent;
 
 public class LogInController extends AbstractController {
 	@FXML private TextField emailTextField;//Text field where the user will enter their email for login
@@ -207,7 +199,6 @@ public class LogInController extends AbstractController {
 	 */
 	@FXML
 	private void onForgotPassword() {
-		ResetPasswordController resetPassController = new ResetPasswordController(getStage());
-		resetPassController.start();
+		switchWindow(new ForgotPasswordController(getStage()));
 	}
 }
