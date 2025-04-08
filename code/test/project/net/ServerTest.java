@@ -37,12 +37,12 @@ public class ServerTest {
 
     @Test
     public void testServerLogin() {
-        assertEquals(1, Server.handleRequest("", MessageType.LOGIN);
+        assertEquals(1, Server.handleRequest("", MessageType.LOGIN));
     }
 
     @Test
     public void testServerLogout() {
-        assertEquals(1, Server.handleRequest("", MessageType.LOGOUT);
+        assertEquals(1, Server.handleRequest("", MessageType.LOGOUT));
     }
 
     @Test
@@ -74,23 +74,23 @@ public class ServerTest {
 
     @Test
     public void testSendMove() {
-        assertEquals(1, Server.handleRequest("", MessageType.SEND_MOVE);
+        assertEquals(1, Server.handleRequest("", MessageType.SEND_MOVE));
 
     }
 
     @Test
     public void testReceiveMove() {
-        assertEquals(1, Server.handleRequest("", MessageType.RECEIVE_MOVE);
+        assertEquals(1, Server.handleRequest("", MessageType.RECEIVE_MOVE));
     }
 
     @Test
     public void testSendChatMessage() {
-        assertEquals(1, Server.handleRequest("", MessageType.SEND_CHAT);
+        assertEquals(1, Server.handleRequest("", MessageType.SEND_CHAT));
     }
 
     @Test
     public void testReceiveChatMessage() {
-        assertEquals(1, Server.handleRequest("", MessageType.RECEIVE_CHAT);
+        assertEquals(1, Server.handleRequest("", MessageType.RECEIVE_CHAT));
     }
 
     @Test
