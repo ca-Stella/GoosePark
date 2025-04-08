@@ -26,7 +26,7 @@ public class ServerTest {
     public static void setup() {
         serverThread = new Thread(() -> Server.main(new String[0]));
         serverThread.start();
-        user = RegisterUser.registerAccount("Test", "", "");
+        user = RegisterUser.registerAccount("Test", "abc123@abc.ca", "123456!");
         Client.connectToServer("127.0.0.1", 5000);
     }
 
@@ -105,4 +105,28 @@ public class ServerTest {
     public void testInvalidMessageType() {
         assertDoesNotThrow(() -> Server.handleRequest(new Message(null, ""), ""));
     }
+
+    @Test
+    public void testGetOnlineUsersNoUsers(){
+        ArrayList<User> noUsers = new ArrayList<>();
+        assertEquals(noUsers, Server.getOnlineUsers());
+    }
+
+    @Test
+    public void testGetOnlineUsers(){
+        Client.loginUser(user);
+        ArrayList<User> onlineUsers = Server.getOnlineUsers();
+        ArrayList<User> expected = new ArrayList<>();
+        expected.add(user);
+        assertEquals(expected, onlineUsers);
+    }
+
+    @Test
+    public void revokeFriendRequestNoFriend(){
+        Client.FriendRequest friendRequest = new Client.FriendRequest(user.getUserID(), "123456789");
+        Message message = new Message(MessageType.SEND_REVOKE_FRIEND_REQUEST, friendRequest);
+        boolean response = Server.handleRequest(message, user.getUserID());
+        assertEquals(false, response);
+    }
+
 }
