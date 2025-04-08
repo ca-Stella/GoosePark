@@ -6,8 +6,12 @@ import javafx.scene.control.Label;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
 import javafx.scene.paint.Color;
+import project.app.AbstractController;
+import project.app.games.AbstractGameController;
+import project.app.games.chess.ChessController;
 import project.data.games.AbstractBoard;
 import project.data.games.WinState;
+import project.data.matchmaking.Match;
 import project.net.Client;
 import project.net.MessageType;
 
@@ -30,7 +34,8 @@ public class ChessBoard extends AbstractBoard {
     private ArrayList<ArrayList<ChessTile>> board = new ArrayList<>();
     private Button gambleButton;
     private Label tokenCount;
-    public ChessBoard(GridPane grid, boolean white, GridPane topGrid, GridPane bottomGrid, Button gambleButton, Label tokenCount) {
+    private Match match;
+    public ChessBoard(GridPane grid, boolean white, GridPane topGrid, GridPane bottomGrid, Button gambleButton, Label tokenCount, Match match) {
         this.grid = grid;
         this.whiteTurn = white;
         this.turn = white;
@@ -39,11 +44,12 @@ public class ChessBoard extends AbstractBoard {
         this.whitePlayer = white;
         this.gambleButton = gambleButton;
         this.tokenCount = tokenCount;
+        this.match = match;
         initializeBoard();
 
     }
 
-    private boolean whitePlayer; // if the player is white
+    protected boolean whitePlayer; // if the player is white
     private boolean moveEnabled = false; // if a piece is selected
     public Piece selectedPiece; // the piece that is selected
     public boolean whiteTurn = true; // if it is white's turn
@@ -190,7 +196,20 @@ public class ChessBoard extends AbstractBoard {
                                             tile.resetOverlayTile();
                                             // announce which king in check;
                                             if (chessGameLogic.checkGameEnd()){
-                                                System.out.println("game over");
+                                                System.out.println("GAME OVER HAH");
+                                                if (chessGameLogic.winState == WinState.WIN) {
+                                                    if (Client.getUser().getUserID().equals(match.getStartingPlayer().getUserID()) == whitePlayer) {
+                                                        Client.endGame(match.getGameID(), match.getStartingPlayer().getUserID());
+                                                    } else {
+                                                        if (match.getStartingPlayerIndex() == 0) {
+                                                            Client.endGame(match.getGameID(), match.getPlayer(1).getUserID());
+                                                        } else {
+                                                            Client.endGame(match.getGameID(), match.getPlayer(0).getUserID());
+                                                        }
+                                                    }
+                                                } else if (chessGameLogic.winState == WinState.TIE) {
+                                                    Client.endGame(match.getGameID(), null);
+                                                }
                                             }
 
                                             flipBoard();
@@ -250,7 +269,20 @@ public class ChessBoard extends AbstractBoard {
                                             tile.resetOverlayTile();
                                             // announce which king in check;
                                             if (chessGameLogic.checkGameEnd()){
-                                                System.out.println("game over");
+                                                System.out.println("GAME OVER HAH");
+                                                if (chessGameLogic.winState == WinState.WIN) {
+                                                    if (Client.getUser().getUserID().equals(match.getStartingPlayer().getUserID()) == !whitePlayer) {
+                                                        Client.endGame(match.getGameID(), match.getStartingPlayer().getUserID());
+                                                    } else {
+                                                        if (match.getStartingPlayerIndex() == 0) {
+                                                            Client.endGame(match.getGameID(), match.getPlayer(1).getUserID());
+                                                        } else {
+                                                            Client.endGame(match.getGameID(), match.getPlayer(0).getUserID());
+                                                        }
+                                                    }
+                                                } else if (chessGameLogic.winState == WinState.TIE) {
+                                                    Client.endGame(match.getGameID(), null);
+                                                }
                                             }
                                             flipBoard();
                                             turn = !turn;
@@ -279,7 +311,7 @@ public class ChessBoard extends AbstractBoard {
                                             //check if you force stalemated the other player
                                             endGame = chessGameLogic.checkGameEnd();
                                             if (endGame) {
-                                                System.out.println("game over");
+
                                             }
                                             flipBoard();
                                             turn = !turn;
@@ -360,11 +392,11 @@ public class ChessBoard extends AbstractBoard {
 
         //check if the move is the king castling
         if(piece != null && (piece.getType() == PieceType.KING && Math.abs(piece.getY() - targety) == 2) && !isCheckingCurrently){
-            System.out.printf("King castling to %d %d\n", targetx, targety);
+            //System.out.printf("King castling to %d %d\n", targetx, targety);
                 this.isCastleMove = true; // set the castle move flag so that we don't flip the board when moving the rook
                 if (targety == 6) {
                     //print out rook type
-                    System.out.println("Rook type: " + board.get(7).get(7).getPiece().getType());
+                    //System.out.println("Rook type: " + board.get(7).get(7).getPiece().getType());
                     movePiece(7, 5, board.get(7).get(7).getPiece());
                 } else if (targety == 2) {
                     movePiece(7, 3, board.get(7).get(0).getPiece());
@@ -419,7 +451,7 @@ public class ChessBoard extends AbstractBoard {
 
         board.get(targetx).get(targety).setPiece(piece);
         // board.get(targetx).get(targety).setPieceType(piece.getType().toString());
-        System.out.println("Piece successfully moved " + board.get(targetx).get(targety).getPiece().getType() + board.get(targetx).get(targety).getPiece().isWhite());
+        //System.out.println("Piece successfully moved " + board.get(targetx).get(targety).getPiece().getType() + board.get(targetx).get(targety).getPiece().isWhite());
         // remove old piece
 
         board.get(piece.getX()).get(piece.getY()).setPiece(null);
@@ -456,7 +488,7 @@ public class ChessBoard extends AbstractBoard {
         }
 
         //check new piece location using board.get(targetx).get(targety).getPiece()
-        System.out.println("Piece is now in " + board.get(targetx).get(targety).getXtile() + " " + board.get(targetx).get(targety).getYtile());
+        //System.out.println("Piece is now in " + board.get(targetx).get(targety).getXtile() + " " + board.get(targetx).get(targety).getYtile());
 
         //call flip board for second player
         if(!isCastleMove){

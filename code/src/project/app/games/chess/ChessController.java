@@ -12,6 +12,7 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import project.app.games.AbstractGameController;
 import project.data.authentication.User;
+import project.data.games.WinState;
 import project.data.games.chess.ChessBoard;
 import project.data.games.chess.PieceType;
 import project.data.matchmaking.Match;
@@ -98,7 +99,7 @@ public class ChessController extends AbstractGameController {
 		);
 		tokenVBox.layoutYProperty().bind(gamePane.heightProperty().subtract(tokenVBox.heightProperty()).subtract(0) // margin from the bottom edge
 		);
-		board = new ChessBoard(chessGrid, this.white, topGrid, bottomGrid, gamblePawnButton, tokenCount);
+		board = new ChessBoard(chessGrid, this.white, topGrid, bottomGrid, gamblePawnButton, tokenCount, match);
 		board.initializePieces();
 		if(!white) {
 			board.flipBoard();
@@ -107,6 +108,7 @@ public class ChessController extends AbstractGameController {
 
 	@Override
 	public void update(Message message) {
+		super.update(message);
 		if (message.type == MessageType.RECEIVE_MOVE) {
 			ChessBoard.ChessMove move = (ChessBoard.ChessMove) message.data;
 			board.receiveMove(move);

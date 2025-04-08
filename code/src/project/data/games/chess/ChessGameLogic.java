@@ -70,6 +70,7 @@ public class ChessGameLogic {
                 int checkStatus1 = checkForCheck(board, piece, validMove.getXtile(), validMove.getYtile(), false);
                 if (white) { // if any of the moves do not put the king in check then it is not checkmate
                     if (checkStatus1 == 0 || checkStatus1 == 2) {
+                        System.out.println("valid Move out of check is" + validMove.getXtile() + " " + validMove.getYtile() + piece.getType());
                         return false;
                     }
                 } else {
@@ -252,23 +253,35 @@ public class ChessGameLogic {
      */
 
     public boolean checkGameEnd() {
-        boolean playerTurn = board.whiteTurn;
+        boolean piecesToLoopThrough = !board.whitePlayer;
 
         // Get the active pieces
-        ArrayList<Piece> activePieces = playerTurn ? board.whitePieces : board.blackPieces;
+        ArrayList<Piece> activePieces = piecesToLoopThrough ? board.whitePieces : board.blackPieces;
 
         // Check if that side is in checkmate
-        if (checkForCheckmate(board, activePieces, !playerTurn) || checkForForcedStalemate(board, activePieces, !playerTurn)) {
-            // Possibly set winState to WIN or LOSS, etc.
+        if (checkForCheckmate(board, activePieces, piecesToLoopThrough)) {
             this.winState = WinState.WIN;
+            System.out.println("checkForCheckmate returned: " + true);
+            System.out.println("Checked On King of colour: " + piecesToLoopThrough);
+            System.out.println("winState: " + winState);
+            // Possibly set winState to WIN or LOSS, etc.
+
             return true;
-        } if(checkForForcedStalemate(board, activePieces, !playerTurn)){
+        } if(checkForForcedStalemate(board, activePieces, piecesToLoopThrough)){
             this.winState = WinState.TIE;
+            System.out.println("checkForCheckmate returned: " + true);
+            System.out.println("Checked On King of colour: " + piecesToLoopThrough);
+            System.out.println("winState: " + winState);
+
             return true;
         }
 
 
         // You could also check for stalemate or other conditions here.
+        this.winState = WinState.NONE;
+        System.out.println("checkForCheckmate returned: " + false);
+        System.out.println("Checked On King of colour: " + piecesToLoopThrough);
+        System.out.println("winState: " + winState);
         return false;
     }
 
