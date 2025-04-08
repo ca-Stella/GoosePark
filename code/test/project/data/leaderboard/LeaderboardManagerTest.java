@@ -1,6 +1,7 @@
 package project.data.leaderboard;
 
 import org.apache.commons.logging.Log;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import project.data.authentication.*;
 import org.junit.jupiter.api.Test;
@@ -16,10 +17,10 @@ import java.util.Arrays;
  */
 public class LeaderboardManagerTest {
     private LeaderboardManager testLeaderboardManager;
-    private User p1;
-    private User p2;
-    private User p3;
-    private User p4;
+    private User p1 = null;
+    private User p2 = null;
+    private User p3 = null;
+    private User p4 = null;
 
     ArrayList<User> players = new ArrayList<>();
 
@@ -29,11 +30,17 @@ public class LeaderboardManagerTest {
     @BeforeEach
     void setUp() {
         // Create test users
-        p1 = RegisterUser.registerAccount("player1", "player1@example.com", "pass");
-        p2 = RegisterUser.registerAccount("player2", "player2@example.com", "pass");
-        p3 = RegisterUser.registerAccount("player3", "player3@example.com", "pass");
-        p4 = RegisterUser.registerAccount("player4", "player4@example.com", "pass");
+        p1 = Database.readUserFromDBWithEmail("player1@example.com");
+        p2 = Database.readUserFromDBWithEmail("player2@example.com");
+        p3 = Database.readUserFromDBWithEmail("player3@example.com");
+        p4 = Database.readUserFromDBWithEmail("player4@example.com");
 
+        if (p1 == null || p2 == null || p3 == null || p4 == null) {
+            p1 = RegisterUser.registerAccount("player1", "player1@example.com", "pass");
+            p2 = RegisterUser.registerAccount("player2", "player2@example.com", "pass");
+            p3 = RegisterUser.registerAccount("player3", "player3@example.com", "pass");
+            p4 = RegisterUser.registerAccount("player4", "player4@example.com", "pass");
+        }
         // Log in players
         LogInUser.login("player1@example.com", "pass");
         LogInUser.login("player2@example.com", "pass");
@@ -115,6 +122,18 @@ public class LeaderboardManagerTest {
 
         gameData = new GameData(GameData.GameResult.WIN, MatchManager.GameType.TIC_TAC_TOE.getPrefix() + 3, 200, p3.getUserID());
         UserInformationManager.changeGameHistory(p1, gameData);
+
+        // Add Friend
+        FriendsListManager.sendFriendRequest(p1, p2);
+        FriendsListManager.acceptFriendRequest(p1, p2);
+    }
+
+    @AfterEach
+    void logOutUsers() {
+        p1.logOut();
+        p2.logOut();
+        p3.logOut();
+        p4.logOut();
     }
 
     /**
