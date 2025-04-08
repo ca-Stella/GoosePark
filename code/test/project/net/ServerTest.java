@@ -37,12 +37,12 @@ public class ServerTest {
 
     @Test
     public void testServerLogin() {
-        assertEquals(1, Server.handleRequest("", MessageType.LOGIN));
+        assertEquals(1, Server.handleRequest(new Message(MessageType.LOGIN, ""), ""));
     }
 
     @Test
     public void testServerLogout() {
-        assertEquals(1, Server.handleRequest("", MessageType.LOGOUT));
+        assertEquals(1, Server.handleRequest(new Message(MessageType.LOGOUT, ""), ""));
     }
 
     @Test
@@ -74,23 +74,23 @@ public class ServerTest {
 
     @Test
     public void testSendMove() {
-        assertEquals(1, Server.handleRequest("", MessageType.SEND_MOVE));
+        assertEquals(1, Server.handleRequest(new Message(MessageType.SEND_MOVE, ""), ""));
 
     }
 
     @Test
     public void testReceiveMove() {
-        assertEquals(1, Server.handleRequest("", MessageType.RECEIVE_MOVE));
+        assertEquals(1, Server.handleRequest(new Message(MessageType.RECEIVE_MOVE, ""), ""));
     }
 
     @Test
     public void testSendChatMessage() {
-        assertEquals(1, Server.handleRequest("", MessageType.SEND_CHAT));
+        assertEquals(1, Server.handleRequest(new Message(MessageType.SEND_CHAT_MESSAGE, ""), ""));
     }
 
     @Test
     public void testReceiveChatMessage() {
-        assertEquals(1, Server.handleRequest("", MessageType.RECEIVE_CHAT));
+        assertEquals(1, Server.handleRequest(new Message(MessageType.RECEIVE_CHAT_MESSAGE, ""), ""));
     }
 
     @Test
@@ -103,6 +103,6 @@ public class ServerTest {
 
     @Test
     public void testInvalidMessageType() {
-        assertDoesNotThrow(() -> Server.handleRequest("", null));
+        assertDoesNotThrow(() -> Server.handleRequest(new Message(null, ""), ""));
     }
 }
