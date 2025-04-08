@@ -108,6 +108,7 @@ public class ChessBoard extends AbstractBoard {
                                     selectedPiece = tile.getPiece();
                                     if (selectedPiece != null && selectedPiece.getType() == PieceType.PAWN) {
                                         gambleButton.setVisible(true);
+                                        gambleButton.setText("Gamble Pawn");
                                     } else {
                                         gambleButton.setVisible(false);
                                     }
@@ -146,10 +147,11 @@ public class ChessBoard extends AbstractBoard {
                                         piecePromoted = true;
                                         selectedPiece = board.get(selectedPiece.getX()).get(selectedPiece.getY()).getPiece();
                                     }
-                                    int checks = chessGameLogic.checkForCheck(this, selectedPiece, tile.getXtile(), tile.getYtile());
+                                    int checks = chessGameLogic.checkForCheck(this, selectedPiece, tile.getXtile(), tile.getYtile(), false);
                                     if (whiteTurn) {
                                         if (checks == 1 || checks == 3) {
                                             //announce puts own king in check
+                                            gambleButton.setVisible(false);
                                         } else if (checks == 2) {
                                             for (Piece whitePiece : whitePieces) {
                                                 if (whitePiece.getType() == PieceType.KING && board.get(whitePiece.getX()).get(whitePiece.getY()).overlay != null) {
@@ -207,6 +209,7 @@ public class ChessBoard extends AbstractBoard {
                                     } else {
                                         if (checks == 2 || checks == 3) {
                                             //announce puts own king in check
+                                            gambleButton.setVisible(false);
                                         } else if (checks == 1) {
                                             for (Piece blackPiece : blackPieces) {
                                                 if (blackPiece.getType() == PieceType.KING && board.get(blackPiece.getX()).get(blackPiece.getY()).overlay != null) {
@@ -444,15 +447,29 @@ public class ChessBoard extends AbstractBoard {
     }
 
     public void gamblePawn(Piece piece) {
-        if (chessGameLogic.gambleSuccess()) {
+        int checks = chessGameLogic.checkForCheck(this, piece,piece.getX(), piece.getY(), true);
+        if ((checks == 2 && whiteTurn) || (checks == 1 && !whiteTurn) || (checks == 0)) {
             piecePromoted = true;
-            PieceType pieceType = chessGameLogic.piecePromotionChoice(piece.isWhite());
-            selectedPiece = chessGameLogic.replacePawn(this, piece, pieceType);
-            turn =! turn;
+            if (chessGameLogic.gambleSuccess()) {
+                System.out.println("Gamble successful");
+                PieceType pieceType = chessGameLogic.piecePromotionChoice(piece.isWhite());
+                selectedPiece = chessGameLogic.replacePawn(this, piece, pieceType);
+                Client.sendMove(new ChessMove(selectedPiece.getX(), selectedPiece.getY(), selectedPiece.getX(), selectedPiece.getY(), check, piecePromoted, selectedPiece.getType()));
+            } else {
+                PieceType pieceType = PieceType.NULL;
+                Client.sendMove(new ChessMove(piece.getX(), piece.getY(), piece.getX(), piece.getY(), check, piecePromoted, pieceType));
+                board.get(piece.getX()).get(piece.getY()).setPiece(null);
+
+                System.out.println("gamble failed " + piece.getX() + " " + piece.getY());
+            }
+            turn = !turn;
+            piecePromoted = false;
+            moveEnabled = false;
+            gambleButton.setVisible(false);
+        } else {
+            gambleButton.setText("Gamble Puts King In Check");
         }
-        Client.sendMove(new ChessMove(selectedPiece.getX(), selectedPiece.getY(), selectedPiece.getX(), selectedPiece.getY(), check, piecePromoted, selectedPiece.getType()));
-        piecePromoted = false;
-        moveEnabled = false;
+
 
         if (validMoves.size() > 0) {
             for (ChessTile validMove1 : validMoves) {
@@ -509,12 +526,15 @@ public class ChessBoard extends AbstractBoard {
          if (move instanceof ChessMove pieceMove) {
              flipBoard();
             if(pieceMove.promotion){
-                chessGameLogic.replacePawn(this, board.get(pieceMove.startX).get(pieceMove.startY).getPiece(), pieceMove.promotionType);
-                System.out.println(board.get(pieceMove.startX).get(pieceMove.startY).getPiece().getType());
-                System.out.println("THIS IS THE NEW PIECE" + pieceMove.promotionType);
+                if (pieceMove.promotionType == PieceType.NULL){
+                    board.get(pieceMove.endX).get(pieceMove.endY).setPiece(null);
+                } else {
+                    chessGameLogic.replacePawn(this, board.get(pieceMove.startX).get(pieceMove.startY).getPiece(), pieceMove.promotionType);
+                    System.out.println(board.get(pieceMove.startX).get(pieceMove.startY).getPiece().getType());
+                    System.out.println("THIS IS THE NEW PIECE" + pieceMove.promotionType);
+                }
             }
             // flip the move received so we the move will be made from the top.
-            flipMove(pieceMove);
             confirmPiece = true;
             Piece piece = board.get(pieceMove.startX).get(pieceMove.startY).getPiece(); // get piece that is supposed to move
             if (pieceMove.startX != pieceMove.endX || pieceMove.startY != pieceMove.endY) {
