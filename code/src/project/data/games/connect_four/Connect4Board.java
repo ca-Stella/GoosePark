@@ -29,7 +29,24 @@ public class Connect4Board extends AbstractBoard {
     private final Map<ChipType,Image> playerChips = new HashMap<ChipType, Image>();
     private final Map<ChipType,Image> opponentChips = new HashMap<>();
 
+    public GridPane getGridPane() {
+        return gridPane;
+    }
+
+    public void setGridPane(GridPane gridPane) {
+        this.gridPane = gridPane;
+    }
+
     private GridPane gridPane;
+
+    public ImageView getBoardImgView() {
+        return boardImgView;
+    }
+
+    public void setBoardImgView(ImageView boardImgView) {
+        this.boardImgView = boardImgView;
+    }
+
     private  ImageView boardImgView;
     private String recent_action;
     private Direction gravity_dir;
@@ -50,7 +67,8 @@ public class Connect4Board extends AbstractBoard {
     private ChipType player_chip;
 
 
-    public Connect4Board(GridPane gp, ImageView iv){
+    public Connect4Board(){
+
         //local player is always green
         this.player_chip = ChipType.GREEN;//player_chip;
         //load images
@@ -84,8 +102,8 @@ public class Connect4Board extends AbstractBoard {
         Image tile_img = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/project/app/games/connect_four/resources/tile_2.png")));
         //end img load
 
-        this.gridPane = gp;
-        this.boardImgView = iv;
+//        this.gridPane = gp;
+//        this.boardImgView = iv;
         this.gravity_dir = Direction.DOWN;
         this.recent_action ="NONE";
         for (int i = 0; i < size ; i++) {

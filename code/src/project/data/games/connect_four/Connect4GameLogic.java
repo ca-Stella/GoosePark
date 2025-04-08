@@ -1,5 +1,7 @@
 package project.data.games.connect_four;
 
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.GridPane;
 import project.data.games.AbstractBoard;
 import project.data.games.IGameLogic;
 import project.data.games.WinState;
@@ -16,8 +18,10 @@ public class Connect4GameLogic implements IGameLogic {
    private  boolean isPlayer_1; // User id == initial currentPlayer()
 
 
-    public Connect4GameLogic(Connect4Board board, String rulesPath,boolean isPlayer_1){
-        this.board = board;
+
+
+    public Connect4GameLogic(boolean isPlayer_1){
+        this.board = new Connect4Board();
         this.rulesPath = rulesPath;
         this.isPlayer_1 = isPlayer_1;
     }
@@ -207,5 +211,11 @@ public class Connect4GameLogic implements IGameLogic {
     public Connect4Board getBoard(){
 
         return this.board;
+    }
+
+    public void testGetImgView_and_gridpane(ImageView iv, GridPane gp){
+
+
+
     }
 }

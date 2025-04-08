@@ -69,8 +69,9 @@ public abstract class AbstractGameController extends ListeningWindowController {
 		FXMLLoader gameLoader = new FXMLLoader(gameResource);
 		gameLoader.setController(this);
 		gamePane.getChildren().add(gameLoader.load());
+		initialize();
 
-		ChatController chatController = new ChatController(getStage());
+		ChatController chatController = new ChatController(getStage(), opponent.getUserID());
 		chatPane.getChildren().add((Node) chatController.load());
 
 		opponentProfileButton.setDisable(true);
@@ -135,4 +136,6 @@ public abstract class AbstractGameController extends ListeningWindowController {
 	public Match getMatch() {
 		return match;
 	}
+
+	protected void initialize(){};
 }

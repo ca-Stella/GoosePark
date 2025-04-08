@@ -41,12 +41,13 @@ public class c4_user1 extends Application implements Observer{
 //                return;
 //            }
 //        }
-            User user1 = RegisterUser.registerAccount("CuriousGoose", "CG@gmail.com", "Password124!");
+            //is this adding a user to the dtb?
+            User user1 = RegisterUser.registerAccount("CuriousGoose2", "CG2@gmail.com", "Password124!");
 
             Client.loginUser(user1);
             ChatController controller = new ChatController(stage, user1.getUserID());
             controller.start();
-            Client.joinQueue(user1, MatchManager.GameType.TIC_TAC_TOE);
+            Client.joinQueue(user1, MatchManager.GameType.CONNECT4);
 //        ArrayList<User> users = new ArrayList<>();
 //        users.add(user1);
 //        users.add(user2);
@@ -59,10 +60,11 @@ public class c4_user1 extends Application implements Observer{
         @Override
         public void update(Message message) {
             if (message.type == MessageType.MATCH_CREATED){
-                System.out.println("(1)");
+                System.out.println("Instance 1");
                 Match match = (Match) message.data;
-                TicTacToeController controller = new TicTacToeController(stage, match);
+                Connect4Controller controller = new Connect4Controller(stage, match);
                 controller.start();
+
             }
         }
     }

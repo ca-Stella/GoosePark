@@ -17,7 +17,7 @@ public class Connect4BoardTest {
 
     @BeforeEach
     public void setUp(){
-        this.board = new Connect4Board(new GridPane(),new ImageView());
+        this.board = new Connect4Board();
         board.setTesting(true);
     }
 

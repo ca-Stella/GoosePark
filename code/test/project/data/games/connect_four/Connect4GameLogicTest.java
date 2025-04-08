@@ -20,8 +20,8 @@ public class Connect4GameLogicTest {
     @BeforeEach
     public void setUp(){
 
-        this.board = new Connect4Board(new GridPane(),new ImageView());
-        this.gameLogic = new Connect4GameLogic(board,"rules bby",true);
+        this.board = new Connect4Board();
+        this.gameLogic = new Connect4GameLogic(true);
     }
     @AfterEach
     public void tearDown(){
