@@ -279,6 +279,16 @@ public class MatchTest {
             assertEquals(Match.State.COMPLETE, match.getState());
         }
 
+        @Test
+        @DisplayName("setState throws exception when state is null")
+        void setStateThrowsExceptionWhenStateIsNull() {
+            Exception exception = assertThrows(NullPointerException.class, () -> {
+                match.setState(null);
+            });
+
+            assertTrue(exception.getMessage().contains("State cannot be null"));
+        }
+
     }
 
 }
