@@ -19,6 +19,9 @@ import project.data.authentication.GameData;
 import project.data.authentication.User;
 import project.data.matchmaking.Match;
 import project.net.Client;
+import project.net.Message;
+import project.net.MessageType;
+import project.net.Server;
 
 import java.io.IOException;
 import java.net.URL;
@@ -39,7 +42,6 @@ public abstract class AbstractGameController extends ListeningWindowController {
 	@FXML private Button forfeitButton;
 	@FXML private Button sendMessageButton;
 
-//	private final User player; get client player from the client
 	private final User opponent;
 	private final Match match;
 	private User currentPlayer;
@@ -52,13 +54,10 @@ public abstract class AbstractGameController extends ListeningWindowController {
 	public AbstractGameController(Stage stage, String gameFXMLPath, Match match) {
 		super(stage, "game-view.fxml", AbstractGameController.class);
 		this.match = match;
-//		this.currentPlayer = match.getStartingPlayerIndex();
-//		this.opponent = match.getPlayer(0).equals(Client.getUser()) ? match.getPlayer(1) : match.getPlayer(0);
-		this.opponent = null;
+		this.currentPlayer = match.getStartingPlayer();
+		this.opponent = match.getPlayer(0).equals(Client.getUser()) ? match.getPlayer(1) : match.getPlayer(0);
 		setGameResource(gameFXMLPath);
 	}
-
-
 
 	/**
 	 * Attempts to load the game FXML, connect the controller and attach it to the base window.
@@ -70,34 +69,30 @@ public abstract class AbstractGameController extends ListeningWindowController {
 		FXMLLoader gameLoader = new FXMLLoader(gameResource);
 		gameLoader.setController(this);
 		gamePane.getChildren().add(gameLoader.load());
-		initialize();
 
 		ChatController chatController = new ChatController(getStage());
 		chatPane.getChildren().add((Node) chatController.load());
 
-		opponentProfileButton = (Button) new ProfileButton(getStage(), opponent).load();
 		opponentProfileButton.setDisable(true);
 	}
-
-	protected void initialize() {}
 
 	/**
 	 * Listening for a GameData object indicating that the match has ended.
 	 * Children overriding this method MUST call super.update() as they need to know if the
 	 * game has ended.
 	 *
-	 * @param object The message data object
+	 * @param message The message data object
 	 */
 	@Override
-	public void update(Object object) {
-		// DO NOT call super.update() here as this will listen for challenge requests which would be bad.
-		if (object instanceof GameData data) {
+	public void update(Message message) {
+		if (message.type == MessageType.END_GAME) {
+			GameData data = (GameData) message.data;
 			switchWindow(new GameOverController(getStage(), data));
 		}
 	}
 
 	protected void endGame(User winner) {
-//		Client.endGame(winner, gameID);
+		Client.endGame(match.getGameID(), winner.getUserID());
 	}
 
 	@FXML
@@ -110,7 +105,7 @@ public abstract class AbstractGameController extends ListeningWindowController {
 	 */
 	private void switchTurn() {
 		if (currentPlayer.equals(opponent)) {
-//			currentPlayer = Client.getUser();
+			currentPlayer = Client.getUser();
 		} else {
 			currentPlayer = opponent;
 		}
@@ -127,6 +122,10 @@ public abstract class AbstractGameController extends ListeningWindowController {
 
 	public URL getGameResource() {
 		return gameResource;
+	}
+
+	public User getOpponent() {
+		return opponent;
 	}
 
 	public String getGameID() {

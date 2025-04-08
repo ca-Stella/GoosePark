@@ -1,6 +1,7 @@
 package project.app;
 
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.stage.Stage;
@@ -43,10 +44,16 @@ public abstract class AbstractController {
 	 * It then shows the completed scene.
 	 */
 	public void start() {
-		Scene node = (Scene) load();
-		node.getStylesheets().add("global-style.css");
+		Scene node;
+
+		try {
+			node = (Scene) load();
+		} catch (ClassCastException e) {
+			node = new Scene((Parent) load());
+		}
 
 		if (node != null) {
+			node.getStylesheets().add("global-style.css");
 			stage.setScene(node);
 			stage.show();
 		}

@@ -22,7 +22,7 @@ public class SignUpController extends AbstractController {
 	}
 
 	@Override
-	protected void connect() {
+	protected void initialize() {
 		passwordField1.setOnAction(event ->
 			passwordsMustMatchLabel.setVisible(!passwordField1.getText().equals(passwordField2.getText())));
 	}

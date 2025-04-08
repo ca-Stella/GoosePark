@@ -27,7 +27,7 @@ public class TicTacToeController extends AbstractGameController {
      * Takes input from the network in the form of a string and creates a MoveInfo object.
      * @param object The input from the network.
      */
-    @Override
+
     public void update(Object object) {
 
     }
