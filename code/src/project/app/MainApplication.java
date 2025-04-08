@@ -28,7 +28,11 @@ public class MainApplication extends Application {
 		controller.start();
 
 		stage.setOnCloseRequest((WindowEvent event) -> {
-			Client.disconnect();
+			try {
+				Client.disconnect();
+			} catch (NullPointerException e) {
+				System.out.println("Client was not connected to server.");
+			}
 			System.exit(0);
 		});
 	}

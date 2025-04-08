@@ -1,6 +1,5 @@
 package project.app.profile;
 
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -8,16 +7,10 @@ import javafx.scene.control.ListView;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.Circle;
-import javafx.fxml.FXML;
 import javafx.stage.Stage;
-import project.app.AbstractController;
 import project.app.ListeningWindowController;
-import project.app.profile.LogoutButton;
-import project.app.authentication.EditProfileController;
-import project.app.authentication.LogInController;
-import project.data.authentication.GameData;
-import project.app.authentication.EditProfileController;
-import project.app.authentication.LogInController;
+import project.app.authentication.LogoutButton;
+import project.data.authentication.Database;
 import project.data.authentication.GameData;
 import project.data.authentication.User;
 import project.net.Client;
@@ -78,13 +71,17 @@ public class ProfileController extends ListeningWindowController {
 
 	@FXML
 	private void onEditProfile() {
-		switchWindow(new EditProfileController(getStage()));
+		EditProfileController dialog = new EditProfileController(getStage());
+		dialog.showAndWait().ifPresent(response -> {
+			if (response) Database.updateUserInfoDB(user);
+		});
 	}
 
 	@FXML
 	private void onAddFriend() {
 		profileButton.setText("Remove Friend");
 		profileButton.setOnAction(event -> onRemoveFriend());
+		Client.sendFriendRequest(new Client.FriendRequest(Client.getUser().getUserID(), user.getUserID()));
 		// TODO: add the friend to friends list and update the database and refresh the friendsListView
 	}
 
@@ -97,7 +94,6 @@ public class ProfileController extends ListeningWindowController {
 
 	@FXML
 	private void onLogOut() {
-		// TODO: set the player status to offline
 		Client.logoutUser();
 
 	}
