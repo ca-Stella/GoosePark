@@ -2,22 +2,25 @@ package project.app.matchmaking;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.scene.image.Image;
 import javafx.stage.Stage;
 import project.app.AbstractDialog;
 import project.data.authentication.User;
 import project.data.matchmaking.MatchManager;
 
+import javafx.scene.image.ImageView;
+
 import java.net.URL;
 
 public class AcceptChallengeDialog extends AbstractDialog<Boolean> {
     private URL resource;
-    @FXML private Label profileImage;
+    @FXML private ImageView profileImage;
     @FXML private Label challengerName;
     @FXML private Label gameName;
 
 
     public AcceptChallengeDialog(Stage stage, User opponent, MatchManager.GameType game) {
-        super(stage, "challengeDialog.fxml");
+        super(stage, "challenge-dialog.fxml");
 
         // Set game name
         if (game == MatchManager.GameType.TIC_TAC_TOE) {
@@ -28,7 +31,7 @@ public class AcceptChallengeDialog extends AbstractDialog<Boolean> {
             this.gameName.setText("Chess");
         }
 
-        this.profileImage.setStyle("-fx-background-image:url(../../../../resources/images/avatars/bent_neck_goose.png)");
+        this.profileImage.setImage(opponent.getCurrentAvatar().getImage());
         this.challengerName.setText(opponent.getUsername());
     }
 
