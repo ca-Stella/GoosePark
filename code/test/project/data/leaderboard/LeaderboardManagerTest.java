@@ -6,6 +6,7 @@ import org.junit.jupiter.api.BeforeEach;
 import project.data.authentication.*;
 import org.junit.jupiter.api.Test;
 import project.data.matchmaking.MatchManager;
+import project.net.Client;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -23,6 +24,8 @@ public class LeaderboardManagerTest {
     private User p4 = null;
 
     ArrayList<User> players = new ArrayList<>();
+
+    LeaderboardManager leaderboard;
 
     /**
      * Copied from MatchTest.java
@@ -126,6 +129,40 @@ public class LeaderboardManagerTest {
         // Add Friend
         FriendsListManager.sendFriendRequest(p1, p2);
         FriendsListManager.acceptFriendRequest(p1, p2);
+
+        // Overriding database
+        leaderboard = new LeaderboardManager() {
+            @Override
+            public void createNormalLeaderboard() {
+                ArrayList<User> users = new ArrayList<>(players);
+                leaderboard.clear();
+
+                for (User u : users) {
+                    if (!u.getGameHistory().isEmpty()) {
+                        leaderboard.add(u);
+                    }
+                }
+            }
+
+            @Override
+            public void createFriendsLeaderboard() {
+                leaderboard.clear(); // empties the current leaderboard
+
+                User self = p1; // self refers to the user
+                ArrayList<User> users = new ArrayList<>(players); // all users in the database are in this array list
+
+                ArrayList<String> friendsList = self.getFriendsList();
+                for (String friend : friendsList) {
+                    assert users != null;
+                    for (User user : users) {
+                        if (user.getUsername().equals(friend) && !user.getGameHistory().isEmpty()) {
+                            leaderboard.add(user);
+                        }
+                    }
+                }
+                leaderboard.add(self);
+            }
+        };
     }
 
     @AfterEach
