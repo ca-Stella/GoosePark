@@ -8,6 +8,7 @@ import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
 import project.app.authentication.LogInController;
 import project.app.games.chess.ChessController;
+import project.data.authentication.RegisterUser;
 import project.net.Client;
 import project.net.Server;
 

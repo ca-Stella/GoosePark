@@ -79,6 +79,11 @@
                                  </Button>
                               </children>
                                     </VBox>
+                           <Button maxHeight="40.0" maxWidth="294.0" minHeight="40.0" minWidth="180.0" mnemonicParsing="false" onAction="#onCancel" prefHeight="40.0" prefWidth="294.0" styleClass="loginChoicesButtons" text="CANCEL">
+                              <font>
+                                 <Font name="Doctor Soos Bold" size="20.0" />
+                              </font>
+                           </Button>
                                 </children>
                             </VBox>
                         </children>
