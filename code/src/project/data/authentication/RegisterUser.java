@@ -49,20 +49,16 @@ public class RegisterUser {
                     throw new UsernameIsInDatabaseException("Username is already taken!");
                 }
                 // If the email is already being used by a User in the database, throws an exception
-                if (u.getEmail().equals(username)) {
+                if (u.getEmail().equals(email)) {
                     throw new EmailIsTakenException("There is already an account associated with this email!");
                 }
             }
-        }
-        // Checks if is username is blank (null or empty), and throws an exception if so
-        if (username.isBlank()) {
-            throw new InvalidUsernameException("Username cannot be empty!");
         }
         // Checks if username contains spaces, and throws an exception if so
         if (username.contains(" ")){
             throw new InvalidUsernameException("Username cannot contain spaces!");
         }
-        if (username.length()>12 || username.length()<6){
+        if (username.length()>20 || username.length()<6){
             throw new InvalidUsernameException("Username must be between 6 and 12 characters");
         }
         // Checks if is username contains enough characters (6), and throws an exception if not
