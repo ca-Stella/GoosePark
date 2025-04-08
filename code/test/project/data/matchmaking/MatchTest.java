@@ -289,6 +289,30 @@ public class MatchTest {
             assertTrue(exception.getMessage().contains("State cannot be null"));
         }
 
+        @Test
+        @DisplayName("setState throws exception for invalid state transition")
+        void setStateThrowsExceptionForInvalidStateTransition() throws Match.InvalidStateException {
+            // Cannot go from NOT_STARTED to COMPLETE
+            Exception exception = assertThrows(Match.InvalidStateException.class, () -> {
+                match.setState(Match.State.COMPLETE);
+            });
+
+            assertTrue(exception.getMessage().contains("cannot go directly from NOT_STARTED to COMPLETE"));
+
+            // Move to IN_PROGRESS
+            match.setState(Match.State.IN_PROGRESS);
+
+            // Move to COMPLETE - should work
+            match.setState(Match.State.COMPLETE);
+
+            // Cannot change state once COMPLETE
+            exception = assertThrows(Match.InvalidStateException.class, () -> {
+                match.setState(Match.State.NOT_STARTED);
+            });
+
+            assertTrue(exception.getMessage().contains("Cannot change state once match is complete"));
+        }
+
     }
 
 }
