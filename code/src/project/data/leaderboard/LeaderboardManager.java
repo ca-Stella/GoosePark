@@ -23,7 +23,7 @@ public class LeaderboardManager {
 
     boolean descending = true; // if true, users with the highest (sortMethod) will be at the top of the leaderboard.
 
-    ArrayList<User> leaderboard;
+    ArrayList<User> leaderboard = new ArrayList<>();
 
     SortType sortType = SortType.ELO;
 
@@ -111,7 +111,7 @@ public class LeaderboardManager {
 
                 int o2TotalElo = getTotalElo(o2);
 
-                return Integer.compare(o1TotalElo, o2TotalElo);
+                return Integer.compare(o2TotalElo, o1TotalElo);
                 }
             );
         }
@@ -119,10 +119,11 @@ public class LeaderboardManager {
             users.sort((o1, o2) -> {
                         int o1Elo = o1.getElo(GameType);
                         int o2Elo = o2.getElo(GameType);
-                        return Integer.compare(o1Elo, o2Elo);
+                        return Integer.compare(o2Elo, o1Elo);
                     }
             );
         }
+        leaderboard = users;
     }
 
     /**
@@ -139,7 +140,7 @@ public class LeaderboardManager {
 
                         int o2Wins = o2.getWinCount();
 
-                        return Integer.compare(o1Wins, o2Wins);
+                        return Integer.compare(o2Wins, o1Wins);
                     }
             );
         }
@@ -148,10 +149,12 @@ public class LeaderboardManager {
                         int o1Wins = (int) calculateGameHistory(o1, GameType, false);
                         int o2Wins = (int) calculateGameHistory(o2, GameType, false);
 
-                        return Integer.compare(o1Wins, o2Wins);
+                        return Integer.compare(o2Wins, o1Wins);
                     }
             );
         }
+        leaderboard = users;
+
     }
 
     /**
@@ -168,7 +171,7 @@ public class LeaderboardManager {
 
                         float o2OverallWinRate = calculateWinRate(o2);
 
-                        return Float.compare(o1OverallWinRate, o2OverallWinRate);
+                        return Float.compare(o2OverallWinRate, o1OverallWinRate);
                     }
             );
         }
@@ -177,10 +180,12 @@ public class LeaderboardManager {
                         float o1WinRate = calculateGameHistory(o1, GameType, true);
                         float o2WinRate = calculateGameHistory(o2, GameType, true);
 
-                        return Float.compare(o1WinRate, o2WinRate);
+                        return Float.compare(o2WinRate, o1WinRate);
                     }
             );
         }
+        leaderboard = users;
+
     }
 
     /**

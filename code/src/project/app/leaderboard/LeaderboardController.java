@@ -9,6 +9,8 @@ import javafx.scene.control.*;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 import project.app.ListeningWindowController;
+import project.app.AbstractController;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -18,9 +20,12 @@ import project.app.MainMenuController;
 import project.app.authentication.LogoutButton;
 import project.app.profile.ProfileButton;
 import project.data.authentication.Database;
+import project.data.authentication.RegisterUser;
 import project.data.authentication.User;
+import project.data.authentication.exceptions.UsernameIsInDatabaseException;
 import project.data.leaderboard.LeaderboardManager;
 import project.data.matchmaking.MatchManager;
+import project.net.Client;
 
 import java.util.ArrayList;
 import java.util.Observable;
@@ -30,56 +35,56 @@ public class LeaderboardController extends ListeningWindowController {
 
 	// up to the leaderboard team to fill out
 	@FXML private ToggleButton allGamesButton;
-
 	@FXML private Button backButton;
 	@FXML private ToggleButton chessButton;
 	@FXML private ToggleButton connect4Button;
-
 	@FXML private ToggleButton friendsButton;
-
 	@FXML private ToggleButton globalButton;
-
 	@FXML private ToggleGroup gamesFilterGroup;
-
 	@FXML private ToggleGroup regionFilterGroup;
 	@FXML private Pane profilePane;
 	@FXML private Button logoutButton;
 	@FXML private Pane logoutPane;
 	@FXML private Button profileButton;
-
 	@FXML private ImageView profileImageView;
 
 	@FXML private Label profileLabel;
-
-	@FXML private Button refreshButton;
-
+	@FXML private Label statusLabel;
 	@FXML private ToggleButton ticTacToeButton;
-
-
-
 	@FXML private TableColumn<User, Integer> rankCol;
 	@FXML private TableColumn<User, String> usernameCol;
 	@FXML private TableColumn<User, Integer> eloCol;
 	@FXML private TableColumn<User, Float> winRateCol;
 	@FXML private TableColumn<User, Integer> gamesWoncol;
 	@FXML private TableView leaderboardTableView;
+	@FXML private ToggleGroup sortFilterGroup;
 
-	private boolean sortAscending;
-	private String sortCol;
+	@FXML private ToggleButton eloButton;
+	@FXML private ToggleButton winRateButton;
+	@FXML private ToggleButton winButton;
 
+	private LeaderboardManager ldb;
+	private ArrayList<User> leaderboard;
+
+	private MatchManager.GameType gameType;
 	public LeaderboardController(Stage stage) {
 		super(stage, "leaderboard.fxml");
-		sortAscending = true;
-		sortCol = "username";
+		this.ldb = new LeaderboardManager();
+		this.leaderboard = new ArrayList<>();
+		this.gameType = null;
 	}
 
 	@Override
 	protected void initialize() {
 		// Initialize profile and logout buttons
-		profileButton = (Button) new ProfileButton(getStage(), null).load();
+		profileButton = (Button) new ProfileButton(getStage(), Client.getUser()).load();
 		profilePane.getChildren().add(profileButton);
 		logoutButton = (Button) new LogoutButton(getStage()).load();
 		logoutPane.getChildren().add(logoutButton);
+
+		ldb.createNormalLeaderboard();
+		// sort by elo
+		ldb.sortLeaderboardByElo(gameType);
 
 		// Ensure that at least one toggle button is selected at all times for the two toggle groups
 		// Code was adapted from:
@@ -94,22 +99,26 @@ public class LeaderboardController extends ListeningWindowController {
 				oldVal.setSelected(true);
 		});
 
-		// Load the table
-		refreshTable();
-	}
 
-	/**
-	* Refreshes the table view based on the toggle buttons chosen on the side.
-	*/
-	@FXML
-	protected void refreshTable() {
-		leaderboardTableView.getItems().clear();
-
-		// Get all users
-		leaderboardTableView.getItems().addAll(Database.readAllUsersFromDB());
+		sortFilterGroup.selectedToggleProperty().addListener((obsVal, oldVal, newVal) -> {
+			if (newVal == null)
+				oldVal.setSelected(true);
+		});
 
 
-		// Update the columns with correct values
+		// Set up tableview with cell value factory so that we have columns with correct values
+
+		// Default sorting
+		leaderboardTableView.getSortOrder().add(usernameCol);
+
+		// Add rankCol
+		rankCol.setCellValueFactory(cellData -> {
+			SimpleObjectProperty<Integer>
+					a = null;
+			// Set what to return based on game selected as filter
+			a = new SimpleObjectProperty<>(leaderboardTableView.getItems().indexOf(cellData.getValue()) + 1);
+			return a;
+		});
 
 		// Username
 		usernameCol.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getUsername()));
@@ -124,7 +133,7 @@ public class LeaderboardController extends ListeningWindowController {
 				a = new SimpleObjectProperty<>( cellData.getValue().getElo(MatchManager.GameType.TIC_TAC_TOE));
 			} else if (gamesFilterGroup.getSelectedToggle().equals(connect4Button)){
 				a = new SimpleObjectProperty<>( cellData.getValue().getElo(MatchManager.GameType.CONNECT4));
-			}else if (gamesFilterGroup.getSelectedToggle().equals(chessButton)){
+			} else if (gamesFilterGroup.getSelectedToggle().equals(chessButton)){
 				a = new SimpleObjectProperty<>( cellData.getValue().getElo(MatchManager.GameType.CONNECT4));
 			}
 			if (a != null) {
@@ -172,43 +181,107 @@ public class LeaderboardController extends ListeningWindowController {
 			}
 		});
 
-		// Sort again after reloading based on sorting chosen via the columns
-		leaderboardTableView.sort();
+		// Load the table
+		refreshTable();
+	}
+
+	/**
+	* Refreshes the table view based on the toggle buttons chosen on the side.
+	*/
+	@FXML
+	protected void refreshTable() {
+		// Sort the leaderboard
+		if (sortFilterGroup.getSelectedToggle().equals(winButton)) {
+			ldb.sortLeaderboardByWins(gameType);
+		} else if (sortFilterGroup.getSelectedToggle().equals(winRateButton)) {
+			ldb.sortLeaderboardByWinRate(gameType);
+		} else {
+			// Default: sort by elo
+			ldb.sortLeaderboardByElo(gameType);
+		}
+
+
+		leaderboard = ldb.getLeaderboardUsers();
+
+		leaderboardTableView.getItems().clear();
+
+		// If ArrayList is empty, set status label
+		if (leaderboard.isEmpty()) {
+			statusLabel.setText("There is no user to display!");
+		} else {
+			// clear status label
+			statusLabel.setText(" ");
+
+			// Get array list of users relevant to the options chosen, and add them to the table
+			leaderboard = ldb.getLeaderboardUsers();
+			leaderboardTableView.getItems().addAll(leaderboard);
+		}
+
+
+//		// Sort again after reloading based on sorting chosen via the columns
+//		leaderboardTableView.sort();
 	}
 
 
 	@FXML
 	void onFriendsPressed(ActionEvent event) {
-		//TODO once we can (i.e., once i can figure out how to) actually add friends, edit this
+		ldb.createFriendsLeaderboard();
+		refreshTable();
 	}
 
 	@FXML
 	void onGlobalPressed(ActionEvent event) {
-		//TODO write something for global
+		// Get all users
+		ldb.createNormalLeaderboard();
+		refreshTable();
 	}
 
 
 	@FXML
 	void onAllGamesPressed(ActionEvent event) {
+		gameType = null;
 		refreshTable();
 	}
 
 	@FXML
 	void onC4Pressed(ActionEvent event) {
+		gameType = MatchManager.GameType.CONNECT4;
 		refreshTable();
 	}
 
 	@FXML
 	void onChessPressed(ActionEvent event) {
+		gameType = MatchManager.GameType.CHESS;
 		refreshTable();
 	}
 
 
 	@FXML
 	void onTTTPressed(ActionEvent event) {
+		gameType = MatchManager.GameType.TIC_TAC_TOE;
 		refreshTable();
 	}
 
+	@FXML
+	void onEloPressed(ActionEvent event) {
+		ldb.sortLeaderboardByElo(gameType);
+		refreshTable();
+
+	}
+
+	@FXML
+	void onWinPressed(ActionEvent event) {
+		ldb.sortLeaderboardByWins(gameType);
+		refreshTable();
+
+	}
+
+	@FXML
+	void onWinRatePressed(ActionEvent event) {
+		ldb.sortLeaderboardByWinRate(gameType);
+		refreshTable();
+
+	}
 
     @FXML
 	void onBackButton() {
@@ -216,5 +289,6 @@ public class LeaderboardController extends ListeningWindowController {
 		MainMenuController mainMenuController = new MainMenuController(getStage());
 		mainMenuController.start();
 	}
+
 
 }
