@@ -1,10 +1,7 @@
 package project.data.matchmaking;
 
+import org.junit.jupiter.api.*;
 import project.data.authentication.*;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Nested;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -24,29 +21,50 @@ public class MatchTest {
     private User testUser2;
     private ArrayList<User> validPlayers;
     private String validGameID;
+    private String testUser1ID;
+    private String testUser2ID;
 
-    @BeforeEach
-    void setUp() {
-        // Create test users
-        testUser1 = RegisterUser.registerAccount("user1", "user1@gmail.com", "123!password");
-        testUser2 = RegisterUser.registerAccount("user2", "user2@gmail.com", "!p123assword");
 
-        LogInUser.login("user1@gmail.com","123!password");
-        LogInUser.login("user2@gmail.com","!p123assword");
+//    @BeforeEach
+//    void setUp() {
+//        // Create test users
+//        testUser1 = RegisterUser.registerAccount("match_user_1", "match_user1@gmail.com", "123!password");
+//        testUser2 = RegisterUser.registerAccount("match_user_2", "match_user2@gmail.com", "!p123assword");
+//
+//        testUser1 = LogInUser.login("match_user1@gmail.com","123!password");
+//        testUser2 = LogInUser.login("match_user2@gmail.com","!p123assword");
+//
+//        // Set initial Elo ratings for test users
+//        UserInformationManager.changeElo(testUser1, 1200, MatchManager.GameType.CHESS);
+//        UserInformationManager.changeElo(testUser2, 1400, MatchManager.GameType.CHESS);
+//        UserInformationManager.changeElo(testUser1, 1000, MatchManager.GameType.TIC_TAC_TOE);
+//        UserInformationManager.changeElo(testUser2, 1100, MatchManager.GameType.TIC_TAC_TOE);
+//        UserInformationManager.changeElo(testUser1, 1300, MatchManager.GameType.CONNECT4);
+//        UserInformationManager.changeElo(testUser2, 1250, MatchManager.GameType.CONNECT4);
+//
+//        // Create valid player list
+//        validPlayers = new ArrayList<>(Arrays.asList(testUser1, testUser2));
+//
+//        // Valid game ID
+//        validGameID = "CHS123";
+//    }
 
-        // Set initial Elo ratings for test users
-        UserInformationManager.changeElo(testUser1, 1200, MatchManager.GameType.CHESS);
-        UserInformationManager.changeElo(testUser2, 1400, MatchManager.GameType.CHESS);
-        UserInformationManager.changeElo(testUser1, 1000, MatchManager.GameType.TIC_TAC_TOE);
-        UserInformationManager.changeElo(testUser2, 1100, MatchManager.GameType.TIC_TAC_TOE);
-        UserInformationManager.changeElo(testUser1, 1300, MatchManager.GameType.CONNECT4);
-        UserInformationManager.changeElo(testUser2, 1250, MatchManager.GameType.CONNECT4);
+    @AfterEach
+    void cleanDatabase() {
+        testUser1ID = testUser1.getUserID();
+        testUser2ID = testUser2.getUserID();
 
-        // Create valid player list
-        validPlayers = new ArrayList<>(Arrays.asList(testUser1, testUser2));
+        testUser1.logOut();
+        testUser2.logOut();
 
-        // Valid game ID
-        validGameID = "CHS123";
+        Database.deleteUserFromDB(testUser1ID);
+        Database.deleteUserFromDB(testUser2ID);
+    }
+
+    @Test
+    void testTest() {
+        User user = Database.readUserFromDBWithEmail("testuser1@gmail.com");
+        Database.deleteUserFromDB(user.getUserID());
     }
 
     @Nested
