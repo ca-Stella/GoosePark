@@ -21,11 +21,12 @@ public class TestRegisterUser {
     public void createNewUserSuccess() {
         try{
             User newUser = RegisterUser.registerAccount("gibbysbff", "GIBBYNUMBER1FAN@hotmail.com", "$!@#$%^");
-            if (Objects.equals(newUser.getUsername(), "gibbysbff") && Objects.equals(newUser.getEmail(), "GIBBYNUMBER1FAN@hotmail.com") && Objects.equals(newUser.getPassword(), "$!@#$%^")){//If the returned User object is created with all of the expected values
+            if (Objects.equals(newUser.getUsername(), "gibbysbff") && Objects.equals(newUser.getEmail(), "GIBBYNUMBER1FAN@hotmail.com") && PasswordUtility.verifyPassword("$!@#$%^",newUser.getPassword())){//If the returned User object is created with all of the expected values
                 assert true;
-            }
-            assert false;//Reaches here if at least one of the user's attributes is not what is expected
+            }else
+                assert false;//Reaches here if at least one of the user's attributes is not what is expected
         } catch (RuntimeException e){
+            System.out.println(e.toString());
             assert false;//Not supposed to catch an exception
         }
     }
@@ -133,6 +134,7 @@ public class TestRegisterUser {
             assert false;//Not supposed to catch any other exception
         }
     }
+
 
     /**
      * Tests if RegisterUser.registerAccount() correctly throws an InvalidEmailException
