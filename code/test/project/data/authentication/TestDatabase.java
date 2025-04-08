@@ -64,6 +64,19 @@ public class TestDatabase {
 //
 //        assertEquals(true, test);
 //    }
+//
+//    /**
+//     * Deletes a users in the DB
+//     *
+//     * @author Maria Valdes
+//     */
+//    @Disabled
+//    @Test
+//    public void deleteAUsersFromDBTest() {
+//        String test = Database.deleteUserFromDB("4d5JKXgPHI7QOIBuPsr8");
+//
+//        assertEquals("4d5JKXgPHI7QOIBuPsr8", test);
+//    }
 
     /**
      * Tests read user functionality
