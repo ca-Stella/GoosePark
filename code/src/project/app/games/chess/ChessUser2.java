@@ -26,17 +26,7 @@ public class ChessUser2 extends Application implements Observer {
     public void start(Stage stage) throws Exception {
         this.stage = stage;
         Client.addObserver(this);
-//        User user1 = Database.readUserFromDBWithEmail("sillygoose5@hotmail.com");
           User user2 = Database.readUserFromDBWithEmail("angrygoose1@gmail.com");
-//        if (user1 == null) {
-//            try {
-//                user1 = RegisterUser.registerAccount("SillyGoose5", "sillygoose5@hotmail.com", "Sillygoose5!");
-//                Database.updateUserInfoDB(user1);
-//            } catch (Exception e) {
-//                System.out.println(e.getMessage());
-//                return;
-//            }
-//        }
         if (user2 == null) {
             try {
                 user2 = RegisterUser.registerAccount("AngryGoose", "angrygoose1@gmail.com", "Passowrd123!");
@@ -46,18 +36,10 @@ public class ChessUser2 extends Application implements Observer {
                 return;
             }
         }
-
-        //User user2 = RegisterUser.registerAccount("AngryGoose", "angrygoose1@gmail.com", "Passowrd123!");
         Client.loginUser(user2);
         ChatController controller = new ChatController(stage, user2.getUserID());
         controller.start();
         Client.joinQueue(user2, MatchManager.GameType.CHESS);
-
-//        ArrayList<User> users = new ArrayList<>();
-//        users.add(user2);
-//        users.add(user1);
-//        String id = new MatchManager().createMatch(MatchManager.GameType.TIC_TAC_TOE, user1, user2);
-
     }
 
     @Override

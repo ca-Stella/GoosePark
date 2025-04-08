@@ -2,6 +2,7 @@ package project.data.games.chess;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
 import javafx.scene.paint.Color;
@@ -28,7 +29,8 @@ public class ChessBoard extends AbstractBoard {
     private static final int BOARD_SIZE = 8;
     private ArrayList<ArrayList<ChessTile>> board = new ArrayList<>();
     private Button gambleButton;
-    public ChessBoard(GridPane grid, boolean white, GridPane topGrid, GridPane bottomGrid, Button gambleButton) {
+    private Label tokenCount;
+    public ChessBoard(GridPane grid, boolean white, GridPane topGrid, GridPane bottomGrid, Button gambleButton, Label tokenCount) {
         this.grid = grid;
         this.whiteTurn = white;
         this.turn = white;
@@ -36,11 +38,12 @@ public class ChessBoard extends AbstractBoard {
         this.bottomGrid = bottomGrid;
         this.whitePlayer = white;
         this.gambleButton = gambleButton;
+        this.tokenCount = tokenCount;
         initializeBoard();
 
     }
 
-    private boolean whitePlayer = false; // if the player is white
+    private boolean whitePlayer; // if the player is white
     private boolean moveEnabled = false; // if a piece is selected
     public Piece selectedPiece; // the piece that is selected
     public boolean whiteTurn = true; // if it is white's turn
@@ -59,6 +62,8 @@ public class ChessBoard extends AbstractBoard {
     boolean piecePromoted = false; // if the piece is promoted
     private boolean check = false;
     public boolean isCheckingCurrently= false;// if the player is in check
+    private int gamblePawnTokensWhite;
+    private int gamblePawnTokensBlack;
 
     /**
      * Returns the chess board.
@@ -107,8 +112,22 @@ public class ChessBoard extends AbstractBoard {
                                 if (tile.getPiece().isWhite() == whiteTurn) { // if the piece is white then reset past valid move hightlighting and show new ones
                                     selectedPiece = tile.getPiece();
                                     if (selectedPiece != null && selectedPiece.getType() == PieceType.PAWN) {
-                                        gambleButton.setVisible(true);
-                                        gambleButton.setText("Gamble Pawn");
+                                        if (whitePlayer && gamblePawnTokensWhite > 0) {
+                                            gambleButton.setVisible(true);
+                                            gambleButton.setText("Gamble Pawn");
+                                            gambleButton.setDisable(false);
+                                        } else if (!whitePlayer && gamblePawnTokensBlack > 0){
+                                            gambleButton.setVisible(true);
+                                            gambleButton.setText("Gamble Pawn");
+                                            gambleButton.setDisable(false);
+                                        }
+
+                                        else{
+                                            gambleButton.setVisible(true);
+                                            gambleButton.setDisable(true);
+                                            gambleButton.setText("Not Enough Tokens :(");
+
+                                        }
                                     } else {
                                         gambleButton.setVisible(false);
                                     }
@@ -164,6 +183,7 @@ public class ChessBoard extends AbstractBoard {
                                             confirmPiece = true;
                                             gambleButton.setVisible(false);
                                             movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
+                                            updateTokenLabel();
                                             confirmPiece = false;
                                             selectedPiece.setHasMoved(true);
 
@@ -192,6 +212,7 @@ public class ChessBoard extends AbstractBoard {
                                             confirmPiece = true;
                                             gambleButton.setVisible(false);
                                             movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
+                                            updateTokenLabel();
                                             confirmPiece = false;
                                             selectedPiece.setHasMoved(true);
 
@@ -222,6 +243,7 @@ public class ChessBoard extends AbstractBoard {
                                             confirmPiece = true;
                                             gambleButton.setVisible(false);
                                             movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
+                                            updateTokenLabel();
                                             confirmPiece = false;
                                             selectedPiece.setHasMoved(true);
 
@@ -250,6 +272,7 @@ public class ChessBoard extends AbstractBoard {
                                             confirmPiece = true;
                                             gambleButton.setVisible(false);
                                             movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
+                                            updateTokenLabel();
                                             confirmPiece = false;
                                             selectedPiece.setHasMoved(true);
 
@@ -367,6 +390,7 @@ public class ChessBoard extends AbstractBoard {
                     ChessTile capturedTile = new ChessTile(capturedWhitePieces.size() - 1, 0);
                     capturedTile.setPiece(board.get(targetx).get(targety).getPiece());
                     topGrid.add(capturedTile, capturedWhitePieces.size() - 1, 0);
+                    gamblePawnTokensBlack += 1;
                 }
 
 
@@ -379,6 +403,7 @@ public class ChessBoard extends AbstractBoard {
                     ChessTile capturedTile = new ChessTile(capturedBlackPieces.size() - 1, 0);
                     capturedTile.setPiece(board.get(targetx).get(targety).getPiece());
                     bottomGrid.add(capturedTile, capturedBlackPieces.size() - 1, 0);
+                    gamblePawnTokensWhite += 1;
                 }
 
             }
@@ -475,6 +500,12 @@ public class ChessBoard extends AbstractBoard {
                     validMove1.resetOverlayTile();
             }
         }
+        if (whitePlayer){
+            gamblePawnTokensWhite--;
+        }else {
+            gamblePawnTokensBlack--;
+        }
+        updateTokenLabel();
     }
 
     /**
@@ -581,5 +612,14 @@ public class ChessBoard extends AbstractBoard {
 
         }
     }
+
+    private void updateTokenLabel(){
+        if (whitePlayer){
+            tokenCount.setText(String.valueOf(gamblePawnTokensWhite));
+        } else {
+            tokenCount.setText(String.valueOf(gamblePawnTokensBlack));
+        }
+    }
+
 }
 

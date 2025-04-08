@@ -2,10 +2,13 @@ package project.app.games.chess;
 
 import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceDialog;
+import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import project.app.games.AbstractGameController;
 import project.data.authentication.User;
@@ -23,7 +26,8 @@ public class ChessController extends AbstractGameController {
 	private Match match;
 	private Stage stage;
 	private boolean white;
-	public Button gamblePawnButton;
+	private Button gamblePawnButton;
+	private Label tokenCount;
 
 
 	/**
@@ -84,7 +88,17 @@ public class ChessController extends AbstractGameController {
 // Place the button just a bit below the bottomGrid (adjust the "10" for more/less spacing).
 		gamblePawnButton.layoutYProperty().bind(bottomGrid.layoutYProperty().add(bottomGrid.heightProperty()).add(2)  // 10px margin below the grid
 		);
-		board = new ChessBoard(chessGrid, this.white, topGrid, bottomGrid, gamblePawnButton);
+		VBox tokenVBox = new VBox();
+		tokenVBox.setAlignment(Pos.CENTER);
+		Label tokenCountLabel = new Label("Tokens");
+		tokenCount = new Label("0");
+		tokenVBox.getChildren().addAll(tokenCountLabel, tokenCount);
+		gamePane.getChildren().add(tokenVBox);
+		tokenVBox.layoutXProperty().bind(gamePane.widthProperty().subtract(tokenVBox.widthProperty()).subtract(10) // margin from the right edge
+		);
+		tokenVBox.layoutYProperty().bind(gamePane.heightProperty().subtract(tokenVBox.heightProperty()).subtract(0) // margin from the bottom edge
+		);
+		board = new ChessBoard(chessGrid, this.white, topGrid, bottomGrid, gamblePawnButton, tokenCount);
 		board.initializePieces();
 		if(!white) {
 			board.flipBoard();
