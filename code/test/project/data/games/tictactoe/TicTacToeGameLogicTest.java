@@ -205,7 +205,7 @@ class TicTacToeGameLogicTest {
         board.getMini(Position.TOPRIGHT).setIsFull();
         TicTacToeMoveInfo moveInfo = new TicTacToeMoveInfo("1 4 1 1 2");
         game.updateBoard(moveInfo);
-        ArrayList<Position> validMini = new ArrayList<>(Arrays.asList(Position.TOPLEFT, Position.BOTLEFT,Position.BOT));
+        ArrayList<Position> validMini = new ArrayList<>(Arrays.asList(Position.TOPLEFT, Position.TOP, Position.BOTLEFT,Position.BOT));
         assertEquals(validMini, board.getValidMinis());
     }
 

@@ -2,9 +2,6 @@ package project.data.games.tictactoe;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import shaded_package.org.bouncycastle.asn1.cmp.OOBCertHash;
-
-import java.sql.SQLOutput;
 import java.util.ArrayList;
 import java.util.Arrays;
 

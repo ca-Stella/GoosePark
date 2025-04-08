@@ -27,9 +27,9 @@ public final class Server {
 
     private static void setServerPort() throws IOException {
 
+        serverSocket = new ServerSocket(0);
 
         PORT = serverSocket.getLocalPort(); // Get assigned port
-        serverSocket = new ServerSocket(3333);
 
         // Write port number to a file
         try (FileWriter writer = new FileWriter(PORT_FILE)) {
