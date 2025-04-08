@@ -22,6 +22,7 @@ import javafx.util.Duration;
 import javafx.stage.Popup;
 import javafx.stage.Stage;
 import project.app.games.AbstractGameController;
+import project.data.authentication.Database;
 import project.data.authentication.User;
 import project.data.games.WinState;
 import project.data.games.tictactoe.*;
@@ -66,8 +67,6 @@ public class TicTacToeController extends AbstractGameController {
         buttons = new ArrayList<>();
         validMinis = new ArrayList<>();
         swapping = false;
-
-
     }
 
     @Override
@@ -86,11 +85,6 @@ public class TicTacToeController extends AbstractGameController {
             showMessage("Opponent's turn!", "purple");
             ttt.setStyle("-fx-background-color: rgb(225,246,250)");
         }
-
-        startGame();
-    }
-
-    protected void startGame() {
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 3; j++) {
                 // Set up the stack pane to place at (i, j) position in main grid
@@ -133,6 +127,9 @@ public class TicTacToeController extends AbstractGameController {
                         // Add button to the mini grid
                         miniGrid.add(button, l, k);
                         // Add button to buttons arraylist
+                        if (!isPlayersTurn()) {
+                            button.getStyleClass().add("oppturn");
+                        }
                         buttons.add(button);
 
                         int butIdIndex = k * 3 + l;
@@ -187,7 +184,7 @@ public class TicTacToeController extends AbstractGameController {
      * @param tilePos Position of tile in mini grid
      * @param label Label of grid to update
      */
-    private void playTurn(Position miniIdPos, Position tilePos, Label label) {
+    protected void playTurn(Position miniIdPos, Position tilePos, Label label) {
 
         // Make moveInfo with swap as default (none)
         moveInfo = new TicTacToeMoveInfo(miniIdPos, tilePos, myPiece, miniIdPos, miniIdPos);
@@ -224,7 +221,7 @@ public class TicTacToeController extends AbstractGameController {
         updateGame();
     }
 
-    private void updateGame() {
+    protected void updateGame() {
         // Send moveInfo to game
         game.updateBoard(moveInfo);
         if (game.getGameEndState() == WinState.NONE) {
@@ -260,10 +257,22 @@ public class TicTacToeController extends AbstractGameController {
         super.update(message);
         if (message.type == MessageType.RECEIVE_MOVE){
             moveInfo = (TicTacToeMoveInfo) message.data;
- //           if (moveInfo.getPiece() != myPiece) {
+            if (moveInfo.getPiece() != myPiece) {
                 playTurnFromMoveInfo();
                 enableValidButtons();
- //           }
+            }
+        } else if (message.type == MessageType.END_GAME) {
+            User winner = Database.readUserFromDBWithUID(((ArrayList<String>) message.data).get(1));
+            if (winner.equals(Client.getUser())) {
+                endGame(Client.getUser());
+                System.out.println("\tENDGAME - win");
+            } else if (winner.equals(this.getOpponent())) {
+                endGame(this.getOpponent());
+                System.out.println("\tENDGAME - lose");
+            } else {
+                endGame(null);
+                System.out.println("\tENDGAME - tie");
+            }
         }
 //        disableAllButtons(false);
     }
@@ -274,7 +283,7 @@ public class TicTacToeController extends AbstractGameController {
      *
      */
 
-    private void playTurnFromMoveInfo() {
+    protected void playTurnFromMoveInfo() {
         // Get information from move
         Position miniId = moveInfo.getBoardIndex();
         Position buttonPos = moveInfo.getMiniBoardIndex();
@@ -430,7 +439,7 @@ public class TicTacToeController extends AbstractGameController {
      * Swaps the two stack panes by updating the dictionaries, removing the stack panes and then re-adding them
      * in the correct positions.
      */
-    private void swap() {
+    protected void swap() {
         // Replace the stack panes in the id-to-pos dictionary (miniIdToPos)
 
         miniIdToPos.replace(swapId1, swapPos2);
@@ -496,12 +505,12 @@ public class TicTacToeController extends AbstractGameController {
         super.switchTurn();
         // clear message field
         if (isPlayersTurn()) {
-//            showMessage("Your turn!", "green");
+            showMessage("Your turn!", "green");
             disableAllButtons(true);
             enableValidButtons();
 
         } else {
-//            showMessage("Opponent's turn!", "purple");
+            showMessage("Opponent's turn!", "purple");
             disableAllButtons(true);
         }
 

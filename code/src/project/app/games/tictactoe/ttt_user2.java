@@ -26,12 +26,12 @@ public class ttt_user2 extends Application implements Observer {
         this.stage = stage;
         Client.addObserver(this);
 
-        User user2 = Database.readUserFromDBWithEmail("frustratedg2@gmail.com");
+        User user2 = Database.readUserFromDBWithEmail("CG34@gmail.com");
 
         if (user2 == null) {
             try {
-                user2 = RegisterUser.registerAccount("FrustratedGoose2", "goose.frstrtd2@gmail.com", "Grrr01!2");
-                Database.updateUserInfoDB(user2);
+                user2 = RegisterUser.registerAccount("CuriousGoose344", "CG34@gmail.com", "Password124!3");
+//                Database.updateUserInfoDB(user2);
             } catch (Exception e) {
                 System.out.println(e.getMessage());
                 return;
