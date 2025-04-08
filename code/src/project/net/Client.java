@@ -1,5 +1,6 @@
 package project.net;
 
+import javafx.application.Platform;
 import project.data.authentication.GameData;
 import project.data.authentication.User;
 import project.data.authentication.exceptions.InvalidEmailException;
@@ -111,7 +112,7 @@ public class Client {
             }
         } else {
             for (Observer observer : observerList) {
-                observer.update(response);
+                Platform.runLater(() -> observer.update(response));
             }
         }
     }
@@ -259,6 +260,10 @@ public class Client {
         return Boolean.TRUE.equals(sendRequestToServer(friendRequest, MessageType.SEND_FRIEND_REQUEST));
     }
 
+    public static boolean removeFriendRequest(FriendRequest friendRequest){
+        return Boolean.TRUE.equals(sendRequestToServer(friendRequest, MessageType.SEND_REVOKE_FRIEND_REQUEST));
+    }
+
 
     /**
      * Sends a request to the server to end a match
@@ -354,5 +359,9 @@ public class Client {
      */
     public static boolean sendChatMessage(ChatMessage chatMessage){
         return Boolean.TRUE.equals(sendRequestToServer(chatMessage, MessageType.SEND_CHAT_MESSAGE));
+    }
+
+    public static boolean createMatchRequest(ChallengeRequest challengeRequest){
+        return Boolean.TRUE.equals(sendRequestToServer(challengeRequest, MessageType.MATCH_REQUEST));
     }
 }

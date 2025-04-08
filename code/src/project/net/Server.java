@@ -13,7 +13,8 @@ public final class Server {
     private static final ArrayList<ClientHandler> clients = new ArrayList<>();
     private static final MatchManager matchManager = new MatchManager();
     private static final String IP_ADDRESS = "127.0.0.1";
-    private static final int PORT = 5000;
+    private static int PORT = 5000;
+    private static final String PORT_FILE = "target/port";
     private static ServerSocket serverSocket;
     private static final HashMap<MatchManager.GameType, QueueManager> queueManagers = new HashMap<>();
 
@@ -24,10 +25,49 @@ public final class Server {
         }
     }
 
+    private static void setServerPort() throws IOException {
+
+        serverSocket = new ServerSocket(0);
+
+        PORT = serverSocket.getLocalPort(); // Get assigned port
+
+        // Write port number to a file
+        try (FileWriter writer = new FileWriter(PORT_FILE)) {
+            writer.write(Integer.toString(PORT));
+            System.out.println("Server running on port " + PORT);
+        } catch (IOException e) {
+	        throw new RuntimeException(e);
+        }
+
+        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+            File file = new File(PORT_FILE);
+            if (file.exists() && file.delete()) {
+                System.out.println(PORT_FILE + " deleted on shutdown.");
+            }
+        }));
+    }
+
+    public static int getServerPort() {
+            File file = new File(PORT_FILE);
+
+            if (!file.exists()) {
+                System.out.println("Port file not found!");
+                return PORT;
+            }
+
+            try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+                String portString = reader.readLine();
+                return Integer.parseInt(portString.trim());
+            } catch (IOException | NumberFormatException e) {
+                e.printStackTrace();
+            }
+            return PORT;
+    }
 
     public static void main(String[] args) {
         try {
-            serverSocket = new ServerSocket(PORT);
+            setServerPort();
+
             System.out.println("Server started");
             System.out.println("Waiting for clients...");
 
@@ -125,6 +165,12 @@ public final class Server {
             case CHALLENGE_PLAYER:
                 Client.ChallengeRequest challengeRequest = (Client.ChallengeRequest) request.data;
                 return challengePlayer(challengeRequest);
+            case MATCH_REQUEST:
+                Client.ChallengeRequest matchRequest = (Client.ChallengeRequest) request.data;
+                return requestMatch(matchRequest);
+            case SEND_REVOKE_FRIEND_REQUEST:
+                Client.FriendRequest revokeRequest = (Client.FriendRequest) request.data;
+                return revokeFriendRequest(revokeRequest);
             default:
                 return false;
         }
@@ -292,6 +338,15 @@ public final class Server {
         return true;
     }
 
+    private static boolean revokeFriendRequest(Client.FriendRequest friendRequest) {
+        ClientHandler recipientHandler = getClientHandlerByID(friendRequest.targetID()); // get the client handler for the recipient
+        if (recipientHandler == null) {
+            return false; // client not in server or not online
+        }
+        recipientHandler.sendResponse(new Message(MessageType.RECEIVE_REVOKE_FRIEND_REQUEST, friendRequest));
+        return true;
+    }
+
 
     /**
      * Handles a request to challenge a player.
@@ -306,6 +361,26 @@ public final class Server {
         }
         recipientHandler.sendResponse(new Message(MessageType.CHALLENGE_PLAYER, challengeRequest));
         return true;
+    }
+
+    /**
+     * creates a match from a challenge request
+     * @param challengeRequest
+     * @return
+     */
+    private static boolean requestMatch(Client.ChallengeRequest challengeRequest){
+        ClientHandler senderHandler = getClientHandlerByID(challengeRequest.senderID());
+        ClientHandler targetHandler = getClientHandlerByID(challengeRequest.targetID());
+        try {
+            String matchID = matchManager.createMatch(challengeRequest.gameType(), senderHandler.getUser(), targetHandler.getUser());
+            Match match = matchManager.getMatch(matchID);
+            match.startMatch();
+            senderHandler.sendResponse(new Message(MessageType.MATCH_CREATED, match));
+            targetHandler.sendResponse(new Message(MessageType.MATCH_CREATED, match));
+            return true;
+        }catch (Exception e){
+            return false;
+        }
     }
 
 }
