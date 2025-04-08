@@ -1,5 +1,6 @@
 package project.net;
 
+import project.data.authentication.GameData;
 import project.data.authentication.User;
 import project.data.matchmaking.Match;
 import project.data.matchmaking.MatchManager;
@@ -11,7 +12,7 @@ import java.io.*;
 
 public final class Server {
     private static final ArrayList<ClientHandler> clients = new ArrayList<>();
-    private static final MatchManager matchManager = new MatchManager();
+    static final MatchManager matchManager = new MatchManager();
     private static final String IP_ADDRESS = "127.0.0.1";
     private static final int PORT = 8080;
     private static ServerSocket serverSocket;
@@ -265,12 +266,12 @@ public final class Server {
     private static boolean endGame(String gameID, String winnerID) {
         Match match = matchManager.getMatch(gameID);
         try {
-            match.completeMatch(winnerID);
+            GameData[] datas = match.completeMatch(winnerID);
             ArrayList<User> players = match.getPlayers();
-            for (User player : players) {
-                ClientHandler playerClientHandler = getClientHandlerByID(player.getUserID());
+            for (int i = 0; i < players.size(); i++) {
+                ClientHandler playerClientHandler = getClientHandlerByID(players.get(i).getUserID());
                 if (playerClientHandler != null) {
-                    playerClientHandler.sendResponse(new Message(MessageType.END_GAME, winnerID));
+                    playerClientHandler.sendResponse(new Message(MessageType.END_GAME, datas[i]));
                     playerClientHandler.sendResponse(new Message(MessageType.USER_INFORMATION_UPDATED, winnerID));
                 }
             }
