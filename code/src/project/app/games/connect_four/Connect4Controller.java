@@ -293,7 +293,7 @@ public class Connect4Controller extends AbstractGameController {
             else if(game.checkWin() == ChipType.GREEN){
                 endGame(Client.getUser());
             }
-            else
+
 
 
         }
