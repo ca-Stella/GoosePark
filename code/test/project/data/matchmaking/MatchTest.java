@@ -374,6 +374,29 @@ public class MatchTest {
             assertEquals(Match.State.COMPLETE, match.getState());
         }
 
+        @Test
+        @DisplayName("completeMatch throws exception if not in progress")
+        void completeMatchThrowsExceptionIfNotInProgress() {
+            Exception exception = assertThrows(Match.InvalidStateException.class, () -> {
+                match.completeMatch(testUser1.getUserID());
+            });
+
+            assertTrue(exception.getMessage().contains("Match must be in progress"));
+
+            try {
+                match.setState(Match.State.IN_PROGRESS);
+                match.setState(Match.State.COMPLETE);
+            } catch (Match.InvalidStateException e) {
+                fail("Exception should not be thrown in test setup");
+            }
+
+            exception = assertThrows(Match.InvalidStateException.class, () -> {
+                match.completeMatch(testUser1.getUserID());
+            });
+
+            assertTrue(exception.getMessage().contains("Match must be in progress"));
+        }
+
     }
 
 }
