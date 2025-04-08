@@ -148,7 +148,7 @@ public class Connect4Controller extends AbstractGameController {
                             for (int r = 0; r < game.getBoard().getBoardSize(); r++) {
                                 Connect4Tile t = game.getBoard().getTile(r, finalCol);
                                 if (t.getChip() == ChipType.HOLLOW) {
-                                    t.setChip(ChipType.NONE, true);
+                                    t.setChip(ChipType.NONE, false);
                                 }
 
                                 //remove column highlight
