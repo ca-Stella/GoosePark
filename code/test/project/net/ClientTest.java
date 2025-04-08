@@ -1,8 +1,10 @@
 package project.net;
 
 import org.junit.jupiter.api.Test;
+import project.data.authentication.RegisterUser;
 import project.data.authentication.User;
 import project.*;
+import project.data.matchmaking.MatchManager;
 
 import java.util.ArrayList;
 
@@ -76,4 +78,38 @@ public class ClientTest {
         });
     }
 
+    @Test
+    public void removeFriendRequest(){
+        User user = RegisterUser.registerAccount("Test", "abc123@abc.ca", "123456!");
+        Client.FriendRequest friendRequest = new Client.FriendRequest(user.getUserID(), "12321");
+        boolean response = Client.removeFriendRequest(friendRequest);
+        assertEquals(false, response);
+    }
+    @Test
+    public void joinQueueSuccessful(){
+        User user = RegisterUser.registerAccount("Test", "abc123@abc.ca", "123456!");
+        boolean response = Client.joinQueue(user, MatchManager.GameType.TIC_TAC_TOE);
+        assertEquals(true, response);
+    }
+    @Test
+    public void leaveQueueUnsuccessful(){
+        User user = RegisterUser.registerAccount("Test", "abc123@abc.ca", "123456!");
+        boolean response = Client.leaveQueue(user, MatchManager.GameType.TIC_TAC_TOE);
+        assertEquals(false, response);
+    }
+    @Test
+    public void leaveQueueSuccessful(){
+        User user = RegisterUser.registerAccount("Test", "abc123@abc.ca", "123456!");
+        boolean join = Client.joinQueue(user, MatchManager.GameType.TIC_TAC_TOE);
+        assertEquals(true, join);
+        boolean leave = Client.leaveQueue(user, MatchManager.GameType.TIC_TAC_TOE);
+        assertEquals(false, leave);
+    }
+    @Test
+    public void matchRequestUnsuccessful(){
+        User user = RegisterUser.registerAccount("Test", "abc123@abc.ca", "123456!");
+        Client.ChallengeRequest challengeRequest = new Client.ChallengeRequest(user.getUserID(),"123123", MatchManager.GameType.TIC_TAC_TOE);
+        boolean response = Client.createMatchRequest(challengeRequest);
+        assertEquals(false, response);
+    }
 }

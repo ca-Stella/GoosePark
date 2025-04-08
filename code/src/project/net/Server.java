@@ -369,9 +369,9 @@ public final class Server {
      * @return
      */
     private static boolean requestMatch(Client.ChallengeRequest challengeRequest){
-        ClientHandler senderHandler = getClientHandlerByID(challengeRequest.senderID());
-        ClientHandler targetHandler = getClientHandlerByID(challengeRequest.targetID());
         try {
+            ClientHandler senderHandler = getClientHandlerByID(challengeRequest.senderID());
+            ClientHandler targetHandler = getClientHandlerByID(challengeRequest.targetID());
             String matchID = matchManager.createMatch(challengeRequest.gameType(), senderHandler.getUser(), targetHandler.getUser());
             Match match = matchManager.getMatch(matchID);
             match.startMatch();

@@ -150,4 +150,14 @@ public class ServerTest {
         assertEquals(false, response);
     }
 
+    @Test
+    public void testRequestMatchUserError(){
+        Client.ChallengeRequest challengeRequest = new Client.ChallengeRequest(user.getUserID(), "123123123", MatchManager.GameType.TIC_TAC_TOE);
+        Message message = new Message(MessageType.MATCH_REQUEST, challengeRequest);
+        boolean response = Server.handleRequest(message, user.getUserID());
+        assertEquals(false, response);
+    }
+
+
+
 }
