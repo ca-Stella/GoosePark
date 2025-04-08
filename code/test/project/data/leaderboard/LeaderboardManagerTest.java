@@ -59,7 +59,7 @@ public class LeaderboardManagerTest {
         // Create valid player list
         players = new ArrayList<>(Arrays.asList(p1, p2, p3, p4));
 
-        // Chess Elo and game history
+        // Chess
         GameData gameData = new GameData(GameData.GameResult.WIN, MatchManager.GameType.CHESS.getPrefix() + 1, 400, p3.getUserID());
         UserInformationManager.changeGameHistory(p1, gameData);
 
