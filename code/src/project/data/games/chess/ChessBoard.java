@@ -1,10 +1,12 @@
 package project.data.games.chess;
 
+import com.google.gson.stream.JsonToken;
 import javafx.fxml.FXML;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
 import javafx.scene.paint.Color;
 import project.data.games.AbstractBoard;
+import project.data.games.WinState;
 import project.net.Client;
 import project.net.MessageType;
 
@@ -53,6 +55,7 @@ public class ChessBoard extends AbstractBoard {
     public ArrayList<Piece> capturedBlackPieces = new ArrayList<>(); // the captured black pieces
     public boolean confirmPiece = false; // if the piece is confirmed moving
     boolean piecePromoted = false; // if the piece is promoted
+    public boolean isCheckingCurrently= false; // if the player is in check
 
     /**
      * Returns the chess board.
@@ -131,8 +134,9 @@ public class ChessBoard extends AbstractBoard {
                                         }
                                     }
 
-                                    if(chessGameLogic.promotePiece(selectedPiece, this).getType() != PieceType.PAWN){
+                                    if(chessGameLogic.promotePiece(selectedPiece,this, tile.getXtile()).getType() != PieceType.PAWN){
                                         piecePromoted = true;
+                                        selectedPiece = board.get(selectedPiece.getX()).get(selectedPiece.getY()).getPiece();
                                     }
                                     int checks = chessGameLogic.checkForCheck(this, selectedPiece, tile.getXtile(), tile.getYtile());
                                     if (whiteTurn) {
@@ -175,6 +179,7 @@ public class ChessBoard extends AbstractBoard {
                                             Client.sendMove(new ChessMove(selectedPiece.getX(), selectedPiece.getY(), tile.getXtile(), tile.getYtile(), false, piecePromoted, selectedPiece.getType()));
                                             piecePromoted = false;
                                             confirmPiece = true;
+                                            System.out.println("made it here");
                                             movePiece(tile.getXtile(), tile.getYtile(), selectedPiece);
                                             confirmPiece = false;
                                             selectedPiece.setHasMoved(true);
@@ -316,22 +321,22 @@ public class ChessBoard extends AbstractBoard {
     protected void movePiece(int targetx, int targety, Piece piece){
 
         //check if the move is the king castling
-        if(piece.getType() == PieceType.KING && Math.abs(piece.getY() - targety) == 2){
+        if(piece != null && (piece.getType() == PieceType.KING && Math.abs(piece.getY() - targety) == 2) && !isCheckingCurrently){
             System.out.printf("King castling to %d %d\n", targetx, targety);
-            if (whiteTurn) {
                 this.isCastleMove = true; // set the castle move flag so that we don't flip the board when moving the rook
                 if (targety == 6) {
+                    //print out rook type
+                    System.out.println("Rook type: " + board.get(7).get(7).getPiece().getType());
                     movePiece(7, 5, board.get(7).get(7).getPiece());
                 } else if (targety == 2) {
                     movePiece(7, 3, board.get(7).get(0).getPiece());
                 }
-            }else{
                 if (targety == 1){
                     movePiece(7,2, board.get(7).get(0).getPiece());
                 }else if (targety == 5){
                     movePiece(7,4, board.get(7).get(7).getPiece());
                 }
-            }
+
             isCastleMove = false;
         }
         //remove captured piece from white or black pieces list
@@ -378,25 +383,26 @@ public class ChessBoard extends AbstractBoard {
         // remove old piece
 
         board.get(piece.getX()).get(piece.getY()).setPiece(null);
-        if (piece.getType() == PieceType.PAWN && targety - piece.getY() == 1) {
-            board.get(piece.getX()).get(piece.getY()+1).setPiece(null);
-        }else if (piece.getType() == PieceType.PAWN && targety - piece.getY() == -1) {
-            board.get(piece.getX()).get(piece.getY()-1).setPiece(null);
-        }
+
+//        if (piece.getType() == PieceType.PAWN && targety - piece.getY() == 1) {
+//            board.get(piece.getX()).get(piece.getY()+1).setPiece(null);
+//        }else if (piece.getType() == PieceType.PAWN && targety - piece.getY() == -1) {
+//            board.get(piece.getX()).get(piece.getY()-1).setPiece(null);
+//        }
         //remove piece from white or black pieces list
 
         // set new piece location
-        if (piece.getType() == PieceType.PAWN && piece.isWhite() && (piece.getX() - targetx == 2 || piece.getX() - targetx == -2)){
-            ((Pawn) piece).setEnPassant(true);
-        } else if (piece.getType() == PieceType.PAWN && piece.isWhite() && (targetx - piece.getX() != 2 || targetx - piece.getX() != -2)){
-            ((Pawn) piece).setEnPassant(false);
-        }
-
-        if (piece.getType() == PieceType.PAWN && !piece.isWhite() && (targetx - piece.getX() == 2 || targetx - piece.getX() == -2)){
-            ((Pawn) piece).setEnPassant(true);
-        } else if (piece.getType() == PieceType.PAWN && !piece.isWhite() && (targetx - piece.getX() != 2 || targetx - piece.getX() != -2)){
-            ((Pawn) piece).setEnPassant(false);
-        }
+//        if (piece.getType() == PieceType.PAWN && piece.isWhite() && (piece.getX() - targetx == 2 || piece.getX() - targetx == -2)){
+//            ((Pawn) piece).setEnPassant(true);
+//        } else if (piece.getType() == PieceType.PAWN && piece.isWhite() && (targetx - piece.getX() != 2 || targetx - piece.getX() != -2)){
+//            ((Pawn) piece).setEnPassant(false);
+//        }
+//
+//        if (piece.getType() == PieceType.PAWN && !piece.isWhite() && (targetx - piece.getX() == 2 || targetx - piece.getX() == -2)){
+//            ((Pawn) piece).setEnPassant(true);
+//        } else if (piece.getType() == PieceType.PAWN && !piece.isWhite() && (targetx - piece.getX() != 2 || targetx - piece.getX() != -2)){
+//            ((Pawn) piece).setEnPassant(false);
+//        }
         piece.setX(targetx);
         piece.setY(targety);
 
@@ -413,7 +419,6 @@ public class ChessBoard extends AbstractBoard {
         System.out.println("Piece is now in " + board.get(targetx).get(targety).getXtile() + " " + board.get(targetx).get(targety).getYtile());
 
         //call flip board for second player
-        chessGameLogic.promotePiece(piece, this);
         if(!isCastleMove){
             flipBoard();
             whiteTurn =! whiteTurn;
@@ -469,12 +474,13 @@ public class ChessBoard extends AbstractBoard {
     }
     public void receiveMove(Object move) {
          if (move instanceof ChessMove pieceMove) {
+             flipBoard();
             if(pieceMove.promotion){
                 chessGameLogic.replacePawn(this, board.get(pieceMove.startX).get(pieceMove.startY).getPiece(), pieceMove.promotionType);
+                System.out.println(board.get(pieceMove.startX).get(pieceMove.startY).getPiece().getType());
                 System.out.println("THIS IS THE NEW PIECE" + pieceMove.promotionType);
             }
             // flip the move received so we the move will be made from the top.
-            flipBoard();
             flipMove(pieceMove);
             confirmPiece = true;
             Piece piece = board.get(pieceMove.startX).get(pieceMove.startY).getPiece(); // get piece that is supposed to move

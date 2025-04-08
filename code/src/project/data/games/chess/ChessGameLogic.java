@@ -47,7 +47,7 @@ public class ChessGameLogic {
      * @return int that represents the check status
      */
     public int checkForCheck(ChessBoard board, Piece piece, int x, int y){
-
+        board.isCheckingCurrently = true; // set the board to checking
         int oldX = piece.getX(); // get the old x coordinate
         int oldY = piece.getY(); // get the old y coordinate
         Piece potentialCapturedPiece = board.getBoard().get(x).get(y).getPiece(); // get the potential captured piece
@@ -110,6 +110,7 @@ public class ChessGameLogic {
         board.getBoard().get(x).get(y).setPiece(potentialCapturedPiece);
 
         System.out.println("checkStatus: " + checkStatus);
+        board.isCheckingCurrently = false;
         return checkStatus;
     }
 
@@ -217,15 +218,15 @@ public class ChessGameLogic {
      * @param board board to check
      * @return Piece
      */
-    public Piece promotePiece(Piece piece, ChessBoard board){
+    public Piece promotePiece(Piece piece, ChessBoard board, int x) {
         if (board.whiteTurn && piece.getType() == PieceType.PAWN){ // check if the piece is a pawn and if it is white turn
-            if(piece.getX() == 0 && piece.isWhite()){ // check if the piece is on the last row
+            if(x == 0 && piece.isWhite()){ // check if the piece is on the last row
                PieceType chosenType = piecePromotionChoice(piece.isWhite()); // prompt the user to choose a piece
                 return replacePawn(board,piece, chosenType);
 
             }
         } else if (!board.whiteTurn && piece.getType() == PieceType.PAWN){ // same as above but for black turn
-            if(piece.getX() == 0 && !piece.isWhite()){
+            if(x == 0 && !piece.isWhite()){
                 PieceType chosenType = piecePromotionChoice(piece.isWhite());
                 return replacePawn(board,piece, chosenType);
 
@@ -244,6 +245,7 @@ public class ChessGameLogic {
     public Piece replacePawn(ChessBoard board, Piece piece, PieceType chosenType) {
         // Get the coordinates of the piece
         if (piece != null && piece.getType() == PieceType.PAWN) {
+            System.out.printf("we here replacing");
             int x = piece.getX();
             int y = piece.getY();
             boolean isWhite = piece.isWhite();
