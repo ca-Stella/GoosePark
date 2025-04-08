@@ -22,10 +22,10 @@ public class ClientTest {
      */
     @Test
     public void testSuccessfulEmail() {
-        String recepient =  "test@gmail.com";
+        String recipient =  "test@gmail.com";
         String subject = "Test Email";
         String body = "This is a test email";
-        Client.sendEmail(recepient, subject, body);
+        Client.sendEmail(recipient, subject, body);
     }
 
     /**
@@ -34,11 +34,11 @@ public class ClientTest {
      * @author Mohammad Hashmi
      */
     @Test
-    public void testSuccessfulEmail() {
-        String recepient =  "InvalidEmail";
+    public void testUnsuccessfulEmail() {
+        String recipient =  "InvalidEmail";
         String subject = "Test Email";
         String body = "This is a test email";
-        Client.sendEmail(recepient, subject, body);
+        Client.sendEmail(recipient, subject, body);
     }
 
     @Test
