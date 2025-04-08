@@ -39,12 +39,26 @@ public class LogInController extends AbstractController {
 	public LogInController(Stage stage) {
 		super(stage, "log-in-view.fxml");
 		//TODO once testing is concluded -> Delete the below lines of code
-		String testUsername = ("" + System.currentTimeMillis()).substring(1,13);
-		String testEmail = System.currentTimeMillis() + "billybobby@yahoo.ca";
-		String testPassword = "yahoosecureaccount__";
-		RegisterUser.registerAccount(testUsername, testEmail, testPassword);
-		System.out.println("Test User Information:\nUsername: " + testUsername + "\nEmail: " + testEmail + "\nPassword: " + testPassword);
+//		String testUsername = ("" + System.currentTimeMillis()).substring(1,13);
+//		String testEmail = System.currentTimeMillis() + "billybobby@yahoo.ca";
+//		String testPassword = "yahoosecureaccount__";
+//		RegisterUser.registerAccount(testUsername, testEmail, testPassword);
+//		System.out.println("Test User Information:\nUsername: " + testUsername + "\nEmail: " + testEmail + "\nPassword: " + testPassword);
 		//TODO end
+
+		// Create or retrieve test users from Database, you can have less or more
+		User testUser1 = Database.readUserFromDBWithEmail("match_user10@gmail.com"); // You can reuse this for your tests
+		User testUser2 = Database.readUserFromDBWithEmail("match_user20@gmail.com"); // You can reuse this for your tests
+
+		// If users don't exist, create them
+		if (testUser1 == null || testUser2 == null) {
+			testUser1 = RegisterUser.registerAccount("match_user_1", "match_user10@gmail.com", "123!password"); // You can reuse this for your tests
+			testUser2 = RegisterUser.registerAccount("match_user_2", "match_user20@gmail.com", "!p123assword"); // You can reuse this for your tests
+		}
+
+		//Print user information
+		System.out.println("Test User1 Information:\nUsername: " + testUser1.getUsername() + "\nEmail: " + testUser1.getEmail() + "\nPassword: 123!password\n");
+		System.out.println("Test User2 Information:\nUsername: " + testUser2.getUsername() + "\nEmail: " + testUser2.getEmail() + "\nPassword: !p123assword");
 	}
 	private User user;//Holds the reference to the user's object (initialized after successful login or registration)
 
