@@ -221,6 +221,33 @@ public class MatchTest {
             assertThrows(IndexOutOfBoundsException.class, () -> match.getPlayer(-1));
             assertThrows(IndexOutOfBoundsException.class, () -> match.getPlayer(2));
         }
+
+        @Test
+        @DisplayName("getStartingPlayer returns correct player")
+        void getStartingPlayerReturnsCorrectPlayer() {
+            // Match was created with starting player index 0
+            assertEquals(testUser1, match.getStartingPlayer());
+
+            try {
+                Match matchWithPlayer2Starting = new Match(validGameID + "2", validPlayers, 1);
+                assertEquals(testUser2, matchWithPlayer2Starting.getStartingPlayer());
+            } catch (Match.GameIDExistsException e) {
+                fail("Exception should not be thrown in test setup");
+            }
+        }
+
+        @Test
+        @DisplayName("getStartingPlayerIndex returns correct index")
+        void getStartingPlayerIndexReturnsCorrectIndex() {
+            assertEquals(0, match.getStartingPlayerIndex());
+
+            try {
+                Match matchWithPlayer2Starting = new Match(validGameID + "2", validPlayers, 1);
+                assertEquals(1, matchWithPlayer2Starting.getStartingPlayerIndex());
+            } catch (Match.GameIDExistsException e) {
+                fail("Exception should not be thrown in test setup");
+            }
+        }
     }
 
 }
