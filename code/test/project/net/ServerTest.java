@@ -73,45 +73,60 @@ public class ServerTest {
     }
 
     @Test
-    public void testSendMove() throws Exception{
-        // create an opponent
+    public void testSendMove() throws Exception {
+        // create and register sender and opponent
+        User sender = RegisterUser.registerAccount("Sender", "sender@abc.com", "123456!");
         User opponent = RegisterUser.registerAccount("Opponent", "opponent@abc.com", "123456!");
-        Client.connectToServer("127.0.0.1", 5000);
+
+        // login both users to associate them with ClientHandlers
+        Client.connectToServer("127.0.0.1", Server.getServerPort());
+        Client.loginUser(sender);
+
+        Client.connectToServer("127.0.0.1", Server.getServerPort());
         Client.loginUser(opponent);
-        Client.loginUser(user);
 
-        // manually simulate a match between them
-        Server.matchManager.createMatch(MatchManager.GameType.TIC_TAC_TOE, user, opponent);
+        // simulate a match between sender and opponent
+        Server.matchManager.createMatch(MatchManager.GameType.TIC_TAC_TOE, sender, opponent);
 
-        // prepare move data
+        // create a move message
         String moveData = "move-X-at-0-0";
         Message moveMessage = new Message(MessageType.SEND_MOVE, moveData);
 
-        boolean result = Server.handleRequest(moveMessage, user.getUserID());
+        // call Server.handleRequest with sender's user ID
+        boolean result = Server.handleRequest(moveMessage, sender.getUserID());
 
-        assertTrue(result, "SEND_MOVE should return true if opponent receives the move.");
+        assertTrue(result, "SEND_MOVE should return true if the opponent is connected and received the move.");
     }
+
 
     @Test
     public void testSendChatMessage() throws Exception{
-        User opponent = RegisterUser.registerAccount("ChatMate", "chatmate@abc.com", "123456!");
-        Client.connectToServer("127.0.0.1", 5000);
-        Client.loginUser(opponent);
-        Client.loginUser(user);
+        // register sender and recipient
+        User sender = RegisterUser.registerAccount("Sender", "sender@abc.com", "123456!");
+        User recipient = RegisterUser.registerAccount("Recipient", "recipient@abc.com", "123456!");
 
-        Server.matchManager.createMatch(MatchManager.GameType.TIC_TAC_TOE, user, opponent);
+        // add both to the server by logging them in
+        Client.connectToServer("127.0.0.1", Server.getServerPort());
+        Client.loginUser(sender);
 
+        Client.connectToServer("127.0.0.1", Server.getServerPort());
+        Client.loginUser(recipient);
+
+        // manually simulate a match (needed if message needs to reach known opponent)
+        Server.matchManager.createMatch(MatchManager.GameType.TIC_TAC_TOE, sender, recipient);
+
+        // build a valid chat message
         HashSet<String> recipientIDs = new HashSet<>();
-        recipientIDs.add(opponent.getUserID());
+        recipientIDs.add(recipient.getUserID());
+        Client.ChatMessage chat = new Client.ChatMessage(sender, "Hey there!", recipientIDs);
 
-        // prepare chat message
-        Client.ChatMessage chat = new Client.ChatMessage(user, "Hello!", recipientIDs);
-        Message chatMessage = new Message(MessageType.SEND_CHAT_MESSAGE, chat);
+        // cast as a Message
+        Message message = new Message(MessageType.SEND_CHAT_MESSAGE, chat);
 
-        boolean result = Server.handleRequest(chatMessage, user.getUserID());
-
-        assertTrue(result, "SEND_CHAT_MESSAGE should return true if opponent receives the message.");
+        boolean result = Server.handleRequest(message, sender.getUserID());
+        assertTrue(result, "SEND_CHAT_MESSAGE should return true when sent to online recipient.");
     }
+
 
 
     @Test
@@ -157,7 +172,4 @@ public class ServerTest {
         boolean response = Server.handleRequest(message, user.getUserID());
         assertEquals(false, response);
     }
-
-
-
 }
