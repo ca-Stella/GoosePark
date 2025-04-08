@@ -44,7 +44,7 @@ public class ProfileController extends ListeningWindowController {
 	}
 
 	@Override
-	protected void initialize() {
+	protected void connect() {
 
 		logoutButton = (Button) new LogoutButton(getStage()).load();
 		logoutPane.getChildren().add(logoutButton);

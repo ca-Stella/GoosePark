@@ -174,6 +174,27 @@ public class Connect4Board extends AbstractBoard {
         return sb.toString();
     }
 
+    public String playerPerTile(){
+        StringBuilder sb = new StringBuilder();
+        for (Connect4Tile[] tiles : board) {
+            for (Connect4Tile tile : tiles) {
+                if (tile.getPlayer() == null){
+                    sb.append(" --NULL-- ");
+                }
+                else if (tile.getPlayer()) {
+                    sb.append("  TRUE  ");
+                }
+                else if (!tile.getPlayer()){
+                    sb.append("  FALSE  ");
+                }
+                else {sb.append(" -ERROR- ");}
+            }
+            sb.append("\n");
+        }
+
+        return sb.toString();
+    }
+
     /***
      * Creates the string of the "full board" to be sent to the server it includes coordinates, chipType and type of action in the string
      * @return string of the board
@@ -330,7 +351,7 @@ public class Connect4Board extends AbstractBoard {
                                 // Move as far up as possible unless blocked by a gravity chip
                                 if (mtt != row) {
                                     board[mtt][col].setChip(board[row][col].getChip(), board[row][col].getPlayer());
-                                    board[row][col].setChip(ChipType.NONE, true);
+                                    board[row][col].setChip(ChipType.NONE, false);
                                 }
 
                                 // If we move a chip to a position and the next position is a gravity chip, stop
@@ -360,7 +381,7 @@ public class Connect4Board extends AbstractBoard {
                             // Move as far down as possible unless blocked by a gravity chip
                             if (mbb != row) {
                                 board[mbb][col].setChip(board[row][col].getChip(), board[row][col].getPlayer());
-                                board[row][col].setChip(ChipType.NONE, true);
+                                board[row][col].setChip(ChipType.NONE, false);
                             }
 
                             // If we move a chip to a position and the next position is a gravity chip, stop moving further
@@ -384,7 +405,7 @@ public class Connect4Board extends AbstractBoard {
                         if(board[row][col].getChip() != ChipType.NONE &&board[row][col].getChip() != ChipType.GRAVITY){
                             //swap
                             board[row][mrt].setChip(board[row][col].getChip(),board[row][col].getPlayer());
-                            board[row][col].setChip(ChipType.NONE,true);
+                            board[row][col].setChip(ChipType.NONE,false);
                         }
                         mrt--;
                     }
@@ -403,7 +424,7 @@ public class Connect4Board extends AbstractBoard {
                             if(mlt != col){
                                 //swap
                                 board[row][mlt].setChip(board[row][col].getChip(),board[row][col].getPlayer());
-                                board[row][col].setChip(ChipType.NONE,true);
+                                board[row][col].setChip(ChipType.NONE,false);
                             }
                             mlt++;
                         }
@@ -522,16 +543,17 @@ public class Connect4Board extends AbstractBoard {
             }
 
             // Update the original board with the rotated board
+        boolean isPlayer;
             for (int row = 0; row < size; row++) {
                 for (int col = 0; col < size; col++) {
                     ChipType chip = rotatedBoard[row][col].getChip();
-                    boolean isPlayer;
+
                     //DO NOT REMOVE THIS EVEN IF INTELLIJ IS AGAINST IT
                     if (rotatedBoard[row][col].getPlayer() == null || rotatedBoard[row][col].getPlayer() == false) {
                         isPlayer = false;
-                    } else {
+                    } else if (rotatedBoard[row][col].getPlayer()) {
                         isPlayer = true;
-                    } ;
+                    } else {isPlayer = false;};
 
                     // Set the chip to the new position
                     setTile(row, col, chip, isPlayer);

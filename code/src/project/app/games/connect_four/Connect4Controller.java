@@ -126,12 +126,12 @@ public class Connect4Controller extends AbstractGameController {
                             if (selectedChip != ChipType.GRAVITY) {
                                 int dropRow = game.getBoard().getDropRow(finalCol);
                                 if (dropRow != -1) {
-                                    game.getBoard().getTile(dropRow, finalCol).setChip(ChipType.HOLLOW, true);
+                                    game.getBoard().getTile(dropRow, finalCol).setChip(ChipType.HOLLOW, false);
                                 }
                             } else {
                                 //hover for grav chip
                                 if (tile.getChip() == ChipType.NONE) {
-                                    tile.setChip(ChipType.HOLLOW, true);
+                                    tile.setChip(ChipType.HOLLOW, false);
                                 }
                             }
 
@@ -205,11 +205,7 @@ public class Connect4Controller extends AbstractGameController {
 
     @FXML
     public void buttPressed(){
-        //tests fake playing moves from "server"
-        setUI(/*!ui_enabled*/true);
-        game.getBoard().unpackMove(game.getBoard().packedMove());
-
-
+        System.out.println(game.getBoard().playerPerTile());
 
     }
     @FXML
@@ -280,7 +276,7 @@ public class Connect4Controller extends AbstractGameController {
         Client.sendMove(game.getBoard().packedMove());
         chekEndGame();
 
-        //update current player turn.
+        //update current player turn.f
         switchTurn();
 
     }
@@ -288,10 +284,13 @@ public class Connect4Controller extends AbstractGameController {
     public void chekEndGame(){
         if(game.checkWin() != ChipType.NONE){
             if(game.checkWin() == ChipType.RED){
-                endGame(getOpponent());
+                //endGame(getOpponent());
             }
             else if(game.checkWin() == ChipType.GREEN){
-                endGame(Client.getUser());
+                //endGame(Client.getUser());
+            }
+            else{
+                System.out.println(" Chip Type Error: " + game.checkWin());
             }
 
 
@@ -307,7 +306,7 @@ public class Connect4Controller extends AbstractGameController {
              String packet = String.valueOf(message.data);
              //play the move received
              game.getBoard().unpackMove(packet);
-             System.out.println("Message fro server: " + packet);
+             System.out.println("Message from server: " + packet);
              //enable UI
             setUI(true);
          }
