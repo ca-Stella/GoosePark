@@ -153,4 +153,22 @@ public class MatchTest {
 
     }
 
+    @Nested
+    @DisplayName("Getter Method Tests")
+    class GetterTests {
+
+        private Match match;
+
+        @BeforeEach
+        void setUp() throws Match.GameIDExistsException {
+            match = new Match(validGameID, validPlayers, 0);
+        }
+
+        @Test
+        @DisplayName("getGameID returns correct value")
+        void getGameIDReturnsCorrectValue() {
+            assertEquals(validGameID, match.getGameID());
+        }
+    }
+
 }
