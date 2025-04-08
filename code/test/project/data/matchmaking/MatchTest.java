@@ -351,6 +351,19 @@ public class MatchTest {
             assertTrue(exception.getMessage().contains("Match has already been started"));
         }
 
+        @Test
+        @DisplayName("startMatch throws exception if already completed")
+        void startMatchThrowsExceptionIfAlreadyCompleted() throws Match.InvalidStateException {
+            match.setState(Match.State.IN_PROGRESS);
+            match.setState(Match.State.COMPLETE);
+
+            Exception exception = assertThrows(Match.InvalidStateException.class, () -> {
+                match.startMatch();
+            });
+
+            assertTrue(exception.getMessage().contains("Match has already been started or completed"));
+        }
+
     }
 
 }
