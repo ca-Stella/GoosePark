@@ -84,7 +84,7 @@ public class Connect4Controller extends AbstractGameController {
     }
 
     @Override
-    protected void initialize() {
+    protected void connect() {
         //init internal game requirements
         generateGame();
 
