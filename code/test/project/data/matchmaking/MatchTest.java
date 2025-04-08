@@ -332,6 +332,25 @@ public class MatchTest {
             assertTrue(match.isValid());
         }
 
+        @Test
+        @DisplayName("startMatch changes state to IN_PROGRESS")
+        void startMatchChangesStateToInProgress() throws Match.InvalidStateException {
+            assertTrue(match.startMatch());
+            assertEquals(Match.State.IN_PROGRESS, match.getState());
+        }
+
+        @Test
+        @DisplayName("startMatch throws exception if already started")
+        void startMatchThrowsExceptionIfAlreadyStarted() throws Match.InvalidStateException {
+            match.startMatch();
+
+            Exception exception = assertThrows(Match.InvalidStateException.class, () -> {
+                match.startMatch();
+            });
+
+            assertTrue(exception.getMessage().contains("Match has already been started"));
+        }
+
     }
 
 }
