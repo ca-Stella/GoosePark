@@ -54,6 +54,7 @@ public class RegisterUser {
                         throw new EmailIsTakenException("There is already an account associated with this email!");
                     }
                 }
+
             }
         }
         // Checks if is username is blank (null or empty), and throws an exception if so
@@ -82,7 +83,9 @@ public class RegisterUser {
         }
         // Hashes password before storing in database
         String hashed_password = PasswordUtility.hashPassword(password);
+        User user = new User(username, email, hashed_password, Database.generateUserID());
+        Database.addUserToDB(user);
         // Returns new constructed User
-        return new User(username, email, hashed_password, Database.generateUserID());
+        return user;
     }
 }
