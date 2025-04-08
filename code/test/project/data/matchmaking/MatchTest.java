@@ -248,6 +248,12 @@ public class MatchTest {
                 fail("Exception should not be thrown in test setup");
             }
         }
+
+        @Test
+        @DisplayName("getState returns correct state")
+        void getStateReturnsCorrectState() {
+            assertEquals(Match.State.NOT_STARTED, match.getState());
+        }
     }
 
 }
