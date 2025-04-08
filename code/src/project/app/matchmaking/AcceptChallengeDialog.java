@@ -11,18 +11,25 @@ import java.net.URL;
 
 public class AcceptChallengeDialog extends AbstractDialog<Boolean> {
     private URL resource;
-    private User opponent;
-    private MatchManager.GameType gameType;
-    @FXML private Button acceptButton;
-    @FXML private Button denyButton;
     @FXML private Label profileImage;
+    @FXML private Label challengerName;
+    @FXML private Label gameName;
 
 
     public AcceptChallengeDialog(Stage stage, User opponent, MatchManager.GameType game) {
         super(stage, "challengeDialog.fxml");
-        this.opponent = opponent;
-        this.gameType = game;
-        profileImage.setGraphic(null);
+
+        // Set game name
+        if (game == MatchManager.GameType.TIC_TAC_TOE) {
+            this.gameName.setText("Tic-Tac-Toe");
+        } else if (game == MatchManager.GameType.CONNECT4) {
+            this.gameName.setText("Connect4");
+        } else if (game == MatchManager.GameType.CHESS) {
+            this.gameName.setText("Chess");
+        }
+
+        this.profileImage.setStyle("-fx-background-image:url(../../../../resources/images/avatars/bent_neck_goose.png)");
+        this.challengerName.setText(opponent.getUsername());
     }
 
     @FXML
@@ -46,4 +53,5 @@ public class AcceptChallengeDialog extends AbstractDialog<Boolean> {
     public URL getResource() {
         return resource;
     }
+
 }

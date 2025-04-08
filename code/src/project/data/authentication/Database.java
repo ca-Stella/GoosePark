@@ -288,6 +288,20 @@ public class Database {
                         (String)userID);
 
                 user.setAccountLockedStatus((boolean)resp.get("locked_out"));
+                user.setElo(MatchManager.GameType.CHESS, (int) (long) resp.get("CHE_elo"));
+                user.setElo(MatchManager.GameType.CONNECT4, (int) (long) resp.get("CT4_elo"));
+                user.setElo(MatchManager.GameType.TIC_TAC_TOE, (int) (long) resp.get("TTT_elo"));
+                user.setLoginStatus((boolean)resp.get("isLoggedin"));
+                switch ((String)resp.get("currentAvatar")){
+                    case "GOOSE_TOKEN_BLUE": user.setProfileAvatar(ProfileAvatar.GOOSE_TOKEN_BLUE);
+                    case "GOOSE_KNIFE": user.setProfileAvatar(ProfileAvatar.GOOSE_KNIFE);
+                    case "GOOSE_GLASSES": user.setProfileAvatar(ProfileAvatar.GOOSE_GLASSES);
+                    case "BLUSHY": user.setProfileAvatar(ProfileAvatar.BLUSHY);
+                    case "BENT_NECK_GOOSE_BLUSH": user.setProfileAvatar(ProfileAvatar.BENT_NECK_GOOSE_BLUSH);
+                    case "BENT_NECK_GOOSE": user.setProfileAvatar(ProfileAvatar.BENT_NECK_GOOSE);
+                    default: user.setProfileAvatar(ProfileAvatar.GOOSE_TOKEN_BLUE);
+                }
+                user.setNumberOfLoginAttempts(((Long) resp.get("numberOfLoginAttempts")).intValue());
                 user.setElo(MatchManager.GameType.CHESS, ((Long) resp.get("CHE_elo")).intValue());
                 user.setElo(MatchManager.GameType.CONNECT4, ((Long) resp.get("CT4_elo")).intValue());
                 user.setElo(MatchManager.GameType.TIC_TAC_TOE, ((Long) resp.get("TTT_elo")).intValue());

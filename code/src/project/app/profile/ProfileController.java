@@ -81,6 +81,7 @@ public class ProfileController extends ListeningWindowController {
 	private void onAddFriend() {
 		profileButton.setText("Remove Friend");
 		profileButton.setOnAction(event -> onRemoveFriend());
+		Client.sendFriendRequest(new Client.FriendRequest(Client.getUser().getUserID(), user.getUserID()));
 		// TODO: add the friend to friends list and update the database and refresh the friendsListView
 	}
 
@@ -93,7 +94,6 @@ public class ProfileController extends ListeningWindowController {
 
 	@FXML
 	private void onLogOut() {
-		// TODO: set the player status to offline
 		Client.logoutUser();
 
 	}
