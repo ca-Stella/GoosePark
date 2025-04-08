@@ -57,8 +57,8 @@ public class MatchTest {
         testUser1.logOut();
         testUser2.logOut();
 
-        Database.deleteUserFromDB(testUser1ID);
-        Database.deleteUserFromDB(testUser2ID);
+        // Database.deleteUserFromDB(testUser1ID);
+        // Database.deleteUserFromDB(testUser2ID);
     }
 
     @Test
