@@ -9,6 +9,7 @@ import project.*;
 import project.data.matchmaking.MatchManager;
 
 import java.net.ServerSocket;
+import java.util.HashSet;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -151,5 +152,28 @@ public class ClientTest {
         Client.ChallengeRequest challengeRequest = new Client.ChallengeRequest(user.getUserID(),"123123", MatchManager.GameType.TIC_TAC_TOE);
         boolean response = Client.createMatchRequest(challengeRequest);
         assertEquals(false, response);
+    }
+
+    @Test
+    public void sendChatMessage_validMessage_returnsTrue() {
+        // register and connect sender
+        User sender = RegisterUser.registerAccount("Sender", "sender@example.com", "Password1!");
+        Client.connectToServer("127.0.0.1", Server.getServerPort());
+        Client.loginUser(sender);
+
+        User recipient = RegisterUser.registerAccount("Recipient", "recipient@example.com", "Password2!");
+        Client.connectToServer("127.0.0.1", Server.getServerPort());
+        Client.loginUser(recipient);
+
+        // create chat message
+        HashSet<String> recipients = new HashSet<>();
+        recipients.add(recipient.getUserID());
+
+        Client.ChatMessage chat = new Client.ChatMessage(sender, "hey dawg!", recipients);
+
+        // send message
+        boolean result = Client.sendChatMessage(chat);
+
+        assertTrue(result, "Chat message should be successfully sent to recipient");
     }
 }
