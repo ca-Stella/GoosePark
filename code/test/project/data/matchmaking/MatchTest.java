@@ -364,6 +364,16 @@ public class MatchTest {
             assertTrue(exception.getMessage().contains("Match has already been started or completed"));
         }
 
+        @Test
+        @DisplayName("completeMatch changes state to COMPLETE")
+        void completeMatchChangesStateToComplete() throws Match.InvalidStateException {
+            match.setState(Match.State.IN_PROGRESS);
+
+            boolean result = match.completeMatch(testUser1.getUserID());
+            assertTrue(result);
+            assertEquals(Match.State.COMPLETE, match.getState());
+        }
+
     }
 
 }
