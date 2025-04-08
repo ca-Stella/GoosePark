@@ -3,7 +3,7 @@
     src: url("assets/fonts/DoctorSoosBold.ttf");
 }
 
-* {
+.root  {
    -fx-menu-button-color: rgba(209, 235, 235, 1);
    -fx-menu-button-color-hover: rgba(70, 147, 147, 1);
     -fx-menu-button-text-color-hover: white;
@@ -13,11 +13,6 @@
     -fx-play-options-button-color: rgba(239, 242, 255, 1);
     -fx-play-options-button-color-hover: rgba(135, 144, 185, 1);
     -fx-play-options-button-text-color-hover: white;
-    -fx-font-family: "Doctor Soos Bold";
-
-}
-
-.root {
     -fx-font-family: "Doctor Soos Bold";
 }
 

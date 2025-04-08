@@ -11,6 +11,8 @@ import project.app.profile.ProfileButton;
 import project.app.authentication.LogoutButton;
 import project.app.profile.ProfileSearchController;
 import project.app.profile.ProfileController;
+import project.data.authentication.User;
+import project.net.Client;
 
 /**
  * MainMenuController
@@ -28,18 +30,18 @@ public class MainMenuController extends ListeningWindowController {
 	@FXML private Button profileButton;
 	@FXML private Button viewLeaderboardButton;
 	// get the user from the Client
+	private User user;
 
 	public MainMenuController(Stage stage) {
 		super(stage, "main-menu.fxml");
-
+		this.user = Client.getUser();
 
 	}
 
 	@Override
 	protected void initialize() {
-		profileButton = (Button) new ProfileButton(getStage(), null).load();
+		profileButton = (Button) new ProfileButton(getStage(), user).load();
 		profilePane.getChildren().add(profileButton);
-//		profileButton = (Button) new ProfileButton(getStage(), Client.getUser()).load();
 		logoutButton = (Button) new LogoutButton(getStage()).load();
 		logoutPane.getChildren().add(logoutButton);
 	}
