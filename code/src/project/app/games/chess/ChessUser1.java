@@ -26,17 +26,17 @@ public class ChessUser1 extends Application implements Observer {
     public void start(Stage stage) throws Exception {
         this.stage = stage;
         Client.addObserver(this);
-//        User user1 = Database.readUserFromDBWithEmail("sillygoose5@hotmail.com");
+        User user1 = Database.readUserFromDBWithEmail("cutegoose1@gmail.com");
 //        User user2 = Database.readUserFromDBWithEmail("cute.goose5@gmail.com");
-//        if (user1 == null) {
-//            try {
-//                user1 = RegisterUser.registerAccount("SillyGoose5", "sillygoose5@hotmail.com", "Sillygoose5!");
-//                Database.updateUserInfoDB(user1);
-//            } catch (Exception e) {
-//                System.out.println(e.getMessage());
-//                return;
-//            }
-//        }
+        if (user1 == null) {
+            try {
+                user1 = RegisterUser.registerAccount("CuteGoose", "cutegoose1@gmail.com", "Passowrd123!");
+                Database.updateUserInfoDB(user1);
+            } catch (Exception e) {
+                System.out.println(e.getMessage());
+                return;
+            }
+        }
 //        if (user2 == null) {
 //            try {
 //                user2 = RegisterUser.registerAccount("CuteGoose5", "cute.goose5@gmail.com", "Cutegoose5!");
@@ -47,7 +47,7 @@ public class ChessUser1 extends Application implements Observer {
 //            }
 //        }
 //        Client.loginUser(user1);
-        User user1 = RegisterUser.registerAccount("CuteGoose", "cutegoose1@gmail.com", "Passowrd123!");
+        //User user1 = RegisterUser.registerAccount("CuteGoose", "cutegoose1@gmail.com", "Passowrd123!");
         Client.loginUser(user1);
         ChatController controller = new ChatController(stage, user1.getUserID());
         controller.start();

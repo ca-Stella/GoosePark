@@ -471,6 +471,7 @@ public class ChessBoard extends AbstractBoard {
          if (move instanceof ChessMove pieceMove) {
             if(pieceMove.promotion){
                 chessGameLogic.replacePawn(this, board.get(pieceMove.startX).get(pieceMove.startY).getPiece(), pieceMove.promotionType);
+                System.out.println("THIS IS THE NEW PIECE" + pieceMove.promotionType);
             }
             // flip the move received so we the move will be made from the top.
             flipBoard();
