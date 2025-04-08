@@ -256,4 +256,29 @@ public class MatchTest {
         }
     }
 
+    @Nested
+    @DisplayName("State Management Tests")
+    class StateManagementTests {
+
+        private Match match;
+
+        @BeforeEach
+        void setUp() throws Match.GameIDExistsException {
+            match = new Match(validGameID, validPlayers);
+        }
+
+        @Test
+        @DisplayName("setState changes state correctly")
+        void setStateChangesStateCorrectly() throws Match.InvalidStateException {
+            assertEquals(Match.State.NOT_STARTED, match.getState());
+
+            match.setState(Match.State.IN_PROGRESS);
+            assertEquals(Match.State.IN_PROGRESS, match.getState());
+
+            match.setState(Match.State.COMPLETE);
+            assertEquals(Match.State.COMPLETE, match.getState());
+        }
+
+    }
+
 }
