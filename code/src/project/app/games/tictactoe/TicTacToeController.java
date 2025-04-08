@@ -81,7 +81,7 @@ public class TicTacToeController extends AbstractGameController {
             System.out.println("get starting player: " + this.match.getStartingPlayer());
             System.out.println("get starting player id: " + this.match.getStartingPlayer().getUserID());
             disableAllButtons(false);
-        } else {
+        } else { 
             disableAllButtons(true);
             showMessage("Opponent's turn!", "purple");
             ttt.setStyle("-fx-background-color: rgb(225,246,250)");
