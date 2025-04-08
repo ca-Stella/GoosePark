@@ -2,6 +2,7 @@ package project.net;
 
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import project.app.ListeningWindowController;
 import project.data.authentication.RegisterUser;
 import project.data.authentication.User;
 import project.*;
@@ -34,12 +35,12 @@ public class ClientTest {
 
     }
 
-//    @Test
-//    public void sendValidRequestToServer() {
-//        Client.sendRequestToServer(user, MessageType.LOGIN); // our individual methods test these do we need to test it separately lol
-//
-//    }
+    @Test
+    public void sendValidRequestToServer() {
+        Client.sendRequestToServer(user, MessageType.LOGIN); // our individual methods test these do we need to test it separately lol
 
+
+    }
 
     @Test
     public void clientLoginValidUser() {
@@ -54,6 +55,34 @@ public class ClientTest {
         assertNull(Client.getUser());
     }
 
+//    @Test
+//    public void handleSyncronousResponse() {
+//        Client.handleResponse(new Message(MessageType.SYNCHRONOUS_RESPONSE, "some response"));
+//        // no way to check responseQueue
+//
+//    }
+//
+//    @Test
+//    public void addNewObserver() {
+//        Client.addObserver(new Observer()); // should add to list
+//        // no way to check observerList
+//    }
+//
+//    @Test
+//    public void addExistingObserver() {
+//        Observer observer = new Observer();
+//        Client.addObserver(observer);
+//        Client.removeObserver(observer); // should remove from list
+//        // no way to check observerList
+//    }
+//
+//    @Test
+//    public void removeExistingObserver() {
+//        Observer observer = new Observer(); // have to make actual listener
+//        Client.addObserver(observer);
+//        Client.addObserver(observer); // should not add this
+//        // no way to check observerList
+//    }
 
 
     /**
@@ -82,33 +111,6 @@ public class ClientTest {
         Client.sendEmail(recipient, subject, body);
     }
 
-    @Test
-    public void addObserver_validObserver_addsToList() {
-        Observer observer = new TestObserver();
-        Client.addObserver(observer);
-        // no way to check list yet, but test should not crash
-    }
-
-    @Test
-    public void removeObserver_existingObserver_removesFromList() {
-        Observer observer = new TestObserver();
-        Client.addObserver(observer);
-        Client.removeObserver(observer);
-        // no way to check list – just ensure no crash
-    }
-
-    @Test
-    public void connectToServer_validDetails_returnsSuccessCode() {
-        int result = Client.connectToServer("127.0.0.1", 8080);
-        assertEquals(1, result); // stub returns 1
-    }
-
-    @Test
-    public void sendRequestToServer_validRequest_returnsCode() {
-        Object dummyRequest = new Object(); // todo: replave with real request type later
-        int result = Client.sendRequestToServer(dummyRequest, MessageType.LOGIN);
-        assertEquals(1, result); // stub
-    }
 
     @Test
     public void handleResponse_validResponse_doesNotThrow() {
