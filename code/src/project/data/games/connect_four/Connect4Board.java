@@ -530,7 +530,7 @@ public class Connect4Board extends AbstractBoard {
 
                     // Copy the chip and player to the new position
                     ChipType chip = getTile(row, col).getChip();
-                    boolean isPlayer;
+                    Boolean isPlayer;
                     if (getTile(row, col).getPlayer() == null || getTile(row, col).getPlayer() == false) {
                         isPlayer = false;
                     } else {
@@ -543,7 +543,7 @@ public class Connect4Board extends AbstractBoard {
             }
 
             // Update the original board with the rotated board
-        boolean isPlayer;
+        Boolean isPlayer;
             for (int row = 0; row < size; row++) {
                 for (int col = 0; col < size; col++) {
                     ChipType chip = rotatedBoard[row][col].getChip();
@@ -628,7 +628,7 @@ public class Connect4Board extends AbstractBoard {
         }
 
     }
-    public void dropChipAnimation(int col,ChipType chipType,boolean isPlayer,boolean isUnpack){
+    public void dropChipAnimation(int col,ChipType chipType,Boolean isPlayer,boolean isUnpack){
         int row = getDropRow(col);
         dropChipAnimation(-1,-1,row,col,chipType,isPlayer,false,isUnpack);
     }
@@ -638,7 +638,7 @@ public class Connect4Board extends AbstractBoard {
      * @param chipType
      * @param isPlayer
      */
-    public void dropChipAnimation(int col,ChipType chipType,boolean isPlayer){
+    public void dropChipAnimation(int col,ChipType chipType,Boolean isPlayer){
             int row = getDropRow(col);
             dropChipAnimation(row,col,chipType,isPlayer);
     }
@@ -650,7 +650,7 @@ public class Connect4Board extends AbstractBoard {
      * @param chipType
      * @param isPlayer
      */
-    public void dropChipAnimation(int end_row,int end_col, ChipType  chipType, boolean isPlayer){
+    public void dropChipAnimation(int end_row,int end_col, ChipType  chipType, Boolean isPlayer){
         dropChipAnimation(-1,-1,end_row,end_col,chipType,isPlayer,false,false);
     }
     /***
@@ -663,7 +663,7 @@ public class Connect4Board extends AbstractBoard {
      * @param isPlayer  enables player resources, if false enables opponent resources.
      * @param isGravityAnimation used to disable pakcing of Actions.
      */
-    public void dropChipAnimation(int str_row,int str_col,int end_row,int end_col, ChipType  chipType, boolean isPlayer,boolean isGravityAnimation, boolean isUnpack) {
+    public void dropChipAnimation(int str_row,int str_col,int end_row,int end_col, ChipType  chipType, Boolean isPlayer,boolean isGravityAnimation, boolean isUnpack) {
         ImageView fallingChip;
 
         if (isPlayer) {
@@ -854,7 +854,7 @@ public class Connect4Board extends AbstractBoard {
      * @param chip     the type of chip being dropped
      * @param isPlayer true if the chip belongs to the player; false if opponent
      */
-    public void dropPiece(int col, ChipType chip, boolean isPlayer){
+    public void dropPiece(int col, ChipType chip, Boolean isPlayer){
         if (chip != ChipType.GRAVITY) {
             int row = getDropRow(col);
             if (row != -1) {
@@ -876,7 +876,7 @@ public class Connect4Board extends AbstractBoard {
      * @param col      the column index to place the gravity chip
      * @param isPlayer true if the chip belongs to the player; false if opponent
      */
-    public void placeGravityChip(int row, int col, boolean isPlayer){
+    public void placeGravityChip(int row, int col, Boolean isPlayer){
         if (getTile(row, col).isEmpty()) {
             setTile(row, col, ChipType.GRAVITY, isPlayer);
             packLastMove(Action.GRAVITY_CHIP, row, col);
@@ -925,7 +925,7 @@ public class Connect4Board extends AbstractBoard {
      * @param c chipType
      * @param isPlayer  player or opponent?
      */
-    public void setTile(int row, int col,ChipType c,boolean isPlayer) {
+    public void setTile(int row, int col,ChipType c,Boolean isPlayer) {
 
        Connect4Tile tile = getTile(row,col);
        tile.setChip(c,isPlayer);
@@ -980,7 +980,7 @@ public class Connect4Board extends AbstractBoard {
      * @param bombCol the column index where the bomb chip is currently placed
      */
 
-    public void triggerBomb(int bombRow, int bombCol,boolean isPlayer){
+    public void triggerBomb(int bombRow, int bombCol,Boolean isPlayer){
         //1. handle explosion --> remove/clear chips in radius around bomb 3x3 area
         /*
         C N C       [-1 , -1] [-1, 0] [-1, 1]
@@ -1033,7 +1033,7 @@ public class Connect4Board extends AbstractBoard {
      * @param chip the type of chip placed
      * @param isPlayer true if placed by the player, false if by opponent
      */
-    protected void triggerSpecialChip(int row, int col, ChipType chip, boolean isPlayer){
+    protected void triggerSpecialChip(int row, int col, ChipType chip, Boolean isPlayer){
         //trigger bomb if placed chip was bomb
         if (chip == ChipType.BOMB) {
             triggerBomb(row, col, isPlayer);

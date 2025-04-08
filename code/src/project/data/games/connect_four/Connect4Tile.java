@@ -99,9 +99,17 @@ public class Connect4Tile {
         //keep player updated whenever you set a piece
         this.isPlayer = isPlayer;
         //select the collection of images to be used.
-        Map<ChipType, Image> catalog = isPlayer ?  player_imgs : opponent_imgs;     //TODO makes this not null for testing
+        Map<ChipType, Image> catalog;
+        //support false or null
+        if(isPlayer == null || !isPlayer){
+            catalog = opponent_imgs;
+        }
+        else{
+            catalog = player_imgs;
+        }
+
         this.chip = chip;
-        if(isPlayer) {
+        if(isPlayer != null && isPlayer) {
             switch (chip) {
                 case GREEN -> chip_view.setImage(catalog.get(ChipType.GREEN));
                 case BOMB -> chip_view.setImage(catalog.get(ChipType.BOMB));

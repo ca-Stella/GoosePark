@@ -126,12 +126,12 @@ public class Connect4Controller extends AbstractGameController {
                             if (selectedChip != ChipType.GRAVITY) {
                                 int dropRow = game.getBoard().getDropRow(finalCol);
                                 if (dropRow != -1) {
-                                    game.getBoard().getTile(dropRow, finalCol).setChip(ChipType.HOLLOW, false);
+                                    game.getBoard().getTile(dropRow, finalCol).setChip(ChipType.HOLLOW, null);
                                 }
                             } else {
                                 //hover for grav chip
                                 if (tile.getChip() == ChipType.NONE) {
-                                    tile.setChip(ChipType.HOLLOW, false);
+                                    tile.setChip(ChipType.HOLLOW, null);
                                 }
                             }
 
@@ -148,7 +148,7 @@ public class Connect4Controller extends AbstractGameController {
                             for (int r = 0; r < game.getBoard().getBoardSize(); r++) {
                                 Connect4Tile t = game.getBoard().getTile(r, finalCol);
                                 if (t.getChip() == ChipType.HOLLOW) {
-                                    t.setChip(ChipType.NONE, false);
+                                    t.setChip(ChipType.NONE, null);
                                 }
 
                                 //remove column highlight
