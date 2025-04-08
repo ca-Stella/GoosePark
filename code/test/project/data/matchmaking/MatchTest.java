@@ -315,4 +315,23 @@ public class MatchTest {
 
     }
 
+    @Nested
+    @DisplayName("Match Operation Tests")
+    class MatchOperationTests {
+
+        private Match match;
+
+        @BeforeEach
+        void setUp() throws Match.GameIDExistsException {
+            match = new Match(validGameID, validPlayers);
+        }
+
+        @Test
+        @DisplayName("isValid returns true for valid match")
+        void isValidReturnsTrueForValidMatch() {
+            assertTrue(match.isValid());
+        }
+
+    }
+
 }
