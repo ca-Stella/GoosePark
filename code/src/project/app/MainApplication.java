@@ -21,6 +21,9 @@ import java.io.IOException;
  * @author Fred Dilger
  */
 public class MainApplication extends Application {
+
+	static private boolean isConnectedToServer;//Used to check if the client is connected to the server
+
 	@Override
 	public void start(Stage stage) throws IOException {
 		// start at the login screen
@@ -34,7 +37,12 @@ public class MainApplication extends Application {
 	}
 
 	public static void main(String[] args) {
-		Client.connectToServer("127.0.0.1", Server.getServerPort());
+		isConnectedToServer = Client.connectToServer("127.0.0.1", Server.getServerPort());
 		launch(args);
 	}
+
+	static public boolean getConnection(){
+		return isConnectedToServer;
+	}
+
 }
