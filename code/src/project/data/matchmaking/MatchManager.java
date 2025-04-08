@@ -244,7 +244,7 @@ public class MatchManager {
      * @throws Match.GameIDExistsException if the game ID already exists
      */
     public String createMatch(GameType gameType, User player1, User player2) throws Match.GameIDExistsException {
-        if ((gameType != null) && (player1 != null) && (player2 != null)) {
+        if ((gameType != null) && (player1 != null) && (player2 != null) && (!player1.equals(player2))) {
             // Generate a unique game ID based on the game type
             String gameID = generateGameID(gameType);
 
@@ -256,7 +256,7 @@ public class MatchManager {
             addMatch(newMatch);
 
             return gameID;
-        } else throw new NullPointerException("parameters cannot be null");
+        } else throw new NullPointerException("Parameters cannot be null or equal");
     }
 
     /**
