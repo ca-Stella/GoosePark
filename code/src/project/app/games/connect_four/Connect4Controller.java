@@ -16,6 +16,9 @@ import javafx.scene.layout.GridPane;
 import project.data.games.connect_four.Connect4GameLogic;
 import project.data.matchmaking.Match;
 import project.net.Client;
+import project.net.Message;
+import project.net.MessageType;
+import project.net.Server;
 
 import java.io.IOException;
 import java.util.Map;
@@ -44,6 +47,8 @@ public class Connect4Controller extends AbstractGameController {
     //counters amount for special buttons
     private int bombChipsLeft = 2;
     private int gravityChipsLeft = 1;
+
+    private String packet;//mover from server
 
 
     //This controls ui enabled during turn.
@@ -77,13 +82,28 @@ public class Connect4Controller extends AbstractGameController {
         c4GridPane.setVgap(0);
         c4GridPane.setHgap(0);
         c4GridPane.setPadding(Insets.EMPTY);
-
         selectedChip = ChipType.GREEN;
         initGameControls();
         //disable ui
+
         ui_enabled = false;
         setUI(ui_enabled);
-        game.playTurn();//does nothing for now
+
+        if(isPlayersTurn()){
+            setUI(true);
+        }
+        else{
+            //disable ui... Wait until p1 completes turn
+            setUI(true);
+        }
+        game.startGame();
+        startGame();
+    }
+
+    private void startGame(){
+
+
+
     }
     //@Override
     protected void initialize(){
@@ -91,7 +111,6 @@ public class Connect4Controller extends AbstractGameController {
         game.getBoard().setGridPane(c4GridPane);
         game.getBoard().setBoardImgView(boardImgView);
         generateGame();
-
     }
 
     /****
@@ -137,7 +156,7 @@ public class Connect4Controller extends AbstractGameController {
                                     t.setChip(ChipType.NONE, true);
                                 }
 
-                                //remove column highluigt
+                                //remove column highlight
                                 t.getStackPane().setStyle("-fx-background-color: transparent;");
                             }
                         }
@@ -151,6 +170,7 @@ public class Connect4Controller extends AbstractGameController {
                             if (selectedChip == ChipType.GRAVITY) {
                                 setUI(false);
                                 game.getBoard().placeGravityChip(finalRow, finalCol, true);
+                                Client.sendMove(game.getBoard().packedMove());
                                 gravityChipsLeft--;
                                 gravityChipCounter.setText(String.valueOf(gravityChipsLeft));
 
@@ -163,6 +183,9 @@ public class Connect4Controller extends AbstractGameController {
                                 if (selectedChip != ChipType.NONE) {
                                     setUI(false);
                                     game.getBoard().dropPiece(finalCol, selectedChip, true);
+                                        //Client.sendMove(game.getBoard().packedMove());
+
+
                                     if (selectedChip == ChipType.BOMB) {
                                         bombChipsLeft--;
                                         bombChipCounter.setText(String.valueOf(bombChipsLeft));
@@ -198,7 +221,7 @@ public class Connect4Controller extends AbstractGameController {
     public void buttPressed1(){
 
         //board.applyGravityRotation();
-        game.getBoard().dropChipAnimation(2,2,4,2,ChipType.RED,false,true);
+        game.getBoard().dropChipAnimation(2,2,4,2,ChipType.RED,false,true,true);
         //board.dropChipAnimation(1,1,4,1,ChipType.RED,false,true);
         //board.dropChipAnimation(3,3,6,3,ChipType.RED,false,true);
         //board.dropChipAnimation(2,6,4,6,ChipType.RED,false,true);
@@ -246,11 +269,34 @@ public class Connect4Controller extends AbstractGameController {
 
     }
 
+    /***
+     * Instead fo playing a chip, gravity is changed, if gravity is not "DOWN" animation will be played.
+     */
     public void spinButtonPressed(){
         selectedChip = ChipType.NONE;
-        game.getBoard().setGravity(Direction.values()[(int) (Math.random() * 4)]);
+        int gravity =(int) (Math.random() * 4);
+        game.getBoard().setGravity(Direction.values()[gravity]);
         game.getBoard().packLastMove(Action.GRAVITY_CHANGE,0,0);
-        //TODO: run gravity animation.
+        game.getBoard().applyGravityRotation(Direction.values()[gravity]);
+        //end turn
+        setUI(false);
+        //send packed move to server
+        Client.sendMove(game.getBoard().packedMove());
+    }
+
+    @Override
+    public void update(Message message){
+         super.update(message);
+         if(message.type == MessageType.RECEIVE_MOVE){
+
+             String packet = String.valueOf(message.data);
+             //play the move received
+             game.getBoard().unpackMove(packet);
+             //enable UI
+            setUI(true);
+         }
+
+
     }
 
 

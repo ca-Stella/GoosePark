@@ -17,6 +17,7 @@ import javafx.scene.paint.Color;
 import javafx.util.Duration;
 
 import project.data.games.AbstractBoard;
+import project.net.Client;
 
 import java.util.*;
 
@@ -26,7 +27,17 @@ public class Connect4Board extends AbstractBoard {
     private final Connect4Tile[][] board = new Connect4Tile[size][size];
     private final int ROWS = size;
     private final int COLS = size;
+
+    public Map<ChipType, Image> getPlayerChips() {
+        return playerChips;
+    }
+
     private final Map<ChipType,Image> playerChips = new HashMap<ChipType, Image>();
+
+    public Map<ChipType, Image> getOpponentChips() {
+        return opponentChips;
+    }
+
     private final Map<ChipType,Image> opponentChips = new HashMap<>();
 
     public GridPane getGridPane() {
@@ -270,7 +281,7 @@ public class Connect4Board extends AbstractBoard {
 
                 y = Integer.parseInt(move_con[1]);//col
                 if(!isColumnFull(y)) {
-                    dropChipAnimation(y, ChipType.RED, false);
+                    dropChipAnimation(y, ChipType.RED, false,true);
                 }
 
             }
@@ -278,7 +289,7 @@ public class Connect4Board extends AbstractBoard {
 
                 y = Integer.parseInt(move_con[1]);//col
                 if(!isColumnFull(y)) {
-                    dropChipAnimation(y, ChipType.BOMB, false);
+                    dropChipAnimation(y, ChipType.BOMB, false,true);
                 }
             }
 
@@ -584,7 +595,7 @@ public class Connect4Board extends AbstractBoard {
                     System.out.println(board[row][col].getRow() + " " + board[row][col].getCol() +  "Player: " +board[row][col].getPlayer().toString());
                     //do not animate chips which are already at the bottom
                     if(row != end_row) {
-                        dropChipAnimation(row, col, end_row, col, board[row][col].getChip(), board[row][col].getPlayer(), true);
+                        dropChipAnimation(row, col, end_row, col, board[row][col].getChip(), board[row][col].getPlayer(), true,false);
                     }
                     else{board[end_row][col].getStackPane().getChildren().get(1).setVisible(true);}
 
@@ -595,7 +606,10 @@ public class Connect4Board extends AbstractBoard {
         }
 
     }
-
+    public void dropChipAnimation(int col,ChipType chipType,boolean isPlayer,boolean isUnpack){
+        int row = getDropRow(col);
+        dropChipAnimation(-1,-1,row,col,chipType,isPlayer,false,isUnpack);
+    }
     /**
      * drop chip animation for when you just require the column
      * @param col
@@ -615,7 +629,7 @@ public class Connect4Board extends AbstractBoard {
      * @param isPlayer
      */
     public void dropChipAnimation(int end_row,int end_col, ChipType  chipType, boolean isPlayer){
-        dropChipAnimation(-1,-1,end_row,end_col,chipType,isPlayer,false);
+        dropChipAnimation(-1,-1,end_row,end_col,chipType,isPlayer,false,false);
     }
     /***
      * Animate Chip from start to end location.
@@ -627,7 +641,7 @@ public class Connect4Board extends AbstractBoard {
      * @param isPlayer  enables player resources, if false enables opponent resources.
      * @param isGravityAnimation used to disable pakcing of Actions.
      */
-    public void dropChipAnimation(int str_row,int str_col,int end_row,int end_col, ChipType  chipType, boolean isPlayer,boolean isGravityAnimation) {
+    public void dropChipAnimation(int str_row,int str_col,int end_row,int end_col, ChipType  chipType, boolean isPlayer,boolean isGravityAnimation, boolean isUnpack) {
         ImageView fallingChip;
 
         if (isPlayer) {
@@ -702,34 +716,45 @@ public class Connect4Board extends AbstractBoard {
                     parent.getChildren().remove(fallingChip);
                     //set chip
                     board[end_row][end_col].setChip(chipType, isPlayer);
-                    if (!isGravityAnimation) {
+                    if (!isGravityAnimation && !isUnpack) {
                         Action a = Action.DEFAULT;
                         switch (chipType) {
                             case BOMB -> {
                                 a = Action.BOMB;
                                 packLastMove(a, end_row, end_col);
+                                Client.sendMove(packedMove());
                             }
                             case GRAVITY -> {
                                 a = Action.GRAVITY_CHIP;
                                 packLastMove(a, end_row, end_col);
+                                Client.sendMove(packedMove());
                             }
                             case HOLLOW -> {
                             }
                             default -> {
                                 a = Action.DEFAULT;
                                 packLastMove(a, end_row, end_col);
+                                Client.sendMove(packedMove());
+
                             }
                         }
 
-                    //ALL SPECIAL CHIPS CAN GO HERE
-                    switch (chipType) {
-                        case BOMB -> {
-                            triggerSpecialChip(end_row, end_col, chipType, isPlayer);
+                        switch (chipType) {
+                            case BOMB -> {
+                                triggerSpecialChip(end_row, end_col, chipType, isPlayer);
+                            }
                         }
-                    }
 
                     } else {
                         board[end_row][end_col].getStackPane().getChildren().get(1).setVisible(true);
+                    }
+                    if(isUnpack) {
+                        //ALL SPECIAL CHIPS CAN GO HERE
+                        switch (chipType) {
+                            case BOMB -> {
+                                triggerSpecialChip(end_row, end_col, chipType, isPlayer);
+                            }
+                        }
                     }
 
                 });
