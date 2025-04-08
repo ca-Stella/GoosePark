@@ -59,7 +59,7 @@ public class ProfileSearchController extends ListeningWindowController {
 	@Override
 	protected void initialize() {
 		users = Database.readAllUsersFromDB();
-		profileButton = (Button) new ProfileButton(getStage(), null).load();
+		profileButton = (Button) new ProfileButton(getStage(), Client.getUser()).load();
 		//		profileButton = (Button) new ProfileButton(getStage(), Client.getUser()).load();
 		profilePane.getChildren().add(profileButton);
 		logoutButton = (Button) new LogoutButton(getStage()).load();
