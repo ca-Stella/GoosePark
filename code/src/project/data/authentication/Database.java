@@ -305,7 +305,7 @@ public class Database {
 
                 ArrayList<String> historyList = (ArrayList<String>) resp.get("history");
                 for (String game : historyList) {
-                    String[] historySplit = game.split("|");
+                    String[] historySplit = game.split("\\|");
 
                     GameData.GameResult gameResult = null;
 
