@@ -309,7 +309,7 @@ public class MatchManagerTest {
 
     /**
      * @author Hayden Dusyk
-     * Tests that the updateMatchStatus, updates the status of the match with target gameID.
+     * Tests that the updateMatchStatus updates the status of the match with target gameID.
      */
     @Test
     void updateMatchStatusTest1() throws Match.GameIDExistsException, Match.InvalidStateException {
@@ -321,7 +321,20 @@ public class MatchManagerTest {
         assertEquals(testMatchManager.getMatch(gameID).getState(), COMPLETE);
     }
 
-
+    /**
+     * @author Hayden Dusyk
+     * Tests that the updateMatchStatus updates the status of the match with target gameID, but with multiple active matches.
+     */
+    @Test
+    void updateMatchStatusTest2() throws Match.GameIDExistsException, Match.InvalidStateException {
+        String gameID1 = testMatchManager.createMatch(CHESS, player1, player2);
+        assertEquals(testMatchManager.getMatch(gameID1).getState(), NOT_STARTED);
+        String gameID2 = testMatchManager.createMatch(CHESS, player1, player2);
+        assertEquals(testMatchManager.getMatch(gameID2).getState(), NOT_STARTED);
+        testMatchManager.updateMatchStatus(gameID1, IN_PROGRESS);
+        assertEquals(testMatchManager.getMatch(gameID2).getState(), NOT_STARTED);
+        assertEquals(testMatchManager.getMatch(gameID1).getState(), IN_PROGRESS);
+    }
 
 }
 
