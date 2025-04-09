@@ -1,6 +1,7 @@
 package project.data.chess;
 
 
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -8,15 +9,13 @@ import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.RowConstraints;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import project.data.games.chess.*;
 import project.data.matchmaking.Match;
 
 import java.util.ArrayList;
 import java.util.Vector;
+import java.util.concurrent.CountDownLatch;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -62,6 +61,17 @@ public class TestPiece {
             grid.getRowConstraints().add(rowConst);
         }
         return grid;
+    }
+
+    @BeforeAll
+    public static void initJFX() throws InterruptedException {
+        // Only run Platform.startup once.
+        final CountDownLatch latch = new CountDownLatch(1);
+        Platform.startup(() -> {
+            // no-op
+            latch.countDown();
+        });
+        latch.await();
     }
 
     @BeforeEach
