@@ -216,7 +216,7 @@ public class LeaderboardManagerTest {
         users.add(p3);
         testLeaderboardManager.sortLeaderboardByWins(MatchManager.GameType.CHESS);
         ArrayList<User> leaderboardReturned = testLeaderboardManager.getLeaderboardUsers();
-
+        assertEquals(users.size(), leaderboardReturned.size());
         for (int i = 0; i < users.size(); i++) {
             assertEquals(users.get(i), leaderboardReturned.get(i));
         }
@@ -235,7 +235,7 @@ public class LeaderboardManagerTest {
         testLeaderboardManager.sortLeaderboardByWins(MatchManager.GameType.CHESS);
         testLeaderboardManager.setAscendingTrue();
         ArrayList<User> leaderboardReturned = testLeaderboardManager.getLeaderboardUsers();
-
+        assertEquals(users.size(), leaderboardReturned.size());
         for (int i = 0; i < users.size(); i++) {
             assertEquals(users.get(i), leaderboardReturned.get(i));
         }
