@@ -107,6 +107,9 @@ public abstract class AbstractGameController extends ListeningWindowController {
 	 * @param winner The user that has won the game, null if there is a tie.
 	 */
 	protected void endGame(User winner)  {
+		if (winner == null){
+			Client.endGame(match.getGameID(), null);
+		}
 		Client.endGame(match.getGameID(), winner.getUserID());
 	}
 

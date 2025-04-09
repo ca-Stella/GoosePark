@@ -153,7 +153,6 @@ public class ChallengeController extends ListeningWindowController {
             if (!match.getPlayers().contains(Client.getUser())) {
                 return;
             }
-            // TODO: we should probably make sure that the match is the same type as the one they requested but that should be implied like tf
             AbstractController controller;
             switch (gameType) {
                 case TIC_TAC_TOE -> controller = new TicTacToeController(getStage(), match);
@@ -163,6 +162,7 @@ public class ChallengeController extends ListeningWindowController {
                     return;
                 }
             }
+            this.timeoutTimer.cancel();
             switchWindow(controller);
         }
     }
@@ -176,6 +176,7 @@ public class ChallengeController extends ListeningWindowController {
 
     @FXML
     void onBack(ActionEvent event) {
+        timeoutTimer.cancel();
         switchWindow(new GameSelectMenuController(getStage()));
     }
 
