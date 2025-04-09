@@ -31,7 +31,7 @@ public class CaptchaDialog extends AbstractDialog<Boolean> {
         super(stage, "captcha-dialog.fxml");
     }
 
-    @Override
+    //@Override
     protected void initialize() {
         captcha = new Captcha2();
         Image fxImage = SwingFXUtils.toFXImage(captcha.captcha, null);
