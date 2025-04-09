@@ -7,11 +7,14 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
 
 <!--<Button layoutX="184.0" layoutY="152.0" maxHeight="32.0" maxWidth="64.0" minHeight="32.0" minWidth="64.0" mnemonicParsing="false" onAction="#onSelectTicTacToe" prefHeight="32.0" prefWidth="64.0" style="-fx-border-radius: 100; -fx-background-radius: 100; -fx-background-color: #d1ebea; -fx-border-color: transparent;" text="TICTACTOE">-->
 <!--                <font>-->
@@ -22,6 +25,20 @@
 <Scene xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
    <AnchorPane maxHeight="592.0" maxWidth="928.0" minHeight="592.0" minWidth="928.0" prefHeight="592.0" prefWidth="928.0" style="-fx-background-color: #ffffff;">
       <children>
+         <Pane fx:id="waitingPane" focusTraversable="true" prefHeight="592.0" prefWidth="928.0" style="-fx-background-color: #ffffff;" visible="false" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <children>
+               <ImageView fitHeight="420.0" fitWidth="928.0" layoutY="100.0" pickOnBounds="true" preserveRatio="true">
+                  <image>
+                     <Image url="@../../../assets/goosefight.gif" />
+                  </image>
+               </ImageView>
+               <Text layoutX="96.0" layoutY="192.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Waiting for Opponent to Accept Challenge">
+                  <font>
+                     <Font name="Doctor Soos Bold" size="48.0" />
+                  </font>
+               </Text>
+            </children>
+         </Pane>
          <VBox prefHeight="528.0" prefWidth="864.0" AnchorPane.bottomAnchor="32.0" AnchorPane.leftAnchor="32.0" AnchorPane.rightAnchor="32.0" AnchorPane.topAnchor="32.0">
             <children>
                <HBox alignment="CENTER_LEFT" maxHeight="80.0" maxWidth="864.0" minHeight="80.0" minWidth="864.0" prefHeight="80.0" prefWidth="864.0" spacing="8.0">

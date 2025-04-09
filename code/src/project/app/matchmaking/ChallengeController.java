@@ -50,11 +50,15 @@ public class ChallengeController extends ListeningWindowController {
     @FXML private Button logoutButton;
     @FXML private Button profileButton;
 
+    @FXML private Pane waitingPane;
+    @FXML private VBox mainVBox;
+
     private Timer updateTimer = new Timer();
 
     private MatchManager.GameType gameType;
     private ArrayList<HBox> matchingUserResults;
     private User selectedUser;
+    private Timer timeoutTimer = new Timer();
     ArrayList<User> users;
 
     public ChallengeController(Stage stage, MatchManager.GameType gameType) {
@@ -181,6 +185,9 @@ public class ChallengeController extends ListeningWindowController {
 
     @FXML
     void onChallengePressed(){
+        if (selectedUser == null){
+            return;
+        }
         try {
             Client.challengePlayer(new Client.ChallengeRequest(
                     Client.getUser().getUserID(),
@@ -188,11 +195,26 @@ public class ChallengeController extends ListeningWindowController {
                     gameType
             ));
 
-            //TODO handle waiting for accept
+            waitingForResponse();
             System.out.println("Player challenged!");
+
+
         } catch (NullPointerException e) {
-            System.out.println("You're null lil bro");
+            System.out.println("Client user is null.");
         }
+    }
+
+    public void waitingForResponse() {
+        mainVBox.setVisible(false);
+        waitingPane.setVisible(true);
+        timeoutTimer.schedule(new TimerTask() {
+            @Override
+            public void run() {
+                // TODO: Dialog saying that the challenge request has timed out
+                // on dialog close, return the player to the game select screen
+                Platform.runLater(() -> switchWindow(new GameSelectMenuController(getStage())));
+            }
+        }, 15000); // 15 seconds ?
     }
 
 

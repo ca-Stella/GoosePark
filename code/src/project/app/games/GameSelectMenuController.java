@@ -90,7 +90,7 @@ public class GameSelectMenuController extends ListeningWindowController {
 		if (selectedGame == null) {
 			return;
 		}
-//		Client.joinQueue(Client.getUser(), selectedGame);
+		Client.joinQueue(Client.getUser(), selectedGame);
 		switchWindow(new InQueueController(getStage(), selectedGame));
 	}
 
