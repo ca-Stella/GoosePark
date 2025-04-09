@@ -486,4 +486,31 @@ public class MatchTest {
 
     }
 
+    @Nested
+    @DisplayName("Elo Rating Tests")
+    class EloRatingTests {
+
+        private Match chessMatch;
+        private Match tttMatch;
+        private Match connect4Match;
+
+        @BeforeEach
+        void setUp() throws Match.GameIDExistsException {
+            chessMatch = new Match("CHS123", validPlayers);
+            tttMatch = new Match("TTT456", validPlayers);
+            connect4Match = new Match("CT4789", validPlayers);
+
+            // Set the matches to IN_PROGRESS
+            try {
+                chessMatch.setState(Match.State.IN_PROGRESS);
+                tttMatch.setState(Match.State.IN_PROGRESS);
+                connect4Match.setState(Match.State.IN_PROGRESS);
+            } catch (Match.InvalidStateException e) {
+                fail("Exception should not be thrown in test setup");
+            }
+        }
+    }
+
+
+
 }
