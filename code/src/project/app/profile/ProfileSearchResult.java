@@ -38,7 +38,7 @@ public class ProfileSearchResult extends AbstractController {
     }
 
     @Override
-    protected void initialize() {
+    protected void connect() {
         profileName.setText(user.getUsername());
 
         if (user.getLoginStatus()) {
