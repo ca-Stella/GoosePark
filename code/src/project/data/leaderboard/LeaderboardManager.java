@@ -29,6 +29,10 @@ public class LeaderboardManager {
 
     SortType sortType = SortType.ELO;
 
+    public LeaderboardManager() {
+        getUsersFromDB();
+        leaderboard = new ArrayList<>();
+    }
     /**
      * @author Mekyah Stephenson, Linus Yang
      * @return The list of sorted users, with the format: All Players, All Games, Elo, Descending Order.
@@ -81,10 +85,6 @@ public class LeaderboardManager {
         }
     }
 
-    public LeaderboardManager() {
-        getUsersFromDB();
-        leaderboard = new ArrayList<>();
-    }
 
     /**
      * Gets all users from the DB, made to be called when leaderboard is refreshed and upon initial creation
