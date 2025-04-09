@@ -68,7 +68,7 @@
                                                         </Button>
                                              <Button maxHeight="56.0" maxWidth="128.0" minHeight="56.0" minWidth="128.0" mnemonicParsing="false" onAction="#onCancel" prefHeight="56.0" prefWidth="128.0" styleClass="dialog-buttons" text="CANCEL">
                                                 <font>
-                                                   <Font name="Doctor Soos Bold" size="24.0" />
+                                                    <Font name="Doctor Soos Bold" size="20.0" />
                                                 </font>
                                              </Button>
                                           </children>
