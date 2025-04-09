@@ -185,4 +185,10 @@ public class ServerTest {
         boolean response = Server.handleRequest(message, user.getUserID());
         assertEquals(false, response);
     }
+
+    @Test
+    public void testHandleRequest_ChallengePlayer_ValidTarget() {
+        Client.ChallengeRequest challengeRequest = new Client.ChallengeRequest(user.getUserID(), user.getUserID(), MatchManager.GameType.TIC_TAC_TOE);
+        assertTrue(Client.challengePlayer(challengeRequest));
+    }
 }
