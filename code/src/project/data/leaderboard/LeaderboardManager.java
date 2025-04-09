@@ -67,7 +67,12 @@ public class LeaderboardManager {
     }
 
     public ArrayList<User> getLeaderboardUsers() {
-        return leaderboard;
+        if (descending) {
+            return leaderboard;
+        }
+        else {
+            return (ArrayList<User>) leaderboard.reversed();
+        }
     }
 
     /**
