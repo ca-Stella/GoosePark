@@ -11,11 +11,6 @@
 
 <AnchorPane prefHeight="592.0" prefWidth="928.0" style="-fx-background-color: #ffffff;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="project.app.matchmaking.InQueueController">
     <children>
-        <ImageView fitHeight="208.0" fitWidth="534.0" layoutX="219.0" layoutY="249.0" pickOnBounds="true" preserveRatio="true">
-            <image>
-                <Image url="@../../../assets/walkie.gif" />
-            </image>
-        </ImageView>
         <Text layoutX="163.0" layoutY="210.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Waiting for Another Player">
             <font>
                 <Font name="Doctor Soos Bold" size="64.0" />
@@ -26,6 +21,16 @@
                 <Font name="Doctor Soos Bold" size="24.0" />
             </font>
         </Button>
+      <ImageView fitHeight="115.0" fitWidth="147.0" layoutX="411.0" layoutY="205.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../../assets/dotdotdot.gif" />
+         </image>
+      </ImageView>
+      <ImageView fitHeight="285.0" fitWidth="1135.0" layoutX="-165.0" layoutY="265.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../../assets/walkie.gif" />
+         </image>
+      </ImageView>
     </children>
 
 </AnchorPane>

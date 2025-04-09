@@ -1,5 +1,6 @@
 package project.app;
 
+import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -71,7 +72,7 @@ public abstract class AbstractController {
 		try {
 			fxmlLoader.setController(this);
 			obj = fxmlLoader.load();
-			initialize();
+			connect();
 		} catch (IOException e) {
 			createErrAlert(e, "Failed to load scene");
 			return null;
@@ -85,7 +86,7 @@ public abstract class AbstractController {
 	 * Intializes extra components after the parent controller has been loaded.
 	 * @throws IOException if there is an issue loading an FXML file or connecting components.
 	 */
-	protected void initialize() throws IOException {}
+	protected abstract void connect() throws IOException;
 
 	protected void switchWindow(AbstractController controller) {
 		controller.start();

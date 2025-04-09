@@ -5,6 +5,8 @@ import org.junit.jupiter.api.Test;
 import project.data.authentication.exceptions.*;
 import project.data.matchmaking.MatchManager;
 
+import java.util.ArrayList;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
@@ -546,6 +548,9 @@ public class TestUserInformationManager {
         GameData properData = new GameData(GameData.GameResult.DEFEAT, "TTT0", -200, user2.getUserID());
 
         try{
+            UserInformationManager.changeGameHistory(newUser, properData);
+            ArrayList<GameData> gameHistory = newUser.getGameHistory();
+            assertEquals(properData, gameHistory.get(gameHistory.size() - 1));//Asserts that the game history was successfully changed
             UserInformationManager.changeGameHistory(user1, properData);
             assertEquals(properData, user1.getGameHistory().getLast());
         } catch (RuntimeException e) {//Catches general exceptions

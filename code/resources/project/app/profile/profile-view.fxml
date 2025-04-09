@@ -36,9 +36,9 @@
                                  <Image url="@../../../assets/bent_neck_goose_cropped.png" />
                               </image>
                            </ImageView>
-                                    <Button fx:id="profileButton" maxHeight="48.0" maxWidth="160.0" minHeight="48.0" minWidth="160.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="160.0" style="-fx-border-radius: 100; -fx-background-radius: 100; -fx-background-color: #d1ebea; -fx-border-color: transparent;" text="PROFILE BUTTON">
+                                    <Button fx:id="profileButton" maxHeight="48.0" maxWidth="160.0" minHeight="48.0" minWidth="160.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="160.0" styleClass="important-buttons" text="PROFILE BUTTON">
                                         <font>
-                                            <Font name="Comic Sans MS" size="10.0" />
+                                            <Font name="Doctor Soos Bold" size="20.0" />
                                         </font>
                                     </Button>
                         </children>
@@ -78,11 +78,11 @@
                            </HBox>
                            <VBox maxHeight="260.0" minHeight="288.0" prefHeight="260.0" spacing="8.0">
                               <children>
-                                 <HBox maxHeight="64.0" minHeight="64.0" prefHeight="64.0" spacing="128.0">
+                                 <HBox maxHeight="64.0" minHeight="64.0" prefHeight="64.0" spacing="96.0">
                                     <children>
-                                       <HBox maxHeight="36.0" maxWidth="256.0" minHeight="36.0" prefHeight="36.0" prefWidth="264.0" spacing="8.0">
+                                       <HBox maxHeight="36.0" maxWidth="256.0" minHeight="36.0" prefHeight="36.0" prefWidth="264.0" spacing="12.0">
                                           <children>
-                                             <HBox minWidth="88.0" prefHeight="36.0">
+                                             <HBox minWidth="56.0" prefHeight="36.0" spacing="2.0">
                                                 <children>
                                                    <Label prefHeight="36.0" text="#">
                                                       <font>
@@ -96,7 +96,7 @@
                                                    </Label>
                                                 </children>
                                              </HBox>
-                                             <HBox minWidth="88.0" prefHeight="36.0">
+                                             <HBox minWidth="88.0" prefHeight="36.0" spacing="4.0">
                                                 <children>
                                                    <Label fx:id="numWinsLabel" prefHeight="36.0" text="#">
                                                       <font>
@@ -110,14 +110,28 @@
                                                    </Label>
                                                 </children>
                                              </HBox>
-                                             <HBox minWidth="88.0" prefHeight="36.0">
+                                             <HBox minWidth="96.0" prefHeight="36.0" spacing="4.0">
                                                 <children>
-                                                   <Label fx:id="numLossLabel" prefHeight="36.0" text="#">
+                                                   <Label fx:id="numLossesLabel" prefHeight="36.0" text="#">
                                                       <font>
                                                          <Font name="Doctor Soos Bold" size="24.0" />
                                                       </font>
                                                    </Label>
                                                    <Label prefHeight="36.0" text="LOSSES">
+                                                      <font>
+                                                         <Font name="Doctor Soos Bold" size="24.0" />
+                                                      </font>
+                                                   </Label>
+                                                </children>
+                                             </HBox>
+                                             <HBox layoutX="202.0" layoutY="10.0" minWidth="88.0" prefHeight="36.0" spacing="4.0">
+                                                <children>
+                                                   <Label fx:id="eloLabel1" prefHeight="36.0" text="#">
+                                                      <font>
+                                                         <Font name="Doctor Soos Bold" size="24.0" />
+                                                      </font>
+                                                   </Label>
+                                                   <Label prefHeight="36.0" text="ELO">
                                                       <font>
                                                          <Font name="Doctor Soos Bold" size="24.0" />
                                                       </font>

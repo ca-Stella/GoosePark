@@ -6,6 +6,8 @@ import project.data.authentication.exceptions.CannotUpdateUserInformationExcepti
 import project.data.authentication.exceptions.NotLoggedInException;
 import project.data.authentication.exceptions.UserDoesNotExistException;
 
+import java.util.ArrayList;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
@@ -192,6 +194,9 @@ public class TestFriendsListManager {
         user2 = LogInUser.login(user2.getEmail(), "yahoosecureaccount__+");
 
         try{
+            FriendsListManager.sendFriendRequest(validUser, validUser2);
+            ArrayList<String> friendRequests = validUser.getFriendRequests();
+            assertEquals(validUser2.getUserID(), friendRequests.get(friendRequests.size() - 1));//Asserts that the most recent friend request of bob is gibby
             FriendsListManager.sendFriendRequest(user1, user2);
             assertEquals(user2.getUserID(), user1.getFriendRequests().getLast());//Asserts that the most recent friend request of bob is gibby
         } catch (RuntimeException e){

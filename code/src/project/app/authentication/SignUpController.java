@@ -26,7 +26,6 @@ public class SignUpController extends AbstractController {
 	@FXML private PasswordField passwordField2;
 	@FXML private Button signUpButton;
 	@FXML private Button logInButton;
-	@FXML private Label passwordsMustMatchLabel;
 
 	@FXML private Label nameDisplay;
 	@FXML private Label emailLabel;
@@ -48,9 +47,9 @@ public class SignUpController extends AbstractController {
 	}
 
 	@Override
-	protected void initialize() {
+	protected void connect() {
 		passwordField1.setOnAction(event ->
-			passwordsMustMatchLabel.setVisible(!passwordField1.getText().equals(passwordField2.getText())));
+			statusRegister.setVisible(!passwordField1.getText().equals(passwordField2.getText())));
 	}
 	private User user;
 	@FXML
@@ -93,19 +92,18 @@ public class SignUpController extends AbstractController {
 				statusRegister.setText(e.getMessage());
 			}
 
-			if (passwordsMustMatchLabel.isVisible()) {
-				return;
-			}
+		if (statusRegister.isVisible()) {
+			return;
 		}
 
 
 		// send the user back to the login screen
 		// we could also send them straight to the main menu but would have to set the client user at this point
-		//onLogin();
+		onBack();
 	}
 
 	@FXML
-	private void onLogin() {
+	private void onBack() {
 		LogInController logInController = new LogInController(getStage());
 		logInController.start();
 	}

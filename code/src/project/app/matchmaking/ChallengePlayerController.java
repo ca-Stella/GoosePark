@@ -49,7 +49,7 @@ public class ChallengePlayerController extends ListeningWindowController impleme
 	}
 
 	@Override
-	protected void initialize() throws IOException {
+	protected void connect() throws IOException {
 		playersListView.setCellFactory(new Callback<>() {
 			@Override
 			public ListCell<User> call(ListView<User> listView) {
@@ -91,6 +91,7 @@ public class ChallengePlayerController extends ListeningWindowController impleme
 			Client.getUser().getUserID(),
 			selectedPlayer.getUserID(),
 			gameType));
+
 		waitingForResponse();
 	}
 

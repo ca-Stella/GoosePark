@@ -25,7 +25,10 @@
                 <children>
                     <HBox alignment="CENTER_LEFT" maxHeight="80.0" maxWidth="864.0" minHeight="80.0" minWidth="864.0" prefHeight="80.0" prefWidth="864.0" spacing="8.0">
                         <children>
-                     <AnchorPane fx:id="profilePane" maxHeight="80.0" maxWidth="408.0" minHeight="80.0" minWidth="408.0" prefHeight="80.0" prefWidth="408.0" />
+                     <AnchorPane fx:id="profilePane" maxHeight="80.0" maxWidth="408.0" minHeight="80.0" minWidth="384.0" prefHeight="80.0" prefWidth="408.0">
+                        <HBox.margin>
+                           <Insets left="24.0" />
+                        </HBox.margin></AnchorPane>
                             <AnchorPane maxWidth="312.0" minWidth="312.0" prefHeight="200.0" prefWidth="312.0" />
                      <Pane fx:id="logoutPane" maxHeight="48.0" maxWidth="128.0" minHeight="48.0" minWidth="128.0" prefHeight="48.0" prefWidth="128.0">
                         <HBox.margin>
@@ -61,14 +64,14 @@
                      </HBox>
                      <HBox alignment="CENTER" prefHeight="88.0" prefWidth="200.0" spacing="64.0">
                         <children>
-                           <ToggleButton maxHeight="48.0" maxWidth="336.0" minHeight="48.0" minWidth="336.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="336.0" text="Challenge">
+                           <ToggleButton maxHeight="48.0" maxWidth="336.0" minHeight="48.0" minWidth="336.0" mnemonicParsing="false" onAction="#onChallengePlayer" prefHeight="48.0" prefWidth="336.0" text="Challenge">
                               <styleClass>
                                  <String fx:value="playOptionButtons" />
                               </styleClass>
                               <toggleGroup>
                                  <ToggleGroup fx:id="playOptionGroup" />
                               </toggleGroup></ToggleButton>
-                           <ToggleButton maxHeight="48.0" maxWidth="336.0" minHeight="48.0" minWidth="336.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="336.0" text="Join queue" toggleGroup="$playOptionGroup">
+                           <ToggleButton maxHeight="48.0" maxWidth="336.0" minHeight="48.0" minWidth="336.0" mnemonicParsing="false" onAction="#onJoinQueue" prefHeight="48.0" prefWidth="336.0" text="Join queue" toggleGroup="$playOptionGroup">
                               <styleClass>
                                  <String fx:value="playOptionButtons" />
                               </styleClass></ToggleButton>

@@ -6,6 +6,7 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.stage.Stage;
 import project.app.AbstractDialog;
+import project.app.authentication.ForgotPasswordController;
 import project.data.authentication.ProfileAvatar;
 import project.data.authentication.User;
 import project.data.authentication.UserInformationManager;
@@ -32,7 +33,7 @@ public class EditProfileController extends AbstractDialog<Boolean> {
 	}
 
 	@Override
-	protected void initialize() {
+	protected void connect() {
 		onReset();
 	}
 
@@ -49,7 +50,8 @@ public class EditProfileController extends AbstractDialog<Boolean> {
 
 	@FXML
 	private void onResetPassword() {
-		// TODO: reset password
+		switchWindow(new ForgotPasswordController(getStage()));
+		close();
 	}
 
 	@FXML

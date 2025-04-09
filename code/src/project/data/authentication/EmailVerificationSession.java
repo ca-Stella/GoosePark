@@ -22,7 +22,7 @@ public class EmailVerificationSession {
 
 
     public String getOTP() {
-        return OTP;
+        return this.OTP;
     }
 
     /**
@@ -51,7 +51,8 @@ public class EmailVerificationSession {
             throw new InvalidEmailException("Email is not recognized");
         } else {
             //send email to user.getEmail() with the OTP
-            Client.sendEmail(email, "Your OTP", "Your OTP is: " + this.OTP);
+            Client.sendEmail(email, "Your OTP", "Your OTP is: " + getOTP());
+            System.out.println(this.OTP);
         }
         //make this.email = email
         this.email = email;
