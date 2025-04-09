@@ -9,6 +9,7 @@ import javafx.stage.WindowEvent;
 import project.app.authentication.LogInController;
 import project.app.games.chess.ChessController;
 import project.data.authentication.RegisterUser;
+import project.data.authentication.UserInformationManager;
 import project.net.Client;
 import project.net.Server;
 
@@ -34,6 +35,7 @@ public class MainApplication extends Application {
 		stage.setOnCloseRequest((WindowEvent event) -> {
 			try {
 				Client.disconnect();
+				Client.getUser().logOut();
 			} catch (NullPointerException e) {
 				System.out.println("Client was not connected to server.");
 			}

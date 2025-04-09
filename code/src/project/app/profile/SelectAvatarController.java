@@ -20,7 +20,7 @@ public class SelectAvatarController extends AbstractDialog<ProfileAvatar> {
 	}
 
 	@Override
-	protected void initialize() {
+	protected void connect() {
 		for (ProfileAvatar avatar : ProfileAvatar.values()) {
 			ToggleButton toggleButton = new ToggleButton();
 			toggleButton.setPrefSize(100, 100);

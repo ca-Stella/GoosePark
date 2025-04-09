@@ -32,7 +32,7 @@ public class EditProfileController extends AbstractDialog<Boolean> {
 	}
 
 	@Override
-	protected void initialize() {
+	protected void connect() {
 		onReset();
 	}
 
