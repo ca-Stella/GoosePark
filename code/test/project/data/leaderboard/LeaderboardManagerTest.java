@@ -202,6 +202,8 @@ public class LeaderboardManagerTest {
         assertEquals(4, actual);
     }
 
+    // "Wins" Tests Below
+
     /**
      * @author Mekyah Stephenson, Linus Yang
      * Attempts to sort the leaderboard in descending order of wins for Chess.
@@ -354,4 +356,5 @@ public class LeaderboardManagerTest {
         }
     }
 
+    // "Elo" Tests Below.
 }
