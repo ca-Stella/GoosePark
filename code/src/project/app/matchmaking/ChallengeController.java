@@ -61,18 +61,18 @@ public class ChallengeController extends ListeningWindowController {
         super(stage, "challenge-player.fxml");
         this.gameType = gameType;
         matchingUserResults = new ArrayList<>();
-//        updateTimer.scheduleAtFixedRate(new TimerTask() {
-//            @Override
-//            public void run() {
-//                // TODO: if there are no players online, return to the game select menu
-//                // preferably open a dialog box telling the user this before sending them back
-//                Platform.runLater(() -> updatePlayerView());
-//            }
-//        }, 5000, 10000);
+        updateTimer.scheduleAtFixedRate(new TimerTask() {
+            @Override
+            public void run() {
+                // TODO: if there are no players online, return to the game select menu
+                // preferably open a dialog box telling the user this before sending them back
+                Platform.runLater(() -> updatePlayerView());
+            }
+        }, 5000, 10000);
     }
 
     @Override
-    protected void initialize() {
+    protected void connect() {
         users = Client.getOnlineUsers();
         profileButton = (Button) new ProfileButton(getStage(), Client.getUser()).load();
         profilePane.getChildren().add(profileButton);
@@ -86,8 +86,7 @@ public class ChallengeController extends ListeningWindowController {
 
     private void updatePlayerView() {
         users.clear();
-//        users = Client.getOnlineUsers();
-        users = Database.readAllUsersFromDB();
+        users = Client.getOnlineUsers();
         users.remove(Client.getUser());
     }
 

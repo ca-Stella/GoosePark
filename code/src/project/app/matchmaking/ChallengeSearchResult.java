@@ -40,7 +40,7 @@ public class ChallengeSearchResult extends AbstractController {
     }
 
     @Override
-    protected void initialize() {
+    protected void connect() {
         profileName.setText(user.getUsername());
     }
 
