@@ -41,12 +41,14 @@ public class MatchTest {
         testUser2 = LogInUser.login("match_user20@gmail.com","!p123assword");
 
         // Set initial Elo ratings for test users
+        /*
         UserInformationManager.changeElo(testUser1, 1200, MatchManager.GameType.CHESS);
         UserInformationManager.changeElo(testUser2, 1400, MatchManager.GameType.CHESS);
         UserInformationManager.changeElo(testUser1, 1000, MatchManager.GameType.TIC_TAC_TOE);
         UserInformationManager.changeElo(testUser2, 1100, MatchManager.GameType.TIC_TAC_TOE);
         UserInformationManager.changeElo(testUser1, 1300, MatchManager.GameType.CONNECT4);
         UserInformationManager.changeElo(testUser2, 1250, MatchManager.GameType.CONNECT4);
+        */
 
         // Create valid player list
         validPlayers = new ArrayList<>(Arrays.asList(testUser1, testUser2));
