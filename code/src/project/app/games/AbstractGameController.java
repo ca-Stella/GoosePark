@@ -102,14 +102,17 @@ public abstract class AbstractGameController extends ListeningWindowController {
 		}
 	}
 
-	protected void endGame(User winner) {
+	/**
+	 * This method is called when the game has reached an end game condition.
+	 * @param winner The user that has won the game, null if there is a tie.
+	 */
+	protected void endGame(User winner)  {
 		Client.endGame(match.getGameID(), winner.getUserID());
 	}
 
 	@FXML
 	private void onForfeit() {
 		endGame(opponent);
-		//TODO TO LOSE SCREEN
 	}
 
 	/**

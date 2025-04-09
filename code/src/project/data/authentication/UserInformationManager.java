@@ -42,13 +42,13 @@ public class UserInformationManager {
         //--------------------------------------------
 
         //--Checks if the player is logged in--
-        if (!player.getAccountLockedStatus()){//Player is not logged in
+        if (!player.getLoginStatus()){//Player is not logged in
             throw new NotLoggedInException("");
         }
         //-------------------------------------
 
         //--Send the user an OTP before they are able to change the username--
-        session.sendEmailOTP(player.getEmail());
+        //session.sendEmailOTP(player.getEmail());
         //session.validateOTP(, player.getEmail());
         //--Checks if the new username is taken--
         ArrayList<User> listOfAllPlayers = Database.readAllUsersFromDB();//Gets the list of every player in the database
@@ -78,6 +78,8 @@ public class UserInformationManager {
         //--Updates username--
         player.setUsername(newUsername);//Changes the player's username once all input checks have been passed
         //--------------------
+
+        Database.updateUserInfoDB(player);//Updates the user in the database
     }
 
     /**
@@ -105,7 +107,7 @@ public class UserInformationManager {
         //-----------------------------------------
 
         //--Checks if the player is logged in--
-        if (!player.getAccountLockedStatus()){//Player is not logged in
+        if (!player.getLoginStatus()){//Player is not logged in
             throw new NotLoggedInException("");
         }
         //-------------------------------------
@@ -131,6 +133,8 @@ public class UserInformationManager {
         //--Updates email--
         player.setEmail(newEmail);
         //-----------------
+
+        Database.updateUserInfoDB(player);//Updates the user in the database
     }
 
     /**
@@ -143,7 +147,7 @@ public class UserInformationManager {
      * @throws NotLoggedInException If player is not logged in but attempts to change their information
      * @author Nick Holt, Jason Duong
      */
-    static public void changePassword(User player, String newPassword) throws UserDoesNotExistException, CannotUpdateUserInformationException, NotLoggedInException {
+    static public void changePassword(User player, String newPassword) throws UserDoesNotExistException, NotLoggedInException, InvalidPasswordException {
         //--Checks if the player is null--
         if (player == null){
             throw new UserDoesNotExistException("User is null");
@@ -157,7 +161,7 @@ public class UserInformationManager {
         //--------------------------------------------
 
         //--Checks if the player is logged in--
-        if (!player.getAccountLockedStatus()){//Player is not logged in
+        if (!player.getLoginStatus()){//Player is not logged in
             throw new NotLoggedInException("");
         }
         //-------------------------------------
@@ -165,11 +169,6 @@ public class UserInformationManager {
         //--Checks if the password is <6--
         if (newPassword.length() < 6){
             throw new InvalidPasswordException("Password is too short (< 6 characters)");
-        }
-        //--------------------------------
-        //--Checks if the password is <6--
-        if (newPassword.length() > 12){
-            throw new InvalidPasswordException("Password is too long (< 12 characters)");
         }
         //--------------------------------
 
@@ -182,6 +181,8 @@ public class UserInformationManager {
         //--Updates password--
         player.setPassword(PasswordUtility.hashPassword(newPassword));
         //--------------------
+
+        Database.updateUserInfoDB(player);//Updates the user in the database
     }
 
     /**
@@ -209,7 +210,7 @@ public class UserInformationManager {
         //---------------------------------------
 
         //--Checks if the player is logged in--
-        if (!player.getAccountLockedStatus()){//Player is not logged in
+        if (!player.getLoginStatus()){//Player is not logged in
             throw new NotLoggedInException("");
         }
         //-------------------------------------
@@ -220,13 +221,11 @@ public class UserInformationManager {
         }
         //------------------------------
 
-        //--Check if the new elo is above the set maximum--
-        //may add depending on ldb team
-        //-------------------------------------------------
-
         //--Update the player's elo rank--
         player.setElo(gameType, newElo);
         //--------------------------------
+
+        Database.updateUserInfoDB(player);//Updates the user in the database
     }
 
     /**
@@ -253,7 +252,7 @@ public class UserInformationManager {
         //------------------------------------------------------------
 
         //--Checks if the player is logged in--
-        if (!player.getAccountLockedStatus()){//Player is not logged in
+        if (!player.getLoginStatus()){//Player is not logged in
             throw new NotLoggedInException("");
         }
         //-------------------------------------
@@ -286,9 +285,17 @@ public class UserInformationManager {
         }
         //--------------------------------------------------------------------------------------------------
 
+        //--Checks if change in elo matches the game result (cannot gain elo if you lose)--
+        if ((data.getChangeInElo() > 0 && data.getGameResult() == GameData.GameResult.DEFEAT) || (data.getChangeInElo() < 0 && data.getGameResult() == GameData.GameResult.WIN)){
+            throw new CannotUpdateUserInformationException("Illegal change in elo after game result");
+        }
+        //---------------------------------------------------------------------------------
+
         //--Update user's game history--
         player.setGameHistory(data);
         //------------------------------
+
+        Database.updateUserInfoDB(player);//Updates the user in the database
     }
 
     /**
@@ -314,7 +321,7 @@ public class UserInformationManager {
         //------------------------------------------
 
         //--Checks if the player is logged in--
-        if (!player.getAccountLockedStatus()){//Player is not logged in
+        if (!player.getLoginStatus()){//Player is not logged in
             throw new NotLoggedInException("");
         }
         //-------------------------------------
@@ -322,5 +329,7 @@ public class UserInformationManager {
         //--Updates the player's avatar--
         player.setProfileAvatar(newAvatar);
         //-------------------------------
+
+        Database.updateUserInfoDB(player);//Updates the user in the database
     }
 }

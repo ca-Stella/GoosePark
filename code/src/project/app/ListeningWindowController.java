@@ -1,12 +1,16 @@
 package project.app;
 
 import javafx.stage.Stage;
+import project.app.matchmaking.AcceptChallengeDialog;
 import project.app.matchmaking.ChallengePlayerController;
+import project.data.authentication.Database;
 import project.data.matchmaking.MatchManager;
 import project.net.Client;
 import project.net.Message;
 import project.net.MessageType;
 import project.net.Observer;
+
+import java.util.Optional;
 
 /**
  * ListeningWindowController
@@ -54,13 +58,20 @@ public abstract class ListeningWindowController extends AbstractController imple
 				return;
 			}
 
-			// TODO: create accept request dialog
-			// TODO: get response from the dialog
-			if (true) { // TODO: if they accepted tell the match manager to put them and the opponent into a match idk
-				ChallengePlayerController controller = new ChallengePlayerController(getStage(), request.gameType());
-				controller.waitingForResponse();
-				switchWindow(controller);
-			}
+			AbstractDialog<Boolean> challengeRequestDialog = new AcceptChallengeDialog(getStage(),
+					request.senderID(), request.gameType());
+
+			challengeRequestDialog.showAndWait().ifPresent(response -> {
+				if (response) {
+					System.out.println("Challenge accepted");
+					ChallengePlayerController controller = new ChallengePlayerController(getStage(), request.gameType());
+					switchWindow(controller);
+					controller.waitingForResponse();
+					Client.requestMatch(request);
+				} else {
+					System.out.println("Challenge rejected");
+				}
+			});
 		}
 	}
 }

@@ -14,6 +14,7 @@ import project.app.authentication.LogInController;
 import project.app.matchmaking.ChallengePlayerController;
 import project.app.matchmaking.InQueueController;
 import project.app.profile.ProfileButton;
+import project.net.Client;
 
 /**
  * GameSelectMenuController
@@ -52,7 +53,7 @@ public class GameSelectMenuController extends ListeningWindowController {
 
 	@Override
 	protected void connect() {
-		profileButton = (Button) new ProfileButton(getStage(), null).load();
+		profileButton = (Button) new ProfileButton(getStage(), Client.getUser()).load();
 		profilePane.getChildren().add(profileButton);
 		logoutButton = (Button) new LogoutButton(getStage()).load();
 		logoutPane.getChildren().add(logoutButton);
