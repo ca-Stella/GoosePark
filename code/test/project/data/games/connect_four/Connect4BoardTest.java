@@ -205,33 +205,33 @@ public class Connect4BoardTest {
 
     @Test
     void placeGravChip_ValidPlacement(){
-        board.placeGravityChip(3, 3, true);
+        board.placeGravityChip(3, 3, true,null);
         assertEquals(ChipType.GRAVITY, board.getTile(3,3).getChip());
     }
     @Test
     void placeGravChip_OnTileWithChipAlreadyPlaced(){
         board.setTile(0, 0, ChipType.GREEN, true);
 
-        board.placeGravityChip(0, 0, true);
+        board.placeGravityChip(0, 0, true,null);
         assertEquals(ChipType.GREEN, board.getTile(0,0).getChip());
     }
     @Test
     void placeGravChip_WorksOnHollow(){
         board.setTile(4, 5, ChipType.HOLLOW, true);
-        board.placeGravityChip(4, 5, true);
+        board.placeGravityChip(4, 5, true,null);
 
         assertEquals(ChipType.GRAVITY, board.getTile(4,5).getChip());
     }
     @Test
     void testPlaceGravityChip_RecordsClickCoordinates() {
-        board.placeGravityChip(6, 2, true);
+        board.placeGravityChip(6, 2, true,null);
         assertEquals(6, board.getClk_row());
         assertEquals(2, board.getClk_col());
     }
 
     @Test
     void testPlaceGravityChip_SetsLastMoveToGravityChip() {
-        board.placeGravityChip(0, 3, true);
+        board.placeGravityChip(0, 3, true,null);
         String move = board.packedMove();
 
         assertEquals("GRAVITY_CHIP,0,3", move);
@@ -239,13 +239,13 @@ public class Connect4BoardTest {
 
     @Test
     void dropPiece_placesRegularChipAtBottom() {
-        board.dropPiece(3, green, true);
+        board.dropPiece(3, green, true,null);
         assertEquals(green, board.getTile(6, 3).getChip());
     }
     @Test
     void dropPiece_stacksAboveOtherChip() {
-        board.dropPiece(3, green, true);
-        board.dropPiece(3, red, true);
+        board.dropPiece(3, green, true,null);
+        board.dropPiece(3, red, true,null);
 
         assertEquals(green, board.getTile(6, 3).getChip());
         assertEquals(red, board.getTile(5, 3).getChip());
@@ -256,14 +256,14 @@ public class Connect4BoardTest {
             board.setTile(row, 4, green, true);
         }
 
-        board.dropPiece(4, red, true);
+        board.dropPiece(4, red, true,null);
 
         assertEquals(green, board.getTile(0, 4).getChip());
     }
 
     @Test
     void dropPiece_ignoresGravityChip() {
-        board.dropPiece(5, grav, true);
+        board.dropPiece(5, grav, true,null);
         assertEquals(none, board.getTile(6, 5).getChip());
     }
 
@@ -271,7 +271,7 @@ public class Connect4BoardTest {
     void dropPiece_landsOnTopOfGravityChip() {
         board.setTile(4, 1, grav, true);
 
-        board.dropPiece(1, green, true);
+        board.dropPiece(1, green, true,null);
 
         assertEquals(green, board.getTile(3, 1).getChip());
         assertEquals(grav, board.getTile(4, 1).getChip());

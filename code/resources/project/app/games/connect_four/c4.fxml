@@ -97,9 +97,7 @@
             <Font name="Comic Sans MS" size="14.0" />
          </font>
       </Label>
-      <Button layoutX="308.0" layoutY="14.0" mnemonicParsing="false" onAction="#buttPressed" text="Switch Player" />
-      <Button layoutX="215.0" layoutY="14.0" mnemonicParsing="false" onAction="#buttPressed1" text="apply gravity" />
-      <Button layoutX="113.0" layoutY="14.0" mnemonicParsing="false" onAction="#printBoard" text="print Board" />
+      <Label fx:id="player_lbl" layoutX="21.0" layoutY="22.0" prefHeight="22.0" prefWidth="91.0" text="Label" />
 
    </children>
 </AnchorPane>

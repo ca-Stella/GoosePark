@@ -9,6 +9,7 @@ import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import project.app.games.AbstractGameController;
 import project.data.authentication.User;
+import project.data.games.WinState;
 import project.data.games.connect_four.*;
 
 import javafx.fxml.FXML;
@@ -32,8 +33,8 @@ public class Connect4Controller extends AbstractGameController {
 
     @FXML private GridPane c4GridPane;
     @FXML private ImageView boardImgView;
-    @FXML private Button mybutt;
     @FXML private ChipType selectedChip;
+    @FXML private Label player_lbl;
 
     //Chips buttons
     @FXML private Button gravityChipButton;
@@ -105,6 +106,7 @@ public class Connect4Controller extends AbstractGameController {
         //fxml done being init.
         game.getBoard().setGridPane(c4GridPane);
         game.getBoard().setBoardImgView(boardImgView);
+        player_lbl.setText(Client.getUser().getUsername());
         generateGame();
     }
 
@@ -164,7 +166,9 @@ public class Connect4Controller extends AbstractGameController {
 
                             if (selectedChip == ChipType.GRAVITY) {
                                 setUI(false);
-                                game.getBoard().placeGravityChip(finalRow, finalCol, true);
+                                game.getBoard().placeGravityChip(finalRow, finalCol, true,()->chekEndGame(false));
+                                //special case: when checking end game is not from an unpacked move
+                                setUI(false);
                                 Client.sendMove(game.getBoard().packedMove());
                                 switchTurn();
                                 gravityChipsLeft--;
@@ -178,7 +182,7 @@ public class Connect4Controller extends AbstractGameController {
                             } else {
                                 if (selectedChip != ChipType.NONE) {
                                     setUI(false);
-                                    game.getBoard().dropPiece(finalCol, selectedChip, true);
+                                    game.getBoard().dropPiece(finalCol, selectedChip, true, ()-> chekEndGame(false));
                                     switchTurn();
 
                                     if (selectedChip == ChipType.BOMB) {
@@ -201,28 +205,6 @@ public class Connect4Controller extends AbstractGameController {
                 }
             }
 
-    }
-
-    @FXML
-    public void buttPressed(){
-        System.out.println(game.getBoard().playerPerTile());
-
-    }
-    @FXML
-    public void buttPressed1(){
-
-        //board.applyGravityRotation();
-        game.getBoard().dropChipAnimation(2,2,4,2,ChipType.RED,false,true,true);
-        //board.dropChipAnimation(1,1,4,1,ChipType.RED,false,true);
-        //board.dropChipAnimation(3,3,6,3,ChipType.RED,false,true);
-        //board.dropChipAnimation(2,6,4,6,ChipType.RED,false,true);
-
-
-    }
-    @FXML
-    public void printBoard(){
-        game.getBoard().applyGravityRotation(Direction.RIGHT);
-        System.out.println(game.getBoard().packFullBoard());
     }
 
     public void gravityChipButtonPressed(){
@@ -269,46 +251,63 @@ public class Connect4Controller extends AbstractGameController {
         int gravity =(int) (Math.random() * 4);
         game.getBoard().setGravity(Direction.values()[gravity]);
         game.getBoard().packLastMove(Action.GRAVITY_CHANGE,0,0);
-        game.getBoard().applyGravityRotation(Direction.values()[gravity]);
-        //end turn
-        setUI(false);
+        game.getBoard().applyGravityRotation(Direction.values()[gravity],()->chekEndGame(false));
         //send packed move to server
         Client.sendMove(game.getBoard().packedMove());
-        chekEndGame();
 
-        //update current player turn.f
+        //update current player turn
         switchTurn();
 
     }
 
-    public void chekEndGame(){
-        if(game.checkWin() != ChipType.NONE){
-            if(game.checkWin() == ChipType.RED){
-                endGame(getOpponent());
-            }
-            else if(game.checkWin() == ChipType.GREEN){
-                endGame(Client.getUser());
-            }
-            else{
-                System.out.println(" Chip Type Error: " + game.checkWin());
-            }
+    public void chekEndGame(boolean isUnpacked) {
+        //this check on chip might be extra steps, since we can just do Boolean handle player/opp and null tie
+        ChipType chip = game.checkWin();
+        User u = null;
 
+        if (chip == ChipType.GREEN) {
+            u = Client.getUser();
+        } else if (chip == ChipType.RED) {
+            u = getOpponent();
+        }
 
+        switch (game.getGameEndState()) {
+            case WIN, LOSE -> {
+                //if this check is not from an unpacked move then we can end game.
+                if (!isUnpacked) {
+                    endGame(u);
+                }
+                setUI(false);
+            }
+            case TIE -> {
+                setUI(false);
+                /*endGame(null);*/
+            }
+            case NONE -> {
+                //its unpacked and not win then continue
+                if (isUnpacked) {
+                    setUI(true);
+                } else {
+                    //disable since turn just played
+                    setUI(false);
+                }
+            }
 
         }
+        System.out.println("+ End Game type: " + game.getGameEndState().toString());
+
     }
 
     @Override
     public void update(Message message){
+        setUI(false);
          super.update(message);
          if(message.type == MessageType.RECEIVE_MOVE){
 
              String packet = String.valueOf(message.data);
              //play the move received
-             game.getBoard().unpackMove(packet);
-             System.out.println("Message from server: " + packet);
-             //enable UI
-            setUI(true);
+             game.getBoard().unpackMove(packet, ()-> chekEndGame(true));
+
          }
 
 

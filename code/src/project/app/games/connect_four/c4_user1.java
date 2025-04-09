@@ -24,10 +24,10 @@ public class c4_user1 extends Application implements Observer{
             Client.addObserver(this);
             //is this adding a user to the dtb?
 
-            User user1 = Database.readUserFromDBWithEmail("ThaBomb@gmail.com");
+            User user1 = Database.readUserFromDBWithEmail("ThaBomb2@gmail.com");
             if (user1 == null) {
                 try {
-                    user1 = RegisterUser.registerAccount("ThaBomb", "ThaBomb@gmail.com", "Password124!");
+                    user1 = RegisterUser.registerAccount("ThaBomb2", "ThaBomb2@gmail.com", "Password124!");
                     Database.updateUserInfoDB(user1);
                 } catch (Exception e) {
                     System.out.println(e.getMessage());
