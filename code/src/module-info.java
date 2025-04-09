@@ -6,6 +6,8 @@ module project.app {
 	// JavaFX modules
 	requires javafx.controls;
 	requires javafx.fxml;
+	requires javafx.graphics;
+	requires javafx.swing;
 
 	// Firebase/Google Cloud modules
 	requires firebase.admin;

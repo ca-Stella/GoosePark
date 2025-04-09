@@ -38,6 +38,7 @@ public class SignUpController extends AbstractController {
 	@FXML private AnchorPane captchaAnchorPane;
 	@FXML private ImageView captchaView;
 
+
 	public PasswordField getPasswordField1() {
 		return passwordField1;
 	}
@@ -59,7 +60,7 @@ public class SignUpController extends AbstractController {
 		String password = passwordField1.getText();
 
 
-		if (!MainApplication.getConnection()){//If the user is not connected to the server
+		if (false){//If the user is not connected to the server
 			//--Changes GUI status text to tell the user that they're not connected to the server--
 			statusRegister.setText("Cannot connect to server. Please reconnect and try again.");
 			//TODO by GUI team: modify loginRegister as needed here (font type, font size, font color, etc)
@@ -68,20 +69,17 @@ public class SignUpController extends AbstractController {
 		} else {
 			try {
 				user = RegisterUser.registerAccount(username, email, password);
-				captchaAnchorPane.setVisible(true);
-				FadeTransition fadeIn = new FadeTransition(
-						Duration.millis(100)
-				);
-				fadeIn.setNode(captchaAnchorPane);
-
-				fadeIn.setFromValue(0.0);
-				fadeIn.setToValue(1.0);
-				fadeIn.setCycleCount(1);
-				fadeIn.setAutoReverse(false);
-				fadeIn.play();
 
 				CaptchaDialog captchaDialog = new CaptchaDialog(getStage());
 				Optional<Boolean> passed = captchaDialog.showAndWait();
+				if (passed.isPresent()){
+					if (passed.get()){
+						onLogin();
+					}else{
+
+					}
+				}
+
 
 
 

@@ -17,16 +17,18 @@ import project.app.MainApplication;
 import project.data.authentication.*;
 import project.data.authentication.exceptions.*;
 import javafx.embed.swing.SwingFXUtils;
+import java.util.concurrent.TimeUnit;
 public class CaptchaDialog extends AbstractDialog<Boolean> {
     @FXML private ImageView captchaImageView;
     @FXML private TextField captchaInput;
     @FXML private Label errorLabel;
     @FXML private Button enter;
 
+
     private Captcha2 captcha;
 
-    public CaptchaDialog(Stage parentStage) {
-        super(parentStage, "captcha-dialog.fxml");
+    public CaptchaDialog(Stage stage) {
+        super(stage, "captcha-dialog.fxml");
     }
 
     @Override
@@ -43,17 +45,27 @@ public class CaptchaDialog extends AbstractDialog<Boolean> {
         try {
             boolean result = captcha.verifyInput(userInput);
             if (result) {
+                errorLabel.setVisible(true);
+
                 closeAndReturn(true);
             } else {
                 errorLabel.setText("Incorrect CAPTCHA. Try again.");
                 errorLabel.setVisible(true);
             }
-        } catch (Exception e) {
-            errorLabel.setText(e.getMessage());
+        } catch (CaptchaIncorrectException e) {
             errorLabel.setVisible(true);
+            closeAndReturn(false);
             LogInController logInController = new LogInController(getStage());
             logInController.start();
         }
+    }
+
+    @FXML
+    private void reset(){
+        captcha.regenerateCaptcha();
+        Image fxImage = SwingFXUtils.toFXImage(captcha.captcha, null);
+        captchaImageView.setImage(fxImage);
+        errorLabel.setVisible(false);
     }
 
 }
