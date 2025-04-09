@@ -422,6 +422,37 @@ public class ChessBoard extends AbstractBoard {
                 }
 
             }
+        } else if (board.get(targetx).get(targety).getPiece() == null && board.get(targetx-1).get(targety).getPiece() != null &&
+                board.get(targetx-1).get(targety).getPiece().getType() == PieceType.PAWN){
+            Pawn enPassantPawn = (Pawn) board.get(targetx-1).get(targety).getPiece();
+            if (board.get(targetx-1).get(targety).getPiece().isWhite() != piece.isWhite() && enPassantPawn.getEnPassant()){
+                board.get(targetx-1).get(targety).setPiece(null);
+                if (board.get(targetx-1).get(targety).getPiece().isWhite()){
+                    whitePieces.remove(board.get(targetx).get(targety).getPiece());
+                    //add to captured pieces list
+                    //add to top grid for displaying captured pieces
+                    //depending on size of captured pieces list, place a tile in the correct place of top grid and set the piece
+                    //set the tile to the correct piece
+                    if(confirmPiece) {
+                        capturedWhitePieces.add(board.get(targetx).get(targety).getPiece());
+                        ChessTile capturedTile = new ChessTile(capturedWhitePieces.size() - 1, 0);
+                        capturedTile.setPiece(board.get(targetx).get(targety).getPiece());
+                        topGrid.add(capturedTile, capturedWhitePieces.size() - 1, 0);
+                        gamblePawnTokensBlack += 1;
+                    }
+                }else {
+                    blackPieces.remove(board.get(targetx).get(targety).getPiece());
+                    //add to captured pieces list
+                    //add to bottom grid for displaying captured pieces
+                    if (confirmPiece) {
+                        capturedBlackPieces.add(board.get(targetx).get(targety).getPiece());
+                        ChessTile capturedTile = new ChessTile(capturedBlackPieces.size() - 1, 0);
+                        capturedTile.setPiece(board.get(targetx).get(targety).getPiece());
+                        bottomGrid.add(capturedTile, capturedBlackPieces.size() - 1, 0);
+                        gamblePawnTokensWhite += 1;
+                    }
+                }
+            }
         }
         //remove piece from white or black pieces list
         if(piece.isWhite()){
@@ -447,17 +478,11 @@ public class ChessBoard extends AbstractBoard {
         //remove piece from white or black pieces list
 
         // set new piece location
-//        if (piece.getType() == PieceType.PAWN && piece.isWhite() && (piece.getX() - targetx == 2 || piece.getX() - targetx == -2)){
-//            ((Pawn) piece).setEnPassant(true);
-//        } else if (piece.getType() == PieceType.PAWN && piece.isWhite() && (targetx - piece.getX() != 2 || targetx - piece.getX() != -2)){
-//            ((Pawn) piece).setEnPassant(false);
-//        }
-//
-//        if (piece.getType() == PieceType.PAWN && !piece.isWhite() && (targetx - piece.getX() == 2 || targetx - piece.getX() == -2)){
-//            ((Pawn) piece).setEnPassant(true);
-//        } else if (piece.getType() == PieceType.PAWN && !piece.isWhite() && (targetx - piece.getX() != 2 || targetx - piece.getX() != -2)){
-//            ((Pawn) piece).setEnPassant(false);
-//        }
+        if (piece.getType() == PieceType.PAWN  && (Math.abs(piece.getX() - targetx) == 2)){
+            ((Pawn) piece).setEnPassant(true);
+        } else if (piece.getType() == PieceType.PAWN){
+            ((Pawn) piece).setEnPassant(false);
+        }
         piece.setX(targetx);
         piece.setY(targety);
 
