@@ -121,7 +121,7 @@ public class Captcha2 {
     }
 
     public void regenerateCaptcha(){
-        this.code = getCode();
+        this.code = makeCode();
         this.captcha = generateCaptchaImage(code);
     }
 
