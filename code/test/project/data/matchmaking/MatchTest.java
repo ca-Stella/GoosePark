@@ -123,16 +123,11 @@ public class MatchTest {
             assertTrue(exception.getMessage().contains("Match must have exactly 2 players"));
 
             User testUser3 = null;
-            /*
             testUser3 = Database.readUserFromDBWithEmail("match_user30@gmail.com");
             if (testUser3 == null) {
                 testUser3 = RegisterUser.registerAccount("match_user_3", "match_user30@gmail.com", "!p123assword");
             }
             testUser3 = LogInUser.login("match_user20@gmail.com","!p123assword");
-            */
-            testUser3 = new User("player3", "player3@example.com", "pass3", "userID3") {
-
-            };
 
             ArrayList<User> threePlayers = new ArrayList<>(validPlayers);
             threePlayers.add(testUser3);
@@ -142,7 +137,7 @@ public class MatchTest {
             });
 
             assertTrue(exception.getMessage().contains("Match must have exactly 2 players"));
-            // estUser3.logOut();
+            testUser3.logOut();
         }
 
         @Test
@@ -376,14 +371,23 @@ public class MatchTest {
 
         @Test
         @DisplayName("completeMatch changes state to COMPLETE")
-        void completeMatchChangesStateToComplete() throws Match.InvalidStateException {
-            match.setState(Match.State.IN_PROGRESS);
+        void completeMatchChangesStateToComplete() throws Match.InvalidStateException, Match.GameIDExistsException {
+            User player1 = new User("player1", "player1@example.com", "pass1","userID0") {
+            };
+            User player2 = new User("player2", "player2@example.com", "pass2", "userID1") {
+            };
+            ArrayList<User> players = new ArrayList<>();
+            players.add(player1);
+            players.add(player2);
+            Match completeMatch = new Match(validGameID, players);
 
-            GameData[] gameDatas = match.completeMatch(testUser1.getUserID());
+            completeMatch.setState(Match.State.IN_PROGRESS);
+
+            GameData[] gameDatas = completeMatch.completeMatch(player1.getUserID());
             // We should verify the returned GameData array isn't null
             assertNotNull(gameDatas);
             assertEquals(2, gameDatas.length);
-            assertEquals(Match.State.COMPLETE, match.getState());
+            assertEquals(Match.State.COMPLETE, completeMatch.getState());
         }
 
         @Test
@@ -397,6 +401,7 @@ public class MatchTest {
             players.add(player1);
             players.add(player2);
             Match completeMatch = new Match(validGameID, players);
+
             Exception exception = assertThrows(Match.InvalidStateException.class, () -> {
                 completeMatch.completeMatch(player1.getUserID());
             });
@@ -419,31 +424,40 @@ public class MatchTest {
 
         @Test
         @DisplayName("completeMatch updates game histories and Elo ratings")
-        void completeMatchUpdatesGameHistoriesAndEloRatings() throws Match.InvalidStateException {
+        void completeMatchUpdatesGameHistoriesAndEloRatings() throws Match.InvalidStateException, Match.GameIDExistsException {
+            User player1 = new User("player1", "player1@example.com", "pass1","userID0") {
+            };
+            User player2 = new User("player2", "player2@example.com", "pass2", "userID1") {
+            };
+            ArrayList<User> players = new ArrayList<>();
+            players.add(player1);
+            players.add(player2);
+            Match completeMatch = new Match(validGameID, players);
+
             // Get initial Elo ratings
             MatchManager.GameType gameType = MatchManager.GameType.CHESS;
-            int initialElo1 = testUser1.getElo(gameType);
-            int initialElo2 = testUser2.getElo(gameType);
+            int initialElo1 = player1.getElo(gameType);
+            int initialElo2 = player2.getElo(gameType);
 
             // Initial game history should be empty
-            assertTrue(testUser1.getGameHistory().isEmpty());
-            assertTrue(testUser2.getGameHistory().isEmpty());
+            assertTrue(player1.getGameHistory().isEmpty());
+            assertTrue(player2.getGameHistory().isEmpty());
 
             // Start and complete match with player1 winning
-            match.setState(Match.State.IN_PROGRESS);
-            GameData[] gameDatas = match.completeMatch(testUser1.getUserID());
+            completeMatch.setState(Match.State.IN_PROGRESS);
+            GameData[] gameDatas = completeMatch.completeMatch(player1.getUserID());
 
             // Verify returned GameData
             assertNotNull(gameDatas);
             assertEquals(2, gameDatas.length);
 
             // Game history should now contain one entry
-            assertEquals(1, testUser1.getGameHistory().size());
-            assertEquals(1, testUser2.getGameHistory().size());
+            assertEquals(1, player1.getGameHistory().size());
+            assertEquals(1, player2.getGameHistory().size());
 
             // Get the game data - using getFirst() which assumes ArrayList or LinkedList
-            GameData player1GameData = testUser1.getGameHistory().get(0);
-            GameData player2GameData = testUser2.getGameHistory().get(0);
+            GameData player1GameData = player1.getGameHistory().get(0);
+            GameData player2GameData = player2.getGameHistory().get(0);
 
             // Check game results
             assertEquals(GameData.GameResult.WIN, player1GameData.getGameResult());
@@ -454,8 +468,8 @@ public class MatchTest {
             assertEquals(validGameID, player2GameData.getGameID());
 
             // Check opponent IDs are correct
-            assertEquals(testUser2.getUserID(), player1GameData.getOpponentID());
-            assertEquals(testUser1.getUserID(), player2GameData.getOpponentID());
+            assertEquals(player2.getUserID(), player1GameData.getOpponentID());
+            assertEquals(player1.getUserID(), player2GameData.getOpponentID());
 
             // Check Elo changes
             int player1EloChange = player1GameData.getChangeInElo();
@@ -466,8 +480,8 @@ public class MatchTest {
             assertTrue(player2EloChange < 0);
 
             // New Elo ratings should reflect the changes
-            assertEquals(initialElo1 + player1EloChange, testUser1.getElo(gameType));
-            assertEquals(initialElo2 + player2EloChange, testUser2.getElo(gameType));
+            assertEquals(initialElo1 + player1EloChange, player1.getElo(gameType));
+            assertEquals(initialElo2 + player2EloChange, player2.getElo(gameType));
         }
 
     }
