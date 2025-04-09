@@ -10,12 +10,15 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.stage.Stage;
 import project.app.ListeningWindowController;
+import project.app.MainMenuController;
+import project.app.authentication.LogInController;
 import project.app.authentication.LogoutButton;
 import project.data.authentication.Database;
 import project.data.authentication.GameData;
 import project.data.authentication.User;
 import project.net.Client;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -23,7 +26,7 @@ public class ProfileController extends ListeningWindowController {
 
 	@FXML private Button backButton;
 
-	@FXML private Label numLossLabel;
+	@FXML private Label numLossesLabel;
 	@FXML private Label numRankLabel;
 	@FXML private Label numWinsLabel;
 
@@ -45,16 +48,15 @@ public class ProfileController extends ListeningWindowController {
 	}
 
 	@Override
-	protected void connect() {
+	protected void connect() throws IOException {
 		logoutButton = (Button) new LogoutButton(getStage()).load();
 		logoutPane.getChildren().add(logoutButton);
 
-		// Set username
-		usernameLabel.setText(user.getUsername());
+		setUserComponents();
 
 		// Set game stats
 		numWinsLabel.setText(String.valueOf(user.getWinCount()));
-		numLossLabel.setText(String.valueOf(user.getLossCount()));
+		numLossesLabel.setText(String.valueOf(user.getLossCount()));
 		//numRankLabel.setText(String.valueOf(user.getRank()));
 
 		// Set status
@@ -98,11 +100,21 @@ public class ProfileController extends ListeningWindowController {
 		}
 	}
 
+	private void setUserComponents() {
+		profileImageView.setImage(user.getCurrentAvatar().getImage());
+
+		// Set username
+		usernameLabel.setText(user.getUsername());
+	}
+
 	@FXML
 	private void onEditProfile() {
 		EditProfileController dialog = new EditProfileController(getStage());
 		dialog.showAndWait().ifPresent(response -> {
-			if (response) Database.updateUserInfoDB(user);
+			if (response) {
+				Database.updateUserInfoDB(user);
+				setUserComponents();
+			}
 		});
 	}
 
@@ -123,11 +135,13 @@ public class ProfileController extends ListeningWindowController {
 
 	@FXML
 	private void onLogOut() {
+
 		Client.logoutUser();
+		switchWindow(new LogInController(getStage()));
 	}
 
 	@FXML
 	void onBackButton() {
-		getStage().close(); // or navigate back
+		switchWindow(new MainMenuController(getStage()));
 	}
 }
