@@ -30,7 +30,7 @@ public class AcceptChallengeDialog extends AbstractDialog<Boolean> {
     }
 
     @Override
-    protected void initialize() throws IOException {
+    protected void connect() throws IOException {
         // Set game name
         if (game == MatchManager.GameType.TIC_TAC_TOE) {
             this.gameName.setText("Tic-Tac-Toe");
