@@ -325,7 +325,7 @@ public class Match implements Serializable {
      * @return true if the match was successfully completed
      * @throws InvalidStateException if the match is not in progress
      */
-    public boolean completeMatch(String winnerID) throws InvalidStateException {
+    public GameData[] completeMatch(String winnerID) throws InvalidStateException {
         if (this.state != State.IN_PROGRESS) {
             throw new InvalidStateException("Match must be in progress to complete it");
         }
@@ -383,11 +383,11 @@ public class Match implements Serializable {
             UserInformationManager.changeGameHistory(player1, player1GameData);
             UserInformationManager.changeGameHistory(player2, player2GameData);
 
-            return true;
+            return new GameData[]{player1GameData, player2GameData};
         } catch (Exception e) {
             // Log the exception
             System.err.println("Error completing match: " + e.getMessage());
-            return false;
+            return null;
         }
     }
 

@@ -8,7 +8,9 @@ import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
 import project.app.authentication.LogInController;
 import project.app.games.chess.ChessController;
+import project.data.authentication.RegisterUser;
 import project.net.Client;
+import project.net.Server;
 
 import java.io.IOException;
 
@@ -30,17 +32,22 @@ public class MainApplication extends Application {
 		controller.start();
 
 		stage.setOnCloseRequest((WindowEvent event) -> {
-			Client.disconnect();
+			try {
+				Client.disconnect();
+			} catch (NullPointerException e) {
+				System.out.println("Client was not connected to server.");
+			}
 			System.exit(0);
 		});
 	}
 
 	public static void main(String[] args) {
-		isConnectedToServer = Client.connectToServer("127.0.0.1", 5000);
+		isConnectedToServer = Client.connectToServer("127.0.0.1", Server.getServerPort());
 		launch(args);
 	}
 
 	static public boolean getConnection(){
 		return isConnectedToServer;
 	}
+
 }
