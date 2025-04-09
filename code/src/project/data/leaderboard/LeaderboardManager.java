@@ -29,11 +29,16 @@ public class LeaderboardManager {
 
     SortType sortType = SortType.ELO;
 
+    public LeaderboardManager() {
+        getUsersFromDB();
+        leaderboard = new ArrayList<>();
+    }
+
     /**
      * @author Mekyah Stephenson, Linus Yang
      * @return The list of sorted users, with the format: All Players, All Games, Elo, Descending Order.
      */
-    public String returnDefaultLeaderboard() {
+    public void returnDefaultLeaderboard() {
 
         createNormalLeaderboard(); // Display Players = All Players (Default)
 
@@ -41,7 +46,7 @@ public class LeaderboardManager {
 
         setDescendingTrue(); // Ascending or Descending = Descending (Default)
 
-        return toString(); // returns the complete string.
+        //return toString(); // returns the complete string.
     }
 
     public void setGameTypeChess() {
@@ -79,10 +84,6 @@ public class LeaderboardManager {
             }
             return reversed;
         }
-    }
-
-    public LeaderboardManager() {
-        getUsersFromDB();
     }
 
     /**
