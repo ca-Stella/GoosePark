@@ -26,7 +26,10 @@
             <children>
                <HBox alignment="CENTER_LEFT" maxHeight="80.0" maxWidth="864.0" minHeight="80.0" minWidth="864.0" prefHeight="80.0" prefWidth="864.0" spacing="8.0">
                   <children>
-                     <AnchorPane fx:id="profilePane" maxHeight="80.0" maxWidth="408.0" minHeight="80.0" minWidth="408.0" prefHeight="80.0" prefWidth="408.0" />
+                     <AnchorPane fx:id="profilePane" maxHeight="80.0" maxWidth="408.0" minHeight="80.0" minWidth="384.0" prefHeight="80.0" prefWidth="408.0">
+                        <HBox.margin>
+                           <Insets left="24.0" />
+                        </HBox.margin></AnchorPane>
                      <AnchorPane maxWidth="312.0" minWidth="312.0" prefHeight="200.0" prefWidth="312.0" />
                      <Pane fx:id="logoutPane" maxHeight="48.0" maxWidth="128.0" minHeight="48.0" minWidth="128.0" prefHeight="48.0" prefWidth="128.0">
                         <HBox.margin>
