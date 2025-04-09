@@ -187,3 +187,8 @@
     -fx-background-color: -fx-menu-button-color-hover;
     -fx-text-fill: -fx-menu-button-text-color-hover;
 }
+
+/* challenge */
+.selected-challenge-result {
+    -fx-background-color: red;
+}
