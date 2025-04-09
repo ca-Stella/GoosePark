@@ -9,11 +9,10 @@ import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 import project.app.AbstractController;
 import project.data.authentication.EmailVerificationSession;
+import project.data.authentication.exceptions.InvalidEmailException;
 
 public class ForgotPasswordController extends AbstractController {
 	@FXML private TextField emailTextField;
-	@FXML private PasswordField codeTextField;
-	@FXML private VBox codeVBox;
 	@FXML private VBox enterEmailVBox;
 	@FXML private Label resetStatusLabel;
 	private EmailVerificationSession session;
@@ -31,29 +30,32 @@ public class ForgotPasswordController extends AbstractController {
 
 	@FXML
 	private void onSendOTP() {
-		session.sendEmailOTP(emailTextField.getText());
-		//TODO - THROW EXCEPTIONS BASED ON EMAIL ENTERED?
+		try {
+			session.sendEmailOTP(emailTextField.getText());
+		} catch (InvalidEmailException e) {
 			resetStatusLabel.setText("Email does not exist in the database. Please try again.");
 			resetStatusLabel.setTextFill(Color.RED);
-
+			return;
+		}
 
 		//TODO - if successful:
-			codeVBox.setVisible(true);
 			resetStatusLabel.setText("Email sent!");
 			resetStatusLabel.setTextFill(Color.GREEN);
+			EnterOTPDialog dialog = new EnterOTPDialog(getStage(), emailTextField.getText(), session);
+			dialog.showAndWait().ifPresent(response -> {
+				if (response) {
+					new ResetPasswordDialog(getStage()).showAndWait().ifPresent(password -> {
+						resetStatusLabel.setText("Password reset successfully.");
+						resetStatusLabel.setTextFill(Color.GREEN);
+					});
+				} else {
+					System.out.println("Code not correct please try again.");
+				}
+			});
+
 	}
 
-	@FXML
-	private void onVerifyCode() {
-		if (session.validateOTP(codeTextField.getText(), emailTextField.getText())) {
-			new ResetPasswordDialog(getStage()).showAndWait().ifPresent(password -> {
-				resetStatusLabel.setText("Password reset successfully.");
-				resetStatusLabel.setTextFill(Color.GREEN);
-			});
-		} else {
-			System.out.println("Code not correct please try again." + codeTextField.getText() + " " + session.getOTP());
-		}
-	}
+
 
 	@FXML
 	private void onCancel() {
