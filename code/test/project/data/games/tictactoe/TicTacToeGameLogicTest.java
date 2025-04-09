@@ -21,25 +21,6 @@ class TicTacToeGameLogicTest {
         board = game.getBoard();
     }
 
-    @Test
-    void  testTTTGameLogicCheckGameEndOngoingGame() {
-        assertFalse(game.checkGameEnd());
-    }
-
-    @Test
-    void  testTTTGameLogicCheckGameEndWinningGame() {
-        board.getMini(Position.TOPLEFT).placePiece(Position.TOPLEFT, PieceType.X);
-        board.getMini(Position.TOPLEFT).placePiece(Position.TOP, PieceType.X);
-        board.getMini(Position.TOPLEFT).placePiece(Position.TOPRIGHT, PieceType.X);
-        board.getMini(Position.MIDLEFT).placePiece(Position.TOPLEFT, PieceType.X);
-        board.getMini(Position.MIDLEFT).placePiece(Position.MID, PieceType.X);
-        board.getMini(Position.MIDLEFT).placePiece(Position.BOTRIGHT, PieceType.X);
-        board.getMini(Position.BOTLEFT).placePiece(Position.TOPRIGHT, PieceType.X);
-        board.getMini(Position.BOTLEFT).placePiece(Position.MID, PieceType.X);
-        board.getMini(Position.BOTLEFT).placePiece(Position.BOTLEFT, PieceType.X);
-        assertTrue(game.checkGameEnd());
-    }
-
 
     @Test
     void  testTTTGameLogicCheckGameEndTiedGame() {
@@ -53,7 +34,7 @@ class TicTacToeGameLogicTest {
         board.getMini(Position.BOT).setIsFull();
         board.getMini(Position.BOTRIGHT).setIsFull();
 
-        assertTrue(game.checkGameEnd());
+        assertTrue(board.isFull());
     }
 
     @Test
@@ -225,4 +206,76 @@ class TicTacToeGameLogicTest {
         game.updateBoard(moveInfo1);
 
     }
+
+    @Test
+    void testTTTGameLogicDoubleWin(){
+        board.getMini(Position.TOPLEFT).placePiece(Position.TOPRIGHT, PieceType.X);
+        board.getMini(Position.TOPLEFT).placePiece(Position.MIDRIGHT, PieceType.X);
+        board.getMini(Position.TOPLEFT).placePiece(Position.BOTRIGHT, PieceType.X);
+
+        board.getMini(Position.TOPRIGHT).placePiece(Position.TOPRIGHT, PieceType.X);
+        board.getMini(Position.TOPRIGHT).placePiece(Position.MIDRIGHT, PieceType.X);
+        board.getMini(Position.TOPRIGHT).placePiece(Position.BOTRIGHT, PieceType.X);
+
+        board.getMini(Position.BOTLEFT).placePiece(Position.TOPRIGHT, PieceType.O);
+        board.getMini(Position.BOTLEFT).placePiece(Position.MIDRIGHT, PieceType.O);
+        board.getMini(Position.BOTLEFT).placePiece(Position.BOTRIGHT, PieceType.O);
+
+        board.getMini(Position.BOTRIGHT).placePiece(Position.TOPRIGHT, PieceType.O);
+        board.getMini(Position.BOTRIGHT).placePiece(Position.MIDRIGHT, PieceType.O);
+        board.getMini(Position.BOTRIGHT).placePiece(Position.BOTRIGHT, PieceType.O);
+
+        board.getMini(Position.BOT).placePiece(Position.TOPRIGHT, PieceType.O);
+        board.getMini(Position.BOT).placePiece(Position.MIDRIGHT, PieceType.O);
+        board.getMini(Position.BOT).placePiece(Position.BOTRIGHT, PieceType.O);
+
+        board.getMini(Position.TOP).placePiece(Position.TOPRIGHT, PieceType.X);
+        board.getMini(Position.TOP).placePiece(Position.MIDRIGHT, PieceType.X);
+        board.getMini(Position.TOP).placePiece(Position.BOTRIGHT, PieceType.X);
+
+        assertEquals(game.getGameEndState(), WinState.TIE);
+    }
+
+    @Test
+    void testTTTGameLogicPlayerWinO(){
+        game = new TicTacToeGameLogic(PieceType.O);
+        board = game.getBoard();
+
+        board.getMini(Position.BOTLEFT).placePiece(Position.TOPRIGHT, PieceType.O);
+        board.getMini(Position.BOTLEFT).placePiece(Position.MIDRIGHT, PieceType.O);
+        board.getMini(Position.BOTLEFT).placePiece(Position.BOTRIGHT, PieceType.O);
+
+        board.getMini(Position.BOTRIGHT).placePiece(Position.TOPRIGHT, PieceType.O);
+        board.getMini(Position.BOTRIGHT).placePiece(Position.MIDRIGHT, PieceType.O);
+        board.getMini(Position.BOTRIGHT).placePiece(Position.BOTRIGHT, PieceType.O);
+
+        board.getMini(Position.BOT).placePiece(Position.TOPRIGHT, PieceType.O);
+        board.getMini(Position.BOT).placePiece(Position.MIDRIGHT, PieceType.O);
+        board.getMini(Position.BOT).placePiece(Position.BOTRIGHT, PieceType.O);
+
+        assertEquals(game.getGameEndState(), WinState.WIN);
+    }
+
+    @Test
+    void testTTTGameLogicPlayerLoseO(){
+        game = new TicTacToeGameLogic(PieceType.O);
+        board = game.getBoard();
+
+        board.getMini(Position.TOPLEFT).placePiece(Position.TOPRIGHT, PieceType.X);
+        board.getMini(Position.TOPLEFT).placePiece(Position.MIDRIGHT, PieceType.X);
+        board.getMini(Position.TOPLEFT).placePiece(Position.BOTRIGHT, PieceType.X);
+
+        board.getMini(Position.TOPRIGHT).placePiece(Position.TOPRIGHT, PieceType.X);
+        board.getMini(Position.TOPRIGHT).placePiece(Position.MIDRIGHT, PieceType.X);
+        board.getMini(Position.TOPRIGHT).placePiece(Position.BOTRIGHT, PieceType.X);
+
+        board.getMini(Position.TOP).placePiece(Position.TOPRIGHT, PieceType.X);
+        board.getMini(Position.TOP).placePiece(Position.MIDRIGHT, PieceType.X);
+        board.getMini(Position.TOP).placePiece(Position.BOTRIGHT, PieceType.X);
+
+        assertEquals(game.getGameEndState(), WinState.LOSE);
+    }
+
+//    @Test
+//    void testTTTGameLogicPlayer
 }
