@@ -44,12 +44,12 @@
                                           <children>
                                              <HBox alignment="CENTER_RIGHT" maxWidth="384.0" minWidth="384.0" prefWidth="384.0" spacing="20.0">
                                                 <children>
-                                                   <Label styleClass="loginLabels" text="USERNAME">
+                                                   <Label styleClass="loginLabels" text="EMAIL">
                                                       <font>
                                                          <Font name="Doctor Soos Bold" size="25.0" />
                                                       </font>
                                                    </Label>
-                                                   <TextField fx:id="usernameTextField" maxWidth="256.0" prefHeight="48.0" prefWidth="256.0" promptText="username" styleClass="loginFields">
+                                                   <TextField fx:id="emailTextField" maxWidth="256.0" prefHeight="48.0" prefWidth="256.0" promptText="email" styleClass="loginFields">
                                                       <font>
                                                          <Font name="Doctor Soos Bold" size="22.0" />
                                                       </font>
@@ -103,6 +103,11 @@
                            </HBox>
                         </children>
                      </VBox>
+                     <Label fx:id="loginStatusText" styleClass="loginLabels" text="status">
+                        <font>
+                           <Font name="Doctor Soos Bold" size="25.0" />
+                        </font>
+                     </Label>
                   </children>
                </VBox>
                <AnchorPane fx:id="captchaAnchorPane" maxHeight="120.0" maxWidth="420.0" minHeight="120.0" minWidth="420.0" prefHeight="120.0" prefWidth="420.0" visible="false" StackPane.alignment="CENTER">
