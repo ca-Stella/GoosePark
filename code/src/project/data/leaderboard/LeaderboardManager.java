@@ -83,6 +83,7 @@ public class LeaderboardManager {
 
     public LeaderboardManager() {
         getUsersFromDB();
+        leaderboard = new ArrayList<>();
     }
 
     /**

@@ -119,16 +119,16 @@ public class LeaderboardController extends ListeningWindowController {
 		leaderboardTableView.getSortOrder().add(usernameCol);
 
 		// Add rankCol
-		rankCol.setCellValueFactory(cellData -> {
-			SimpleObjectProperty<Integer> a = null;
-			if (sortDescending) {
-// Set what to return based on game selected as filter
-				a = new SimpleObjectProperty<>(leaderboardTableView.getItems().indexOf(cellData.getValue()) + 1);
-			} else {
-				a = new SimpleObjectProperty<>(leaderboard.size() - leaderboardTableView.getItems().indexOf(cellData.getValue()) - 1);
-			}
-			return a;
-		});
+//		rankCol.setCellValueFactory(cellData -> {
+//			SimpleObjectProperty<Integer> a = null;
+//			if (sortDescending) {
+//// Set what to return based on game selected as filter
+//				a = new SimpleObjectProperty<>(leaderboardTableView.getItems().indexOf(cellData.getValue()) + 1);
+//			} else {
+//				a = new SimpleObjectProperty<>(leaderboard.size() - leaderboardTableView.getItems().indexOf(cellData.getValue()) - 1);
+//			}
+//			return a;
+//		});
 
 		// Username
 		usernameCol.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getUsername()));
