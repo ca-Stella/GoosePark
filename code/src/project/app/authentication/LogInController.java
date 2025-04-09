@@ -1,5 +1,6 @@
 package project.app.authentication;
 
+import javafx.animation.Interpolator;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.image.ImageView;
@@ -12,6 +13,7 @@ import javafx.animation.FadeTransition;
 import javafx.util.Duration;
 import project.data.authentication.*;
 import project.data.authentication.exceptions.*;
+import javafx.animation.RotateTransition;
 
 public class LogInController extends AbstractController {
 	@FXML private TextField emailTextField;//Text field where the user will enter their email for login
@@ -22,25 +24,53 @@ public class LogInController extends AbstractController {
 
 	@FXML private ImageView captchaImageView;
 	@FXML private CheckBox captchaCheckBox;
+	@FXML private Button logoButton;
 
 	@FXML private TextField captchaTextField;
+	private User user;//Holds the reference to the user's object (initialized after successful login or registration)
+
 	@FXML private Label loginStatusText;//Text that should sit somewhere on the GUI. Tells the user if their login information is incorrect
 	public LogInController(Stage stage) {
 		super(stage, "log-in-view.fxml");
-		//TODO once testing is concluded -> Delete the below lines of code
-		User testUser1 = Database.readUserFromDBWithEmail("match_user10@gmail.com"); // You can reuse this for your tests
-		User testUser2 = Database.readUserFromDBWithEmail("match_user20@gmail.com"); // You can reuse this for your tests
 
-		if (testUser1 == null || testUser2 == null) {
-			testUser1 = RegisterUser.registerAccount("match_user_1", "match_user10@gmail.com", "123!password"); // You can reuse this for your tests
-			testUser2 = RegisterUser.registerAccount("match_user_2", "match_user20@gmail.com", "!p123assword"); // You can reuse this for your tests
-		}
-
-		System.out.println("Test User1 Information:\nUsername: " + testUser1.getUsername() + "\nEmail: " + testUser1.getEmail() + "\nPassword: 123!password\n");
-		System.out.println("Test User2 Information:\nUsername: " + testUser2.getUsername() + "\nEmail: " + testUser2.getEmail() + "\nPassword: !p123assword");
-		//TODO end
 	}
-	private User user;//Holds the reference to the user's object (initialized after successful login or registration)
+
+	@Override
+	protected void connect() {
+		// Transition from: https://docs.oracle.com/javafx/2/api/javafx/animation/RotateTransition.html
+		RotateTransition rt = new RotateTransition(Duration.millis(4000), logoButton);
+		rt.setByAngle(360);
+		rt.setCycleCount(RotateTransition.INDEFINITE);
+		rt.setInterpolator(Interpolator.LINEAR);
+		rt.play();
+
+		loginStatusText.setText(" ");
+
+		//TODO ALL TEST CODE
+		//TODO once testing is concluded -> Delete the below lines of code
+//		String testUsername = ("" + System.currentTimeMillis()).substring(1,13);
+//		String testEmail = System.currentTimeMillis() + "billybobby@yahoo.ca";
+//		String testPassword = "yahoosecureaccount__";
+//		RegisterUser.registerAccount(testUsername, testEmail, testPassword);
+//		System.out.println("Test User Information:\nUsername: " + testUsername + "\nEmail: " + testEmail + "\nPassword: " + testPassword);
+		//TODO end
+
+		// Create or retrieve test users from Database, you can have less or more
+//		User testUser1 = Database.readUserFromDBWithEmail("match_user10@gmail.com"); // You can reuse this for your tests
+//		User testUser2 = Database.readUserFromDBWithEmail("match_user20@gmail.com"); // You can reuse this for your tests
+//
+//		// If users don't exist, create them
+//		if (testUser1 == null || testUser2 == null) {
+//			testUser1 = RegisterUser.registerAccount("match_user_1", "match_user10@gmail.com", "123!password"); // You can reuse this for your tests
+//			testUser2 = RegisterUser.registerAccount("match_user_2", "match_user20@gmail.com", "!p123assword"); // You can reuse this for your tests
+//		}
+//
+//		//Print user information
+//		System.out.println("Test User1 Information:\nUsername: " + testUser1.getUsername() + "\nEmail: " + testUser1.getEmail() + "\nPassword: 123!password\n");
+//		System.out.println("Test User2 Information:\nUsername: " + testUser2.getUsername() + "\nEmail: " + testUser2.getEmail() + "\nPassword: !p123assword");
+
+		//TODO ALL TEST CODE END
+	}
 
 	/**
 	 * Runs when the login button is pressed
@@ -57,8 +87,7 @@ public class LogInController extends AbstractController {
 		if (!MainApplication.getConnection()){//If the user is not connected to the server
 			//--Changes GUI status text to tell the user that they're not connected to the server--
 			loginStatusText.setText("Cannot connect to server. Please reconnect and try again.");
-			//TODO by GUI team: modify loginStatusText as needed here (font type, font size, font color, etc)
-			//-------------------------------------------------------------------------------------
+
 		} else{
 			try{
 				user = LogInUser.login(enteredEmail, enteredPassword);//Attempts to log the user in
@@ -68,8 +97,12 @@ public class LogInController extends AbstractController {
 				//TODO note for ath team -> if user does not input OTP correctly, do "user.logOut()"
 				//TODO note for ath team -> if user inputs OTP correctly, then V
 				MainMenuController mainMenuController = new MainMenuController(getStage());//Takes the user to the main menu after successfully logging in"
+				//TODO note to any applicable team -> MainMenuController mainMenuController = new MainMenuController(getStage(), user);? Should the user object be passed for profile viewing later?
+				//TODO note to any applicable team -> where is "Client.setUser(user);"? Method does not exist in Client.java
 				mainMenuController.start();//Starts the main menu
 
+
+				//TODO exception for "email is null or empty" is not caught - set the label to show the message + test it out
 				//--GUI formatting--
 				captchaAnchorPane.setVisible(true);
 				FadeTransition fadeIn = new FadeTransition(
@@ -87,7 +120,6 @@ public class LogInController extends AbstractController {
 			} catch (InvalidEmailException e){//User entered an email that is not in the database
 				//--Changes GUI status text to tell the user that the entered email is invalid--
 				loginStatusText.setText("Invalid email. Please try again.");
-				//TODO by GUI team: modify loginStatusText as needed here (font type, font size, font color, etc)
 				//------------------------------------------------------------------------------
 			} catch (PasswordDoesNotMatchException e){//User entered the incorrect password for the entered email
 				//--Changes GUI status text to tell the user that the entered password is invalid--
@@ -98,24 +130,19 @@ public class LogInController extends AbstractController {
 				} else{
 					loginStatusText.setText("Incorrect password. Remaining log in attempts: " + (5-numberOfLoginAttempts) + ".");
 				}
-				//TODO by GUI team: modify loginStatusText as needed here (font type, font size, font color, etc)
 				//---------------------------------------------------------------------------------
 			} catch (AccountLockedException e){//User entered the incorrect password too many times and is now locked
 				//--Changes GUI status text to tell the user that their account is locked--
 				loginStatusText.setText("Account has been locked. Press Forgot Password to unlock this account.");
-				//TODO by GUI team: modify loginStatusText as needed here (font type, font size, font color, etc)
 				//-------------------------------------------------------------------------
 			}
+
+			loginStatusText.setText(" ");
 		}
 
 
 
 		/* TODO:
-		* check for valid username and password
-		* if (invalid) {
-		*       also do the logic for locking them out
-		*       return;
-		* }
 		*
 		* do the captcha here? idk where the captcha is supposed to go guys
 		*

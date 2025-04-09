@@ -6,38 +6,26 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
 <Scene xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
     <AnchorPane maxHeight="592.0" maxWidth="928.0" minHeight="592.0" minWidth="928.0" prefHeight="592.0" prefWidth="928.0" style="-fx-background-color: #ffffff;">
         <children>
-         <StackPane layoutX="103.0" layoutY="51.0" prefHeight="464.0" prefWidth="744.0">
+         <VBox alignment="TOP_CENTER" layoutX="16.0" layoutY="16.0" AnchorPane.bottomAnchor="48.0" AnchorPane.leftAnchor="32.0" AnchorPane.rightAnchor="32.0" AnchorPane.topAnchor="56.0">
             <children>
-               <AnchorPane fx:id="captchaAnchorPane" prefHeight="320.0" prefWidth="389.0" visible="false">
+               <VBox alignment="CENTER" maxWidth="400.0" minHeight="360.0" prefWidth="400.0" spacing="8.0">
                   <children>
-                     <ImageView fx:id="captchaView" fitHeight="213.0" fitWidth="397.0" layoutX="179.0" layoutY="52.0" pickOnBounds="true" preserveRatio="true" />
-                  </children>
-               </AnchorPane>
-            </children>
-         </StackPane>
-         <VBox alignment="CENTER" layoutX="16.0" layoutY="16.0" AnchorPane.bottomAnchor="32.0" AnchorPane.leftAnchor="32.0" AnchorPane.rightAnchor="32.0" AnchorPane.topAnchor="32.0">
-            <children>
-               <Label fx:id="statusRegister" prefHeight="17.0" prefWidth="208.0" text="Label" />
-               <VBox alignment="CENTER" maxWidth="400.0" minHeight="360.0" prefWidth="400.0">
-                  <children>
-                     <HBox maxHeight="104.0" minHeight="128.0" prefHeight="128.0">
+                     <HBox alignment="TOP_CENTER" maxHeight="104.0" maxWidth="400.0" minHeight="128.0" minWidth="400.0" prefHeight="128.0" prefWidth="400.0">
                         <children>
                            <Button minHeight="128.0" minWidth="128.0" mnemonicParsing="false" text="Starter Icon">
                               <HBox.margin>
                                  <Insets />
                               </HBox.margin>
                            </Button>
-                           <Label maxHeight="256.0" prefHeight="104.0" text="USERNAME">
+                           <Label maxHeight="256.0" prefHeight="104.0" text="WELCOME!">
                               <font>
                                  <Font name="Doctor Soos Bold" size="48.0" />
                               </font>
@@ -49,7 +37,7 @@
                      </HBox>
                      <HBox>
                         <children>
-                           <VBox maxWidth="400.0" minWidth="400.0" prefHeight="156.0" prefWidth="400.0" spacing="12.0">
+                           <VBox maxWidth="400.0" minWidth="420.0" prefHeight="156.0" prefWidth="400.0" spacing="12.0">
                               <children>
                                  <HBox alignment="CENTER_RIGHT" spacing="16.0">
                                     <VBox.margin>
@@ -58,12 +46,12 @@
                                     <children>
                                        <Label alignment="CENTER_RIGHT" maxHeight="25.6" maxWidth="112.0" minHeight="25.6" minWidth="112.0" prefHeight="25.6" prefWidth="112.0" text="Email Address:">
                                           <font>
-                                             <Font name="Doctor Soos Bold" size="16.0" />
+                                             <Font name="Doctor Soos Bold" size="20.0" />
                                           </font>
                                        </Label>
                                        <TextField fx:id="emailTextField" minHeight="36.0" minWidth="256.0" promptText="email">
                                           <font>
-                                             <Font name="Doctor Soos Bold" size="16.0" />
+                                             <Font name="Doctor Soos Bold" size="20.0" />
                                           </font>
                                        </TextField>
                                     </children>
@@ -75,12 +63,12 @@
                                     <children>
                                        <Label alignment="CENTER_RIGHT" maxHeight="25.6" maxWidth="112.0" minHeight="25.6" minWidth="112.0" prefHeight="25.6" prefWidth="112.0" text="Username:">
                                           <font>
-                                             <Font name="Doctor Soos Bold" size="16.0" />
+                                             <Font name="Doctor Soos Bold" size="20.0" />
                                           </font>
                                        </Label>
                                        <TextField fx:id="usernameTextField" minHeight="36.0" minWidth="256.0" promptText="username">
                                           <font>
-                                             <Font name="Doctor Soos Bold" size="16.0" />
+                                             <Font name="Doctor Soos Bold" size="20.0" />
                                           </font>
                                        </TextField>
                                     </children>
@@ -92,26 +80,26 @@
                                     <children>
                                        <Label alignment="CENTER_RIGHT" maxHeight="25.6" maxWidth="112.0" minHeight="25.6" minWidth="112.0" prefHeight="25.6" prefWidth="112.0" text="Password:">
                                           <font>
-                                             <Font name="Doctor Soos Bold" size="16.0" />
+                                             <Font name="Doctor Soos Bold" size="20.0" />
                                           </font>
                                        </Label>
                                        <PasswordField fx:id="passwordField1" minHeight="36.0" minWidth="256.0" promptText="enter password">
                                           <font>
-                                             <Font name="Doctor Soos Bold" size="16.0" />
+                                             <Font name="Doctor Soos Bold" size="20.0" />
                                           </font>
                                        </PasswordField>
                                     </children>
                                  </HBox>
                                  <HBox alignment="CENTER_RIGHT" layoutX="10.0" layoutY="106.0" spacing="16.0">
                                     <children>
-                                       <Label alignment="CENTER_RIGHT" maxHeight="25.6" maxWidth="112.0" minHeight="25.6" minWidth="112.0" prefHeight="25.6" prefWidth="112.0" text="Confirm password:">
+                                       <Label alignment="CENTER_RIGHT" maxHeight="25.6" maxWidth="1.7976931348623157E308" minHeight="25.6" minWidth="112.0" prefHeight="25.6" prefWidth="160.0" text="Confirm password:">
                                           <font>
-                                             <Font name="Doctor Soos Bold" size="16.0" />
+                                             <Font name="Doctor Soos Bold" size="20.0" />
                                           </font>
                                        </Label>
                                        <PasswordField fx:id="passwordField2" minHeight="36.0" minWidth="256.0" promptText="confirm password">
                                           <font>
-                                             <Font name="Doctor Soos Bold" size="16.0" />
+                                             <Font name="Doctor Soos Bold" size="20.0" />
                                           </font>
                                        </PasswordField>
                                     </children>
@@ -122,7 +110,7 @@
                                  <Label fx:id="passwordsMustMatchLabel" alignment="CENTER" prefWidth="400.0" text="PASSWORDS MUST MATCH" textAlignment="CENTER" textFill="RED" visible="false" />
                               </children>
                               <HBox.margin>
-                                 <Insets top="32.0" />
+                                 <Insets top="16.0" />
                               </HBox.margin>
                            </VBox>
                         </children>
@@ -132,7 +120,7 @@
                      <Insets />
                   </VBox.margin>
                </VBox>
-               <Button fx:id="signUpButton" alignment="CENTER" contentDisplay="CENTER" maxHeight="48.0" maxWidth="256.0" minHeight="48.0" minWidth="256.0" mnemonicParsing="false" onAction="#onSignUp" prefHeight="48.0" prefWidth="256.0" style="-fx-border-radius: 100; -fx-background-radius: 100; -fx-background-color: #d1ebea; -fx-border-color: transparent;" text="Create Account" textAlignment="CENTER">
+               <Button fx:id="signUpButton" alignment="CENTER" contentDisplay="CENTER" maxHeight="44.0" maxWidth="256.0" minHeight="44.0" minWidth="256.0" mnemonicParsing="false" onAction="#onSignUp" prefHeight="44.0" prefWidth="256.0" styleClass="important-buttons" text="Create Account" textAlignment="CENTER">
                   <font>
                      <Font name="Doctor Soos Bold" size="24.0" />
                   </font>
@@ -140,12 +128,12 @@
                      <Insets top="-2.0" />
                   </padding>
                   <VBox.margin>
-                     <Insets top="8.0" />
+                     <Insets />
                   </VBox.margin>
                </Button>
-                        <Button alignment="CENTER" maxHeight="32.0" maxWidth="64.0" minHeight="32.0" minWidth="64.0" mnemonicParsing="false" prefHeight="32.0" prefWidth="64.0" style="-fx-border-radius: 100; -fx-background-radius: 100; -fx-background-color: #d1ebea; -fx-border-color: transparent;" text="BACK">
+                        <Button alignment="CENTER" maxHeight="32.0" maxWidth="64.0" minHeight="34.0" minWidth="64.0" mnemonicParsing="false" onAction="#onBack" prefHeight="34.0" prefWidth="64.0" styleClass="dialog-buttons" text="BACK">
                             <font>
-                                <Font name="Comic Sans MS" size="10.0" />
+                                <Font name="Doctor Soos Bold" size="16.0" />
                             </font>
                   <VBox.margin>
                      <Insets top="32.0" />
