@@ -371,7 +371,7 @@ public class ChessBoard extends AbstractBoard {
      * @param targety the y-coordinate of the target location
      * @param piece the piece to move
      */
-    protected void movePiece(int targetx, int targety, Piece piece){
+    public void movePiece(int targetx, int targety, Piece piece){
 
         //check if the move is the king castling
         if(piece != null && (piece.getType() == PieceType.KING && Math.abs(piece.getY() - targety) == 2) && !isCheckingCurrently){
@@ -423,7 +423,8 @@ public class ChessBoard extends AbstractBoard {
 
             }
         } else if (board.get(targetx).get(targety).getPiece() == null && Math.abs(piece.getY() - targety) == 1 && piece.getType() == PieceType.PAWN) {
-            if (board.get(targetx+1).get(targety).getPiece() != null && board.get(targetx + 1).get(targety).getPiece().isWhite()) {
+            if (board.get(targetx+1).get(targety).getPiece() != null
+                    && board.get(targetx + 1).get(targety).getPiece().isWhite()) {
                 whitePieces.remove(board.get(targetx + 1).get(targety).getPiece());
                 //add to captured pieces list
                 //add to top grid for displaying captured pieces
@@ -432,9 +433,12 @@ public class ChessBoard extends AbstractBoard {
                 if (confirmPiece) {
                     capturedWhitePieces.add(board.get(targetx + 1).get(targety).getPiece());
                     ChessTile capturedTile = new ChessTile(capturedWhitePieces.size() - 1, 0);
-                    capturedTile.setPiece(board.get(targetx + 1).get(targety).getPiece());
+                    capturedTile.setPiece(new Pawn(true, targetx+1, targety ));
                     topGrid.add(capturedTile, capturedWhitePieces.size() - 1, 0);
+                    System.out.println("WHITE PIECE HAS BEEN CAPTURED");
                     gamblePawnTokensBlack += 1;
+                    System.out.println(gamblePawnTokensBlack);
+                    updateTokenLabel();
                 }
             } else {
                 blackPieces.remove(board.get(targetx + 1).get(targety).getPiece());
@@ -443,9 +447,11 @@ public class ChessBoard extends AbstractBoard {
                 if (confirmPiece) {
                     capturedBlackPieces.add(board.get(targetx + 1).get(targety).getPiece());
                     ChessTile capturedTile = new ChessTile(capturedBlackPieces.size() - 1, 0);
-                    capturedTile.setPiece(board.get(targetx + 1).get(targety).getPiece());
+                    capturedTile.setPiece(new Pawn(false, targetx+1, targety ));
                     bottomGrid.add(capturedTile, capturedBlackPieces.size() - 1, 0);
+                    System.out.println("BLACK PIECE HAS BEEN CAPTURED");
                     gamblePawnTokensWhite += 1;
+                    updateTokenLabel();
                 }
             }
             board.get(targetx + 1).get(targety).setPiece(null);
@@ -616,6 +622,7 @@ public class ChessBoard extends AbstractBoard {
             updateHighlightingAfterMove(pieceMove.check);
             turn = true; // switch turns
              whiteTurn = ! whiteTurn;
+             updateTokenLabel();
         }
     }
 
