@@ -9,6 +9,7 @@ import project.net.Message;
 import project.net.MessageType;
 import project.net.Observer;
 
+import java.io.IOException;
 import java.util.Optional;
 
 /**

@@ -87,7 +87,7 @@
                                                    <Font name="Doctor Soos Bold" size="26.0" />
                                                 </font>
                                              </Label>
-                                                              <PasswordField fx:id="codeField" maxHeight="56.0" maxWidth="256.0" minHeight="56.0" minWidth="256.0" prefHeight="56.0" prefWidth="256.0" promptText="password" styleClass="loginFields">
+                                                              <PasswordField fx:id="codeTextField" maxHeight="56.0" maxWidth="256.0" minHeight="56.0" minWidth="256.0" prefHeight="56.0" prefWidth="256.0" promptText="password" styleClass="loginFields">
                                                                   <font>
                                                                       <Font name="Doctor Soos Bold" size="25.0" />
                                                                   </font>

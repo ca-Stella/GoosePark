@@ -17,7 +17,6 @@ public class SignUpController extends AbstractController {
 	@FXML private PasswordField passwordField2;
 	@FXML private Button signUpButton;
 	@FXML private Button logInButton;
-	@FXML private Label passwordsMustMatchLabel;
 
 	@FXML private Label nameDisplay;
 	@FXML private Label emailLabel;
@@ -38,7 +37,7 @@ public class SignUpController extends AbstractController {
 	@Override
 	protected void connect() {
 		passwordField1.setOnAction(event ->
-			passwordsMustMatchLabel.setVisible(!passwordField1.getText().equals(passwordField2.getText())));
+			statusRegister.setVisible(!passwordField1.getText().equals(passwordField2.getText())));
 	}
 	private User user;
 	@FXML
@@ -59,7 +58,7 @@ public class SignUpController extends AbstractController {
 			statusRegister.setText("This username is taken.");
 		}
 
-		if (passwordsMustMatchLabel.isVisible()) {
+		if (statusRegister.isVisible()) {
 			return;
 		}
 
