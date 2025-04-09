@@ -135,7 +135,7 @@ public class LeaderboardManagerTest {
         leaderboard = new LeaderboardManager() {
             @Override
             public void createNormalLeaderboard() {
-                ArrayList<User> users = new ArrayList<>(players);
+                ArrayList<User> users = new ArrayList<>(players); // Override readFromDB for all users
                 leaderboard.clear();
 
                 for (User u : users) {
