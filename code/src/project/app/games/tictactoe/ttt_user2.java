@@ -29,26 +29,27 @@ public class ttt_user2 extends Application implements Observer {
     public void start(Stage stage) throws Exception {
         this.stage = stage;
         Client.addObserver(this);
-        User user1 = Database.readUserFromDBWithEmail("sillygoose1@hotmail.com");
-        User user2 = Database.readUserFromDBWithEmail("cute.goose@gmail.com");
-        if (user1 == null) {
-            try {
-                user1 = RegisterUser.registerAccount("SillyGoose", "sillygoose1@hotmail.com", "Sillygoose123!");
-                Database.updateUserInfoDB(user1);
-            } catch (Exception e) {
-                System.out.println(e.getMessage());
-                return;
-            }
-        }
-        if (user2 == null) {
-            try {
-                user2 = RegisterUser.registerAccount("CuteGoose", "cute.goose@gmail.com", "Cutegoose123!");
-                Database.updateUserInfoDB(user2);
-            } catch (Exception e) {
-                System.out.println(e.getMessage());
-                return;
-            }
-        }
+//        User user1 = Database.readUserFromDBWithEmail("cheerfulgoose@hotmail.com");
+//        User user2 = Database.readUserFromDBWithEmail("frustratedg@gmail.com");
+//        if (user1 == null) {
+//            try {
+//                user1 = RegisterUser.registerAccount("CheerfulGoose", "cheerfulgoose@hotmail.com", "Password123!");
+//                Database.updateUserInfoDB(user1);
+//            } catch (Exception e) {
+//                System.out.println(e.getMessage());
+//                return;
+//            }
+//        }
+//        if (user2 == null) {
+//            try {
+//                user2 = RegisterUser.registerAccount("FrustratedGoose", "goose.frstrtd@gmail.com", "Grrr01!");
+//                Database.updateUserInfoDB(user2);
+//            } catch (Exception e) {
+//                System.out.println(e.getMessage());
+//                return;
+//            }
+//        }
+        User user2 = RegisterUser.registerAccount("MadGoose", "MadGoose@gmail.com", "Password124!");
         Client.loginUser(user2);
         ChatController controller = new ChatController(stage, user2.getUserID());
         controller.start();

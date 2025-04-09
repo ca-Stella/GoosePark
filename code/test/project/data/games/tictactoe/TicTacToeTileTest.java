@@ -39,7 +39,7 @@ class TicTacToeTileTest {
     }
     @Test
     void testTTTTileGetTakerNoTaker() {
-        assertNull(miniBoard.get(1).getFirst().getTaker());
+        assertNull(miniBoard.get(1).get(0).getTaker());
     }
 
     @Test
@@ -50,9 +50,9 @@ class TicTacToeTileTest {
 
     @Test
     void testTTTTileClear(){
-        miniBoard.getFirst().get(2).setTaker(PieceType.X);
-        assertTrue(miniBoard.getFirst().get(2).isTaken());
-        miniBoard.getFirst().get(2).clear();
-        assertFalse(miniBoard.getFirst().get(2).isTaken());
+        miniBoard.get(0).get(2).setTaker(PieceType.X);
+        assertTrue(miniBoard.get(0).get(2).isTaken());
+        miniBoard.get(0).get(2).clear();
+        assertFalse(miniBoard.get(0).get(2).isTaken());
     }
 }

@@ -43,7 +43,7 @@ public class GameOverController extends ListeningWindowController {
 	 * Disable the add friend button if the friend has already been added.
 	 */
 	@Override
-	protected void initialize() throws IOException {
+	protected void connect() throws IOException {
 		clientPane.getChildren().add((Button) new ProfileButton(getStage(), Client.getUser()).load());
 		opponentPane.getChildren().add((Button) new ProfileButton(getStage(), Database.readUserFromDBWithUID(gameData.getOpponentID())).load());
 		eloLabel.setText(String.valueOf(gameData.getChangeInElo()));

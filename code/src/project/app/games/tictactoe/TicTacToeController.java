@@ -14,10 +14,7 @@ import javafx.scene.control.Label;
 import javafx.scene.effect.InnerShadow;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
-import javafx.scene.layout.Background;
-import javafx.scene.layout.BackgroundFill;
-import javafx.scene.layout.GridPane;
-import javafx.scene.layout.StackPane;
+import javafx.scene.layout.*;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import javafx.scene.text.TextAlignment;
@@ -32,15 +29,14 @@ import project.net.*;
 import project.data.matchmaking.Match;
 import javafx.scene.control.Button;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.Collectors;
 
 
 
 public class TicTacToeController extends AbstractGameController {
-    @FXML public GridPane tttGrid;
+    @FXML private AnchorPane ttt;
+    @FXML private GridPane tttGrid;
     private Position swapPos1;
     private Position swapPos2;
     private StackPane swapGrid1;
@@ -76,6 +72,25 @@ public class TicTacToeController extends AbstractGameController {
 
     @Override
     protected void initialize() {
+        if (isPlayersTurn()) {
+            showMessage("Your turn!", "green");
+            ttt.setStyle("-fx-background-color: rgb(246,234,197)");
+//        if (Client.getUser().getUserID().equals(this.match.getStartingPlayer().getUserID())) {
+            System.out.println("client get user: " + Client.getUser());
+            System.out.println("client get user id: " + Client.getUser().getUserID());
+            System.out.println("get starting player: " + this.match.getStartingPlayer());
+            System.out.println("get starting player id: " + this.match.getStartingPlayer().getUserID());
+            disableAllButtons(false);
+        } else {
+            disableAllButtons(true);
+            showMessage("Opponent's turn!", "purple");
+            ttt.setStyle("-fx-background-color: rgb(225,246,250)");
+        }
+
+        startGame();
+    }
+
+    protected void startGame() {
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 3; j++) {
                 // Set up the stack pane to place at (i, j) position in main grid
@@ -162,18 +177,7 @@ public class TicTacToeController extends AbstractGameController {
             }
         }
 
-        if (isPlayersTurn()) {
-            showMessage("Your turn!", "green");
-//        if (Client.getUser().getUserID().equals(this.match.getStartingPlayer().getUserID())) {
-            System.out.println("client get user: " + Client.getUser());
-            System.out.println("client get user id: " + Client.getUser().getUserID());
-            System.out.println("get starting player: " + this.match.getStartingPlayer());
-            System.out.println("get starting player id: " + this.match.getStartingPlayer().getUserID());
-            disableAllButtons(false);
-        } else {
-            disableAllButtons(true);
-            showMessage("Opponent's turn!", "purple");
-        }
+
     }
 
     /**
@@ -208,7 +212,7 @@ public class TicTacToeController extends AbstractGameController {
 
                 // TODO CHECK GAME WIN?
                 /// Update TTTMoveInfo's board swap ID
-                moveInfo.setBoard2(swapId2);
+//                moveInfo.setBoard2(swapPos2);
             } else {
                 Client.sendMove(moveInfo);
                 switchTurn();
@@ -235,7 +239,7 @@ public class TicTacToeController extends AbstractGameController {
         } else {
             // end game based on win state
             if (game.getGameEndState() == WinState.WIN) {
-                endGame(moveInfo.getPiece() == myPiece ? Client.getUser() : getOpponent());
+                endGame(game.getGameEndState() == WinState.WIN ? Client.getUser() : getOpponent());
             } else if (game.getGameEndState() == WinState.LOSE) {
                 endGame(moveInfo.getPiece() == myPiece ? getOpponent() : Client.getUser());
             } else {
@@ -256,10 +260,10 @@ public class TicTacToeController extends AbstractGameController {
         super.update(message);
         if (message.type == MessageType.RECEIVE_MOVE){
             moveInfo = (TicTacToeMoveInfo) message.data;
-            if (moveInfo.getPiece() != myPiece) {
+ //           if (moveInfo.getPiece() != myPiece) {
                 playTurnFromMoveInfo();
                 enableValidButtons();
-            }
+ //           }
         }
 //        disableAllButtons(false);
     }
@@ -272,7 +276,7 @@ public class TicTacToeController extends AbstractGameController {
 
     private void playTurnFromMoveInfo() {
         // Get information from move
-        Position miniPos = moveInfo.getBoardIndex();
+        Position miniId = moveInfo.getBoardIndex();
         Position buttonPos = moveInfo.getMiniBoardIndex();
         PieceType pieceType = moveInfo.getPiece();
         swapId1 = moveInfo.getBoard1();
@@ -282,20 +286,16 @@ public class TicTacToeController extends AbstractGameController {
         swapGrid1 = miniPosToGrid.get(swapPos1);
         swapGrid2 = miniPosToGrid.get(swapPos2);
 
-        // Set the text and update button as played
-        Button button = (Button) ((GridPane) miniPosToGrid.get(miniIdToPos.get(miniPos)).getChildren()
-                .get(1)).getChildren().get(buttonPos.getInd());
-        button.setText(pieceType.toString());
-
         // Get label
-        Label label = (Label)  miniPosToGrid.get(miniIdToPos.get(miniPos)).getChildren().get(0);
+        Label label = (Label)  miniPosToGrid.get(miniIdToPos.get(miniId)).getChildren().get(0);
 
         // If there is a swap to be made, trigger swap
         swapping = false;
         if (swapId1 != swapId2) {
+
             System.out.println("swap swap!! ");
             swapping = true;
-            showMessage("Opponent's move led to a swap between: " + swapId1.toString() +
+            showMessage("Opponent swapped: " + swapId1.toString() +
                     " & " + swapId2.toString(), "purple");
             // If mini board is now won (i.e., this is the wining move for the mini board), add styling
             // Get the pane and add the highlight/styles
@@ -306,6 +306,11 @@ public class TicTacToeController extends AbstractGameController {
 
             label.getStyleClass().add("won-" + pieceType.toString());
         }
+
+        // Set the text and update button as played
+        Button button = (Button) ((GridPane) miniPosToGrid.get(miniIdToPos.get(miniId)).getChildren()
+                .get(1)).getChildren().get(buttonPos.getInd());
+        button.setText(pieceType.toString());
 
 
         // Simply disable button, set button as taken and style button accordingly
@@ -364,10 +369,17 @@ public class TicTacToeController extends AbstractGameController {
      */
     private void triggerSwap() {
         // Get random position to swap with and assign to ID, Pos, and Grid variables
+        swapId2 = game.getRandMiniPosition(swapId1);
+
+        moveInfo.setBoard1(swapId1);
+        moveInfo.setBoard2(swapId2);
         swapPos1 = miniIdToPos.get(swapId1);
         swapPos2 = miniIdToPos.get(swapId2);
-        swapGrid1 = getPane(swapPos1, tttGrid);
-        swapGrid2 = getPane(swapPos2, tttGrid);
+        swapGrid1 = miniPosToGrid.get(swapPos1);
+        swapGrid2 = miniPosToGrid.get(swapPos2);
+        // Get the pane and add the highlight/styles
+        swapGrid1.getStyleClass().add("grid-1");
+        swapGrid2.getStyleClass().add("grid-2");
 
         // Update swap button's text to show pos2
         swapButton.setText("Swap with " + swapPos2.toString() + " mini board");
@@ -382,9 +394,7 @@ public class TicTacToeController extends AbstractGameController {
 //            System.out.println(mini);
 //            mini.getStyleClass().removeAll("grid-1", "grid-2");
 //        }
-        // Get the pane and add the highlight/styles
-        swapGrid1.getStyleClass().add("grid-1");
-        swapGrid2.getStyleClass().add("grid-2");
+
     }
 
 
@@ -399,7 +409,6 @@ public class TicTacToeController extends AbstractGameController {
 
     @FXML
     private void onSwapClicked() {
-        swapId2 = game.getRandMiniPosition(swapId1);
 
         // Show message
         showMessage("Swapped!", "green");
@@ -422,27 +431,35 @@ public class TicTacToeController extends AbstractGameController {
      * in the correct positions.
      */
     private void swap() {
+        // Replace the stack panes in the id-to-pos dictionary (miniIdToPos)
 
+        miniIdToPos.replace(swapId1, swapPos2);
+        miniIdToPos.replace(swapId2, swapPos1);
         // Get the stack panes that are being swapped
-        swapGrid1 = getPane(swapPos1, tttGrid);
-        swapGrid2 = getPane(swapPos2, tttGrid);
+        swapGrid1 = miniPosToGrid.get(swapPos1);
+        swapGrid2 = miniPosToGrid.get(swapPos2);
+        // Replace the stack panes in the pos-to-stackpane dictionary (miniPosToGrid)
+        miniPosToGrid.replace(swapPos1, swapGrid2);
+        miniPosToGrid.replace(swapPos2, swapGrid1);
 
         // Swap boards in the game
         game.getBoard().swapMinis(swapId1, swapId2);
 
-        // Replace the stack panes in the pos-to-stackpane dictionary (miniPosToGrid)
-        miniPosToGrid.replace(swapPos1, swapGrid2);
-        miniPosToGrid.replace(swapPos2, swapGrid1);
+
         System.out.println(swapPos1);
-        // Replace the stack panes in the id-to-pos dictionary (miniIdToPos)
-        miniIdToPos.replace(swapId1, swapPos2);
-        miniIdToPos.replace(swapId2, swapPos1);
+        System.out.println(swapPos2);
+
         // Clear the main grid
         tttGrid.getChildren().clear();
         // Add stack panes again
-        for (Map.Entry<Position, StackPane> ent : miniPosToGrid.entrySet()) {
-            tttGrid.add(ent.getValue(), ent.getKey().getCol(), ent.getKey().getRow());
+        // Sort first - code adapted from:
+        // https://stackoverflow.com/questions/922528/how-can-i-sort-map-values-by-key-in-java
+        SortedSet<Position> keys = new TreeSet<>(miniPosToGrid.keySet());
+        for (Position key : keys) {
+            StackPane stack = miniPosToGrid.get(key);
+            tttGrid.add(stack, key.getCol(), key.getRow());
         }
+
 
         // Animate the two grids fade in/out
         FadeTransition out1 = swapOutAnimate(swapGrid1);
@@ -479,12 +496,12 @@ public class TicTacToeController extends AbstractGameController {
         super.switchTurn();
         // clear message field
         if (isPlayersTurn()) {
-            showMessage("Your turn!", "green");
+//            showMessage("Your turn!", "green");
             disableAllButtons(true);
             enableValidButtons();
 
         } else {
-            showMessage("Opponent's turn!", "purple");
+//            showMessage("Opponent's turn!", "purple");
             disableAllButtons(true);
         }
 
