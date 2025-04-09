@@ -37,7 +37,7 @@ The game may end in a tie if the board is completely full and no player has met 
 ### Chess
 Two players take turns moving their respective pieces on a board. Each player has 16 pieces, 1 king, 1 queen, 2 rooks, 2 bishops, 2 knights, and 8 pawns, with each type of piece possessing its own pattern of movement. An enemy piece can be captured (removed from the game) by moving one's own piece onto the space that it occupies.
 
-The player to checkmate the enemy king - preventing it from escaping capture - wins!.
+The player to checkmate the enemy king - preventing it from escaping capture - wins!
 
 The game may end in a tie if no player is able to checkmate the other.
 
