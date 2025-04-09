@@ -24,17 +24,11 @@ public class MatchManagerTest {
     void setUp() {
         // Mock User creation (since User class is not fully implemented)
         player1 = new User("player1", "player1@example.com", "pass1","userID0") {
-//            @Override
-//            public String getElo() { return "1500"; }
-            @Override
-            public String getUsername() { return "player1"; }
+
         };
 
         player2 = new User("player2", "player2@example.com", "pass2", "userID1") {
-//            @Override
-//            public int getElo() { return 1500; }
-            @Override
-            public String getUsername() { return "player2"; }
+
         };
         testMatchManager = new MatchManager();
         players = new ArrayList<>();
