@@ -1,0 +1,73 @@
+/* CSS for buttons */
+.grid-buttons {
+    -fx-border-radius: 0;
+    -fx-font-size: 12px;
+    -fx-background-radius: 0;
+    -fx-border-width: 0 0 5 5;
+    -fx-background-color: white;
+    -fx-background-insets: 0;
+
+}
+
+.grid-buttons.taken.X {
+    -fx-background-color: rgb(171, 230, 238);
+}
+
+.grid-buttons.taken.O {
+    -fx-background-color: rgb(255, 213, 79);
+
+
+}
+
+.invalid {
+    -fx-background-color: rgb(210, 210, 210);
+}
+
+.swapping{
+    -fx-background-color: rgb(210, 210, 210);
+}
+
+.oppturn {
+    -fx-background-color: rgb(255, 224, 224);
+}
+
+.mini-grid {
+    -fx-hgap: 2px;
+    -fx-vgap: 2px;
+    -fx-background-color: rgba(0,0,0,0.5);
+    /*-fx-hpos: center;*/
+    /*-fx-vpos: center;*/
+}
+
+
+.grid-1 {
+    /*-fx-background-color: red;*/
+    -fx-effect: dropshadow(three-pass-box, rgba(81, 45, 168, 0.8), 2, 2, 0, 0);
+    transition: -fx-effect, 10;
+}
+
+.grid-2 {
+    /*-fx-background-color: blue;*/
+    -fx-effect: dropshadow(three-pass-box, rgba(209, 10, 243, 0.8), 2, 2, 0, 0);
+    transition: -fx-effect, 10;
+}
+
+.won-O {
+    -fx-background-image: url("o.png");
+}
+
+.won-X {
+    -fx-background-image: url("x.png");
+}
+
+
+/* Error messages */
+#message-red {
+    -fx-text-fill: red;
+}
+#message-green {
+    -fx-text-fill: green;
+}
+#message-purple {
+    -fx-text-fill: purple;
+}
