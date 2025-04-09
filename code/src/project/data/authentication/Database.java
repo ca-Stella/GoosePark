@@ -376,10 +376,10 @@ public class Database {
             List<QueryDocumentSnapshot> documents = future.get().getDocuments();
 
             if (documents.size() == 0) {
-                System.out.println("No user found with this email.");
+                System.out.println("No user found with this username.");
                 return null;
             } else if (documents.size() > 1) {
-                System.out.println("Multiple users found with this email.");
+                System.out.println("Multiple users found with this username.");
                 return null;
             }
 
@@ -446,7 +446,7 @@ public class Database {
                 return null;
             }
         } catch (Exception e) {
-            System.out.println("readUserFromDBWithEmail " + e);
+            System.out.println("readUserFromDBWithUsername " + e);
             return null;
         }
 
