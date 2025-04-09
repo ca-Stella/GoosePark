@@ -25,6 +25,8 @@ public class LeaderboardManager {
 
     ArrayList<User> leaderboard;
 
+    ArrayList<User> initialUsers;
+
     SortType sortType = SortType.ELO;
 
     /**
@@ -75,15 +77,26 @@ public class LeaderboardManager {
         }
     }
 
+    public LeaderboardManager() {
+        getUsersFromDB();
+    }
+
+    /**
+     * Gets all users from the DB, made to be called when leaderboard is refreshed and upon initial creation
+     * @author Mekyah Stephenson, Linus Yang
+     */
+    public void getUsersFromDB() {
+        initialUsers = Database.readAllUsersFromDB();
+    }
+
     /**
      * Creates the leaderboard for users that have played at least one match
      * @author Mekyah Stephenson, Linus Yang
      */
     public void createNormalLeaderboard() {
-        ArrayList<User> users = Database.readAllUsersFromDB();
         leaderboard.clear();
 
-        for (User u : users) {
+        for (User u : initialUsers) {
             if (!u.getGameHistory().isEmpty()) {
                 leaderboard.add(u);
             }
@@ -97,12 +110,11 @@ public class LeaderboardManager {
         leaderboard.clear(); // empties the current leaderboard
 
         User self = Client.getUser(); // self refers to the user
-        ArrayList<User> users = Database.readAllUsersFromDB(); // all users in the database are in this array list
 
         ArrayList<String> friendsList = self.getFriendsList();
         for (String friend : friendsList) {
-            assert users != null;
-            for (User user : users) {
+            assert initialUsers != null;
+            for (User user : initialUsers) {
                 if (user.getUsername().equals(friend) && !user.getGameHistory().isEmpty()) {
                     leaderboard.add(user);
                 }
