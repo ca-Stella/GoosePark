@@ -209,14 +209,35 @@ public class LeaderboardManagerTest {
      * Attempts to sort the leaderboard in descending order of wins for Chess.
      */
     @Test
-    public void sortLeaderboardByWinsChessTest() {
+    public void sortLeaderboardByWinsChessDescendingTest() {
         ArrayList<User> users = new ArrayList<>();
         users.add(p2);
         users.add(p1);
         users.add(p3);
         testLeaderboardManager.sortLeaderboardByWins(MatchManager.GameType.CHESS);
+        ArrayList<User> leaderboardReturned = testLeaderboardManager.getLeaderboardUsers();
+
         for (int i = 0; i < users.size(); i++) {
-            assertEquals(users.get(i), testLeaderboardManager.leaderboard.get(i));
+            assertEquals(users.get(i), leaderboardReturned.get(i));
+        }
+    }
+
+    /**
+     * @author Mekyah Stephenson, Linus Yang
+     * Attempts to sort the leaderboard in descending order of wins for Chess.
+     */
+    @Test
+    public void sortLeaderboardByWinsChessAscendingTest() {
+        ArrayList<User> users = new ArrayList<>();
+        users.add(p3);
+        users.add(p1);
+        users.add(p2);
+        testLeaderboardManager.sortLeaderboardByWins(MatchManager.GameType.CHESS);
+        testLeaderboardManager.setAscendingTrue();
+        ArrayList<User> leaderboardReturned = testLeaderboardManager.getLeaderboardUsers();
+
+        for (int i = 0; i < users.size(); i++) {
+            assertEquals(users.get(i), leaderboardReturned.get(i));
         }
     }
 
