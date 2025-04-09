@@ -1,0 +1,104 @@
+package project.app.profile;
+
+import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.*;
+import javafx.scene.shape.Circle;
+import javafx.stage.Stage;
+import project.app.ListeningWindowController;
+import project.app.authentication.LogoutButton;
+import project.data.authentication.Database;
+import project.data.authentication.GameData;
+import project.data.authentication.User;
+import project.net.Client;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.control.TextField;
+import javafx.scene.input.KeyEvent;
+import javafx.scene.layout.Pane;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+import java.util.ArrayList;
+
+
+public class ProfileSearchController extends ListeningWindowController {
+	@FXML private Button backButton;
+
+	@FXML private Pane logoutPane;
+
+	@FXML private AnchorPane profilePane;
+
+	@FXML private TextField searchProfileTextField;
+
+	@FXML private AnchorPane searchResultAnchorPane;
+	@FXML private VBox searchResultVBox;
+	@FXML private Button logoutButton;
+	@FXML private Button profileButton;
+	private User user;
+	private ArrayList<HBox> matchingUserResults;
+	ArrayList<User> users;
+
+
+	public ProfileSearchController(Stage stage, User user) {
+		super(stage, "profile-search.fxml");
+//		this.user = user;
+		matchingUserResults = new ArrayList<>();
+	}
+
+	public ProfileSearchController(Stage stage) {
+        super(stage, "profile-search.fxml");
+		matchingUserResults = new ArrayList<>();
+
+	}
+
+	@Override
+	protected void connect() {
+		users = Database.readAllUsersFromDB();
+		profileButton = (Button) new ProfileButton(getStage(), Client.getUser()).load();
+		//		profileButton = (Button) new ProfileButton(getStage(), Client.getUser()).load();
+		profilePane.getChildren().add(profileButton);
+		logoutButton = (Button) new LogoutButton(getStage()).load();
+		logoutPane.getChildren().add(logoutButton);
+
+	}
+
+	@FXML
+	void onSearched(KeyEvent event) {
+		// regular expression matching code was adapted from:
+		// https://www.w3schools.com/java/java_regex.asp
+		matchingUserResults = new ArrayList<>();
+		Pattern pattern = Pattern.compile(".*("+searchProfileTextField.getText()+").*", Pattern.CASE_INSENSITIVE);
+		for (User user : users) {
+			Matcher matcher = pattern.matcher(user.getUsername());
+			if (matcher.matches()) {
+				// If there is a match, create profile search result
+				ProfileSearchResult res = new ProfileSearchResult(getStage(), user);
+				HBox resHBox = (HBox) res.load();
+				matchingUserResults.add(resHBox);
+			}
+		}
+		updateResultPane();
+	}
+
+
+	@FXML
+	private void updateResultPane() {
+		searchResultVBox.getChildren().clear();
+		for (HBox userResult : matchingUserResults ) {
+			searchResultVBox.getChildren().add(userResult);
+		}
+	}
+
+	@FXML
+	void onBack(ActionEvent event) {
+
+	}
+
+
+
+}

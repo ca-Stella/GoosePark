@@ -2,10 +2,13 @@ package project.app.games;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 import project.app.ListeningWindowController;
 import project.app.MainMenuController;
 import project.app.profile.ProfileButton;
+import project.data.authentication.Database;
 import project.data.authentication.GameData;
 import project.data.authentication.User;
 import project.net.Client;
@@ -21,10 +24,10 @@ import java.io.IOException;
  * @author Fred Dilger
  */
 public class GameOverController extends ListeningWindowController {
-	@FXML private Button continueButton;
-	@FXML private Button playerProfileButton;
-	@FXML private Button opponentProfileButton;
-	@FXML private Button addFriendButton;
+	@FXML private Pane clientPane;
+	@FXML private Pane opponentPane;
+	@FXML private Label eloLabel;
+	@FXML private Label gameResultLabel;
 	private final GameData gameData;
 
 	/**
@@ -41,9 +44,10 @@ public class GameOverController extends ListeningWindowController {
 	 */
 	@Override
 	protected void connect() throws IOException {
-		// TODO: disable add friend button ?
-//		playerProfileButton = (Button) new ProfileButton(Client.getUser());
-//		opponentProfileButton = (Button) new ProfileButton(gameData.getOpponent());
+		clientPane.getChildren().add((Button) new ProfileButton(getStage(), Client.getUser()).load());
+		opponentPane.getChildren().add((Button) new ProfileButton(getStage(), Database.readUserFromDBWithUID(gameData.getOpponentID())).load());
+		eloLabel.setText(String.valueOf(gameData.getChangeInElo()));
+		gameResultLabel.setText(gameData.getGameResult().name());
 	}
 
 	/**
@@ -60,13 +64,5 @@ public class GameOverController extends ListeningWindowController {
 	@FXML
 	private void onMainMenu() {
 		switchWindow(new MainMenuController(getStage()));
-	}
-
-	/**
-	 * Send a friend request to your opponent through the server
-	 */
-	@FXML
-	private void onAddFriend() {
-		Client.sendFriendRequest(new Client.FriendRequest(Client.getUser().getUserID(), gameData.getOpponentID()));
 	}
 }
