@@ -15,14 +15,25 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 
 public class TestFriendsListManager {
+
+    User user1 = null;
+    User user2 = null;
+
     /**
-     * Clears the database after each unit test
+     * Removes the test users added after each unit test
      *
      * @author Jason Duong
      */
     @AfterEach
-    public void clearDatabase() {
-        assertTrue(Database.testingOnly_deleteAllUsersFromDB());
+    public void clearUser() {
+        if (user1 != null){//If user1 has been added to the DB
+            Database.deleteUserFromDB(user1.getUserID());//Deletes one of the newly added test users
+            user1 = null;
+        }
+        if (user2 != null){//If user2 has been added to the DB
+            Database.deleteUserFromDB(user2.getUserID());//Deletes one of the other newly added test users
+            user2 = null;
+        }
     }
 
     /**
@@ -32,11 +43,11 @@ public class TestFriendsListManager {
      */
     @Test
     public void sendFriendRequestNotLoggedIn() {
-        User validUser = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "billybobby@yahoo.ca","yahoosecureaccount__");
-        User validUser2 = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "gibby@yahoo.ca","yahoosecureaccount__+");
+        user1 = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "billybobby@yahoo.ca","yahoosecureaccount__");
+        user2 = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "gibby@yahoo.ca","yahoosecureaccount__+");
 
         try{
-            FriendsListManager.sendFriendRequest(validUser, validUser2);
+            FriendsListManager.sendFriendRequest(user1, user2);
             assert false;//If exception was not caught after calling method
         } catch (NotLoggedInException e){
             assert true;//Intentionally allows the test to pass because expected exception was caught
@@ -52,17 +63,17 @@ public class TestFriendsListManager {
      */
     @Test
     public void rejectFriendRequestNotLoggedIn() {
-        User validUser = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "billybobby@yahoo.ca","yahoosecureaccount__");
-        User validUser2 = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "gibby@yahoo.ca","yahoosecureaccount__+");
+        user1 = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "billybobby@yahoo.ca","yahoosecureaccount__");
+        user2 = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "gibby@yahoo.ca","yahoosecureaccount__+");
 
-        validUser = LogInUser.login(validUser.getEmail(), "yahoosecureaccount__");
-        validUser2 = LogInUser.login(validUser2.getEmail(), "yahoosecureaccount__+");
+        user1 = LogInUser.login(user1.getEmail(), "yahoosecureaccount__");
+        user2 = LogInUser.login(user2.getEmail(), "yahoosecureaccount__+");
 
         try{
-            FriendsListManager.sendFriendRequest(validUser, validUser2);
-            validUser.logOut();
-            validUser2.logOut();
-            FriendsListManager.rejectFriendRequest(validUser, validUser2);
+            FriendsListManager.sendFriendRequest(user1, user2);
+            user1.logOut();
+            user2.logOut();
+            FriendsListManager.rejectFriendRequest(user1, user2);
             assert false;//If exception was not caught after calling method
         } catch (NotLoggedInException e){
             assert true;//Intentionally allows the test to pass because expected exception was caught
@@ -78,17 +89,17 @@ public class TestFriendsListManager {
      */
     @Test
     public void acceptFriendRequestNotLoggedIn() {
-        User validUser = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "billybobby@yahoo.ca","yahoosecureaccount__");
-        User validUser2 = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "gibby@yahoo.ca","yahoosecureaccount__+");
+        user1 = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "billybobby@yahoo.ca","yahoosecureaccount__");
+        user2 = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "gibby@yahoo.ca","yahoosecureaccount__+");
 
-        validUser = LogInUser.login(validUser.getEmail(), "yahoosecureaccount__");
-        validUser2 = LogInUser.login(validUser2.getEmail(), "yahoosecureaccount__+");
+        user1 = LogInUser.login(user1.getEmail(), "yahoosecureaccount__");
+        user2 = LogInUser.login(user2.getEmail(), "yahoosecureaccount__+");
 
         try{
-            FriendsListManager.sendFriendRequest(validUser, validUser2);
-            validUser.logOut();
-            validUser2.logOut();
-            FriendsListManager.acceptFriendRequest(validUser, validUser2);
+            FriendsListManager.sendFriendRequest(user1, user2);
+            user1.logOut();
+            user2.logOut();
+            FriendsListManager.acceptFriendRequest(user1, user2);
             assert false;//If exception was not caught after calling method
         } catch (NotLoggedInException e){
             assert true;//Intentionally allows the test to pass because expected exception was caught
@@ -104,18 +115,18 @@ public class TestFriendsListManager {
      */
     @Test
     public void deleteFriendNotLoggedIn() {
-        User validUser = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "billybobby@yahoo.ca","yahoosecureaccount__");
-        User validUser2 = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "gibby@yahoo.ca","yahoosecureaccount__+");
+        user1 = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "billybobby@yahoo.ca","yahoosecureaccount__");
+        user2 = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "gibby@yahoo.ca","yahoosecureaccount__+");
 
-        validUser = LogInUser.login(validUser.getEmail(), "yahoosecureaccount__");
-        validUser2 = LogInUser.login(validUser2.getEmail(), "yahoosecureaccount__+");
+        user1 = LogInUser.login(user1.getEmail(), "yahoosecureaccount__");
+        user2 = LogInUser.login(user2.getEmail(), "yahoosecureaccount__+");
 
         try{
-            FriendsListManager.sendFriendRequest(validUser, validUser2);
-            FriendsListManager.acceptFriendRequest(validUser, validUser2);
-            validUser.logOut();
-            validUser2.logOut();
-            FriendsListManager.deleteFriend(validUser, validUser2);
+            FriendsListManager.sendFriendRequest(user1, user2);
+            FriendsListManager.acceptFriendRequest(user1, user2);
+            user1.logOut();
+            user2.logOut();
+            FriendsListManager.deleteFriend(user1, user2);
             assert false;//If exception was not caught after calling method
         } catch (NotLoggedInException e){
             assert true;//Intentionally allows the test to pass because expected exception was caught
@@ -131,13 +142,13 @@ public class TestFriendsListManager {
      */
     @Test
     public void sendFriendRequestInvalidUser1() {
-        User validUser = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "billybobby@yahoo.ca","yahoosecureaccount__");
+        user1 = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "billybobby@yahoo.ca","yahoosecureaccount__");
         User invalidUser = null;
 
-        validUser = LogInUser.login(validUser.getEmail(), "yahoosecureaccount__");
+        user1 = LogInUser.login(user1.getEmail(), "yahoosecureaccount__");
 
         try{
-            FriendsListManager.sendFriendRequest(validUser, invalidUser);
+            FriendsListManager.sendFriendRequest(user1, invalidUser);
             assert false;//If exception was not caught after calling method
         } catch (UserDoesNotExistException e){
             assert true;//Intentionally allows the test to pass because expected exception was caught
@@ -153,13 +164,13 @@ public class TestFriendsListManager {
      */
     @Test
     public void sendFriendRequestInvalidUser2() {
-        User validUser = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "billybobby@yahoo.ca","yahoosecureaccount__");
+        user1 = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "billybobby@yahoo.ca","yahoosecureaccount__");
         User invalidUser = null;
 
-        validUser = LogInUser.login(validUser.getEmail(), "yahoosecureaccount__");
+        user1 = LogInUser.login(user1.getEmail(), "yahoosecureaccount__");
 
         try{
-            FriendsListManager.sendFriendRequest(invalidUser, validUser);
+            FriendsListManager.sendFriendRequest(invalidUser, user1);
             assert false;//If exception was not caught after calling method
         } catch (UserDoesNotExistException e){
             assert true;//Intentionally allows the test to pass because expected exception was caught
@@ -175,14 +186,14 @@ public class TestFriendsListManager {
      */
     @Test
     public void sendFriendRequestValidInput() {
-        User validUser = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "billybobby@yahoo.ca","yahoosecureaccount+_+_");
-        User validUser2 = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "gibby@yahoo.ca","yahoosecureaccount__+");
+        user1 = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "billybobby@yahoo.ca","yahoosecureaccount+_+_");
+        user2 = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "gibby@yahoo.ca","yahoosecureaccount__+");
 
-        validUser2 = LogInUser.login(validUser2.getEmail(), "yahoosecureaccount__+");
+        user2 = LogInUser.login(user2.getEmail(), "yahoosecureaccount__+");
 
         try{
-            FriendsListManager.sendFriendRequest(validUser, validUser2);
-            assertEquals(validUser2.getUserID(), validUser.getFriendRequests().getLast());//Asserts that the most recent friend request of bob is gibby
+            FriendsListManager.sendFriendRequest(user1, user2);
+            assertEquals(user2.getUserID(), user1.getFriendRequests().getLast());//Asserts that the most recent friend request of bob is gibby
         } catch (RuntimeException e){
             assert false;//Intentionally fails the test because no exception should be thrown
         }
@@ -195,13 +206,13 @@ public class TestFriendsListManager {
      */
     @Test
     public void rejectFriendRequestInvalidUser1() {
-        User validUser = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "billybobby@yahoo.ca","y_a_hoosecureaccount");
+        user1 = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "billybobby@yahoo.ca","y_a_hoosecureaccount");
         User invalidUser = null;
 
-        validUser = LogInUser.login(validUser.getEmail(), "y_a_hoosecureaccount");
+        user1 = LogInUser.login(user1.getEmail(), "y_a_hoosecureaccount");
 
         try{
-            FriendsListManager.rejectFriendRequest(validUser, invalidUser);
+            FriendsListManager.rejectFriendRequest(user1, invalidUser);
             assert false;//If exception was not caught after calling method
         } catch (UserDoesNotExistException e){
             assert true;//Intentionally allows the test to pass because expected exception was caught
@@ -217,13 +228,13 @@ public class TestFriendsListManager {
      */
     @Test
     public void rejectFriendRequestInvalidUser2() {
-        User validUser = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "billybobby@yahoo.ca","yahoosecureaccount<>");
+        user1 = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "billybobby@yahoo.ca","yahoosecureaccount<>");
         User invalidUser = null;
 
-        validUser = LogInUser.login(validUser.getEmail(), "yahoosecureaccount<>");
+        user1 = LogInUser.login(user1.getEmail(), "yahoosecureaccount<>");
 
         try{
-            FriendsListManager.rejectFriendRequest(invalidUser, validUser);
+            FriendsListManager.rejectFriendRequest(invalidUser, user1);
             assert false;//If exception was not caught after calling method
         } catch (UserDoesNotExistException e){
             assert true;//Intentionally allows the test to pass because expected exception was caught
@@ -239,13 +250,13 @@ public class TestFriendsListManager {
      */
     @Test
     public void rejectFriendRequestInvalidUser3() {
-        User validUser = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "billybobby@yahoo.ca","yahoosecureaccount{}{}");
-        User invalidUser = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "gibby@yahoo.ca","AHHHH{H{H{{H{H{}H{}{}");
+        user1 = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "billybobby@yahoo.ca","yahoosecureaccount{}{}");
+        user2 = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "gibby@yahoo.ca","AHHHH{H{H{{H{H{}H{}{}");
 
-        validUser = LogInUser.login(validUser.getEmail(), "yahoosecureaccount{}{}");
+        user1 = LogInUser.login(user1.getEmail(), "yahoosecureaccount{}{}");
 
         try{
-            FriendsListManager.rejectFriendRequest(validUser, invalidUser);//No friend request was sent. No friend request can be declined
+            FriendsListManager.rejectFriendRequest(user1, user2);//No friend request was sent. No friend request can be declined
             assert false;//If exception was not caught after calling method
         } catch (CannotUpdateUserInformationException e){
             assert true;//Intentionally allows the test to pass because expected exception was caught
@@ -261,16 +272,16 @@ public class TestFriendsListManager {
      */
     @Test
     public void rejectFriendRequestValidInput() {
-        User validUser = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "billybobby@yahoo.ca",";;FE;WFEW;FE");
-        User validUser2 = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "gibby@yahoo.ca","E.ETHRJTOIHJ");
+        user1 = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "billybobby@yahoo.ca",";;FE;WFEW;FE");
+        user2 = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "gibby@yahoo.ca","E.ETHRJTOIHJ");
 
-        validUser = LogInUser.login(validUser.getEmail(), ";;FE;WFEW;FE");
-        validUser2 = LogInUser.login(validUser2.getEmail(), "E.ETHRJTOIHJ");
+        user1 = LogInUser.login(user1.getEmail(), ";;FE;WFEW;FE");
+        user2 = LogInUser.login(user2.getEmail(), "E.ETHRJTOIHJ");
 
         try{
-            FriendsListManager.sendFriendRequest(validUser, validUser2);
-            FriendsListManager.rejectFriendRequest(validUser, validUser2);
-            assertFalse(validUser.getFriendRequests().contains(validUser2.getUserID()));//Asserts that the bob's list of friend requests no longer has gibby in it
+            FriendsListManager.sendFriendRequest(user1, user2);
+            FriendsListManager.rejectFriendRequest(user1, user2);
+            assertFalse(user1.getFriendRequests().contains(user2.getUserID()));//Asserts that the bob's list of friend requests no longer has gibby in it
         } catch (RuntimeException e){
             assert false;//Intentionally fails the test because no exception should be thrown
         }
@@ -283,13 +294,13 @@ public class TestFriendsListManager {
      */
     @Test
     public void deleteFriendInvalidUser1() {
-        User validUser = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "billybobby@yahoo.ca","WPOGORORPOPO][][][]][[][][][][]][][[][[];]LL[P");
+        user1 = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "billybobby@yahoo.ca","WPOGORORPOPO][][][]][[][][][][]][][[][[];]LL[P");
         User invalidUser = null;
 
-        validUser = LogInUser.login(validUser.getEmail(), "WPOGORORPOPO][][][]][[][][][][]][][[][[];]LL[P");
+        user1 = LogInUser.login(user1.getEmail(), "WPOGORORPOPO][][][]][[][][][][]][][[][[];]LL[P");
 
         try{
-            FriendsListManager.deleteFriend(validUser, invalidUser);
+            FriendsListManager.deleteFriend(user1, invalidUser);
             assert false;//If exception was not caught after calling method
         } catch (UserDoesNotExistException e){
             assert true;//Intentionally allows the test to pass because expected exception was caught
@@ -305,13 +316,13 @@ public class TestFriendsListManager {
      */
     @Test
     public void deleteFriendInvalidUser2() {
-        User validUser = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "billybobby@yahoo.ca","3/26/2000 is timmys birthday wish him a happy birthday okay dont forget");
+        user1 = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "billybobby@yahoo.ca","3/26/2000 is timmys birthday wish him a happy birthday okay dont forget");
         User invalidUser = null;
 
-        validUser = LogInUser.login(validUser.getEmail(), "3/26/2000 is timmys birthday wish him a happy birthday okay dont forget");
+        user1 = LogInUser.login(user1.getEmail(), "3/26/2000 is timmys birthday wish him a happy birthday okay dont forget");
 
         try{
-            FriendsListManager.deleteFriend(invalidUser, validUser);
+            FriendsListManager.deleteFriend(invalidUser, user1);
             assert false;//If exception was not caught after calling method
         } catch (UserDoesNotExistException e){
             assert true;//Intentionally allows the test to pass because expected exception was caught
@@ -327,13 +338,13 @@ public class TestFriendsListManager {
      */
     @Test
     public void deleteFriendInvalidUser3() {
-        User validUser = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "billybobby@yahoo.ca","yahoosecureaccount:)");
-        User invalidUser = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "gibby@yahoo.ca","yahoosecureaccount:(");
+        user1 = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "billybobby@yahoo.ca","yahoosecureaccount:)");
+        user2 = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "gibby@yahoo.ca","yahoosecureaccount:(");
 
-        validUser = LogInUser.login(validUser.getEmail(), "yahoosecureaccount:)");
+        user1 = LogInUser.login(user1.getEmail(), "yahoosecureaccount:)");
 
         try{
-            FriendsListManager.deleteFriend(validUser, invalidUser);//Not even friends to begin with. Cannot delete them from friend's list
+            FriendsListManager.deleteFriend(user1, user2);//Not even friends to begin with. Cannot delete them from friend's list
             assert false;//If exception was not caught after calling method
         } catch (CannotUpdateUserInformationException e){
             assert true;//Intentionally allows the test to pass because expected exception was caught
@@ -349,17 +360,17 @@ public class TestFriendsListManager {
      */
     @Test
     public void deleteFriendValidInput() {
-        User validUser = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "billybobby@yahoo.ca","++++++");
-        User validUser2 = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "gibby@yahoo.ca","-------");
+        user1 = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "billybobby@yahoo.ca","++++++");
+        user2 = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "gibby@yahoo.ca","-------");
 
-        validUser = LogInUser.login(validUser.getEmail(), "++++++");
-        validUser2 = LogInUser.login(validUser2.getEmail(), "-------");
+        user1 = LogInUser.login(user1.getEmail(), "++++++");
+        user2 = LogInUser.login(user2.getEmail(), "-------");
 
         try{
-            FriendsListManager.sendFriendRequest(validUser, validUser2);
-            FriendsListManager.acceptFriendRequest(validUser, validUser2);
-            FriendsListManager.deleteFriend(validUser, validUser2);
-            assertFalse(validUser.getFriendsList().contains(validUser2.getUserID()));//Asserts that the bob's list of friends no longer has gibby in it
+            FriendsListManager.sendFriendRequest(user1, user2);
+            FriendsListManager.acceptFriendRequest(user1, user2);
+            FriendsListManager.deleteFriend(user1, user2);
+            assertFalse(user1.getFriendsList().contains(user2.getUserID()));//Asserts that the bob's list of friends no longer has gibby in it
         } catch (RuntimeException e){
             assert false;//Intentionally fails the test because no exception should be thrown
         }
@@ -372,13 +383,13 @@ public class TestFriendsListManager {
      */
     @Test
     public void acceptFriendRequestInvalidUser1() {
-        User validUser = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "billybobby@yahoo.ca","yahoosecureaccoun|t");
+        user1 = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "billybobby@yahoo.ca","yahoosecureaccoun|t");
         User invalidUser = null;
 
-        validUser = LogInUser.login(validUser.getEmail(), "yahoosecureaccoun|t");
+        user1 = LogInUser.login(user1.getEmail(), "yahoosecureaccoun|t");
 
         try{
-            FriendsListManager.acceptFriendRequest(validUser, invalidUser);
+            FriendsListManager.acceptFriendRequest(user1, invalidUser);
             assert false;//If exception was not caught after calling method
         } catch (UserDoesNotExistException e){
             assert true;//Intentionally allows the test to pass because expected exception was caught
@@ -394,13 +405,13 @@ public class TestFriendsListManager {
      */
     @Test
     public void acceptFriendRequestInvalidUser2() {
-        User validUser = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "billybobby@yahoo.ca","\\pppp||||///");
+        user1 = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "billybobby@yahoo.ca","\\pppp||||///");
         User invalidUser = null;
 
-        validUser = LogInUser.login(validUser.getEmail(), "\\pppp||||///");
+        user1 = LogInUser.login(user1.getEmail(), "\\pppp||||///");
 
         try{
-            FriendsListManager.acceptFriendRequest(invalidUser, validUser);
+            FriendsListManager.acceptFriendRequest(invalidUser, user1);
             assert false;//If exception was not caught after calling method
         } catch (UserDoesNotExistException e){
             assert true;//Intentionally allows the test to pass because expected exception was caught
@@ -416,13 +427,13 @@ public class TestFriendsListManager {
      */
     @Test
     public void acceptFriendRequestInvalidUser3() {
-        User validUser = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "billybobby@yahoo.ca","yahoosecureaccount!!!!!!!!!!");
-        User invalidUser = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "gibby@yahoo.ca","yahoosecureaccount!!!");
+        user1 = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "billybobby@yahoo.ca","yahoosecureaccount!!!!!!!!!!");
+        user2  = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "gibby@yahoo.ca","yahoosecureaccount!!!");
 
-        validUser = LogInUser.login(validUser.getEmail(), "yahoosecureaccount!!!!!!!!!!");
+        user1 = LogInUser.login(user1.getEmail(), "yahoosecureaccount!!!!!!!!!!");
 
         try{
-            FriendsListManager.acceptFriendRequest(validUser, invalidUser);//No friend request was sent. No friend request can be accepted
+            FriendsListManager.acceptFriendRequest(user1, user2);//No friend request was sent. No friend request can be accepted
             assert false;//If exception was not caught after calling method
         } catch (CannotUpdateUserInformationException e){
             assert true;//Intentionally allows the test to pass because expected exception was caught
@@ -438,16 +449,16 @@ public class TestFriendsListManager {
      */
     @Test
     public void acceptFriendRequestValidInput() {
-        User validUser = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "billybobby@yahoo.ca","gibby is my vest friend");
-        User validUser2 = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "gibby@yahoo.ca","i hate bob");
+        user1 = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "billybobby@yahoo.ca","gibby is my vest friend");
+        user2 = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "gibby@yahoo.ca","i hate bob");
 
-        validUser = LogInUser.login(validUser.getEmail(), "gibby is my vest friend");
-        validUser2 = LogInUser.login(validUser2.getEmail(), "i hate bob");
+        user1 = LogInUser.login(user1.getEmail(), "gibby is my vest friend");
+        user2 = LogInUser.login(user2.getEmail(), "i hate bob");
 
         try{
-            FriendsListManager.sendFriendRequest(validUser, validUser2);
-            FriendsListManager.acceptFriendRequest(validUser, validUser2);
-            assertTrue(validUser.getFriendsList().contains(validUser2.getUserID()));//Asserts that the bob's list of friends has gibby in it
+            FriendsListManager.sendFriendRequest(user1, user2);
+            FriendsListManager.acceptFriendRequest(user1, user2);
+            assertTrue(user1.getFriendsList().contains(user2.getUserID()));//Asserts that the bob's list of friends has gibby in it
         } catch (RuntimeException e){
             assert false;//Intentionally fails the test because no exception should be thrown
         }

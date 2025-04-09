@@ -34,24 +34,6 @@ public class TestUser {
         }
     }
 
-    @Disabled
-    static public void eee(){
-        User user = Database.readUserFromDBWithEmail("emo-man@gmail.com");
-        Database.deleteUserFromDB(user.getUserID());
-    }
-
-    @AfterAll
-    static public void eeee(){
-        ArrayList<User> list = Database.readAllUsersFromDB();
-        for (int i = 0; i < list.size(); i++){
-            if (list.get(i) == null){
-                System.out.println("There is a null user");
-            } else{
-                System.out.println(list.get(i).getEmail());
-            }
-        }
-    }
-
     /**
      * Tests if User.equals() correctly returns false
      *
