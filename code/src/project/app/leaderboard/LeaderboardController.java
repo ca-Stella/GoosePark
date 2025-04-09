@@ -13,6 +13,7 @@ import project.app.MainMenuController;
 import project.app.authentication.LogoutButton;
 import project.app.profile.ProfileButton;
 import project.data.authentication.User;
+import project.net.Client;
 
 public class LeaderboardController extends ListeningWindowController {
 
@@ -60,7 +61,7 @@ public class LeaderboardController extends ListeningWindowController {
 
 	@Override
 	protected void connect() {
-		profileButton = (Button) new ProfileButton(getStage(), null).load();
+		profileButton = (Button) new ProfileButton(getStage(), Client.getUser()).load();
 		profilePane.getChildren().add(profileButton);
 		logoutButton = (Button) new LogoutButton(getStage()).load();
 		logoutPane.getChildren().add(logoutButton);

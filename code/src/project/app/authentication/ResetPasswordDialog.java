@@ -10,11 +10,13 @@ import project.app.AbstractDialog;
 import project.data.authentication.User;
 import project.data.authentication.UserInformationManager;
 import project.data.authentication.exceptions.InvalidPasswordException;
+import project.data.authentication.exceptions.PasswordDoesNotMatchException;
 import project.net.Client;
 
 public class ResetPasswordDialog extends AbstractDialog<Boolean> {
 	@FXML private PasswordField password;
 	@FXML private PasswordField confirmPassword;
+	@FXML private Label statusLabel;
 	private User user = Client.getUser();
 
 	public ResetPasswordDialog(Stage stage) {
@@ -29,10 +31,14 @@ public class ResetPasswordDialog extends AbstractDialog<Boolean> {
 				closeAndReturn(true);
 			} catch (InvalidPasswordException ePass) {
 				createErrAlert(ePass, "Please enter a new password.");
+				statusLabel.setText("Please enter a new password.");
 			} catch (Exception e) {
 				createErrAlert(e, "Error");
+				//TODO - is there exception for password requirement?
 				close();
 			}
+		} else {
+			statusLabel.setText("Passwords do not match. Please try again."); // TODO - is there one for password mismatch in password and confirm password?
 		}
 	}
 
