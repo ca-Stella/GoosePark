@@ -33,7 +33,7 @@ At the highest level, the project is split into two directories: `code` (where t
 
 
 awd
-![](documentation\read-me-image1.png)
+![](documentation/read-me-image1.png)
 awd
 
 awdawd
