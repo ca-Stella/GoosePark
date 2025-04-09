@@ -196,63 +196,6 @@ public class LeaderboardManager {
     }
 
     /**
-     * @author Linus Yang, Mekyah Stephenson
-     * @return The modified leaderboard
-     */
-    public String toString() {
-        StringBuilder leaderboardString = new StringBuilder();
-        if (descending) {
-            // means that we need to assemble the string in the order from [n - 1] to [0] inclusive
-            for (int i = leaderboard.size() - 1; i >= 0; i--) {
-                leaderboardString.append(i + " ");
-                User user = leaderboard.get(i);
-                leaderboardString.append(user.getUsername() + " "); // NOT FINISHED
-                if (gameType == null) {
-                    switch (sortType) {
-                        case ELO:
-                            leaderboardString.append(getTotalElo(user) + "\n");
-                            break;
-                        case WINS:
-                            leaderboardString.append(user.getWinCount() + "\n");
-                            break;
-                        case WINRATE:
-                            int wins = user.getWinCount();
-                            int losses = user.getLossCount();
-                            leaderboardString.append(Float.parseFloat(
-                                    String.format("%.2f",(float) ( wins / (wins + losses) ) * 100) + "\n")
-                            );
-                    }
-                }
-            }
-            return leaderboardString.toString();
-
-        } else {
-            // means that we simply assemble the string in the order from [0] to [n - 1] inclusive
-            for (int i = 0; i <= leaderboard.size() - 1; i++) {
-                leaderboardString.append(i + " ");
-                User user = leaderboard.get(i);
-                leaderboardString.append(user.getUsername() + " "); // NOT FINISHED
-                if (gameType == null) {
-                    switch (sortType) {
-                        case ELO:
-                            leaderboardString.append(user.getElo(gameType) + "\n");
-                            break;
-                        case WINS:
-                            leaderboardString.append((int) calculateGameHistory(user, gameType, false) + "\n");
-                            break;
-                        case WINRATE:
-                            float winRate = calculateGameHistory(user, gameType, true);
-                            leaderboardString.append(Float.parseFloat(winRate + "\n")
-                            );
-                    }
-                }
-            }
-            return leaderboardString.toString();
-
-        }
-    }
-
-    /**
      * Returns a float of either the win rate or number of wins for a specific game. Cast as int when returning number of wins.
      * @param user the user to get the win rate of
      * @param GameType the win rate of the specific game
