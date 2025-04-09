@@ -14,6 +14,7 @@ import project.app.games.AbstractGameController;
 import project.data.authentication.User;
 import project.data.games.WinState;
 import project.data.games.chess.ChessBoard;
+import project.data.games.chess.ChessTile;
 import project.data.games.chess.PieceType;
 import project.data.matchmaking.Match;
 import project.net.*;
@@ -29,6 +30,9 @@ public class ChessController extends AbstractGameController {
 	private boolean white;
 	private Button gamblePawnButton;
 	private Label tokenCount;
+	private GridPane topGrid;
+	private GridPane bottomGrid;
+	private GridPane chessGrid;
 
 
 	/**
@@ -51,7 +55,7 @@ public class ChessController extends AbstractGameController {
 		System.out.println("ChessController initialize() called.");
 
 		// Create a new GridPane for the chess board.
-		GridPane chessGrid = new GridPane();
+		chessGrid = new GridPane();
 		// Optionally, set preferred size, style, etc.
 		chessGrid.setPrefSize(400, 400);
 
@@ -61,8 +65,8 @@ public class ChessController extends AbstractGameController {
 		gamePane.getChildren().add(chessGrid);
 
 		// now I want to add 2 grid panes, one above and one below our chess grid, each each one row 16 columns
-		GridPane topGrid = new GridPane();
-		GridPane bottomGrid = new GridPane();
+		topGrid = new GridPane();
+		bottomGrid = new GridPane();
 
 		topGrid.setPrefSize(400, 25);
 		bottomGrid.setPrefSize(400, 25);
@@ -74,6 +78,7 @@ public class ChessController extends AbstractGameController {
 		// Add the top and bottom grids to the gamePane
 		gamePane.getChildren().add(topGrid);
 		gamePane.getChildren().add(bottomGrid);
+		initializeCapturePiecesGrids(topGrid, bottomGrid);
 		// Now pass the chessGrid to your ChessBoard so it can add tiles to it.
 		gamblePawnButton = new Button("Gamble Pawn");
 		gamePane.getChildren().add(gamblePawnButton);
@@ -115,5 +120,27 @@ public class ChessController extends AbstractGameController {
 		}
 	}
 
+	private void initializeCapturePiecesGrids(GridPane topGrid, GridPane bottomGrid) {
+		//initialize top grid with 1 row 16 columns and fill it with chess tiles
+		topGrid.setGridLinesVisible(true);
+		topGrid.setStyle("-fx-background-color: #582; -fx-border-color: #582; -fx-border-width: 2px;");
+		bottomGrid.setGridLinesVisible(true);
+		bottomGrid.setStyle("-fx-background-color: #582; -fx-border-color: #582; -fx-border-width: 2px;");
+		for (int i = 0; i < 1; i++) { // rows
+			for (int j = 0; j < 16; j++) { // columns
+				ChessTile tile = new ChessTile(i, j); // create a new tile
+				topGrid.add(tile, j, i); // add the tile to the grid
+			}
+		}
+		for (int i = 0; i < 1; i++) { // rows
+			for (int j = 0; j < 16; j++) { // columns
+				ChessTile tile = new ChessTile(i, j); // create a new tile
+				bottomGrid.add(tile, j, i); // add the tile to the grid
+			}
+		}
+	}
+	private void populateChessGridWithTiles(GridPane chessGrid) {
+
+	}
 
 }

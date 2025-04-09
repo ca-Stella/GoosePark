@@ -86,23 +86,6 @@ public class ChessBoard extends AbstractBoard {
      */
     @FXML
     public void initializeBoard() {
-        //initialize top grid with 1 row 16 columns and fill it with chess tiles
-        topGrid.setGridLinesVisible(true);
-        topGrid.setStyle("-fx-background-color: #582; -fx-border-color: #582; -fx-border-width: 2px;");
-        bottomGrid.setGridLinesVisible(true);
-        bottomGrid.setStyle("-fx-background-color: #582; -fx-border-color: #582; -fx-border-width: 2px;");
-        for (int i = 0; i < 1; i++) { // rows
-            for (int j = 0; j < 16; j++) { // columns
-                ChessTile tile = new ChessTile(i, j); // create a new tile
-                topGrid.add(tile, j, i); // add the tile to the grid
-            }
-        }
-        for (int i = 0; i < 1; i++) { // rows
-            for (int j = 0; j < 16; j++) { // columns
-                ChessTile tile = new ChessTile(i, j); // create a new tile
-                bottomGrid.add(tile, j, i); // add the tile to the grid
-            }
-        }
         for (int i = 0; i < BOARD_SIZE; i++) { // rows
             board.add(new ArrayList<>()); // create a new row
             for (int j = 0; j < BOARD_SIZE; j++) { // columns
