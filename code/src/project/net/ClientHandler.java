@@ -44,7 +44,9 @@ public class ClientHandler implements Runnable {
      */
     public void sendResponse(Message response) {
         try {
-            oos.writeObject(response);
+            synchronized (oos) {
+                oos.writeObject(response);
+            }
         } catch (IOException e) {
             System.out.println("Error sending response to client.");
         }
