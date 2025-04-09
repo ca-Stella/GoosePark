@@ -11,12 +11,14 @@ import javafx.scene.shape.Circle;
 import javafx.stage.Stage;
 import project.app.ListeningWindowController;
 import project.app.MainMenuController;
+import project.app.authentication.LogInController;
 import project.app.authentication.LogoutButton;
 import project.data.authentication.Database;
 import project.data.authentication.GameData;
 import project.data.authentication.User;
 import project.net.Client;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -46,12 +48,11 @@ public class ProfileController extends ListeningWindowController {
 	}
 
 	@Override
-	protected void connect() {
+	protected void connect() throws IOException {
 		logoutButton = (Button) new LogoutButton(getStage()).load();
 		logoutPane.getChildren().add(logoutButton);
 
-		// Set username
-		usernameLabel.setText(user.getUsername());
+		setUserComponents();
 
 		// Set game stats
 		numWinsLabel.setText(String.valueOf(user.getWinCount()));
@@ -99,11 +100,21 @@ public class ProfileController extends ListeningWindowController {
 		}
 	}
 
+	private void setUserComponents() {
+		profileImageView.setImage(user.getCurrentAvatar().getImage());
+
+		// Set username
+		usernameLabel.setText(user.getUsername());
+	}
+
 	@FXML
 	private void onEditProfile() {
 		EditProfileController dialog = new EditProfileController(getStage());
 		dialog.showAndWait().ifPresent(response -> {
-			if (response) Database.updateUserInfoDB(user);
+			if (response) {
+				Database.updateUserInfoDB(user);
+				setUserComponents();
+			}
 		});
 	}
 
@@ -124,7 +135,9 @@ public class ProfileController extends ListeningWindowController {
 
 	@FXML
 	private void onLogOut() {
+
 		Client.logoutUser();
+		switchWindow(new LogInController(getStage()));
 	}
 
 	@FXML
