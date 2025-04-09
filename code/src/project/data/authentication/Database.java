@@ -71,9 +71,8 @@ public class Database {
         try {
             db = initDB();
 
-            DocumentReference docRef = db.collection(DB_NAME).document(userID);
-            // asynchronously retrieve the document
-            docRef.delete();
+            ApiFuture<WriteResult> writeResult = db.collection(DB_NAME).document(userID).delete();
+            System.out.println("Document deleted at: " + writeResult.get().getUpdateTime());
 
             return userID;
         } catch (Exception e) {

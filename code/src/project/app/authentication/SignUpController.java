@@ -7,6 +7,8 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 import project.app.AbstractController;
+import project.data.authentication.*;
+import project.data.authentication.exceptions.*;
 
 public class SignUpController extends AbstractController {
 	@FXML private TextField usernameTextField;
@@ -23,6 +25,8 @@ public class SignUpController extends AbstractController {
 	@FXML private Label passwordLabel;
 	@FXML private Label confirmPasswordLabel;
 
+	@FXML private Label statusRegister;
+
 	public PasswordField getPasswordField1() {
 		return passwordField1;
 	}
@@ -32,26 +36,33 @@ public class SignUpController extends AbstractController {
 	}
 
 	@Override
-	protected void initialize() {
+	protected void connect() {
 		passwordField1.setOnAction(event ->
 			passwordsMustMatchLabel.setVisible(!passwordField1.getText().equals(passwordField2.getText())));
 	}
-
+	private User user;
 	@FXML
 	private void onSignUp() {
 		String username = usernameTextField.getText();
 		String email = emailTextField.getText();
 		String password = passwordField1.getText();
 
+		try{
+			user = RegisterUser.registerAccount(username, email, password);
+        }catch (InvalidUsernameException | InvalidPasswordException e){
+			statusRegister.setText(e.getMessage());
+		}catch (InvalidEmailException e){
+			statusRegister.setText("Invalid email. Please try again.");
+		} catch (EmailIsTakenException e){
+			statusRegister.setText("This email is already associated with an account. Try logging in.");
+		}catch (UsernameIsInDatabaseException e){
+			statusRegister.setText("This username is taken.");
+		}
+
 		if (passwordsMustMatchLabel.isVisible()) {
 			return;
 		}
-		/* TODO:
-		 * check if the username or email are already taken in the database
-		 * create a dialog box or smth telling the user if they are
-		 * otherwise create a new user and add it to the database
-		 *
-		 */
+
 
 		// send the user back to the login screen
 		// we could also send them straight to the main menu but would have to set the client user at this point

@@ -23,7 +23,7 @@ public class SquareProfileButton extends AbstractController {
     }
 
     @Override
-    protected void initialize() {
+    protected void connect() {
         if (user == null) {
             profileButton.setText("PROFILE");
             return;
