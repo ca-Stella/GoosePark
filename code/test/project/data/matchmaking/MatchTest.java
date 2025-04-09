@@ -123,11 +123,16 @@ public class MatchTest {
             assertTrue(exception.getMessage().contains("Match must have exactly 2 players"));
 
             User testUser3 = null;
+            /*
             testUser3 = Database.readUserFromDBWithEmail("match_user30@gmail.com");
             if (testUser3 == null) {
                 testUser3 = RegisterUser.registerAccount("match_user_3", "match_user30@gmail.com", "!p123assword");
             }
             testUser3 = LogInUser.login("match_user20@gmail.com","!p123assword");
+            */
+            testUser3 = new User("player3", "player3@example.com", "pass3", "userID3") {
+
+            };
 
             ArrayList<User> threePlayers = new ArrayList<>(validPlayers);
             threePlayers.add(testUser3);
@@ -137,7 +142,7 @@ public class MatchTest {
             });
 
             assertTrue(exception.getMessage().contains("Match must have exactly 2 players"));
-            testUser3.logOut();
+            // estUser3.logOut();
         }
 
         @Test
@@ -383,22 +388,30 @@ public class MatchTest {
 
         @Test
         @DisplayName("completeMatch throws exception if not in progress")
-        void completeMatchThrowsExceptionIfNotInProgress() {
+        void completeMatchThrowsExceptionIfNotInProgress() throws Match.GameIDExistsException {
+            User player1 = new User("player1", "player1@example.com", "pass1","userID0") {
+            };
+            User player2 = new User("player2", "player2@example.com", "pass2", "userID1") {
+            };
+            ArrayList<User> players = new ArrayList<>();
+            players.add(player1);
+            players.add(player2);
+            Match completeMatch = new Match(validGameID, players);
             Exception exception = assertThrows(Match.InvalidStateException.class, () -> {
-                match.completeMatch(testUser1.getUserID());
+                completeMatch.completeMatch(player1.getUserID());
             });
 
             assertTrue(exception.getMessage().contains("Match must be in progress"));
 
             try {
-                match.setState(Match.State.IN_PROGRESS);
-                match.setState(Match.State.COMPLETE);
+                completeMatch.setState(Match.State.IN_PROGRESS);
+                completeMatch.setState(Match.State.COMPLETE);
             } catch (Match.InvalidStateException e) {
                 fail("Exception should not be thrown in test setup");
             }
 
             exception = assertThrows(Match.InvalidStateException.class, () -> {
-                match.completeMatch(testUser1.getUserID());
+                completeMatch.completeMatch(player1.getUserID());
             });
 
             assertTrue(exception.getMessage().contains("Match must be in progress"));
@@ -429,14 +442,8 @@ public class MatchTest {
             assertEquals(1, testUser2.getGameHistory().size());
 
             // Get the game data - using getFirst() which assumes ArrayList or LinkedList
-            // If using Java 8 or earlier, or if the collection doesn't support getFirst(),
-            // you might need to use get(0) instead
             GameData player1GameData = testUser1.getGameHistory().get(0);
             GameData player2GameData = testUser2.getGameHistory().get(0);
-
-            // Alternatively, we can use the returned GameData array from completeMatch
-            // GameData player1GameData = gameDatas[0];
-            // GameData player2GameData = gameDatas[1];
 
             // Check game results
             assertEquals(GameData.GameResult.WIN, player1GameData.getGameResult());
