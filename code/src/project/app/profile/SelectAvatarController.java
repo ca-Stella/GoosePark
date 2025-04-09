@@ -18,28 +18,28 @@ public class SelectAvatarController extends AbstractDialog<ProfileAvatar> {
 	public SelectAvatarController(Stage stage) {
 		super(stage, "select-avatar-dialog.fxml");
 	}
-//
-//	@Override
-//	protected void initialize() {
-//		for (ProfileAvatar avatar : ProfileAvatar.values()) {
-//			ToggleButton toggleButton = new ToggleButton();
-//			toggleButton.setPrefSize(100, 100);
-//			toggleButton.setMinSize(100, 100);
-//
-//			ImageView imageView = new ImageView(avatar.getImage());
-//			imageView.setFitWidth(100);  // Set size if needed
-//			imageView.setFitHeight(100);
-//			imageView.setPreserveRatio(true);
-//			toggleButton.setGraphic(imageView);
-//			toggleButton.setOnAction(e -> selectedAvatar = avatar);
-//
-//			// Add the ToggleButton to the ToggleGroup
-//			toggleButton.setToggleGroup(group);
-//
-//			// Add the ToggleButton to the avatarFlowPane
-//			avatarFlowPane.getChildren().add(toggleButton);
-//		}
-//	}
+
+	@Override
+	protected void connect() {
+		for (ProfileAvatar avatar : ProfileAvatar.values()) {
+			ToggleButton toggleButton = new ToggleButton();
+			toggleButton.setPrefSize(100, 100);
+			toggleButton.setMinSize(100, 100);
+
+			ImageView imageView = new ImageView(avatar.getImage());
+			imageView.setFitWidth(100);  // Set size if needed
+			imageView.setFitHeight(100);
+			imageView.setPreserveRatio(true);
+			toggleButton.setGraphic(imageView);
+			toggleButton.setOnAction(e -> selectedAvatar = avatar);
+
+			// Add the ToggleButton to the ToggleGroup
+			toggleButton.setToggleGroup(group);
+
+			// Add the ToggleButton to the avatarFlowPane
+			avatarFlowPane.getChildren().add(toggleButton);
+		}
+	}
 
 
 	@FXML
