@@ -5,6 +5,8 @@ import org.junit.jupiter.api.Test;
 import project.data.authentication.exceptions.*;
 import project.data.matchmaking.MatchManager;
 
+import java.util.ArrayList;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
@@ -537,7 +539,8 @@ public class TestUserInformationManager {
 
         try{
             UserInformationManager.changeGameHistory(newUser, properData);
-            assertEquals(properData, newUser.getGameHistory().getLast());
+            ArrayList<GameData> gameHistory = newUser.getGameHistory();
+            assertEquals(properData, gameHistory.get(gameHistory.size() - 1));//Asserts that the game history was successfully changed
         } catch (RuntimeException e) {//Catches general exceptions
             assert false;//Intentionally will cause the test to fail (not expected to throw an exception)
         }

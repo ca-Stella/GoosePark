@@ -31,7 +31,6 @@ public class ForgotPasswordController extends AbstractController {
 
 	@FXML
 	private void onSendOTP() {
-		EmailVerificationSession session = new EmailVerificationSession();
 		session.sendEmailOTP(emailTextField.getText());
 		//TODO - THROW EXCEPTIONS BASED ON EMAIL ENTERED?
 			resetStatusLabel.setText("Email does not exist in the database. Please try again.");
@@ -52,7 +51,7 @@ public class ForgotPasswordController extends AbstractController {
 				resetStatusLabel.setTextFill(Color.GREEN);
 			});
 		} else {
-			System.out.println("Code is not correct. Please try again.");
+			System.out.println("Code not correct please try again." + codeTextField.getText() + " " + session.getOTP());
 		}
 	}
 
