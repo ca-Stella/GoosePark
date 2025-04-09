@@ -1,15 +1,16 @@
 package project.data.leaderboard;
 
 import org.apache.commons.logging.Log;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.*;
 import project.data.authentication.*;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Assertions.*;
 import project.data.matchmaking.MatchManager;
 import project.net.Client;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Unit test class for LeaderboardManagerTest.java
@@ -17,21 +18,19 @@ import java.util.Arrays;
  * @author Linus Yang, Mekyah Stephenson
  */
 public class LeaderboardManagerTest {
-    private LeaderboardManager testLeaderboardManager;
-    private User p1 = null;
-    private User p2 = null;
-    private User p3 = null;
-    private User p4 = null;
+    private static LeaderboardManager testLeaderboardManager;
+    private static User p1 = null;
+    private static User p2 = null;
+    private static User p3 = null;
+    private static User p4 = null;
 
-    ArrayList<User> players = new ArrayList<>();
-
-    LeaderboardManager leaderboard;
+    static ArrayList<User> players = new ArrayList<>();
 
     /**
      * Copied from MatchTest.java
      */
-    @BeforeEach
-    void setUp() {
+    @BeforeAll
+    static void setUp() {
         // Create test users
         p1 = Database.readUserFromDBWithEmail("player1@example.com");
         p2 = Database.readUserFromDBWithEmail("player2@example.com");
@@ -131,10 +130,10 @@ public class LeaderboardManagerTest {
         FriendsListManager.acceptFriendRequest(p1, p2);
 
         // Overriding database
-        leaderboard = new LeaderboardManager() {
+        testLeaderboardManager = new LeaderboardManager() {
             @Override
             public void createNormalLeaderboard() {
-                ArrayList<User> users = new ArrayList<>(players);
+                ArrayList<User> users = new ArrayList<>(players); // Override readFromDB for all users
                 leaderboard.clear();
 
                 for (User u : users) {
@@ -165,8 +164,8 @@ public class LeaderboardManagerTest {
         };
     }
 
-    @AfterEach
-    void logOutUsers() {
+    @AfterAll
+    static void logOutUsers() {
         p1.logOut();
         p2.logOut();
         p3.logOut();
@@ -174,30 +173,66 @@ public class LeaderboardManagerTest {
     }
 
     /**
-     * @author Mekyah Stephenson,
-     * Attempts to sort the leaderboard in ascending order.
+     * @author Mekyah Stephenson
+     * Attempts to verify the win rate of a particular player.
      */
     @Test
-    void sortAscendingOrderTest() {
-        // to do
+    public void calculateWinRateTest() {
+        float actual = testLeaderboardManager.calculateWinRate(p1);
+        assertEquals(50.00, actual);
+
     }
 
     /**
-     * @author Mekyah Stephenson,
-     * Attempts to sort the leaderboard in descending order.
+     * @author Mekyah Stephenson
+     * Attempts to verify the total elo that a user has across all games.
      */
     @Test
-    void sortDescendingOrderTest() {
-        // to do
+    public void getTotalEloTest(){
+        int actual = testLeaderboardManager.getTotalElo(p1);
+        assertEquals(3100, actual);
+
     }
 
     /**
-     * @author Mekyah Stephenson,
-     * Attempts to return the sorted leaderboard.
+     * @author Mekyah Stephenson
+     * Attempts to verify the total amount of wins a player has.
      */
     @Test
-    void returnLeaderboardTest() {
-        // to do
+    public void calculateGameHistoryTest(){
+        float actual = testLeaderboardManager.calculateGameHistory(p2, MatchManager.GameType.CHESS, false);
+        assertEquals(4, actual);
     }
 
+    /**
+     * @author Mekyah Stephenson, Linus Yang
+     * Attempts to sort the leaderboard in descending order of wins for Chess.
+     */
+    @Test
+    public void sortLeaderboardByWinsChessTest() {
+        ArrayList<User> users = new ArrayList<>();
+        users.add(p2);
+        users.add(p1);
+        users.add(p3);
+        testLeaderboardManager.sortLeaderboardByWins(MatchManager.GameType.CHESS);
+        for (int i = 0; i < users.size(); i++) {
+            assertEquals(users.get(i), testLeaderboardManager.leaderboard.get(i));
+        }
+    }
+
+    /**
+     * @author Mekyah Stephenson
+     * Attempts to sort the leaderboard in descending order of wins for Connect 4.
+     */
+    @Test
+    public void sortLeaderboardByWinsConnect4Test(){
+        ArrayList<User> users = new ArrayList<>();
+        users.add(p1);
+        users.add(p2);
+        users.add(p3);
+        testLeaderboardManager.sortLeaderboardByWins(MatchManager.GameType.CONNECT4);
+        for (int i = 0; i < users.size(); i++) {
+            assertEquals(users.get(i), testLeaderboardManager.leaderboard.get(i));
+        }
+    }
 }

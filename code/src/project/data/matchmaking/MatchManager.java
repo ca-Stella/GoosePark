@@ -194,43 +194,6 @@ public class MatchManager {
         if (newMatch != null) {
             activeMatches.add(newMatch);
 
-            // Update the appropriate counter if needed based on the match's game ID
-            // This ensures counter values stay in sync when matches are added directly
-            String gameID = newMatch.getGameID();
-            GameType gameType = GameType.fromGameID(gameID);
-
-            /*
-            if (gameType != null) {
-                try {
-                    // Extract the numeric part of the game ID and update the counter if necessary
-                    String numericPart = gameID.substring(gameType.getPrefix().length());
-                    int gameNumber = Integer.parseInt(numericPart);
-
-                    // If the extracted number is greater than or equal to our current counter,
-                    // update the counter to be one higher to avoid duplicates in future
-                    switch (gameType) {
-                        case CHESS:
-                            if (gameNumber >= chessGameCounter) {
-                                chessGameCounter = gameNumber + 1;
-                            }
-                            break;
-                        case TIC_TAC_TOE:
-                            if (gameNumber >= ticTacToeGameCounter) {
-                                ticTacToeGameCounter = gameNumber + 1;
-                            }
-                            break;
-                        case CONNECT4:
-                            if (gameNumber >= connect4GameCounter) {
-                                connect4GameCounter = gameNumber + 1;
-                            }
-                            break;
-                    }
-                } catch (NumberFormatException | IndexOutOfBoundsException e) {
-                    // Log but don't throw an exception as this is a secondary operation
-                    System.err.println("Warning: Could not parse game number from ID: " + gameID);
-                }
-            }
-        */
         } else throw new NullPointerException("Match cannot be null");
     }
 
