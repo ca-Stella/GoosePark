@@ -8,6 +8,5 @@ package project.data.games;
  * @version 1.0
  */
 public enum WinState {
-    WIN, TIE, NONE;
-
+    WIN, TIE, LOSE, NONE;
 }
