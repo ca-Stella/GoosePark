@@ -2,7 +2,6 @@ package project.data.matchmaking;
 
 import org.junit.jupiter.api.*;
 import project.data.authentication.*;
-import project.data.authentication.exceptions.*;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -371,52 +370,34 @@ public class MatchTest {
 
         @Test
         @DisplayName("completeMatch changes state to COMPLETE")
-        void completeMatchChangesStateToComplete() throws Match.InvalidStateException, Match.GameIDExistsException {
-            User player1 = new User("player1", "player1@example.com", "pass1","userID0") {
-            };
-            User player2 = new User("player2", "player2@example.com", "pass2", "userID1") {
-            };
-            ArrayList<User> players = new ArrayList<>();
-            players.add(player1);
-            players.add(player2);
-            Match completeMatch = new Match(validGameID, players);
+        void completeMatchChangesStateToComplete() throws Match.InvalidStateException {
+            match.setState(Match.State.IN_PROGRESS);
 
-            completeMatch.setState(Match.State.IN_PROGRESS);
-
-            GameData[] gameDatas = completeMatch.completeMatch(player1.getUserID());
+            GameData[] gameDatas = match.completeMatch(testUser1.getUserID());
             // We should verify the returned GameData array isn't null
             assertNotNull(gameDatas);
             assertEquals(2, gameDatas.length);
-            assertEquals(Match.State.COMPLETE, completeMatch.getState());
+            assertEquals(Match.State.COMPLETE, match.getState());
         }
 
         @Test
         @DisplayName("completeMatch throws exception if not in progress")
-        void completeMatchThrowsExceptionIfNotInProgress() throws Match.GameIDExistsException {
-            User player1 = new User("player1", "player1@example.com", "pass1","userID0") {
-            };
-            User player2 = new User("player2", "player2@example.com", "pass2", "userID1") {
-            };
-            ArrayList<User> players = new ArrayList<>();
-            players.add(player1);
-            players.add(player2);
-            Match completeMatch = new Match(validGameID, players);
-
+        void completeMatchThrowsExceptionIfNotInProgress() {
             Exception exception = assertThrows(Match.InvalidStateException.class, () -> {
-                completeMatch.completeMatch(player1.getUserID());
+                match.completeMatch(testUser1.getUserID());
             });
 
             assertTrue(exception.getMessage().contains("Match must be in progress"));
 
             try {
-                completeMatch.setState(Match.State.IN_PROGRESS);
-                completeMatch.setState(Match.State.COMPLETE);
+                match.setState(Match.State.IN_PROGRESS);
+                match.setState(Match.State.COMPLETE);
             } catch (Match.InvalidStateException e) {
                 fail("Exception should not be thrown in test setup");
             }
 
             exception = assertThrows(Match.InvalidStateException.class, () -> {
-                completeMatch.completeMatch(player1.getUserID());
+                match.completeMatch(testUser1.getUserID());
             });
 
             assertTrue(exception.getMessage().contains("Match must be in progress"));
@@ -424,40 +405,37 @@ public class MatchTest {
 
         @Test
         @DisplayName("completeMatch updates game histories and Elo ratings")
-        void completeMatchUpdatesGameHistoriesAndEloRatings() throws Match.InvalidStateException, Match.GameIDExistsException {
-            User player1 = new User("player1", "player1@example.com", "pass1","userID0") {
-            };
-            User player2 = new User("player2", "player2@example.com", "pass2", "userID1") {
-            };
-            ArrayList<User> players = new ArrayList<>();
-            players.add(player1);
-            players.add(player2);
-            Match completeMatch = new Match(validGameID, players);
-
+        void completeMatchUpdatesGameHistoriesAndEloRatings() throws Match.InvalidStateException {
             // Get initial Elo ratings
             MatchManager.GameType gameType = MatchManager.GameType.CHESS;
-            int initialElo1 = player1.getElo(gameType);
-            int initialElo2 = player2.getElo(gameType);
+            int initialElo1 = testUser1.getElo(gameType);
+            int initialElo2 = testUser2.getElo(gameType);
 
             // Initial game history should be empty
-            assertTrue(player1.getGameHistory().isEmpty());
-            assertTrue(player2.getGameHistory().isEmpty());
+            assertTrue(testUser1.getGameHistory().isEmpty());
+            assertTrue(testUser2.getGameHistory().isEmpty());
 
             // Start and complete match with player1 winning
-            completeMatch.setState(Match.State.IN_PROGRESS);
-            GameData[] gameDatas = completeMatch.completeMatch(player1.getUserID());
+            match.setState(Match.State.IN_PROGRESS);
+            GameData[] gameDatas = match.completeMatch(testUser1.getUserID());
 
             // Verify returned GameData
             assertNotNull(gameDatas);
             assertEquals(2, gameDatas.length);
 
             // Game history should now contain one entry
-            assertEquals(1, player1.getGameHistory().size());
-            assertEquals(1, player2.getGameHistory().size());
+            assertEquals(1, testUser1.getGameHistory().size());
+            assertEquals(1, testUser2.getGameHistory().size());
 
             // Get the game data - using getFirst() which assumes ArrayList or LinkedList
-            GameData player1GameData = player1.getGameHistory().get(0);
-            GameData player2GameData = player2.getGameHistory().get(0);
+            // If using Java 8 or earlier, or if the collection doesn't support getFirst(),
+            // you might need to use get(0) instead
+            GameData player1GameData = testUser1.getGameHistory().get(0);
+            GameData player2GameData = testUser2.getGameHistory().get(0);
+
+            // Alternatively, we can use the returned GameData array from completeMatch
+            // GameData player1GameData = gameDatas[0];
+            // GameData player2GameData = gameDatas[1];
 
             // Check game results
             assertEquals(GameData.GameResult.WIN, player1GameData.getGameResult());
@@ -468,8 +446,8 @@ public class MatchTest {
             assertEquals(validGameID, player2GameData.getGameID());
 
             // Check opponent IDs are correct
-            assertEquals(player2.getUserID(), player1GameData.getOpponentID());
-            assertEquals(player1.getUserID(), player2GameData.getOpponentID());
+            assertEquals(testUser2.getUserID(), player1GameData.getOpponentID());
+            assertEquals(testUser1.getUserID(), player2GameData.getOpponentID());
 
             // Check Elo changes
             int player1EloChange = player1GameData.getChangeInElo();
@@ -480,8 +458,8 @@ public class MatchTest {
             assertTrue(player2EloChange < 0);
 
             // New Elo ratings should reflect the changes
-            assertEquals(initialElo1 + player1EloChange, player1.getElo(gameType));
-            assertEquals(initialElo2 + player2EloChange, player2.getElo(gameType));
+            assertEquals(initialElo1 + player1EloChange, testUser1.getElo(gameType));
+            assertEquals(initialElo2 + player2EloChange, testUser2.getElo(gameType));
         }
 
     }
