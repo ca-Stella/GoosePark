@@ -73,7 +73,11 @@ public class LeaderboardManager {
             return leaderboard;
         }
         else {
-            return (ArrayList<User>) leaderboard.reversed();
+            ArrayList<User> reversed = new ArrayList<>();
+            for (int i = leaderboard.size() - 1; i >= 0; i--) {
+                reversed.add(leaderboard.get(i));
+            }
+            return reversed;
         }
     }
 
