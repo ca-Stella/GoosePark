@@ -122,7 +122,7 @@ public class LeaderboardManager {
         for (String friend : friendsList) {
             assert initialUsers != null;
             for (User user : initialUsers) {
-                if (user.getUsername().equals(friend) ) {
+                if (user.getUserID().equals(friend) ) {
                     //TODO INCLUDE AS CONDITION:  && !user.getGameHistory().isEmpty()
 
                     leaderboard.add(user);
