@@ -132,28 +132,19 @@ public class LeaderboardManagerTest {
         // Overriding database
         testLeaderboardManager = new LeaderboardManager() {
             @Override
-            public void createNormalLeaderboard() {
-                ArrayList<User> users = new ArrayList<>(players); // Override readFromDB for all users
-                leaderboard.clear();
-
-                for (User u : users) {
-                    if (!u.getGameHistory().isEmpty()) {
-                        leaderboard.add(u);
-                    }
-                }
+            public void getUsersFromDB() {
+                initialUsers = new ArrayList<>(players); // Overriden to include limited set of users
             }
 
-            @Override
             public void createFriendsLeaderboard() {
                 leaderboard.clear(); // empties the current leaderboard
 
-                User self = p1; // self refers to the user
-                ArrayList<User> users = new ArrayList<>(players); // all users in the database are in this array list
+                User self = p1; // self refers to the user overriden to be p1
 
                 ArrayList<String> friendsList = self.getFriendsList();
                 for (String friend : friendsList) {
-                    assert users != null;
-                    for (User user : users) {
+                    assert initialUsers != null;
+                    for (User user : initialUsers) {
                         if (user.getUsername().equals(friend) && !user.getGameHistory().isEmpty()) {
                             leaderboard.add(user);
                         }
