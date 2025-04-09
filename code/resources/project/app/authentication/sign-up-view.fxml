@@ -6,16 +6,28 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
 <Scene xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
     <AnchorPane maxHeight="592.0" maxWidth="928.0" minHeight="592.0" minWidth="928.0" prefHeight="592.0" prefWidth="928.0" style="-fx-background-color: #ffffff;">
         <children>
+         <StackPane layoutX="103.0" layoutY="51.0" prefHeight="464.0" prefWidth="744.0">
+            <children>
+               <AnchorPane fx:id="captchaAnchorPane" prefHeight="320.0" prefWidth="389.0" visible="false">
+                  <children>
+                     <ImageView fx:id="captchaView" fitHeight="213.0" fitWidth="397.0" layoutX="179.0" layoutY="52.0" pickOnBounds="true" preserveRatio="true" />
+                  </children>
+               </AnchorPane>
+            </children>
+         </StackPane>
          <VBox alignment="CENTER" layoutX="16.0" layoutY="16.0" AnchorPane.bottomAnchor="32.0" AnchorPane.leftAnchor="32.0" AnchorPane.rightAnchor="32.0" AnchorPane.topAnchor="32.0">
             <children>
+               <Label fx:id="statusRegister" prefHeight="17.0" prefWidth="208.0" text="Label" />
                <VBox alignment="CENTER" maxWidth="400.0" minHeight="360.0" prefWidth="400.0">
                   <children>
                      <HBox maxHeight="104.0" minHeight="128.0" prefHeight="128.0">
