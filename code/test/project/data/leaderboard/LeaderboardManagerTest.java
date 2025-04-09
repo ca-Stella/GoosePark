@@ -18,15 +18,13 @@ import static org.junit.jupiter.api.Assertions.*;
  * @author Linus Yang, Mekyah Stephenson
  */
 public class LeaderboardManagerTest {
-    private LeaderboardManager testLeaderboardManager;
+    private static LeaderboardManager testLeaderboardManager;
     private static User p1 = null;
     private static User p2 = null;
     private static User p3 = null;
     private static User p4 = null;
 
     static ArrayList<User> players = new ArrayList<>();
-
-    static LeaderboardManager leaderboard;
 
     /**
      * Copied from MatchTest.java
@@ -132,7 +130,7 @@ public class LeaderboardManagerTest {
         FriendsListManager.acceptFriendRequest(p1, p2);
 
         // Overriding database
-        leaderboard = new LeaderboardManager() {
+        testLeaderboardManager = new LeaderboardManager() {
             @Override
             public void createNormalLeaderboard() {
                 ArrayList<User> users = new ArrayList<>(players); // Override readFromDB for all users
@@ -206,11 +204,35 @@ public class LeaderboardManagerTest {
         assertEquals(4, actual);
     }
 
+    /**
+     * @author Mekyah Stephenson, Linus Yang
+     * Attempts to sort the leaderboard in descending order of wins for Chess.
+     */
+    @Test
     public void sortLeaderboardByWinsChessTest() {
-        ArrayList<User> users = new ArrayList<>(players);
+        ArrayList<User> users = new ArrayList<>();
         users.add(p2);
         users.add(p1);
-        leaderboard.sortLeaderboardByWins(MatchManager.GameType.CHESS);
+        users.add(p3);
+        testLeaderboardManager.sortLeaderboardByWins(MatchManager.GameType.CHESS);
+        for (int i = 0; i < users.size(); i++) {
+            assertEquals(users.get(i), testLeaderboardManager.leaderboard.get(i));
+        }
+    }
 
+    /**
+     * @author Mekyah Stephenson
+     * Attempts to sort the leaderboard in descending order of wins for Connect 4.
+     */
+    @Test
+    public void sortLeaderboardByWinsConnect4Test(){
+        ArrayList<User> users = new ArrayList<>();
+        users.add(p1);
+        users.add(p2);
+        users.add(p3);
+        testLeaderboardManager.sortLeaderboardByWins(MatchManager.GameType.CONNECT4);
+        for (int i = 0; i < users.size(); i++) {
+            assertEquals(users.get(i), testLeaderboardManager.leaderboard.get(i));
+        }
     }
 }
