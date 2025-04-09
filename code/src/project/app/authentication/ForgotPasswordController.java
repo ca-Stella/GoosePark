@@ -12,7 +12,7 @@ import project.data.authentication.EmailVerificationSession;
 
 public class ForgotPasswordController extends AbstractController {
 	@FXML private TextField emailTextField;
-	@FXML private TextField codeTextField;
+	@FXML private PasswordField codeTextField;
 	@FXML private VBox codeVBox;
 	@FXML private VBox enterEmailVBox;
 	@FXML private Label resetStatusLabel;
