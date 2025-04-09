@@ -75,7 +75,7 @@ public class LeaderboardController extends ListeningWindowController {
 	}
 
 	@Override
-	protected void initialize() { //TODO or connect?
+	protected void connect() {
 		// Initialize profile and logout buttons
 		profileButton = (Button) new ProfileButton(getStage(), Client.getUser()).load();
 		profilePane.getChildren().add(profileButton);

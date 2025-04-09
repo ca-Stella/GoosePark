@@ -78,11 +78,13 @@ public class LeaderboardManager {
         ArrayList<User> users = Database.readAllUsersFromDB();
         leaderboard.clear();
 
-        for (User u : users) {
-            if (!u.getGameHistory().isEmpty()) {
-                leaderboard.add(u);
-            }
-        }
+        //TODO delete and UNCOMMENT AFTER
+        leaderboard.addAll(users);
+//        for (User u : users) {
+//            if (!u.getGameHistory().isEmpty()) {
+//                leaderboard.add(u);
+//            }
+//        }
     }
     /**
      * Creates the leaderboard for the user and their friends.
@@ -98,7 +100,8 @@ public class LeaderboardManager {
         for (String friend : friendsList) {
             assert users != null;
             for (User user : users) {
-                if (user.getUsername().equals(friend) && !user.getGameHistory().isEmpty()) {
+                if (user.getUsername().equals(friend)) {
+                    //TODO INCLUDE AS CONDITION:  && !user.getGameHistory().isEmpty()
                     leaderboard.add(user);
                 }
             }
