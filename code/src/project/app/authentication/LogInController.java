@@ -28,26 +28,17 @@ public class LogInController extends AbstractController {
 	public LogInController(Stage stage) {
 		super(stage, "log-in-view.fxml");
 		//TODO once testing is concluded -> Delete the below lines of code
-//		String testUsername = ("" + System.currentTimeMillis()).substring(1,13);
-//		String testEmail = System.currentTimeMillis() + "billybobby@yahoo.ca";
-//		String testPassword = "yahoosecureaccount__";
-//		RegisterUser.registerAccount(testUsername, testEmail, testPassword);
-//		System.out.println("Test User Information:\nUsername: " + testUsername + "\nEmail: " + testEmail + "\nPassword: " + testPassword);
-		//TODO end
-
-		// Create or retrieve test users from Database, you can have less or more
 		User testUser1 = Database.readUserFromDBWithEmail("match_user10@gmail.com"); // You can reuse this for your tests
 		User testUser2 = Database.readUserFromDBWithEmail("match_user20@gmail.com"); // You can reuse this for your tests
 
-		// If users don't exist, create them
 		if (testUser1 == null || testUser2 == null) {
 			testUser1 = RegisterUser.registerAccount("match_user_1", "match_user10@gmail.com", "123!password"); // You can reuse this for your tests
 			testUser2 = RegisterUser.registerAccount("match_user_2", "match_user20@gmail.com", "!p123assword"); // You can reuse this for your tests
 		}
 
-		//Print user information
 		System.out.println("Test User1 Information:\nUsername: " + testUser1.getUsername() + "\nEmail: " + testUser1.getEmail() + "\nPassword: 123!password\n");
 		System.out.println("Test User2 Information:\nUsername: " + testUser2.getUsername() + "\nEmail: " + testUser2.getEmail() + "\nPassword: !p123assword");
+		//TODO end
 	}
 	private User user;//Holds the reference to the user's object (initialized after successful login or registration)
 
@@ -77,8 +68,6 @@ public class LogInController extends AbstractController {
 				//TODO note for ath team -> if user does not input OTP correctly, do "user.logOut()"
 				//TODO note for ath team -> if user inputs OTP correctly, then V
 				MainMenuController mainMenuController = new MainMenuController(getStage());//Takes the user to the main menu after successfully logging in"
-				//TODO note to any applicable team -> MainMenuController mainMenuController = new MainMenuController(getStage(), user);? Should the user object be passed for profile viewing later?
-				//TODO note to any applicable team -> where is "Client.setUser(user);"? Method does not exist in Client.java
 				mainMenuController.start();//Starts the main menu
 
 				//--GUI formatting--

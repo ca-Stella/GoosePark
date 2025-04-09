@@ -1,7 +1,9 @@
 package project.data.authentication;
 
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
+
+import java.util.ArrayList;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
@@ -11,14 +13,43 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 
 public class TestUser {
+
+    User user1 = null;
+    User user2 = null;
+
     /**
-     * Clears the database after each unit test
+     * Removes the test users added after each unit test
      *
      * @author Jason Duong
      */
     @AfterEach
-    public void clearDatabase() {
-        assertTrue(Database.testingOnly_deleteAllUsersFromDB());
+    public void clearUser() {
+        if (user1 != null){//If user1 has been added to the DB
+            Database.deleteUserFromDB(user1.getUserID());//Deletes one of the newly added test users
+            user1 = null;
+        }
+        if (user2 != null){//If user2 has been added to the DB
+            Database.deleteUserFromDB(user2.getUserID());//Deletes one of the other newly added test users
+            user2 = null;
+        }
+    }
+
+    @Disabled
+    static public void eee(){
+        User user = Database.readUserFromDBWithEmail("emo-man@gmail.com");
+        Database.deleteUserFromDB(user.getUserID());
+    }
+
+    @AfterAll
+    static public void eeee(){
+        ArrayList<User> list = Database.readAllUsersFromDB();
+        for (int i = 0; i < list.size(); i++){
+            if (list.get(i) == null){
+                System.out.println("There is a null user");
+            } else{
+                System.out.println(list.get(i).getEmail());
+            }
+        }
     }
 
     /**
@@ -28,8 +59,8 @@ public class TestUser {
      */
     @Test
     public void testEquals1() {
-        User user = RegisterUser.registerAccount("kpop_enjoyer", "I_LOVE_KPOP@gmail.com", "insert famous k-pop person's name here");
-        assertFalse(user.equals(null));
+        user1 = RegisterUser.registerAccount("kpop_enjoyer", "I_LOVE_KPOP@gmail.com", "insert famous k-pop person's name here");
+        assertFalse(user1.equals(null));
     }
 
     /**
@@ -39,10 +70,10 @@ public class TestUser {
      */
     @Test
     public void testEquals2() {
-        User user = RegisterUser.registerAccount("kpop_enjoyer", "I_LOVE_KPOP@gmail.com", "insert famous k-pop person's name here");
-        User user2 = RegisterUser.registerAccount("kpop_!!!!!!", "I_LOVE_KPOP2@gmail.com", "insert famous k-pop person's name here");
+        user1 = RegisterUser.registerAccount("kpop_enjoyer", "I_LOVE_KPOP@gmail.com", "insert famous k-pop person's name here");
+        user2 = RegisterUser.registerAccount("kpop_!!!!!!", "I_LOVE_KPOP2@gmail.com", "insert famous k-pop person's name here");
 
-        assertFalse(user.equals(user2));
+        assertFalse(user1.equals(user2));
     }
 
 
@@ -53,10 +84,10 @@ public class TestUser {
      */
     @Test
     public void testLogOut() {
-        User user = RegisterUser.registerAccount("kpop_enjoyer", "I_LOVE_KPOP@gmail.com", "insert famous k-pop person's name here");
-        User returnedUser = LogInUser.login("I_LOVE_KPOP@gmail.com","insert famous k-pop person's name here");
-        returnedUser.logOut();
-        assertFalse(user.getLoginStatus());
+        user1 = RegisterUser.registerAccount("kpop_enjoyer", "I_LOVE_KPOP@gmail.com", "insert famous k-pop person's name here");
+        user2 = LogInUser.login("I_LOVE_KPOP@gmail.com","insert famous k-pop person's name here");
+        user2.logOut();
+        assertFalse(user1.getLoginStatus());
     }
 
     /**
@@ -66,19 +97,19 @@ public class TestUser {
      */
     @Test
     public void testGetLoginAttempts() {
-        User user = RegisterUser.registerAccount("emo_man", "emo-man@gmail.com", "123456+");
+        user1 = RegisterUser.registerAccount("emo_man", "emo-man@gmail.com", "123456+");
 
         try{
-            LogInUser.login(user.getEmail(), "");
+            LogInUser.login(user1.getEmail(), "");
         } catch (RuntimeException e){
             try{
-                LogInUser.login(user.getEmail(), "");
+                LogInUser.login(user1.getEmail(), "");
             } catch (RuntimeException a){
                 //do nothing
             }
         }
 
-        assertEquals(2, user.getNumberOfLoginAttempts());
+        assertEquals(2, Database.readUserFromDBWithEmail(user1.getEmail()).getNumberOfLoginAttempts());
     }
 
     /**
@@ -88,17 +119,17 @@ public class TestUser {
      */
     @Test
     public void testGetWinCount() {
-        User user = RegisterUser.registerAccount("hethe", "wawd@wawd.wawdd", "aowijfosijef+++++++++");
-        User opponent = RegisterUser.registerAccount("fawfawf", "awodij@aoiwjoaiwjgoijseg.com", "aoijeg+_{{:FLE");
+        user1 = RegisterUser.registerAccount("fhiuiuwef", "wawd@wawd.wawdd", "aowijfosijef+++++++++");
+        user2 = RegisterUser.registerAccount("fawfawf", "awodij@aoiwjoaiwjgoijseg.com", "aoijeg+_{{:FLE");
 
-        user = LogInUser.login(user.getEmail(), "aowijfosijef+++++++++");
+        user1 = LogInUser.login(user1.getEmail(), "aowijfosijef+++++++++");
 
         //--Add wins to user--
-        UserInformationManager.changeGameHistory(user, new GameData(GameData.GameResult.WIN, "TTT0", 100, opponent.getUserID()));
-        UserInformationManager.changeGameHistory(user, new GameData(GameData.GameResult.WIN, "TTT1", 100, opponent.getUserID()));
+        UserInformationManager.changeGameHistory(user1, new GameData(GameData.GameResult.WIN, "TTT0", 100, user2.getUserID()));
+        UserInformationManager.changeGameHistory(user1, new GameData(GameData.GameResult.WIN, "TTT1", 100, user2.getUserID()));
         //--------------------
 
-        assertEquals(2, user.getWinCount());//Asserts that the number of wins is equal to the number of wins added to the user
+        assertEquals(2, user1.getWinCount());//Asserts that the number of wins is equal to the number of wins added to the user
     }
 
     /**
@@ -108,17 +139,17 @@ public class TestUser {
      */
     @Test
     public void testGetLossCount() {
-        User user = RegisterUser.registerAccount("hethe", "wawd@wddd.wddd", "aowijfosijef+++++++++");
-        User opponent = RegisterUser.registerAccount("fawfawf", "awodij@aoiwjoaiwjg.oijseg.com", "aoijeg+_{{:FLE");
+        user1 = RegisterUser.registerAccount("wfewef", "wawd@wddd.wddd", "aowijfosijef+++++++++");
+        user2 = RegisterUser.registerAccount("fawfawf", "awodij@aoiwjoaiwjg.oijseg.com", "aoijeg+_{{:FLE");
 
-        user = LogInUser.login(user.getEmail(), "aowijfosijef+++++++++");
+        user1 = LogInUser.login(user1.getEmail(), "aowijfosijef+++++++++");
 
         //--Add losses to user--
-        UserInformationManager.changeGameHistory(user, new GameData(GameData.GameResult.DEFEAT, "TTT0", -1, opponent.getUserID()));
-        UserInformationManager.changeGameHistory(user, new GameData(GameData.GameResult.DEFEAT, "TTT1", -1, opponent.getUserID()));
+        UserInformationManager.changeGameHistory(user1, new GameData(GameData.GameResult.DEFEAT, "TTT0", -1, user2.getUserID()));
+        UserInformationManager.changeGameHistory(user1, new GameData(GameData.GameResult.DEFEAT, "TTT1", -1, user2.getUserID()));
         //----------------------
 
-        assertEquals(2, user.getLossCount());//Asserts that the number of losses is equal to the number of losses added to the user
+        assertEquals(2, user1.getLossCount());//Asserts that the number of losses is equal to the number of losses added to the user
     }
 
     /**
@@ -128,16 +159,16 @@ public class TestUser {
      */
     @Test
     public void testGetDrawCount() {
-        User user = RegisterUser.registerAccount("hethe", "wooo@woo.wawd", "aowijfosijef+++++++++");
-        User opponent = RegisterUser.registerAccount("fawfawf", "awodij@aoiwjoaiwjgoijseg.com", "aoijeg+_{{:FLE");
+        user1 = RegisterUser.registerAccount("cddcc2", "wooo@woo.wawd", "aowijfosijef+++++++++");
+        user2 = RegisterUser.registerAccount("fawfawf", "awodij@aoiwjoaiwjgoijseg.com", "aoijeg+_{{:FLE");
 
-        user = LogInUser.login(user.getEmail(), "aowijfosijef+++++++++");
+        user1 = LogInUser.login(user1.getEmail(), "aowijfosijef+++++++++");
 
         //--Add draws to user--
-        UserInformationManager.changeGameHistory(user, new GameData(GameData.GameResult.DRAW, "TTT0", 100, opponent.getUserID()));
-        UserInformationManager.changeGameHistory(user, new GameData(GameData.GameResult.DRAW, "TTT1", 100, opponent.getUserID()));
+        UserInformationManager.changeGameHistory(user1, new GameData(GameData.GameResult.DRAW, "TTT0", 100, user2.getUserID()));
+        UserInformationManager.changeGameHistory(user1, new GameData(GameData.GameResult.DRAW, "TTT1", 100, user2.getUserID()));
         //---------------------
 
-        assertEquals(2, user.getDrawCount());//Asserts that the number of draws is equal to the number of draws added to the user
+        assertEquals(2, user1.getDrawCount());//Asserts that the number of draws is equal to the number of draws added to the user
     }
 }
