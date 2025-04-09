@@ -296,7 +296,7 @@ public class LeaderboardController extends ListeningWindowController {
 
 	}
 
-    @FXML
+        @FXML
 	private void onSortPressed() {
 		if (this.sortDescending) {
 			this.sortDescending = false;
@@ -311,12 +311,9 @@ public class LeaderboardController extends ListeningWindowController {
 
 	}
 
-    @FXML
+	@FXML
 	void onBackButton() {
 		// Load main menu controller
-		MainMenuController mainMenuController = new MainMenuController(getStage());
-		mainMenuController.start();
+	        switchWindow(new MainMenuController(getStage()));
 	}
-
-
 }

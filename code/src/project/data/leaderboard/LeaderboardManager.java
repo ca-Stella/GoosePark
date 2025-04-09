@@ -142,6 +142,9 @@ public class LeaderboardManager {
         sortType = SortType.ELO;
         if (GameType == null) {
             leaderboard.sort((o1, o2) -> {
+                    if (o1 == null || o2 == null) {
+                            return 0;
+                    }
                 int o1TotalElo = getTotalElo(o1);
 
                 int o2TotalElo = getTotalElo(o2);
