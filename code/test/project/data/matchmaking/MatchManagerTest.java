@@ -336,6 +336,39 @@ public class MatchManagerTest {
         assertEquals(testMatchManager.getMatch(gameID1).getState(), IN_PROGRESS);
     }
 
+    /**
+     * @author Hayden Dusyk
+     * Tests that the getChesGameCounter method works corectly.
+     */
+    @Test
+    void getChessGameCounterTest() throws Match.GameIDExistsException {
+        assertEquals(testMatchManager.getChessGameCounter(), 0);
+        String gameID1 = testMatchManager.createMatch(CHESS, player1, player2);
+        assertEquals(testMatchManager.getChessGameCounter(), 1);
+    }
+
+    /**
+     * @author Hayden Dusyk
+     * Tests that the getTicTacToeGameCounter method works corectly.
+     */
+    @Test
+    void getTicTacToeGameCounterTest() throws Match.GameIDExistsException {
+        assertEquals(testMatchManager.getTicTacToeGameCounter(), 0);
+        String gameID1 = testMatchManager.createMatch(TIC_TAC_TOE, player1, player2);
+        assertEquals(testMatchManager.getTicTacToeGameCounter(), 1);
+    }
+
+    /**
+     * @author Hayden Dusyk
+     * Tests that the getConnect4GameCounter method works corectly.
+     */
+    @Test
+    void getConnect4GameCounterTest() throws Match.GameIDExistsException {
+        assertEquals(testMatchManager.getConnect4GameCounter(), 0);
+        String gameID1 = testMatchManager.createMatch(CONNECT4, player1, player2);
+        assertEquals(testMatchManager.getConnect4GameCounter(), 1);
+    }
+
 }
 
 
