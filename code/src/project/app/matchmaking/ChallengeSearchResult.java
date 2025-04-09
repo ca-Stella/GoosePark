@@ -25,13 +25,11 @@ public class ChallengeSearchResult extends AbstractController {
 
     private User user;
     private MatchManager.GameType gameType;
-    private ChallengeController parent;
 
-    public ChallengeSearchResult(Stage stage, User user, MatchManager.GameType gameType, ChallengeController parent) {
+    public ChallengeSearchResult(Stage stage, User user, MatchManager.GameType gameType) {
         super(stage, "challenge-search-result.fxml");
         this.user = user;
         this.gameType = gameType;
-        this.parent = parent;
 //        profileImageView.setImage(user.getCurrentAvatar().getImage());
 //        profileImageView.setImage(new Image("/../../../../resources/assets/images/avatars/bent_neck_goose.png"));
 //        profileImageView.setImage(ProfileAvatar.BENT_NECK_GOOSE.getFilename());
@@ -46,7 +44,6 @@ public class ChallengeSearchResult extends AbstractController {
 
     @FXML void onClicked(MouseEvent event) {
         System.out.println(user.getUsername());
-        parent.setSelected(user);
         if (resultHBox.getStyleClass().contains("selected-challenge-result")) {
             resultHBox.getStyleClass().removeAll("selected-challenge-result");
         } else {

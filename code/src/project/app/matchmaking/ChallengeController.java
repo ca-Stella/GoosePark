@@ -104,7 +104,7 @@ public class ChallengeController extends ListeningWindowController {
             Matcher matcher = pattern.matcher(user.getUsername());
             if (matcher.matches()) {
                 // If there is a match, create profile search result
-                ChallengeSearchResult res = new ChallengeSearchResult(getStage(), user, gameType, this);
+                ChallengeSearchResult res = new ChallengeSearchResult(getStage(), user, gameType);
                 HBox resHBox = (HBox) res.load();
 
                 // Set click response
@@ -186,6 +186,7 @@ public class ChallengeController extends ListeningWindowController {
 
     @FXML
     void onChallengePressed(){
+        updateTimer.cancel();
         if (selectedUser == null){
             return;
         }
