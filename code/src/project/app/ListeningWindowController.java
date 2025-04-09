@@ -64,7 +64,7 @@ public abstract class ListeningWindowController extends AbstractController imple
 			challengeRequestDialog.showAndWait().ifPresent(response -> {
 				if (response) {
 					System.out.println("Challenge accepted");
-					ChallengeController controller = new ChallengeController(getStage(), request.gameType());
+					ChallengePlayerController controller = new ChallengePlayerController(getStage(), request.gameType());
 					switchWindow(controller);
 					controller.waitingForResponse();
 					Client.requestMatch(request);

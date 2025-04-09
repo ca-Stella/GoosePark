@@ -77,7 +77,7 @@ public class GameSelectMenuController extends ListeningWindowController {
 	@FXML
 	protected void onChallengePlayer() {
 		if (selectedGame != null) {
-			switchWindow(new ChallengeController(getStage(), selectedGame));
+			switchWindow(new ChallengePlayerController(getStage(), selectedGame));
 		}
 	}
 
