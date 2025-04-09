@@ -72,11 +72,11 @@ public class LeaderboardManagerTest {
         GameData gameData = new GameData(GameData.GameResult.WIN, MatchManager.GameType.CHESS.getPrefix() + 1, 400, p3.getUserID());
         UserInformationManager.changeGameHistory(p1, gameData);
 
-        gameData = new GameData(GameData.GameResult.WIN, MatchManager.GameType.CHESS.getPrefix() + 2, 400, p3.getUserID());
-        UserInformationManager.changeGameHistory(p2, gameData);
-
         gameData = new GameData(GameData.GameResult.DEFEAT, MatchManager.GameType.CHESS.getPrefix() + 1, 400, p1.getUserID());
         UserInformationManager.changeGameHistory(p3, gameData);
+
+        gameData = new GameData(GameData.GameResult.WIN, MatchManager.GameType.CHESS.getPrefix() + 2, 400, p3.getUserID());
+        UserInformationManager.changeGameHistory(p2, gameData);
 
         gameData = new GameData(GameData.GameResult.DEFEAT, MatchManager.GameType.CHESS.getPrefix() + 2, 400, p2.getUserID());
         UserInformationManager.changeGameHistory(p3, gameData);
@@ -132,28 +132,19 @@ public class LeaderboardManagerTest {
         // Overriding database
         testLeaderboardManager = new LeaderboardManager() {
             @Override
-            public void createNormalLeaderboard() {
-                ArrayList<User> users = new ArrayList<>(players); // Override readFromDB for all users
-                leaderboard.clear();
-
-                for (User u : users) {
-                    if (!u.getGameHistory().isEmpty()) {
-                        leaderboard.add(u);
-                    }
-                }
+            public void getUsersFromDB() {
+                initialUsers = new ArrayList<>(players); // Overriden to include limited set of users
             }
 
-            @Override
             public void createFriendsLeaderboard() {
                 leaderboard.clear(); // empties the current leaderboard
 
-                User self = p1; // self refers to the user
-                ArrayList<User> users = new ArrayList<>(players); // all users in the database are in this array list
+                User self = p1; // self refers to the user overriden to be p1
 
                 ArrayList<String> friendsList = self.getFriendsList();
                 for (String friend : friendsList) {
-                    assert users != null;
-                    for (User user : users) {
+                    assert initialUsers != null;
+                    for (User user : initialUsers) {
                         if (user.getUsername().equals(friend) && !user.getGameHistory().isEmpty()) {
                             leaderboard.add(user);
                         }
@@ -180,7 +171,6 @@ public class LeaderboardManagerTest {
     public void calculateWinRateTest() {
         float actual = testLeaderboardManager.calculateWinRate(p1);
         assertEquals(50.00, actual);
-
     }
 
     /**
@@ -191,7 +181,6 @@ public class LeaderboardManagerTest {
     public void getTotalEloTest(){
         int actual = testLeaderboardManager.getTotalElo(p1);
         assertEquals(3100, actual);
-
     }
 
     /**
@@ -204,19 +193,43 @@ public class LeaderboardManagerTest {
         assertEquals(4, actual);
     }
 
+    // "Wins" Tests Below
+
     /**
      * @author Mekyah Stephenson, Linus Yang
      * Attempts to sort the leaderboard in descending order of wins for Chess.
      */
     @Test
-    public void sortLeaderboardByWinsChessTest() {
+    public void sortLeaderboardByWinsChessDescendingTest() {
         ArrayList<User> users = new ArrayList<>();
         users.add(p2);
         users.add(p1);
         users.add(p3);
         testLeaderboardManager.sortLeaderboardByWins(MatchManager.GameType.CHESS);
+        testLeaderboardManager.setDescendingTrue();
+        ArrayList<User> leaderboardReturned = testLeaderboardManager.getLeaderboardUsers();
+        assertEquals(users.size(), leaderboardReturned.size());
         for (int i = 0; i < users.size(); i++) {
-            assertEquals(users.get(i), testLeaderboardManager.leaderboard.get(i));
+            assertEquals(users.get(i), leaderboardReturned.get(i));
+        }
+    }
+
+    /**
+     * @author Mekyah Stephenson, Linus Yang
+     * Attempts to sort the leaderboard in ascending order of wins for Chess.
+     */
+    @Test
+    public void sortLeaderboardByWinsChessAscendingTest() {
+        ArrayList<User> users = new ArrayList<>();
+        users.add(p3);
+        users.add(p1);
+        users.add(p2);
+        testLeaderboardManager.sortLeaderboardByWins(MatchManager.GameType.CHESS);
+        testLeaderboardManager.setAscendingTrue();
+        ArrayList<User> leaderboardReturned = testLeaderboardManager.getLeaderboardUsers();
+        assertEquals(users.size(), leaderboardReturned.size());
+        for (int i = 0; i < users.size(); i++) {
+            assertEquals(users.get(i), leaderboardReturned.get(i));
         }
     }
 
@@ -225,14 +238,114 @@ public class LeaderboardManagerTest {
      * Attempts to sort the leaderboard in descending order of wins for Connect 4.
      */
     @Test
-    public void sortLeaderboardByWinsConnect4Test(){
+    public void sortLeaderboardByWinsDescendingConnect4Test(){
         ArrayList<User> users = new ArrayList<>();
         users.add(p1);
         users.add(p2);
         users.add(p3);
         testLeaderboardManager.sortLeaderboardByWins(MatchManager.GameType.CONNECT4);
+        testLeaderboardManager.setDescendingTrue();
+        ArrayList<User> leaderboardReturned = testLeaderboardManager.getLeaderboardUsers();
+        assertEquals(users.size(), leaderboardReturned.size());
         for (int i = 0; i < users.size(); i++) {
-            assertEquals(users.get(i), testLeaderboardManager.leaderboard.get(i));
+            assertEquals(users.get(i), leaderboardReturned.get(i));
         }
     }
+
+    /**
+     * @author Mekyah Stephenson
+     * Attempts to sort the leaderboard in ascending order of wins for Connect 4.
+     */
+    @Test
+    public void sortLeaderboardByWinsAscendingConnect4Test(){
+        ArrayList<User> users = new ArrayList<>();
+        users.add(p3);
+        users.add(p2);
+        users.add(p1);
+        testLeaderboardManager.sortLeaderboardByWins(MatchManager.GameType.CONNECT4);
+        testLeaderboardManager.setAscendingTrue();
+        ArrayList<User> leaderboardReturned = testLeaderboardManager.getLeaderboardUsers();
+        assertEquals(users.size(), leaderboardReturned.size());
+        for (int i = 0; i < users.size(); i++) {
+            assertEquals(users.get(i), leaderboardReturned.get(i));
+        }
+    }
+
+    /**
+     * @author Mekyah Stephenson
+     * Attempts to sort the leaderboard in descending order of wins for Tic Tac Toe.
+     */
+    @Test
+    public void sortLeaderboardByWinsDescendingTicTacToeTest(){
+        ArrayList<User> users = new ArrayList<>();
+        users.add(p1);
+        users.add(p2);
+        users.add(p3);
+        testLeaderboardManager.sortLeaderboardByWins(MatchManager.GameType.TIC_TAC_TOE);
+        testLeaderboardManager.setDescendingTrue();
+        ArrayList<User> leaderboardReturned = testLeaderboardManager.getLeaderboardUsers();
+        assertEquals(users.size(), leaderboardReturned.size());
+        for (int i = 0; i < users.size(); i++) {
+            assertEquals(users.get(i), leaderboardReturned.get(i));
+        }
+    }
+
+    /**
+     * @author Mekyah Stephenson
+     * Attempts to sort the leaderboard in ascending order of wins for Tic Tac Toe.
+     */
+    @Test
+    public void sortLeaderboardByWinsAscendingTicTacToeTest(){
+        ArrayList<User> users = new ArrayList<>();
+        users.add(p3);
+        users.add(p2);
+        users.add(p1);
+        testLeaderboardManager.sortLeaderboardByWins(MatchManager.GameType.TIC_TAC_TOE);
+        testLeaderboardManager.setAscendingTrue();
+        ArrayList<User> leaderboardReturned = testLeaderboardManager.getLeaderboardUsers();
+        assertEquals(users.size(), leaderboardReturned.size());
+        for (int i = 0; i < users.size(); i++) {
+            assertEquals(users.get(i), leaderboardReturned.get(i));
+        }
+    }
+
+    /**
+     * @author Mekyah Stephenson
+     * Attempts to sort the leaderboard in descending order of wins across All Games.
+     */
+    @Test
+    public void sortLeaderboardByWinsDescendingAllTest(){
+        ArrayList<User> users = new ArrayList<>();
+        users.add(p1);
+        users.add(p2);
+        users.add(p3);
+        testLeaderboardManager.sortLeaderboardByWins(null);
+        testLeaderboardManager.setDescendingTrue();
+        ArrayList<User> leaderboardReturned = testLeaderboardManager.getLeaderboardUsers();
+        assertEquals(users.size(), leaderboardReturned.size());
+        for (int i = 0; i < users.size(); i++) {
+            assertEquals(users.get(i), leaderboardReturned.get(i));
+        }
+    }
+
+    /**
+     * @author Mekyah Stephenson
+     * Attempts to sort the leaderboard in ascending order of wins across All Games.
+     */
+    @Test
+    public void sortLeaderboardByWinsAscendingAllTest(){
+        ArrayList<User> users = new ArrayList<>();
+        users.add(p3);
+        users.add(p2);
+        users.add(p1);
+        testLeaderboardManager.sortLeaderboardByWins(null);
+        testLeaderboardManager.setAscendingTrue();
+        ArrayList<User> leaderboardReturned = testLeaderboardManager.getLeaderboardUsers();
+        assertEquals(users.size(), leaderboardReturned.size());
+        for (int i = 0; i < users.size(); i++) {
+            assertEquals(users.get(i), leaderboardReturned.get(i));
+        }
+    }
+
+    // "Elo" Tests Below.
 }

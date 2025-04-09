@@ -23,7 +23,9 @@ public class LeaderboardManager {
 
     boolean descending = true; // if true, users with the highest (sortMethod) will be at the top of the leaderboard.
 
-    ArrayList<User> leaderboard = new ArrayList<>();
+    ArrayList<User> leaderboard;
+
+    ArrayList<User> initialUsers;
 
     SortType sortType = SortType.ELO;
 
@@ -71,8 +73,24 @@ public class LeaderboardManager {
             return leaderboard;
         }
         else {
-            return (ArrayList<User>) leaderboard.reversed();
+            ArrayList<User> reversed = new ArrayList<>();
+            for (int i = leaderboard.size() - 1; i >= 0; i--) {
+                reversed.add(leaderboard.get(i));
+            }
+            return reversed;
         }
+    }
+
+    public LeaderboardManager() {
+        getUsersFromDB();
+    }
+
+    /**
+     * Gets all users from the DB, made to be called when leaderboard is refreshed and upon initial creation
+     * @author Mekyah Stephenson, Linus Yang
+     */
+    public void getUsersFromDB() {
+        initialUsers = Database.readAllUsersFromDB();
     }
 
     /**
@@ -80,12 +98,11 @@ public class LeaderboardManager {
      * @author Mekyah Stephenson, Linus Yang
      */
     public void createNormalLeaderboard() {
-        ArrayList<User> users = Database.readAllUsersFromDB();
         leaderboard.clear();
 
         //TODO delete and UNCOMMENT AFTER
-        leaderboard.addAll(users);
-//        for (User u : users) {
+        leaderboard.addAll(initialUsers);
+//        for (User u : initialUsers) {
 //            if (!u.getGameHistory().isEmpty()) {
 //                leaderboard.add(u);
 //            }
@@ -99,14 +116,14 @@ public class LeaderboardManager {
         leaderboard.clear(); // empties the current leaderboard
 
         User self = Client.getUser(); // self refers to the user
-        ArrayList<User> users = Database.readAllUsersFromDB(); // all users in the database are in this array list
 
         ArrayList<String> friendsList = self.getFriendsList();
         for (String friend : friendsList) {
-            assert users != null;
-            for (User user : users) {
-                if (user.getUsername().equals(friend)) {
+            assert initialUsers != null;
+            for (User user : initialUsers) {
+                if (user.getUsername().equals(friend) ) {
                     //TODO INCLUDE AS CONDITION:  && !user.getGameHistory().isEmpty()
+
                     leaderboard.add(user);
                 }
             }
@@ -198,63 +215,6 @@ public class LeaderboardManager {
             );
         }
 
-    }
-
-    /**
-     * @author Linus Yang, Mekyah Stephenson
-     * @return The modified leaderboard
-     */
-    public String toString() {
-        StringBuilder leaderboardString = new StringBuilder();
-        if (descending) {
-            // means that we need to assemble the string in the order from [n - 1] to [0] inclusive
-            for (int i = leaderboard.size() - 1; i >= 0; i--) {
-                leaderboardString.append(i + " ");
-                User user = leaderboard.get(i);
-                leaderboardString.append(user.getUsername() + " "); // NOT FINISHED
-                if (gameType == null) {
-                    switch (sortType) {
-                        case ELO:
-                            leaderboardString.append(getTotalElo(user) + "\n");
-                            break;
-                        case WINS:
-                            leaderboardString.append(user.getWinCount() + "\n");
-                            break;
-                        case WINRATE:
-                            int wins = user.getWinCount();
-                            int losses = user.getLossCount();
-                            leaderboardString.append(Float.parseFloat(
-                                    String.format("%.2f",(float) ( wins / (wins + losses) ) * 100) + "\n")
-                            );
-                    }
-                }
-            }
-            return leaderboardString.toString();
-
-        } else {
-            // means that we simply assemble the string in the order from [0] to [n - 1] inclusive
-            for (int i = 0; i <= leaderboard.size() - 1; i++) {
-                leaderboardString.append(i + " ");
-                User user = leaderboard.get(i);
-                leaderboardString.append(user.getUsername() + " "); // NOT FINISHED
-                if (gameType == null) {
-                    switch (sortType) {
-                        case ELO:
-                            leaderboardString.append(user.getElo(gameType) + "\n");
-                            break;
-                        case WINS:
-                            leaderboardString.append((int) calculateGameHistory(user, gameType, false) + "\n");
-                            break;
-                        case WINRATE:
-                            float winRate = calculateGameHistory(user, gameType, true);
-                            leaderboardString.append(Float.parseFloat(winRate + "\n")
-                            );
-                    }
-                }
-            }
-            return leaderboardString.toString();
-
-        }
     }
 
     /**
