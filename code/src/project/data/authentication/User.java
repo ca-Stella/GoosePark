@@ -377,20 +377,16 @@ public class User implements Serializable {
      * @author Jason Duong
      */
     @Override
-    public boolean equals(Object otherUser){
+    public boolean equals(Object obj){
         //--Checks if otherUser is an instance of the User class--
-        if (!(otherUser instanceof User)){
+        if (!(obj instanceof User otherUser)){
             return false;//otherUser isn't a User object
         }
         //--------------------------------------------------------
 
         //--Checks if otherUser matches in userID--
-        if (this.getUserID().equals(((User) otherUser).getUserID())){
-            return true;
-        }
+        return this.getUserID().equals(otherUser.getUserID());
         //-----------------------------------------
-
-        return false;//If the two User objects are not equal
     }
     //--------------------
 }

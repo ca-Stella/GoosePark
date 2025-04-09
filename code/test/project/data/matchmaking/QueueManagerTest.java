@@ -1,11 +1,9 @@
 package project.data.matchmaking;
 
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import project.data.authentication.User;
-import project.data.authentication.RegisterUser;
-import project.data.authentication.LogInUser;
-import project.data.authentication.UserInformationManager;
+import project.data.authentication.*;
 
 import java.util.ArrayList;
 
@@ -34,19 +32,32 @@ class QueueManagerTest {
         queueManager = new QueueManager(MatchManager.GameType.CHESS);
 
         // Set up players
-        p1 = RegisterUser.registerAccount("player1", "player1@example.com", "pass");
-        p2 = RegisterUser.registerAccount("player2", "player2@example.com", "pass");
-        p3 = RegisterUser.registerAccount("player3", "player3@example.com", "pass");
+        p1 = Database.readUserFromDBWithEmail("queue_player1@example.com");
+        p2 = Database.readUserFromDBWithEmail("queue_player2@example.com");
+        p3 = Database.readUserFromDBWithEmail("queue_player3@example.com");
+        if (p1 == null) p1 = RegisterUser.registerAccount("player1", "queue_player1@example.com", "pass");
+        if (p2 == null) p2 = RegisterUser.registerAccount("player2", "queue_player2@example.com", "pass");
+        if (p3 == null) p3 = RegisterUser.registerAccount("player3", "queue_player3@example.com", "pass");
 
         // Log in players
-        LogInUser.login("player1@example.com", "pass");
-        LogInUser.login("player2@example.com", "pass");
-        LogInUser.login("player3@example.com", "pass");
+        LogInUser.login("queue_player1@example.com", "pass");
+        LogInUser.login("queue_player2@example.com", "pass");
+        LogInUser.login("queue_player3@example.com", "pass");
 
         // Set elos
         UserInformationManager.changeElo(p1, 1000, MatchManager.GameType.CHESS);
         UserInformationManager.changeElo(p1, 1500, MatchManager.GameType.CHESS);
         UserInformationManager.changeElo(p1, 2000, MatchManager.GameType.CHESS);
+    }
+
+    /**
+     * Destroys users from the database.
+     */
+    @AfterEach
+    void cleanUp() {
+        p1.logOut();
+        p2.logOut();
+        p3.logOut();
     }
 
     /**

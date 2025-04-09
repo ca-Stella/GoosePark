@@ -25,6 +25,8 @@ public class ProfileButton extends AbstractController {
 		if (user == null) {
 			profileButton.setText("PROFILE");
 			return;
+		} else {
+			profileButton.setText(user.getUsername());
 		}
 		profileButton.setText(user.getUsername());
 		// TODO: make the enum also hold the image path so that it can be used
@@ -36,7 +38,8 @@ public class ProfileButton extends AbstractController {
 	}
 
 	@Deprecated
-	public void start() {}
+	public void start() {
+	}
 
 	@FXML
 	private void onViewProfile() {

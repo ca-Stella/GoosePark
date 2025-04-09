@@ -5,11 +5,14 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import project.data.authentication.*;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Assertions.*;
 import project.data.matchmaking.MatchManager;
 import project.net.Client;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Unit test class for LeaderboardManagerTest.java
@@ -174,30 +177,42 @@ public class LeaderboardManagerTest {
     }
 
     /**
-     * @author Mekyah Stephenson,
-     * Attempts to sort the leaderboard in ascending order.
+     * @author Mekyah Stephenson
+     * Attempts to verify the win rate of a particular player.
      */
     @Test
-    void sortAscendingOrderTest() {
-        // to do
+    public void calculateWinRateTest() {
+        float actual = testLeaderboardManager.calculateWinRate(p1);
+        assertEquals(50.00, actual);
+
     }
 
     /**
-     * @author Mekyah Stephenson,
-     * Attempts to sort the leaderboard in descending order.
+     * @author Mekyah Stephenson
+     * Attempts to verify the total elo that a user has across all games.
      */
     @Test
-    void sortDescendingOrderTest() {
-        // to do
+    public void getTotalEloTest(){
+        int actual = testLeaderboardManager.getTotalElo(p1);
+        assertEquals(3100, actual);
+
     }
 
     /**
-     * @author Mekyah Stephenson,
-     * Attempts to return the sorted leaderboard.
+     * @author Mekyah Stephenson
+     * Attempts to verify the total amount of wins a player has.
      */
     @Test
-    void returnLeaderboardTest() {
-        // to do
+    public void calculateGameHistoryTest(){
+        float actual = testLeaderboardManager.calculateGameHistory(p2, MatchManager.GameType.CHESS, false);
+        assertEquals(4, actual);
     }
 
+    public void sortLeaderboardByWinsChessTest() {
+        ArrayList<User> users = new ArrayList<>(players);
+        users.add(p2);
+        users.add(p1);
+        leaderboard.sortLeaderboardByWins(MatchManager.GameType.CHESS);
+
+    }
 }

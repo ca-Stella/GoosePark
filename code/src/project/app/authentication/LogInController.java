@@ -1,28 +1,17 @@
 package project.app.authentication;
 
-import javafx.animation.PauseTransition;
-import javafx.animation.SequentialTransition;
 import javafx.fxml.FXML;
-import javafx.scene.chart.PieChart;
 import javafx.scene.control.*;
 import javafx.scene.image.ImageView;
-import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import project.app.AbstractController;
 import project.app.MainApplication;
 import project.app.MainMenuController;
-import javafx.scene.input.InputMethodEvent;
 import javafx.animation.FadeTransition;
 import javafx.util.Duration;
-import project.data.authentication.Database;
-import project.data.authentication.LogInUser;
-import project.data.authentication.RegisterUser;
-import project.data.authentication.User;
+import project.data.authentication.*;
 import project.data.authentication.exceptions.*;
-import project.net.Client;
-
-import java.awt.event.ActionEvent;
 
 public class LogInController extends AbstractController {
 	@FXML private TextField emailTextField;//Text field where the user will enter their email for login
@@ -71,6 +60,8 @@ public class LogInController extends AbstractController {
 	private void onLogin() {
 		String enteredEmail = emailTextField.getText();//Grabs the user's entered email
 		String enteredPassword = passwordField.getText();//Grabs the user's entered password
+		//EmailVerificationSession session = new EmailVerificationSession();//Creates a new email verification session
+		//Client.sendEmail(enteredEmail, "Your OTP", "Your OTP is: " + session.getOTP());
 
 		if (!MainApplication.getConnection()){//If the user is not connected to the server
 			//--Changes GUI status text to tell the user that they're not connected to the server--
@@ -222,7 +213,6 @@ public class LogInController extends AbstractController {
 	 */
 	@FXML
 	private void onForgotPassword() {
-		ResetPasswordController resetPassController = new ResetPasswordController(getStage());
-		resetPassController.start();
+		switchWindow(new ForgotPasswordController(getStage()));
 	}
 }
