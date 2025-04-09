@@ -107,7 +107,7 @@
                                        <Insets top="-8.0" />
                                     </VBox.margin>
                                  </HBox>
-                                 <Label fx:id="passwordsMustMatchLabel" alignment="CENTER" prefWidth="400.0" text="PASSWORDS MUST MATCH" textAlignment="CENTER" textFill="RED" visible="false" />
+                                 <Label fx:id="statusRegister" alignment="CENTER" prefWidth="400.0" text="PASSWORDS MUST MATCH" textAlignment="CENTER" textFill="RED" visible="false" />
                               </children>
                               <HBox.margin>
                                  <Insets top="16.0" />

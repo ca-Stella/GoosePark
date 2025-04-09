@@ -7,6 +7,7 @@ import javafx.scene.control.Dialog;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
+import java.io.IOException;
 import java.util.Optional;
 
 public class AbstractDialog<ReturnType> extends AbstractController {
@@ -16,6 +17,11 @@ public class AbstractDialog<ReturnType> extends AbstractController {
 	public AbstractDialog(Stage stage, String fxmlPath) {
 		super(stage, fxmlPath);
 		dialogStage = new Stage();
+	}
+
+	@Override
+	protected void connect() throws IOException {
+
 	}
 
 	public Optional<ReturnType> showAndWait() {
