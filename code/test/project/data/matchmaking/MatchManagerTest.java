@@ -71,6 +71,20 @@ public class MatchManagerTest {
 
     /**
      * @author Hayden Dusyk
+     * Tests that a match cannot be created with 2 of the same player
+     */
+    @Test
+    void createMatchTest_inValidInput1() throws Match.GameIDExistsException {
+
+        Exception exception = assertThrows(NullPointerException.class, () ->{
+            String gameID = testMatchManager.createMatch(CHESS, player1, player1);
+        });
+
+        assertEquals("Parameters cannot be null or equal", exception.getMessage());
+    }
+
+    /**
+     * @author Hayden Dusyk
      * Tests that the addMatch method works with a valid Input.
      */
     @Test
