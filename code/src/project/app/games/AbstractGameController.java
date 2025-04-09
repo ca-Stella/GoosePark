@@ -37,7 +37,7 @@ import java.net.URL;
 public abstract class AbstractGameController extends ListeningWindowController {
 	@FXML private Pane gamePane;
 	@FXML private Pane chatPane;
-	@FXML private Button playerProfileButton;
+	@FXML private Pane profilePane;
 	@FXML private Button opponentProfileButton;
 	@FXML private Button forfeitButton;
 	@FXML private Button sendMessageButton;
@@ -66,12 +66,16 @@ public abstract class AbstractGameController extends ListeningWindowController {
 	 */
 	@Override
 	protected void initialize() throws IOException {
+
 		FXMLLoader gameLoader = new FXMLLoader(gameResource);
 		gameLoader.setController(this);
 		gamePane.getChildren().add(gameLoader.load());
 
-		ChatController chatController = new ChatController(getStage());
+		ChatController chatController = new ChatController(getStage(), opponent.getUserID());
 		chatPane.getChildren().add((Node) chatController.load());
+
+		opponentProfileButton = (Button) new ProfileButton(getStage(), opponent).load();
+		profilePane.getChildren().add(opponentProfileButton);
 
 		opponentProfileButton.setDisable(true);
 	}
@@ -98,6 +102,7 @@ public abstract class AbstractGameController extends ListeningWindowController {
 	@FXML
 	private void onForfeit() {
 		endGame(opponent);
+		//TODO TO LOSE SCREEN
 	}
 
 	/**

@@ -4,9 +4,9 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.Scene?>
 <?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
@@ -17,18 +17,13 @@
             <children>
                <HBox alignment="CENTER_LEFT" maxHeight="80.0" maxWidth="864.0" minHeight="80.0" minWidth="864.0" prefHeight="80.0" prefWidth="864.0" spacing="8.0">
                   <children>
-                      <Button fx:id="profileButton" maxHeight="80.0" maxWidth="80.0" minHeight="80.0" minWidth="80.0" mnemonicParsing="false" prefHeight="80.0" prefWidth="80.0" text="USERNAME" />
-                      <Label fx:id="profileLabel" maxHeight="128.0" maxWidth="320.0" minHeight="64.0" minWidth="320.0" prefHeight="128.0" prefWidth="320.0" styleClass="profileName" text="Other Goose" />
+                     <Pane fx:id="profilePane" prefHeight="80.0" prefWidth="408.0" />
                      <AnchorPane maxWidth="312.0" minWidth="312.0" prefHeight="200.0" prefWidth="312.0" />
-                     <Button fx:id="logOutButton" maxWidth="128.0" minWidth="128.0" mnemonicParsing="false" onAction="#onLogOut" prefHeight="36.0" prefWidth="128.0" text="Log out">
+                     <Pane fx:id="logoutPane" maxHeight="48.0" maxWidth="128.0" minHeight="48.0" minWidth="128.0" prefHeight="48.0" prefWidth="128.0">
                         <HBox.margin>
                            <Insets />
                         </HBox.margin>
-                        <styleClass>
-                           <String fx:value="logOutButton" />
-                           <String fx:value="selectableButtons" />
-                        </styleClass>
-                     </Button>
+                     </Pane>
                   </children>
                </HBox>
                <AnchorPane maxHeight="80.0" minHeight="80.0" prefHeight="80.0" prefWidth="200.0" />
@@ -42,7 +37,7 @@
                            <String fx:value="menuButtons" />
                            <String fx:value="selectableButtons" />
                         </styleClass></Button>
-                     <Button fx:id="viewLeaderboardButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="64.0" prefWidth="256.0" text="VIEW LEADERBOARDS">
+                     <Button fx:id="viewLeaderboardButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onViewLeaderboard" prefHeight="64.0" prefWidth="256.0" text="VIEW LEADERBOARDS">
                         <font>
                            <Font size="21.0" />
                         </font>
@@ -50,7 +45,7 @@
                            <String fx:value="menuButtons" />
                            <String fx:value="selectableButtons" />
                         </styleClass></Button>
-                     <Button fx:id="viewLeaderboardButton1" layoutX="10.0" layoutY="68.0" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="64.0" prefWidth="256.0" text="VIEW/EDIT PROFILE">
+                     <Button fx:id="viewProfileButton" layoutX="10.0" layoutY="68.0" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="64.0" prefWidth="256.0" text="VIEW/EDIT PROFILE">
                         <styleClass>
                            <String fx:value="menuButtons" />
                            <String fx:value="selectableButtons" />
