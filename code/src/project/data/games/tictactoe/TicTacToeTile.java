@@ -1,28 +1,34 @@
 package project.data.games.tictactoe;
 
 /**
- * This class is going to serve the purpose of a tile on tic-tac-toe board.
+ * TicTAcToeTile
+ *
+ * This class represents the tile on the tic-tac-toe board.
+ *
+ * @author Dhruv Keshwala, Sean de Koning, Stella Heo
  */
 
 public class TicTacToeTile {
 
-    protected boolean taken;
+    private boolean taken = false;
 
-    protected PieceType taker;
+    private PieceType taker = null;
 
     public boolean isTaken() {
         return taken;
-    }
-
-    public void setTaken(boolean taken) {
-        this.taken = taken;
     }
 
     public PieceType getTaker() {
         return taker;
     }
 
-    public void setTaker(PieceType taker) {
+    public void clear() {
+        taken = false;
+        taker = null;
+    }
+
+    protected void setTaker(PieceType taker) {
+        this.taken = true;
         this.taker = taker;
     }
 }

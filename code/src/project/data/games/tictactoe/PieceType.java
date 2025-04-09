@@ -1,10 +1,16 @@
 package project.data.games.tictactoe;
 
+import java.io.Serializable;
+
 /**
- * This enum is used for the piece type in a tic-tac-toe game.
+ * PieceType
+ *
+ * This enum holds representations of the piece types (X, O) in a tic-tac-toe game.
+ *
+ * @author Dhruv Keshwala, Sean de Koning, Stella Heo
  */
 
-public enum PieceType {
+public enum PieceType implements Serializable {
 
     O(0), X(1);
 
@@ -12,5 +18,24 @@ public enum PieceType {
 
     PieceType(int value){
         this.value = value;
+    }
+
+    @Override
+    public String toString(){
+        if (this == O) return "O";
+        return "X";
+    }
+
+    public int getValue() {
+        return value;
+    }
+
+    public static PieceType getPiece(int value){
+        if (value == 0){
+            return O;
+        }
+        else {
+            return X;
+        }
     }
 }

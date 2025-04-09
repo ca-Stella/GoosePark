@@ -57,6 +57,7 @@ public abstract class AbstractGameController extends ListeningWindowController {
 		this.currentPlayer = match.getStartingPlayer();
 		this.opponent = match.getPlayer(0).equals(Client.getUser()) ? match.getPlayer(1) : match.getPlayer(0);
 		setGameResource(gameFXMLPath);
+		Client.addObserver(this);
 	}
 
 	/**
@@ -81,7 +82,10 @@ public abstract class AbstractGameController extends ListeningWindowController {
 		opponentProfileButton.setDisable(true);
 	}
 
-	protected void initialize() {}
+	/**
+	 * Idk
+	 */
+	protected void initialize(){}
 
 	/**
 	 * Listening for a GameData object indicating that the match has ended.
@@ -114,7 +118,7 @@ public abstract class AbstractGameController extends ListeningWindowController {
 	/**
 	 * Switches the game state to the opposite players turn.
 	 */
-	protected void switchTurn() {
+    protected void switchTurn() {
 		if (currentPlayer.equals(opponent)) {
 			currentPlayer = Client.getUser();
 		} else {

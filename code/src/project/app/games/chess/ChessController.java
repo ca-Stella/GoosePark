@@ -1,17 +1,27 @@
 package project.app.games.chess;
 
+import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.scene.control.ChoiceDialog;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 import project.app.games.AbstractGameController;
 import project.data.authentication.User;
 import project.data.games.chess.ChessBoard;
+import project.data.games.chess.PieceType;
 import project.data.matchmaking.Match;
-import project.net.Server;
+import project.net.*;
+
+import java.util.Arrays;
+import java.util.Optional;
 
 public class ChessController extends AbstractGameController {
-	@FXML private GridPane grid;
+	@FXML private Pane gamePane;
 	private ChessBoard board;
+	private Match match;
+	private Stage stage;
+	private boolean white;
 
 	/**
 	 * Create a chess controller.
@@ -20,12 +30,73 @@ public class ChessController extends AbstractGameController {
 	 */
 	public ChessController(Stage stage, Match match) {
 		super(stage, "chess-view.fxml", match);
+		this.match = match;
+		this.stage = stage;
+		this.white = Client.getUser().getUserID().equals(match.getStartingPlayer().getUserID());
+
+		Client.addObserver(this);
+
 	}
 
 	@Override
-	protected void connect() {
-		ChessBoard chessBoard = new ChessBoard(grid);
-		chessBoard.initializeBoard();
+	protected void initialize() {
+		System.out.println("ChessController initialize() called.");
+
+		// Create a new GridPane for the chess board.
+		GridPane chessGrid = new GridPane();
+		// Optionally, set preferred size, style, etc.
+		chessGrid.setPrefSize(400, 400);
+
+		chessGrid.layoutXProperty().bind(gamePane.widthProperty().subtract(chessGrid.widthProperty()).divide(2));
+		chessGrid.layoutYProperty().bind(gamePane.heightProperty().subtract(chessGrid.heightProperty()).divide(2));
+		// Add the chess grid to the gamePane (which is your background Pane)
+		gamePane.getChildren().add(chessGrid);
+
+		// now I want to add 2 grid panes, one above and one below our chess grid, each each one row 16 columns
+		GridPane topGrid = new GridPane();
+		GridPane bottomGrid = new GridPane();
+
+		topGrid.setPrefSize(400, 25);
+		bottomGrid.setPrefSize(400, 25);
+		topGrid.layoutXProperty().bind(gamePane.widthProperty().subtract(topGrid.widthProperty()).divide(2));
+		topGrid.layoutYProperty().bind(chessGrid.layoutYProperty().subtract(topGrid.heightProperty()));
+
+		bottomGrid.layoutXProperty().bind(gamePane.widthProperty().subtract(bottomGrid.widthProperty()).divide(2));
+		bottomGrid.layoutYProperty().bind(chessGrid.layoutYProperty().add(chessGrid.heightProperty()));
+		// Add the top and bottom grids to the gamePane
+		gamePane.getChildren().add(topGrid);
+		gamePane.getChildren().add(bottomGrid);
+
+
+//		gamePane.getChildren().add(chessGrid);
+//		gamePane.widthProperty().addListener((obs, oldVal, newVal) -> {
+//			double paneWidth = newVal.doubleValue();
+//			double gridWidth = chessGrid.getPrefWidth();
+//			chessGrid.setLayoutX((paneWidth - gridWidth) / 2);
+//		});
+//
+//		gamePane.heightProperty().addListener((obs, oldVal, newVal) -> {
+//			double paneHeight = newVal.doubleValue();
+//			double gridHeight = chessGrid.getPrefHeight();
+//			chessGrid.setLayoutY((paneHeight - gridHeight) / 2);
+//		});
+
+
+		// Now pass the chessGrid to your ChessBoard so it can add tiles to it.
+		board = new ChessBoard(chessGrid, this.white, topGrid, bottomGrid);
+		board.initializePieces();
+		if(!white) {
+			board.flipBoard();
+		}
 	}
+
+	@Override
+	public void update(Message message) {
+		if (message.type == MessageType.RECEIVE_MOVE) {
+			ChessBoard.ChessMove move = (ChessBoard.ChessMove) message.data;
+			board.receiveMove(move);
+		}
+	}
+
 
 }
