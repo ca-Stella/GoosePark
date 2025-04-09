@@ -3,6 +3,7 @@ package project.app.games.chess;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceDialog;
 import javafx.scene.control.Label;
@@ -33,6 +34,7 @@ public class ChessController extends AbstractGameController {
 	private GridPane topGrid;
 	private GridPane bottomGrid;
 	private GridPane chessGrid;
+	Button helpButton;
 
 
 	/**
@@ -104,11 +106,44 @@ public class ChessController extends AbstractGameController {
 		);
 		tokenVBox.layoutYProperty().bind(gamePane.heightProperty().subtract(tokenVBox.heightProperty()).subtract(0) // margin from the bottom edge
 		);
+
+		helpButton = new Button("?");
+		helpButton.setStyle("-fx-background-color: transparent; -fx-border-color: transparent;");
+		helpButton.layoutXProperty().bind(gamePane.minWidthProperty().subtract(helpButton.widthProperty()).add(22));
+		helpButton.layoutYProperty().bind(gamePane.heightProperty().subtract(helpButton.heightProperty()).subtract(0));
+		helpButton.setOnAction(event -> {initializeInstructions();});
+		gamePane.getChildren().add(helpButton);
+
 		board = new ChessBoard(chessGrid, this.white, topGrid, bottomGrid, gamblePawnButton, tokenCount, match);
 		board.initializePieces();
 		if(!white) {
 			board.flipBoard();
 		}
+	}
+
+	private void initializeInstructions() {
+		Alert instructions = new Alert(Alert.AlertType.INFORMATION);
+		instructions.setTitle("Instructions");
+		instructions.setHeaderText("Welcome to Chess! With a gamble...");
+		StringBuilder sb = new StringBuilder();
+		sb.append("1. Earning Tokens:\n");
+		sb.append("   - Every time you capture an opponent’s piece, you gain 1 token.\n\n");
+		sb.append("2. Gambling a Pawn:\n");
+		sb.append("   - If you have at least 1 token and at least one pawn on the board\n");
+		sb.append("     that can be safely removed (i.e., its removal won’t put your king into check),\n");
+		sb.append("     you can gamble a pawn.\n\n");
+		sb.append("3. Gamble Success Chance:\n");
+		sb.append("   - You have a 12.5% chance of success.\n");
+		sb.append("   - On success, the chosen pawn will be eligible for a promotion, just like a\n");
+		sb.append("     normal pawn reaching the last rank.\n\n");
+		sb.append("4. Gamble Failure:\n");
+		sb.append("   - If the gamble fails, the pawn is lost (removed from the board).\n");
+		sb.append("   - You still lose your turn.\n\n");
+		sb.append("The expectation to hit a successful gamble requires gambling 8 pawns, so gamble at your own risk, enjoy!");
+
+
+		instructions.setContentText(sb.toString());
+		instructions.showAndWait();
 	}
 
 	@Override
