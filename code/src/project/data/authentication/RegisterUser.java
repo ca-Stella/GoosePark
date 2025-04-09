@@ -31,44 +31,27 @@ public class RegisterUser {
      */
     static public User registerAccount(String username, String email, String password) throws UsernameIsInDatabaseException, EmailIsTakenException, InvalidPasswordException, InvalidUsernameException, InvalidEmailException{
         // Compiles pattern to check if a String is a valid email:
-            // - Local part must not start with _.-
-            // - Local part contains at least one alphanumeric or ._%+-
-            // - Local part ends with an alphanumeric character
-            // - @ symbol follows local part
-            // - Domain name must be formed by a combination (at least one) of alphanumeric characters, '.', and '-'
-            // - A dot must follow the domain name, before the domain extension
-            // - The domain extension must be at least 2 characters
+        // - Local part must not start with _.-
+        // - Local part contains at least one alphanumeric or ._%+-
+        // - Local part ends with an alphanumeric character
+        // - @ symbol follows local part
+        // - Domain name must be formed by a combination (at least one) of alphanumeric characters, '.', and '-'
+        // - A dot must follow the domain name, before the domain extension
+        // - The domain extension must be at least 2 characters
 
         Pattern p = Pattern.compile("^(?![_.-])[A-Za-z0-9._%+-]+(?:[A-Za-z0-9._%+-]*[A-Za-z0-9])?@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$");
 
-        // Iterates through the database of users to checking for potential violations
-        if (Database.readAllUsersFromDB() != null) {
-            for(User u: Database.readAllUsersFromDB()) {
-                // If the username already is being used by a User in the database, throws an exception
-                if (u.getUsername().equals(username)) {
-                    throw new UsernameIsInDatabaseException("Username is already taken!");
-                }
-                // If the email is already being used by a User in the database, throws an exception
-                if (u.getEmail().equals(username)) {
-                    throw new EmailIsTakenException("There is already an account associated with this email!");
-                }
-            }
-        }
-        // Checks if is username is blank (null or empty), and throws an exception if so
-        if (username.isBlank()) {
-            throw new InvalidUsernameException("Username cannot be empty!");
-        }
+
         // Checks if username contains spaces, and throws an exception if so
         if (username.contains(" ")){
             throw new InvalidUsernameException("Username cannot contain spaces!");
         }
+        if (username.length()>20 || username.length()<6){
+            throw new InvalidUsernameException("Username must be between 6 and 12 characters");
+        }
         // Checks if is username contains enough characters (6), and throws an exception if not
         if (password.length()<6){
             throw new InvalidPasswordException("Password must be 6 or more characters long.");
-        }
-        // Checks if is username contains too many characters (more than 12), and throws an exception if so
-        if (password.length()>20){
-            throw new InvalidPasswordException("Password must be 20 or fewer characters long.");
         }
         // Checks if is username contains anything other than alphanumeric characters, and throws an exception if not
         if (password.matches("[A-Za-z0-9]+")){
@@ -78,9 +61,24 @@ public class RegisterUser {
         if (!p.matcher(email).matches()){
             throw new InvalidEmailException("Email is not recognized!");
         }
+        // Iterates through the database of users to checking for potential violations
+        if (Database.readAllUsersFromDB() != null) {
+            for(User u: Database.readAllUsersFromDB()) {
+                // If the username already is being used by a User in the database, throws an exception
+                if (u.getUsername().equals(username)) {
+                    throw new UsernameIsInDatabaseException("Username is already taken!");
+                }
+                // If the email is already being used by a User in the database, throws an exception
+                if (u.getEmail().equals(email)) {
+                    throw new EmailIsTakenException("There is already an account associated with this email!");
+                }
+            }
+        }
         // Hashes password before storing in database
         String hashed_password = PasswordUtility.hashPassword(password);
+        User user = new User(username, email, hashed_password, Database.generateUserID());
+        Database.addUserToDB(user);
         // Returns new constructed User
-        return new User(username, email, hashed_password, Database.generateUserID());
+        return user;
     }
 }

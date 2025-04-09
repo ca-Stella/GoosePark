@@ -1,8 +1,12 @@
 package project.app.matchmaking;
 
+import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
+import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
+import javafx.util.Callback;
 import project.app.AbstractController;
 import project.app.ListeningWindowController;
 import project.app.games.GameSelectMenuController;
@@ -18,17 +22,20 @@ import project.net.MessageType;
 import project.net.Observer;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Timer;
 import java.util.TimerTask;
 
 public class ChallengePlayerController extends ListeningWindowController implements Observer {
+	@FXML private AnchorPane waitingPane;
+	@FXML private AnchorPane challengePane;
 	@FXML private ListView<User> playersListView;
 	private Timer updateTimer = new Timer();
 	private Timer timeoutTimer = new Timer();
 	private MatchManager.GameType gameType;
 
 	public ChallengePlayerController(Stage stage, MatchManager.GameType gameType) {
-		super(stage, "challenge-player.fxml");
+		super(stage, "challenge-wait-screen.fxml");
 		this.gameType = gameType;
 
 		updateTimer.scheduleAtFixedRate(new TimerTask() {
@@ -36,23 +43,44 @@ public class ChallengePlayerController extends ListeningWindowController impleme
 			public void run() {
 				// TODO: if there are no players online, return to the game select menu
 				// preferably open a dialog box telling the user this before sending them back
-				updatePlayerView();
+				Platform.runLater(() -> updatePlayerView());
 			}
-		}, 5000, 5000);
+		}, 5000, 10000);
 	}
 
 	@Override
 	protected void initialize() throws IOException {
+		playersListView.setCellFactory(new Callback<>() {
+			@Override
+			public ListCell<User> call(ListView<User> listView) {
+				return new ListCell<>() {
+					@Override
+					protected void updateItem(User user, boolean empty) {
+						super.updateItem(user, empty);
+						if (empty || user == null) {
+							setText(null);
+						} else {
+							setText(user.getUsername());
+						}
+					}
+				};
+			}
+		});
 		updatePlayerView();
 	}
 
 	private void updatePlayerView() {
-		playersListView.getItems().clear();
-		playersListView.getItems().addAll(Client.getOnlineUsers());
+		ArrayList<User> onlinePlayers = Client.getOnlineUsers();
+		onlinePlayers.remove(Client.getUser());
+		if (!playersListView.getItems().equals(onlinePlayers)) {
+			playersListView.getItems().clear();
+			playersListView.getItems().addAll(onlinePlayers);
+		}
 	}
 
 	@FXML
-	private void onChallengePayer() {
+	private void onChallengePlayer() {
+		updateTimer.cancel();
 		User selectedPlayer = playersListView.getSelectionModel().getSelectedItem();
 
 		if (selectedPlayer == null) {
@@ -90,15 +118,22 @@ public class ChallengePlayerController extends ListeningWindowController impleme
 	}
 
 	public void waitingForResponse() {
-		//TODO: switch the screen to be some loading gif and disable/invisible everything else
+		challengePane.setVisible(false);
+		waitingPane.setVisible(true);
 		timeoutTimer.schedule(new TimerTask() {
 			@Override
 			public void run() {
 				// TODO: Dialog saying that the challenge request has timed out
 				// on dialog close, return the player to the game select screen
-				switchWindow(new GameSelectMenuController(getStage()));
+				Platform.runLater(() -> switchWindow(new GameSelectMenuController(getStage())));
 			}
 		}, 15000); // 15 seconds ?
+	}
+
+	@Override
+	public void switchWindow(AbstractController controller) {
+		timeoutTimer.cancel();
+		super.switchWindow(controller);
 	}
 
 //	/**
