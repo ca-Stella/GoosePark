@@ -117,7 +117,7 @@
 .playOptionButtons:selected, .playOptionButtons:hover {
     -fx-background-color: -fx-play-options-button-color-hover;
     -fx-text-fill: -fx-play-options-button-text-color-hover;
-    -fx-effect: dropshadow(three-pass-box, rgb(168, 180, 177), 30, 0.3, 0, 0);
+    -fx-effect: dropshadow(three-pass-box, rgb(214, 225, 222), 30, 0.3, 0, 0);
 }
 
 #playChessButton {
@@ -133,7 +133,7 @@
 }
 
 #playTicTacToeButton:selected, #playConnect4Button:selected, #playChessButton:selected {
-    -fx-effect: dropshadow(three-pass-box, rgb(168, 180, 177), 30, 0.3, 0, 0);
+    -fx-effect: dropshadow(three-pass-box, rgb(214, 225, 222), 30, 0.3, 0, 0);
 }
 
 

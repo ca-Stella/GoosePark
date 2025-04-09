@@ -101,6 +101,8 @@ public class LogInController extends AbstractController {
 				//TODO note to any applicable team -> where is "Client.setUser(user);"? Method does not exist in Client.java
 				mainMenuController.start();//Starts the main menu
 
+
+				//TODO exception for "email is null or empty" is not caught - set the label to show the message + test it out
 				//--GUI formatting--
 				captchaAnchorPane.setVisible(true);
 				FadeTransition fadeIn = new FadeTransition(
