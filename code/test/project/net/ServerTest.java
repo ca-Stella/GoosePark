@@ -27,7 +27,7 @@ public class ServerTest {
     public static void setup() {
         serverThread = new Thread(() -> Server.main(new String[0]));
         serverThread.start();
-        user = RegisterUser.registerAccount("Test", "abc123@abc.ca", "123456!");
+        user = RegisterUser.registerAccount("daddyGoose", "abc123@abc.ca", "123456!"); // i changed the user name to be of length greater than 6 because the code wont work
         Client.connectToServer("127.0.0.1", 5000);
     }
 
