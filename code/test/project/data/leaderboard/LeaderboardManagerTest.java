@@ -72,11 +72,11 @@ public class LeaderboardManagerTest {
         GameData gameData = new GameData(GameData.GameResult.WIN, MatchManager.GameType.CHESS.getPrefix() + 1, 400, p3.getUserID());
         UserInformationManager.changeGameHistory(p1, gameData);
 
-        gameData = new GameData(GameData.GameResult.WIN, MatchManager.GameType.CHESS.getPrefix() + 2, 400, p3.getUserID());
-        UserInformationManager.changeGameHistory(p2, gameData);
-
         gameData = new GameData(GameData.GameResult.DEFEAT, MatchManager.GameType.CHESS.getPrefix() + 1, 400, p1.getUserID());
         UserInformationManager.changeGameHistory(p3, gameData);
+
+        gameData = new GameData(GameData.GameResult.WIN, MatchManager.GameType.CHESS.getPrefix() + 2, 400, p3.getUserID());
+        UserInformationManager.changeGameHistory(p2, gameData);
 
         gameData = new GameData(GameData.GameResult.DEFEAT, MatchManager.GameType.CHESS.getPrefix() + 2, 400, p2.getUserID());
         UserInformationManager.changeGameHistory(p3, gameData);
