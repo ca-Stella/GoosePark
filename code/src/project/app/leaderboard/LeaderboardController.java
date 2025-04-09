@@ -63,9 +63,11 @@ public class LeaderboardController extends ListeningWindowController {
 	@FXML private ToggleButton eloButton;
 	@FXML private ToggleButton winRateButton;
 	@FXML private ToggleButton winButton;
+	@FXML private Button sortOrderButton;
 
 	private LeaderboardManager ldb;
 	private ArrayList<User> leaderboard;
+	private boolean sortDescending;
 
 	private MatchManager.GameType gameType;
 	public LeaderboardController(Stage stage) {
@@ -73,6 +75,7 @@ public class LeaderboardController extends ListeningWindowController {
 		this.ldb = new LeaderboardManager();
 		this.leaderboard = new ArrayList<>();
 		this.gameType = null;
+		this.sortDescending = true;
 	}
 
 	@Override
@@ -84,6 +87,9 @@ public class LeaderboardController extends ListeningWindowController {
 		logoutPane.getChildren().add(logoutButton);
 
 		ldb.createNormalLeaderboard();
+		// Set descending true
+		ldb.setDescendingTrue();
+
 		// sort by elo
 		ldb.sortLeaderboardByElo(gameType);
 
@@ -114,10 +120,13 @@ public class LeaderboardController extends ListeningWindowController {
 
 		// Add rankCol
 		rankCol.setCellValueFactory(cellData -> {
-			SimpleObjectProperty<Integer>
-					a = null;
-			// Set what to return based on game selected as filter
-			a = new SimpleObjectProperty<>(leaderboardTableView.getItems().indexOf(cellData.getValue()) + 1);
+			SimpleObjectProperty<Integer> a = null;
+			if (sortDescending) {
+// Set what to return based on game selected as filter
+				a = new SimpleObjectProperty<>(leaderboardTableView.getItems().indexOf(cellData.getValue()) + 1);
+			} else {
+				a = new SimpleObjectProperty<>(leaderboard.size() - leaderboardTableView.getItems().indexOf(cellData.getValue()) - 1);
+			}
 			return a;
 		});
 
@@ -128,13 +137,13 @@ public class LeaderboardController extends ListeningWindowController {
 		eloCol.setCellValueFactory(cellData -> {
 			SimpleObjectProperty<Integer> a = null;
 			// Set what to return based on game selected as filter
-			if (gamesFilterGroup.getSelectedToggle().equals(allGamesButton)) {
+			if (allGamesButton.isSelected()) {
 				a = new SimpleObjectProperty<>( new LeaderboardManager().getTotalElo(cellData.getValue()));
-			} else if (gamesFilterGroup.getSelectedToggle().equals(ticTacToeButton)){
+			} else if (ticTacToeButton.isSelected()){
 				a = new SimpleObjectProperty<>( cellData.getValue().getElo(MatchManager.GameType.TIC_TAC_TOE));
-			} else if (gamesFilterGroup.getSelectedToggle().equals(connect4Button)){
+			} else if (connect4Button.isSelected()){
 				a = new SimpleObjectProperty<>( cellData.getValue().getElo(MatchManager.GameType.CONNECT4));
-			} else if (gamesFilterGroup.getSelectedToggle().equals(chessButton)){
+			} else if (chessButton.isSelected()){
 				a = new SimpleObjectProperty<>( cellData.getValue().getElo(MatchManager.GameType.CONNECT4));
 			}
 			if (a != null) {
@@ -148,13 +157,13 @@ public class LeaderboardController extends ListeningWindowController {
 		winRateCol.setCellValueFactory(cellData -> {
 			SimpleObjectProperty<Float> a = null;
 			User user = cellData.getValue();
-			if (gamesFilterGroup.getSelectedToggle().equals(allGamesButton)) {
+			if (allGamesButton.isSelected()) {
 				a = new SimpleObjectProperty<>( new LeaderboardManager().calculateWinRate(user));
-			} else if (gamesFilterGroup.getSelectedToggle().equals(ticTacToeButton)){
+			} else if (ticTacToeButton.isSelected()){
 				a = new SimpleObjectProperty<>(new LeaderboardManager().calculateGameHistory(user, MatchManager.GameType.TIC_TAC_TOE, true ));
-			} else if (gamesFilterGroup.getSelectedToggle().equals(connect4Button)){
+			} else if (connect4Button.isSelected()){
 				a = new SimpleObjectProperty<>( new LeaderboardManager().calculateGameHistory(user, MatchManager.GameType.CONNECT4, true ));
-			}else if (gamesFilterGroup.getSelectedToggle().equals(chessButton)){
+			}else if (chessButton.isSelected()){
 				a = new SimpleObjectProperty<>( new LeaderboardManager().calculateGameHistory(user, MatchManager.GameType.CHESS, true ));
 			}if (a != null) {
 				return a;
@@ -167,13 +176,13 @@ public class LeaderboardController extends ListeningWindowController {
 		gamesWoncol.setCellValueFactory(cellData -> {
 			SimpleObjectProperty<Integer> a = null;
 			User user = cellData.getValue();
-			if (gamesFilterGroup.getSelectedToggle().equals(allGamesButton)) {
+			if (allGamesButton.isSelected()) {
 				a = new SimpleObjectProperty<>(user.getWinCount());
-			} else if (gamesFilterGroup.getSelectedToggle().equals(ticTacToeButton)){
+			} else if (ticTacToeButton.isSelected()){
 				a = new SimpleObjectProperty<>( Math.round(new LeaderboardManager().calculateGameHistory(user, MatchManager.GameType.TIC_TAC_TOE, false )));
-			} else if (gamesFilterGroup.getSelectedToggle().equals(connect4Button)){
+			} else if (connect4Button.isSelected()){
 				a = new SimpleObjectProperty<>( Math.round(new LeaderboardManager().calculateGameHistory(user, MatchManager.GameType.CONNECT4, false )));
-			}else if (gamesFilterGroup.getSelectedToggle().equals(chessButton)){
+			}else if (chessButton.isSelected()){
 				a = new SimpleObjectProperty<>( Math.round(new LeaderboardManager().calculateGameHistory(user, MatchManager.GameType.CHESS, false )));
 			}if (a != null) {
 				return a;
@@ -192,9 +201,9 @@ public class LeaderboardController extends ListeningWindowController {
 	@FXML
 	protected void refreshTable() {
 		// Sort the leaderboard
-		if (sortFilterGroup.getSelectedToggle().equals(winButton)) {
+		if (winButton.isSelected()) {
 			ldb.sortLeaderboardByWins(gameType);
-		} else if (sortFilterGroup.getSelectedToggle().equals(winRateButton)) {
+		} else if (winRateButton.isSelected()) {
 			ldb.sortLeaderboardByWinRate(gameType);
 		} else {
 			// Default: sort by elo
@@ -280,6 +289,21 @@ public class LeaderboardController extends ListeningWindowController {
 	@FXML
 	void onWinRatePressed(ActionEvent event) {
 		ldb.sortLeaderboardByWinRate(gameType);
+		refreshTable();
+
+	}
+
+    @FXML
+	private void onSortPressed() {
+		if (sortDescending) {
+			sortDescending = true;
+			ldb.setAscendingTrue();
+			sortOrderButton.setText("▼");
+		} else {
+			sortDescending = false;
+			ldb.setDescendingTrue();
+			sortOrderButton.setText("▲");
+		}
 		refreshTable();
 
 	}
