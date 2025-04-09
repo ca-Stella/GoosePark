@@ -7,8 +7,7 @@ import project.data.authentication.User;
 import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static project.data.matchmaking.Match.State.COMPLETE;
-import static project.data.matchmaking.Match.State.IN_PROGRESS;
+import static project.data.matchmaking.Match.State.*;
 import static project.data.matchmaking.MatchManager.GameType.*;
 
 public class MatchManagerTest {
@@ -25,17 +24,11 @@ public class MatchManagerTest {
     void setUp() {
         // Mock User creation (since User class is not fully implemented)
         player1 = new User("player1", "player1@example.com", "pass1","userID0") {
-//            @Override
-//            public String getElo() { return "1500"; }
-            @Override
-            public String getUsername() { return "player1"; }
+
         };
 
         player2 = new User("player2", "player2@example.com", "pass2", "userID1") {
-//            @Override
-//            public int getElo() { return 1500; }
-            @Override
-            public String getUsername() { return "player2"; }
+
         };
         testMatchManager = new MatchManager();
         players = new ArrayList<>();
@@ -74,6 +67,20 @@ public class MatchManagerTest {
         assertNotNull(testMatchList.get(0));
         assertEquals(gameID.substring(0, 3), "CHS");
         assertEquals(testMatchList.get(0).getPlayers(), players);
+    }
+
+    /**
+     * @author Hayden Dusyk
+     * Tests that a match cannot be created with 2 of the same player
+     */
+    @Test
+    void createMatchTest_inValidInput1() throws Match.GameIDExistsException {
+
+        Exception exception = assertThrows(NullPointerException.class, () ->{
+            String gameID = testMatchManager.createMatch(CHESS, player1, player1);
+        });
+
+        assertEquals("Parameters cannot be null or equal", exception.getMessage());
     }
 
     /**
@@ -293,13 +300,28 @@ public class MatchManagerTest {
     @Test
     void matchStateSetTest1() throws Match.GameIDExistsException, Match.InvalidStateException {
         String gameID = testMatchManager.createMatch(CHESS, player1, player2);
-        Match testMatch = testMatchManager.getMatch(gameID);
-        testMatch.setState(IN_PROGRESS);
-        testMatch.setState(COMPLETE);
+        testMatchManager.updateMatchStatus(gameID,IN_PROGRESS);
+        testMatchManager.updateMatchStatus(gameID,COMPLETE);
         assertFalse(testMatchManager.getActiveMatches().isEmpty());
-        testMatchManager.removeMatch(testMatch);
+        testMatchManager.removeMatch(gameID);
         assertTrue(testMatchManager.getActiveMatches().isEmpty());
     }
+
+    /**
+     * @author Hayden Dusyk
+     * Tests that the updateMatchStatus, updates the status of the match with target gameID.
+     */
+    @Test
+    void updateMatchStatusTest1() throws Match.GameIDExistsException, Match.InvalidStateException {
+        String gameID = testMatchManager.createMatch(CHESS, player1, player2);
+        assertEquals(testMatchManager.getMatch(gameID).getState(), NOT_STARTED);
+        testMatchManager.updateMatchStatus(gameID, IN_PROGRESS);
+        assertEquals(testMatchManager.getMatch(gameID).getState(), IN_PROGRESS);
+        testMatchManager.updateMatchStatus(gameID, COMPLETE);
+        assertEquals(testMatchManager.getMatch(gameID).getState(), COMPLETE);
+    }
+
+
 
 }
 

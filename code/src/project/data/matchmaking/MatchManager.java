@@ -335,4 +335,15 @@ public class MatchManager {
         // Player not found in any match, or no opponent found
         return null;
     }
+
+    /**
+     * @author Hayden Dusyk
+     * method mostly to clean up testing, allows the state of a match to be change throgh matchmanger, by passing game id
+     */
+    void updateMatchStatus(String gameID, Match.State state) throws Match.InvalidStateException {
+        getMatch(gameID).setState(state);
+        return;
+    }
+
+
 }
