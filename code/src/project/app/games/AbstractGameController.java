@@ -57,6 +57,7 @@ public abstract class AbstractGameController extends ListeningWindowController {
 		this.currentPlayer = match.getStartingPlayer();
 		this.opponent = match.getPlayer(0).equals(Client.getUser()) ? match.getPlayer(1) : match.getPlayer(0);
 		setGameResource(gameFXMLPath);
+		Client.addObserver(this);
 	}
 
 	/**
@@ -65,11 +66,12 @@ public abstract class AbstractGameController extends ListeningWindowController {
 	 * @throws IOException if there is an error loading any FXML file.
 	 */
 	@Override
-	protected void initialize() throws IOException {
+	protected void connect() throws IOException {
 
 		FXMLLoader gameLoader = new FXMLLoader(gameResource);
 		gameLoader.setController(this);
 		gamePane.getChildren().add(gameLoader.load());
+		initialize();
 
 		ChatController chatController = new ChatController(getStage(), opponent.getUserID());
 		chatPane.getChildren().add((Node) chatController.load());
@@ -79,6 +81,11 @@ public abstract class AbstractGameController extends ListeningWindowController {
 
 		opponentProfileButton.setDisable(true);
 	}
+
+	/**
+	 * Idk
+	 */
+	protected void initialize(){}
 
 	/**
 	 * Listening for a GameData object indicating that the match has ended.
@@ -111,7 +118,7 @@ public abstract class AbstractGameController extends ListeningWindowController {
 	/**
 	 * Switches the game state to the opposite players turn.
 	 */
-	private void switchTurn() {
+    protected void switchTurn() {
 		if (currentPlayer.equals(opponent)) {
 			currentPlayer = Client.getUser();
 		} else {
