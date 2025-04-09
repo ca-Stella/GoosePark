@@ -6,8 +6,13 @@ import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 import project.app.games.GameSelectMenuController;
 import project.app.leaderboard.LeaderboardController;
+import project.app.profile.EditProfileController;
 import project.app.profile.ProfileButton;
 import project.app.authentication.LogoutButton;
+import project.app.profile.ProfileSearchController;
+import project.app.profile.ProfileController;
+import project.data.authentication.User;
+import project.net.Client;
 
 /**
  * MainMenuController
@@ -25,18 +30,18 @@ public class MainMenuController extends ListeningWindowController {
 	@FXML private Button profileButton;
 	@FXML private Button viewLeaderboardButton;
 	// get the user from the Client
+	private User user;
 
 	public MainMenuController(Stage stage) {
 		super(stage, "main-menu.fxml");
-
+		this.user = Client.getUser();
 
 	}
 
 	@Override
-	protected void connect() {
-		profileButton = (Button) new ProfileButton(getStage(), null).load();
+	protected void initialize() {
+		profileButton = (Button) new ProfileButton(getStage(), user).load();
 		profilePane.getChildren().add(profileButton);
-//		profileButton = (Button) new ProfileButton(getStage(), Client.getUser()).load();
 		logoutButton = (Button) new LogoutButton(getStage()).load();
 		logoutPane.getChildren().add(logoutButton);
 	}
@@ -56,5 +61,23 @@ public class MainMenuController extends ListeningWindowController {
 	@FXML
 	private void onViewLeaderboard() {
 		switchWindow(new LeaderboardController(getStage()));
+	}
+
+    //TODO: we don't need this because the profile button at the top serves as a way of getting to the profile page
+    //TODO: they can also search their name in the search profile if they want too
+//	/**
+//	 * Send the user to another window to view/edit their profile
+//	 */
+//	@FXML
+//	private void onViewProfile() {
+//		//TODO by auth team -> use "switchWindow(new ProfileController(getStage(), user));" but figure out how to pass the User object, "user"
+//	}
+
+	/**
+	 * Send the user to the profile page
+	 */
+	@FXML
+	private void onSearchProfile() {
+		switchWindow(new ProfileSearchController(getStage()));
 	}
 }

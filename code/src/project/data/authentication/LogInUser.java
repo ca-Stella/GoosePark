@@ -3,6 +3,7 @@ package project.data.authentication;
 import project.data.authentication.exceptions.AccountLockedException;
 import project.data.authentication.exceptions.PasswordDoesNotMatchException;
 import project.data.authentication.exceptions.InvalidEmailException;
+import project.net.Client;
 
 /**
  * LogInUserSession
@@ -39,11 +40,12 @@ public class LogInUser {
         //----------------------------------------------------------------
 
         //--Checks if the given password matches the password associated with the given email--
-        if (PasswordUtility.verifyPassword(password,player.getPassword())) {//The provided password does not match the password associated with the given email
+        if (!PasswordUtility.verifyPassword(password,player.getPassword())) {//The provided password does not match the password associated with the given email
             player.setNumberOfLoginAttempts(player.getNumberOfLoginAttempts() + 1);//Increases the number of login attempts by 1
             if (player.getNumberOfLoginAttempts() >= 5) {//Player has reached the number of allowed log in attempts (5)
                 player.setAccountLockedStatus(true);//Locks the user's account after they failed to log in 5 times
             }
+            Database.updateUserInfoDB(player);//Updates the user in the database
             throw new PasswordDoesNotMatchException("");
         }
         //-------------------------------------------------------------------------------------
@@ -51,6 +53,8 @@ public class LogInUser {
         //--Return the User object associated with the email--
         player.setNumberOfLoginAttempts(0);//Resets the number of log in attempts after the user successfully logged in
         player.setLoginStatus(true);//Changes log in state to signify that the user is logged in
+        Database.updateUserInfoDB(player);//Updates the user in the database
+        Client.loginUser(player);//Sends a login request to the server
         return player;
         //----------------------------------------------------
     }

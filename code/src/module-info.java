@@ -28,22 +28,20 @@ module project.app {
 	exports project.app.authentication;
 	exports project.app.games;
 	exports project.app.games.chess;
+	exports project.app.games.tictactoe;
+	exports project.app.games.connect_four;
+	exports project.app.leaderboard;
+	exports project.app.matchmaking;
+	exports project.app.profile;
 
 	// Open packages to FXMLLoader
 	opens project.app to javafx.fxml;
 	opens project.app.authentication to javafx.fxml;
 	opens project.app.games to javafx.fxml;
 	opens project.app.games.chess to javafx.fxml;
-
-	exports project.app.games.tictactoe;
 	opens project.app.games.tictactoe to javafx.fxml;
-
-	exports project.app.games.connect_four;
 	opens project.app.games.connect_four to javafx.fxml;
-
-	exports project.app.leaderboard;
 	opens project.app.leaderboard to javafx.fxml;
-
-	exports project.app.profile;
 	opens project.app.profile to javafx.fxml;
+	opens project.app.matchmaking to javafx.fxml;
 }
