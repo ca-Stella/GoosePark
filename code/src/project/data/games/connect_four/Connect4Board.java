@@ -182,12 +182,12 @@ public class Connect4Board extends AbstractBoard {
                     sb.append(" --NULL-- ");
                 }
                 else if (tile.getPlayer()) {
-                    sb.append("  TRUE  ");
+                    sb.append(" --TRUE-- ");
                 }
                 else if (!tile.getPlayer()){
-                    sb.append("  FALSE  ");
+                    sb.append(" --FALSE- ");
                 }
-                else {sb.append(" -ERROR- ");}
+                else {sb.append(" --ERROR- ");}
             }
             sb.append("\n");
         }
@@ -195,48 +195,19 @@ public class Connect4Board extends AbstractBoard {
         return sb.toString();
     }
 
-    /***
-     * Creates the string of the "full board" to be sent to the server it includes coordinates, chipType and type of action in the string
-     * @return string of the board
-     */
-    public String packFullBoard(){
-        return this.toString() + "," + this.recent_action.toString();
-    }
-    //TODO: this function is not meant to be used!!
-    //TODO: issues: it currently does not properly handle loading both player chips (I marked below where to update)
-    public void loadFullBoard(String board){
-        //split by delimiter
-        String[] tiles = board.split("],");
-
-        for (int i = 0; i < size*size; i++) {
-
-            if(tiles[i].startsWith("[")){
-                //remove [
-                tiles[i] = tiles[i].substring(1);
-            } else if (tiles[i].startsWith(" [")){
-                tiles[i] = tiles[i].substring(2);
+    public String visibilityPerTile(){
+        StringBuilder sb = new StringBuilder();
+        for (Connect4Tile[] tiles : board) {
+            for (Connect4Tile tile : tiles) {
+                if (tile.getStackPane().isVisible()){
+                    sb.append(" --TRUE-- ");
+                }
+                else {sb.append(" --FALSE- ");}
             }
-            if(tiles[i].endsWith("]")){
-                tiles[i] = tiles[i].substring(0, tiles[i].length()-1);
-            }
-
-        }
-        System.out.println(Arrays.toString(tiles));
-        int item_no = 0;
-        for (int row = 0; row < size; row++) {
-            for (int col = 0; col < size; col++) {
-                int x = Integer.parseInt(tiles[item_no].substring(0,1));
-                int y = Integer.parseInt(tiles[item_no].substring(2,3));
-                ChipType c = ChipType.valueOf(tiles[item_no].substring(4));
-
-                //TODO: probably when packing also add whos chip is this.
-                //TODO: for now is set to player which is green
-                this.board[row][col].setChip(c,true);
-
-                item_no++;
-            }
+            sb.append("\n");
         }
 
+        return sb.toString();
     }
 
     /***
@@ -261,7 +232,6 @@ public class Connect4Board extends AbstractBoard {
                 this.recent_action = String.format("%s,%d,%d",a.toString(),row,col);
             }
 
-            //TODO: UPDATE WITH OTHER SPECIAL MOVES... for now we will test this
         }
         System.out.println(recent_action);
     }
@@ -279,7 +249,6 @@ public class Connect4Board extends AbstractBoard {
      * @param move string containing Action + respective parameters for each action (i.e Gravity,Left -> meaning gravity
      * was changed to the left)
      */
-    //TODO: still needs testing and review
     public void unpackMove(String move,Runnable function){
         //move conditions
         String[] move_con = move.split(",");
@@ -290,40 +259,30 @@ public class Connect4Board extends AbstractBoard {
         int y;
 
         switch (a){
-
             case GRAVITY_CHIP -> {
-
                 x = Integer.parseInt(move_con[1]);//row
                 y = Integer.parseInt(move_con[2]);//col
                 placeGravityChip(x,y,false,function);
-
             }
             case DEFAULT -> {
-
                 y = Integer.parseInt(move_con[1]);//col
                 if(!isColumnFull(y)) {
                     dropChipAnimation(y, ChipType.RED, false,true,function);
                 }
-
             }
             case BOMB -> {
-
                 y = Integer.parseInt(move_con[1]);//col
                 if(!isColumnFull(y)) {
                     dropChipAnimation(y, ChipType.BOMB, false,true,function);
                 }
             }
-
             case NONE -> {}
             case GRAVITY_CHANGE -> {
                 g = Direction.valueOf(move_con[1]);
                 setGravity(g);
                 applyGravityRotation(g, function);
             }
-
         }
-
-
     }
 
     /***
@@ -351,7 +310,7 @@ public class Connect4Board extends AbstractBoard {
                                 // Move as far up as possible unless blocked by a gravity chip
                                 if (mtt != row) {
                                     board[mtt][col].setChip(board[row][col].getChip(), board[row][col].getPlayer());
-                                    board[row][col].setChip(ChipType.NONE, false);
+                                    board[row][col].setChip(ChipType.NONE, null);
                                 }
 
                                 // If we move a chip to a position and the next position is a gravity chip, stop
@@ -381,7 +340,7 @@ public class Connect4Board extends AbstractBoard {
                             // Move as far down as possible unless blocked by a gravity chip
                             if (mbb != row) {
                                 board[mbb][col].setChip(board[row][col].getChip(), board[row][col].getPlayer());
-                                board[row][col].setChip(ChipType.NONE, false);
+                                board[row][col].setChip(ChipType.NONE, null);
                             }
 
                             // If we move a chip to a position and the next position is a gravity chip, stop moving further
@@ -405,7 +364,7 @@ public class Connect4Board extends AbstractBoard {
                         if(board[row][col].getChip() != ChipType.NONE &&board[row][col].getChip() != ChipType.GRAVITY){
                             //swap
                             board[row][mrt].setChip(board[row][col].getChip(),board[row][col].getPlayer());
-                            board[row][col].setChip(ChipType.NONE,false);
+                            board[row][col].setChip(ChipType.NONE,null);
                         }
                         mrt--;
                     }
@@ -424,7 +383,7 @@ public class Connect4Board extends AbstractBoard {
                             if(mlt != col){
                                 //swap
                                 board[row][mlt].setChip(board[row][col].getChip(),board[row][col].getPlayer());
-                                board[row][col].setChip(ChipType.NONE,false);
+                                board[row][col].setChip(ChipType.NONE,null);
                             }
                             mlt++;
                         }
@@ -476,6 +435,9 @@ public class Connect4Board extends AbstractBoard {
                 }
             });
 
+        } else {
+            //gravity is down so skip rotations and continue turn
+            function.run();
         }
 
     }
@@ -517,7 +479,7 @@ public class Connect4Board extends AbstractBoard {
                             newRow = size - 1 - row;
                             newCol = size - 1 - col;
                             break;
-                        case 270: // Clockwise 270 degrees (or counterclockwise 90)
+                        case 270: // Clockwise 270 degrees or -90
                             newRow = size - 1 - col;
                             newCol = row;
                             break;
@@ -544,19 +506,20 @@ public class Connect4Board extends AbstractBoard {
                     ChipType chip = rotatedBoard[row][col].getChip();
                     // Set the chip to the new position
                     setTile(row, col, chip, rotatedBoard[row][col].getPlayer());
+
                     //make chip invisible
-                    if(rotatedBoard[row][col].getChip() != ChipType.NONE && rotatedBoard[row][col].getChip() != ChipType.GRAVITY && row > 6 ) {
+                    if(rotatedBoard[row][col].getChip() != ChipType.NONE) {
                         getTile(row, col).getStackPane().getChildren().get(1).setVisible(false);
                     }
+                    if(rotatedBoard[row][col].getChip() == ChipType.GRAVITY /*|| (rotatedBoard[row][col].getChip() != ChipType.NONE && row == 6)*/){
+                        //always visible
+                        getTile(row, col).getStackPane().getChildren().get(1).setVisible(true);
+                    }
+
                 }
             }
-        System.out.println(packFullBoard());
+        System.out.println();
         }
-
-
-
-
-
 
     /**
      * Rotates the given ImageView by the specified angle with animation.
@@ -590,21 +553,27 @@ public class Connect4Board extends AbstractBoard {
             for (int col = 0; col < size; col++) {
 
                 if(board[row][col].getChip() != ChipType.NONE && board[row][col].getChip() != ChipType.GRAVITY){
-                    int end_row = getDropRow(col);
+                    int end_row = getDropRow(row,col);
                     //ensure chips that will go against physics or outside of board are never animated
                     if(end_row < 0 || end_row < row ){
                         end_row = row;
                     }
+                    ChipType ct = board[row][col].getChip();
+                    Boolean player = board[row][col].getPlayer();
+
                     //setChip
-                    board[end_row][col].setChip(board[row][col].getChip(),board[row][col].getPlayer());
-                    System.out.println(packFullBoard());
-
+                    board[end_row][col].setChip(ct,player);
+                    //make goal chips invisible
                     board[end_row][col].getStackPane().getChildren().get(1).setVisible(false);
+                    //rmv old chips or origin of this chip
+                    board[row][col].setChip(ChipType.NONE,null);
+                    //make origin chips visible//TODO: disabled this
+                    //board[row][col].getStackPane().getChildren().get(1).setVisible(true);
 
-                    System.out.println(board[row][col].getRow() + " " + board[row][col].getCol() +  "Player: " +board[row][col].getPlayer().toString());
                     //do not animate chips which are already at the bottom
-                    if(row != end_row) {
-                        dropChipAnimation(row, col, end_row, col, board[row][col].getChip(), board[row][col].getPlayer(), true,false,null);
+                    if(row < end_row) {
+                        dropChipAnimation(row, col, end_row, col, ct, player, true,false,null);
+
                     }
                     else{board[end_row][col].getStackPane().getChildren().get(1).setVisible(true);}
 
@@ -613,11 +582,8 @@ public class Connect4Board extends AbstractBoard {
             }
 
         }
-        //this works since for gravity we dont need to wait for all to finish animating;
+        //this has worked since for gravity we don't need to wait for all to finish animating;
         function.run();
-
-
-
     }
 
 
@@ -637,17 +603,6 @@ public class Connect4Board extends AbstractBoard {
         int row = getDropRow(col);
         dropChipAnimation(-1,-1,row,col,chipType,isPlayer,false,isUnpack,null);
     }
-    /**
-     * drop chip animation for when you just require the column
-     * @param col
-     * @param chipType
-     * @param isPlayer
-     */
-    public void dropChipAnimation(int col,ChipType chipType,Boolean isPlayer){
-            int row = getDropRow(col);
-            dropChipAnimation(row,col,chipType,isPlayer);
-    }
-
     /***
      * drop chip animation for adding newchips to the board aka: animates from outside the board
      * @param end_row
@@ -680,8 +635,10 @@ public class Connect4Board extends AbstractBoard {
      */
     public void dropChipAnimation(int str_row,int str_col,int end_row,int end_col, ChipType  chipType, Boolean isPlayer,boolean isGravityAnimation, boolean isUnpack, Runnable onAnimationEnd) {
         ImageView fallingChip;
-
-        if (isPlayer) {
+        if(isPlayer == null){
+            return;
+        }
+        else if (isPlayer) {
             //create a container for the image and pass player img we assume red will always be player
             fallingChip = new ImageView(playerChips.get(chipType));
         }
@@ -700,8 +657,10 @@ public class Connect4Board extends AbstractBoard {
             startY = Math.round(gridPane.getLayoutY()) - tile_size;
         }
         else {
-            //remove chip
-            getTile(str_row,str_col).setChip(ChipType.NONE,true);
+            //remove chip: this is precaution
+            getTile(str_row,str_col).setChip(ChipType.NONE,null);
+            //make visible since its None: also precaution;
+            getTile(str_row,str_col).getStackPane().getChildren().get(1).setVisible(true);
             //update Y starting position
             startX = Math.round(gridPane.getLayoutX()) + (long) tile_size * end_col;
             startY = Math.round(gridPane.getLayoutY()) + (long) tile_size * str_row;
@@ -723,6 +682,7 @@ public class Connect4Board extends AbstractBoard {
         TranslateTransition drop = new TranslateTransition(Duration.seconds(time), fallingChip);
         if (str_row == -1 && str_col == -1) {
             drop.setToY(tile_size + (end_row * tile_size));
+            System.out.println("OUCH");
         } else {
             drop.setToY(((end_row-str_row) * tile_size));
         }
@@ -738,17 +698,6 @@ public class Connect4Board extends AbstractBoard {
 
 
             bounceUpwards.setOnFinished(e_b -> {
-
-                // lil bounce
-                ScaleTransition bounce = new ScaleTransition(Duration.millis(150), fallingChip);
-                bounce.setFromY(1.0);
-                bounce.setToY(1.2);
-                //resets scale to initial value so: 1.0 -> 1.2 -> 1.0
-                bounce.setAutoReverse(true);
-                //repeat animation twice
-                bounce.setCycleCount(2);
-
-                bounce.setOnFinished(ev -> {
                     // rmv animated chip
                     parent.getChildren().remove(fallingChip);
                     //set chip
@@ -783,6 +732,7 @@ public class Connect4Board extends AbstractBoard {
                         }
 
                     } else {
+                        //after gravity animation make chips visible
                         board[end_row][end_col].getStackPane().getChildren().get(1).setVisible(true);
                     }
                     if(isUnpack) {
@@ -797,10 +747,6 @@ public class Connect4Board extends AbstractBoard {
                     if(onAnimationEnd != null){
                     onAnimationEnd.run();
                     }
-
-                });
-
-                bounce.play();
 
             });
             bounceUpwards.play();
@@ -819,6 +765,18 @@ public class Connect4Board extends AbstractBoard {
      * @return the row index where the chip can be placed, or -1 if the column is full
      */
     public int getDropRow(int col) {
+       return getDropRow(-1,col);
+    }
+    /**
+     * Gets the row index where a chip can be dropped in the specified column.
+     * Takes into account gravity chips. If a gravity chip exists in the column,
+     * the chip will be placed above the gravity chip if space is available.
+     * if the chip is below the gravity chip, it will just fall.
+     * @param starting_row from which the chip is falling from.
+     * @param col the column index to check
+     * @return the row index where the chip can be placed, or -1 if the column is full
+     */
+    public int getDropRow(int starting_row,int col) {
         int topmostGravity = -1;
 
         //find the highest gravity chip in the column
@@ -832,7 +790,7 @@ public class Connect4Board extends AbstractBoard {
         }
 
         // at least one grav chip in column
-        if (topmostGravity != -1) {
+        if ((topmostGravity != -1 ) && (starting_row < topmostGravity)) {
             for (int above = topmostGravity - 1; above >= 0; above--) {
                 if (board[above][col].isEmpty()) {
                     return above;
@@ -852,6 +810,7 @@ public class Connect4Board extends AbstractBoard {
         // column full
         return -1;
     }
+
 
     /**
      * Sets the testing mode for the board.

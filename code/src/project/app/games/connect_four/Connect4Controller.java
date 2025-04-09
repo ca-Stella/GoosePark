@@ -21,6 +21,7 @@ import project.net.Message;
 import project.net.MessageType;
 import project.net.Server;
 
+import javax.xml.transform.Source;
 import java.io.IOException;
 import java.util.Map;
 
@@ -41,6 +42,9 @@ public class Connect4Controller extends AbstractGameController {
     @FXML private Button bombChipButton;
     @FXML private Button defaultChipButton;
     @FXML private Button spinButton;
+    //testing button
+
+    @FXML private Button mybutt;
 
     //counter labels for special buttons
     @FXML private Label bombChipCounter;
@@ -254,7 +258,7 @@ public class Connect4Controller extends AbstractGameController {
         game.getBoard().applyGravityRotation(Direction.values()[gravity],()->chekEndGame(false));
         //send packed move to server
         Client.sendMove(game.getBoard().packedMove());
-
+        setUI(false);
         //update current player turn
         switchTurn();
 
@@ -294,9 +298,19 @@ public class Connect4Controller extends AbstractGameController {
             }
 
         }
-        System.out.println("+ End Game type: " + game.getGameEndState().toString());
+        System.out.println(String.format("User:%s + End Game type: %s", Client.getUser().getUsername(),game.getGameEndState().toString()));
 
     }
+    @FXML
+    public void testing(){
+
+        System.out.println("Player Board");
+        System.out.println(game.getBoard().playerPerTile());
+        System.out.println(game.getBoard().visibilityPerTile());
+
+    }
+
+
 
     @Override
     public void update(Message message){
