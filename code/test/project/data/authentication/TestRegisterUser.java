@@ -3,6 +3,7 @@ package project.data.authentication;
 import org.junit.jupiter.api.Test;
 import project.data.authentication.exceptions.*;
 
+import java.util.ArrayList;
 import java.util.Objects;
 
 /**
@@ -15,21 +16,48 @@ public class TestRegisterUser {
     /**
      * Tests if RegisterUser.registerAccount() correctly creates a new user
      *
-     * @author Jason Duong
+     * @author Nick Holt
      */
     @Test
     public void createNewUserSuccess() {
         try{
-            User newUser = RegisterUser.registerAccount("gibbysbff", "GIBBYNUMBER1FAN@hotmail.com", "$!@#$%^");
-            if (Objects.equals(newUser.getUsername(), "gibbysbff") && Objects.equals(newUser.getEmail(), "GIBBYNUMBER1FAN@hotmail.com") && Objects.equals(newUser.getPassword(), "$!@#$%^")){//If the returned User object is created with all of the expected values
+            User newUser = RegisterUser.registerAccount("spiderman", "peterparker@hotmail.com", "$!@#$%^");
+            Database.deleteUserFromDB(newUser.getUserID());
+
+            if (Objects.equals(newUser.getUsername(), "spiderman") && Objects.equals(newUser.getEmail(), "peterparker@hotmail.com") && PasswordUtility.verifyPassword("$!@#$%^",newUser.getPassword())){//If the returned User object is created with all of the expected values
                 assert true;
-            }
-            assert false;//Reaches here if at least one of the user's attributes is not what is expected
+            }else
+                assert false;//Reaches here if at least one of the user's attributes is not what is expected
         } catch (RuntimeException e){
+            System.out.println(e.toString());
             assert false;//Not supposed to catch an exception
         }
     }
 
+
+
+    /**
+     * Tests if RegisterUser.registerAccount() correctly throws an EmailIsTakenException
+     *
+     * @author Jason Duong
+     */
+
+    @Test
+    public void testEmailIsInDatabaseException() {
+
+        try {
+            User existingUser = RegisterUser.registerAccount("Snoopy10", "charliebrown@hotmail.com", "12345!6");
+            User newUser = RegisterUser.registerAccount("Woodstalk13", "charliebrown@hotmail.com", "12345!67");
+            Database.deleteUserFromDB(existingUser.getUserID());
+            Database.deleteUserFromDB(newUser.getUserID());
+            assert false;//Reaches here if no exception was thrown
+        } catch (EmailIsTakenException e){
+            assert true;//Expected to throw this type of exception
+        } catch (RuntimeException e){
+            System.out.println(e.toString());
+            assert false;//Not supposed to catch any other exception
+        }
+    }
     /**
      * Tests if RegisterUser.registerAccount() correctly throws a UsernameIsInDatabaseException
      *
@@ -38,8 +66,10 @@ public class TestRegisterUser {
     @Test
     public void testUsernameIsInDatabaseException() {
         try {
-            User existingUser = RegisterUser.registerAccount("gibbysbff", "GIBBYNUMBER1FAN@hotmail.com", "12345!6");
-            User newUser = RegisterUser.registerAccount("gibbysbff", "GIBBYNUMBER2FAN@hotmail.com", "12345!67");
+            User existingUser = RegisterUser.registerAccount("gibbysbff", "peanutbutter@hotmail.com", "12345!6");
+            User newUser = RegisterUser.registerAccount("gibbysbff", "doublechunkchocolatecookie@hotmail.com", "12345!67");
+            Database.deleteUserFromDB(existingUser.getUserID());
+            Database.deleteUserFromDB(newUser.getUserID());
             assert false;//Reaches here if no exception was thrown
         } catch (UsernameIsInDatabaseException e){
             assert true;//Expected to throw this type of exception
@@ -48,23 +78,6 @@ public class TestRegisterUser {
         }
     }
 
-    /**
-     * Tests if RegisterUser.registerAccount() correctly throws an EmailIsTakenException
-     *
-     * @author Jason Duong
-     */
-    @Test
-    public void testEmailIsTakenException() {
-        try {
-            User existingUser = RegisterUser.registerAccount("barack_obama", "amazoneceo@gmail.com", "a3fl??$%");
-            User newUser = RegisterUser.registerAccount("donald_trump", "amazonceo@gmail.com", "va|id_Pa$$w0rD");
-            assert false;//Reaches here if no exception was thrown
-        } catch (EmailIsTakenException e){
-            assert true;//Expected to throw this type of exception
-        } catch (RuntimeException e){
-            assert false;//Not supposed to catch any other exception
-        }
-    }
 
     /**
      * Tests if RegisterUser.registerAccount() correctly throws an InvalidPasswordException
@@ -133,6 +146,23 @@ public class TestRegisterUser {
             assert false;//Not supposed to catch any other exception
         }
     }
+    /**
+     * Tests if RegisterUser.registerAccount() correctly throws an InvalidUsernameException
+     *
+     * @author Nick Holt
+     */
+    @Test
+    public void testInvalidUsernameExceptionTooLong() {
+        try {
+            User newUser = RegisterUser.registerAccount("avgvfgvaghvfgavfgjvgavfghjasvgfv", "INSERT_VALID_EMAIL@EMAIL.COM", "VALID_PASSWORD");
+            assert false;//Reaches here if no exception was thrown
+        } catch (InvalidUsernameException e){
+            assert true;//Expected to throw this type of exception
+        } catch (RuntimeException e){
+            assert false;//Not supposed to catch any other exception
+        }
+    }
+
 
     /**
      * Tests if RegisterUser.registerAccount() correctly throws an InvalidEmailException

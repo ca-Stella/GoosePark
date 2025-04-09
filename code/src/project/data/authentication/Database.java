@@ -62,6 +62,54 @@ public class Database {
     }
 
     /**
+     * This method deletes a user from the DB provided the userID
+     *
+     * @param userID String, userID of the user that needs to be deleted
+     * @return String, userID of the user that needs to be deleted
+     * */
+    protected static String deleteUserFromDB(String userID) {
+        try {
+            db = initDB();
+
+            ApiFuture<WriteResult> writeResult = db.collection(DB_NAME).document(userID).delete();
+            System.out.println("Document deleted at: " + writeResult.get().getUpdateTime());
+
+            return userID;
+        } catch (Exception e) {
+            System.out.println("deleteUserFromDB " + e);
+            return null;
+        }
+
+    }
+
+    /**
+     * USE ONLY FOR TESTING PURPOSES. Deletes all Users in the DB.
+     *
+     * @return Boolean, returns true if all users have been deleted successfully
+     * */
+    protected static boolean testingOnly_deleteAllUsersFromDB() {
+        try {
+            db = initDB();
+
+            // asynchronously retrieve all documents
+            ApiFuture<QuerySnapshot> future = db.collection(DB_NAME).get();
+
+            // gets all documents in collection
+            List<QueryDocumentSnapshot> documents = future.get().getDocuments();
+
+            // adds all users in DB to a list to return
+            for (QueryDocumentSnapshot document : documents) {
+                deleteUserFromDB(document.getId());
+            }
+
+            return true;
+        } catch (Exception e) {
+            System.out.println("testingOnly_deleteAllUsersFromDB " + e);
+            return false;
+        }
+    }
+
+    /**
      * This method adds a new user to the database. Autheniaction's methods first have to make a user then
      * call this method for it to be added to the database. It takes in the new user that was created as
      * a parameter. Returns a boolean value, false if adding the user was unsuccessful.
@@ -82,6 +130,9 @@ public class Database {
             docData.put("CHE_elo", user.getElo(MatchManager.GameType.CHESS));
             docData.put("CT4_elo", user.getElo(MatchManager.GameType.CONNECT4));
             docData.put("TTT_elo", user.getElo(MatchManager.GameType.TIC_TAC_TOE));
+            docData.put("isLoggedin", user.getLoginStatus());
+            docData.put("currentAvatar", user.getCurrentAvatar());
+            docData.put("numberOfLoginAttempts", user.getNumberOfLoginAttempts());
 
             ArrayList<String> gameStringArr = new ArrayList<>();
 
@@ -90,11 +141,11 @@ public class Database {
                 String strToAdd = "";
                 switch (gameDataObj.getGameResult()){
                     case WIN ->  strToAdd = gameDataObj.getGameID() + "|W|" +
-                            Integer.toString(gameDataObj.getChangeInElo()) + gameDataObj.getOpponentID();
+                            Integer.toString(gameDataObj.getChangeInElo()) + "|" + gameDataObj.getOpponentID();
                     case DEFEAT -> strToAdd = gameDataObj.getGameID() + "|L|" +
-                            Integer.toString(gameDataObj.getChangeInElo()) + gameDataObj.getOpponentID();
+                            Integer.toString(gameDataObj.getChangeInElo()) + "|" + gameDataObj.getOpponentID();
                     case DRAW -> strToAdd = gameDataObj.getGameID() + "|D|" +
-                            Integer.toString(gameDataObj.getChangeInElo()) + gameDataObj.getOpponentID();
+                            Integer.toString(gameDataObj.getChangeInElo()) + "|" + gameDataObj.getOpponentID();
                 }
 
                 gameStringArr.add(strToAdd);
@@ -143,15 +194,27 @@ public class Database {
                 User user = new User((String)resp.get("user_name"), (String)resp.get("email"), (String)resp.get("password"),
                         (String)userID);
 
+
                 user.setAccountLockedStatus((boolean)resp.get("locked_out"));
                 user.setElo(MatchManager.GameType.CHESS, Math.toIntExact((long)resp.get("CHE_elo")));
                 user.setElo(MatchManager.GameType.CONNECT4, Math.toIntExact((long)resp.get("CT4_elo")));
                 user.setElo(MatchManager.GameType.TIC_TAC_TOE, Math.toIntExact((long)resp.get("TTT_elo")));
+                user.setLoginStatus((boolean)resp.get("isLoggedin"));
+                switch ((String)resp.get("currentAvatar")){
+                    case "GOOSE_TOKEN_BLUE": user.setProfileAvatar(ProfileAvatar.GOOSE_TOKEN_BLUE);
+                    case "GOOSE_KNIFE": user.setProfileAvatar(ProfileAvatar.GOOSE_KNIFE);
+                    case "GOOSE_GLASSES": user.setProfileAvatar(ProfileAvatar.GOOSE_GLASSES);
+                    case "BLUSHY": user.setProfileAvatar(ProfileAvatar.BLUSHY);
+                    case "BENT_NECK_GOOSE_BLUSH": user.setProfileAvatar(ProfileAvatar.BENT_NECK_GOOSE_BLUSH);
+                    case "BENT_NECK_GOOSE": user.setProfileAvatar(ProfileAvatar.BENT_NECK_GOOSE);
+                    default: user.setProfileAvatar(ProfileAvatar.GOOSE_TOKEN_BLUE);
+                }
+                user.setNumberOfLoginAttempts(((Long) resp.get("numberOfLoginAttempts")).intValue());
 
 
                 ArrayList<String> historyList = (ArrayList<String>) resp.get("history");
                 for (String game : historyList) {
-                    String[] historySplit = game.split("|");
+                    String[] historySplit = game.split("\\|");
 
                     GameData.GameResult gameResult = null;
 
@@ -161,7 +224,7 @@ public class Database {
                         case "D"-> gameResult = GameData.GameResult.DRAW;
                     }
 
-                    GameData gameData = new GameData(gameResult, historySplit[0], (int) Long.parseLong(historySplit[2]),
+                    GameData gameData = new GameData(gameResult, historySplit[0], Integer.parseInt(historySplit[2]),
                             historySplit[3]);
 
                     user.setGameHistory(gameData);
@@ -224,11 +287,21 @@ public class Database {
                 User user = new User((String)resp.get("user_name"), (String)resp.get("email"), (String)resp.get("password"),
                         (String)userID);
 
-                user.setAccountLockedStatus((boolean)resp.get("locked_out"));
-                user.setElo(MatchManager.GameType.CHESS, (int) (long) resp.get("CHE_elo"));
-                user.setElo(MatchManager.GameType.CONNECT4, (int) (long) resp.get("CT4_elo"));
-                user.setElo(MatchManager.GameType.TIC_TAC_TOE, (int) (long) resp.get("TTT_elo"));
-
+                user.setNumberOfLoginAttempts(((Long) resp.get("numberOfLoginAttempts")).intValue());
+                user.setElo(MatchManager.GameType.CHESS, ((Long) resp.get("CHE_elo")).intValue());
+                user.setElo(MatchManager.GameType.CONNECT4, ((Long) resp.get("CT4_elo")).intValue());
+                user.setElo(MatchManager.GameType.TIC_TAC_TOE, ((Long) resp.get("TTT_elo")).intValue());
+                user.setLoginStatus((boolean)resp.get("isLoggedin"));
+                switch ((String)resp.get("currentAvatar")){
+                    case "GOOSE_TOKEN_BLUE": user.setProfileAvatar(ProfileAvatar.GOOSE_TOKEN_BLUE);
+                    case "GOOSE_KNIFE": user.setProfileAvatar(ProfileAvatar.GOOSE_KNIFE);
+                    case "GOOSE_GLASSES": user.setProfileAvatar(ProfileAvatar.GOOSE_GLASSES);
+                    case "BLUSHY": user.setProfileAvatar(ProfileAvatar.BLUSHY);
+                    case "BENT_NECK_GOOSE_BLUSH": user.setProfileAvatar(ProfileAvatar.BENT_NECK_GOOSE_BLUSH);
+                    case "BENT_NECK_GOOSE": user.setProfileAvatar(ProfileAvatar.BENT_NECK_GOOSE);
+                    default: user.setProfileAvatar(ProfileAvatar.GOOSE_TOKEN_BLUE);
+                }
+                user.setNumberOfLoginAttempts(((Long) resp.get("numberOfLoginAttempts")).intValue());
 
                 ArrayList<String> historyList = (ArrayList<String>) resp.get("history");
                 for (String game : historyList) {
@@ -245,7 +318,7 @@ public class Database {
                             gameResult = GameData.GameResult.DRAW;
                     }
 
-                    GameData gameData = new GameData(gameResult, historySplit[0], (int) Long.parseLong(historySplit[2]),
+                    GameData gameData = new GameData(gameResult, historySplit[0], Integer.parseInt(historySplit[2]),
                             historySplit[3]);
 
                     user.setGameHistory(gameData);
@@ -324,6 +397,9 @@ public class Database {
             docData.put("CHE_elo", user.getElo(MatchManager.GameType.CHESS));
             docData.put("CT4_elo", user.getElo(MatchManager.GameType.CONNECT4));
             docData.put("TTT_elo", user.getElo(MatchManager.GameType.TIC_TAC_TOE));
+            docData.put("isLoggedin", user.getLoginStatus());
+            docData.put("currentAvatar", user.getCurrentAvatar());
+            docData.put("numberOfLoginAttempts", user.getNumberOfLoginAttempts());
 
             ArrayList<String> gameStringArr = new ArrayList<>();
 
@@ -332,11 +408,11 @@ public class Database {
                 String strToAdd = "";
                 switch (gameDataObj.getGameResult()){
                     case WIN ->  strToAdd = gameDataObj.getGameID() + "|W|" +
-                            Integer.toString(gameDataObj.getChangeInElo()) + gameDataObj.getOpponentID();
+                            Integer.toString(gameDataObj.getChangeInElo()) + "|" + gameDataObj.getOpponentID();
                     case DEFEAT -> strToAdd = gameDataObj.getGameID() + "|L|" +
-                            Integer.toString(gameDataObj.getChangeInElo()) + gameDataObj.getOpponentID();
+                            Integer.toString(gameDataObj.getChangeInElo()) + "|" + gameDataObj.getOpponentID();
                     case DRAW -> strToAdd = gameDataObj.getGameID() + "|D|" +
-                            Integer.toString(gameDataObj.getChangeInElo()) + gameDataObj.getOpponentID();
+                            Integer.toString(gameDataObj.getChangeInElo()) + "|" + gameDataObj.getOpponentID();
                 }
 
                 gameStringArr.add(strToAdd);
@@ -347,14 +423,15 @@ public class Database {
             docData.put("friends", user.getFriendsList());
             docData.put("pendingFriendRequests", user.getFriendRequests());
 
-
             // Overwrites existing document (asynchronously) in collection "user" with userID
             ApiFuture<WriteResult> future = db.collection(DB_NAME).document(user.getUserID()).set(docData);
+
+            System.out.println("Update time : " + future.get().getUpdateTime());
 
             return true;
 
         } catch (Exception e) {
-            System.out.println("updateUserInfoDB " + e);
+            System.out.println("addUserToDB " + e);
             return false;
         }
 

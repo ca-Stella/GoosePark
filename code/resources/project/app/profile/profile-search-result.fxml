@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.text.Font?>
+
+<HBox fx:id="resultHBox" alignment="CENTER_LEFT" minHeight="50.0" minWidth="590.0" onMouseClicked="#onClicked" spacing="8.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+        <ImageView fx:id="profileImageView" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" />
+      <Label fx:id="profileName" prefWidth="420.0" text="USERNAME">
+         <font>
+            <Font name="Doctor Soos Bold" size="30.0" />
+         </font>
+      </Label>
+      <HBox alignment="CENTER_RIGHT" maxWidth="80.0" prefWidth="80.0" spacing="4.0">
+         <children>
+            <Label fx:id="statusLabel" alignment="CENTER_RIGHT" prefWidth="48.0" text="STATUS">
+               <font>
+                  <Font name="Doctor Soos Bold" size="16.0" />
+               </font>
+            </Label>
+            <Circle fx:id="statusCircle" fill="#25cd36" radius="7.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
+         </children>
+      </HBox>
+   </children>
+   <padding>
+      <Insets left="8.0" />
+   </padding>
+</HBox>

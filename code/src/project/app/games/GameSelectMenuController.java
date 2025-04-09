@@ -3,13 +3,18 @@ package project.app.games;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ToggleGroup;
+import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 import project.app.ListeningWindowController;
+import project.app.authentication.LogoutButton;
+import project.data.matchmaking.MatchManager;
 import project.app.MainMenuController;
 import project.app.authentication.LogInController;
 import project.app.matchmaking.ChallengePlayerController;
 import project.app.matchmaking.InQueueController;
-import project.data.matchmaking.MatchManager;
+import project.app.profile.ProfileButton;
+import project.net.Client;
 
 /**
  * GameSelectMenuController
@@ -23,18 +28,35 @@ import project.data.matchmaking.MatchManager;
  * @author Fred Dilger
  */
 public class GameSelectMenuController extends ListeningWindowController {
-	@FXML private Button logoutButton;
+	@FXML private Pane profilePane;
+	@FXML private Button logOutButton;
+	@FXML private Button profileButton;
 	@FXML private Button challengePlayerButton;
 	@FXML private Button joinQueueButton;
 	@FXML private Button ticTacToeButton;
 	@FXML private Button chessButton;
 	@FXML private Button connect4Button;
 	@FXML private Label usernameLabel;
+	@FXML private ToggleGroup gameSelectGroup;
+	@FXML private ToggleGroup playOptionGroup;
+
+	@FXML private Button logoutButton;
+	@FXML private Pane logoutPane;
 
 	private MatchManager.GameType selectedGame; // TODO: use GameType enum
 
 	public GameSelectMenuController(Stage stage) {
 		super(stage, "game-select-menu.fxml");
+
+
+	}
+
+	@Override
+	protected void initialize() {
+		profileButton = (Button) new ProfileButton(getStage(), Client.getUser()).load();
+		profilePane.getChildren().add(profileButton);
+		logoutButton = (Button) new LogoutButton(getStage()).load();
+		logoutPane.getChildren().add(logoutButton);
 	}
 
 	/**
