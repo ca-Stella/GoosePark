@@ -22,6 +22,7 @@ import project.app.profile.ProfileButton;
 import project.data.authentication.Database;
 import project.data.authentication.RegisterUser;
 import project.data.authentication.User;
+import project.net.Client;
 import project.data.authentication.exceptions.UsernameIsInDatabaseException;
 import project.data.leaderboard.LeaderboardManager;
 import project.data.matchmaking.MatchManager;

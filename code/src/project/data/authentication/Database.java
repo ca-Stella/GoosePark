@@ -27,7 +27,7 @@ public class Database {
         // Use a service account
         try {
             if (FirebaseApp.getApps().isEmpty()) {  // Check if no FirebaseApp exists
-                File file = new File("code/resources/project/app/seng300-w25-db-firebase-adminsdk-fbsvc-b24bed2551.json");
+                File file = new File("code/resources/project/app/testing-seng300-firebase-adminsdk-fbsvc-9c97a9a1d7.json");
                 InputStream serviceAccount = new FileInputStream(file);
                 GoogleCredentials credentials = GoogleCredentials.fromStream(serviceAccount);
                 FirebaseOptions options = new FirebaseOptions.Builder()
@@ -264,22 +264,27 @@ public class Database {
         try {
             db = initDB();
 
-            // get doc with email
-            ApiFuture<QuerySnapshot> future = db.collection(DB_NAME).whereEqualTo("email", email).get();
+            if (email == null || email.trim().isEmpty()) {
+                System.out.println("Email is null or empty.");
+                return null;
+            }
+
+            ApiFuture<QuerySnapshot> future = db.collection(DB_NAME)
+                    .whereEqualTo("email", email)
+                    .get();
 
             List<QueryDocumentSnapshot> documents = future.get().getDocuments();
 
-            // select the first document with that email
-            DocumentSnapshot document = null;
-            String userID = null;
-            if (documents.size() == 1) {
-                document = documents.get(0);
-
-                userID = document.getId();
-            } else {
-                System.out.println("There is more than one user, or no user with this email.");
+            if (documents.size() == 0) {
+                System.out.println("No user found with this email.");
+                return null;
+            } else if (documents.size() > 1) {
+                System.out.println("Multiple users found with this email.");
                 return null;
             }
+
+            DocumentSnapshot document = documents.get(0);
+            String userID = document.getId();
 
             if (document.exists()) {
                 Map<String, Object> resp = document.getData();
