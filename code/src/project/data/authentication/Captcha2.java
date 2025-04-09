@@ -22,11 +22,11 @@ import java.awt.Graphics2D;
  * @ Nick Holt
  */
 public class Captcha2 {
-    private int attempts;
+    public int attempts;
 
-    private final String code;
+    public final String code;
 
-    private final BufferedImage captcha;
+    public final BufferedImage captcha;
     private static final int WIDTH = 500;   // Width of the CAPTCHA image
     private static final int HEIGHT = 200;   // Height of the CAPTCHA image
     private static final String CHARACTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabdefghijmnqrty0123456789";  // Possible CAPTCHA characters
@@ -36,7 +36,7 @@ public class Captcha2 {
         return code;
     }
 
-    protected Captcha2(){
+    public Captcha2(){
         this.attempts = 0;
         this.code = makeCode();
         this.captcha = generateCaptchaImage(this.code);

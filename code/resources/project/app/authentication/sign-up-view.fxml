@@ -6,6 +6,7 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.StackPane?>
@@ -17,7 +18,11 @@
         <children>
          <StackPane layoutX="103.0" layoutY="51.0" prefHeight="464.0" prefWidth="744.0">
             <children>
-               <AnchorPane fx:id="captchaAnchorPane" prefHeight="320.0" prefWidth="389.0" visible="false" />
+               <AnchorPane fx:id="captchaAnchorPane" prefHeight="320.0" prefWidth="389.0" visible="false">
+                  <children>
+                     <ImageView fx:id="captchaView" fitHeight="213.0" fitWidth="397.0" layoutX="179.0" layoutY="52.0" pickOnBounds="true" preserveRatio="true" />
+                  </children>
+               </AnchorPane>
             </children>
          </StackPane>
          <VBox alignment="CENTER" layoutX="16.0" layoutY="16.0" AnchorPane.bottomAnchor="32.0" AnchorPane.leftAnchor="32.0" AnchorPane.rightAnchor="32.0" AnchorPane.topAnchor="32.0">

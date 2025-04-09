@@ -6,6 +6,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import javafx.util.Duration;
@@ -13,6 +15,9 @@ import project.app.AbstractController;
 import project.app.MainApplication;
 import project.data.authentication.*;
 import project.data.authentication.exceptions.*;
+import javafx.embed.swing.SwingFXUtils;
+
+import java.util.Optional;
 
 public class SignUpController extends AbstractController {
 	@FXML private TextField usernameTextField;
@@ -31,6 +36,7 @@ public class SignUpController extends AbstractController {
 
 	@FXML private Label statusRegister;
 	@FXML private AnchorPane captchaAnchorPane;
+	@FXML private ImageView captchaView;
 
 	public PasswordField getPasswordField1() {
 		return passwordField1;
@@ -73,6 +79,12 @@ public class SignUpController extends AbstractController {
 				fadeIn.setCycleCount(1);
 				fadeIn.setAutoReverse(false);
 				fadeIn.play();
+
+				CaptchaDialog captchaDialog = new CaptchaDialog(getStage());
+				Optional<Boolean> passed = captchaDialog.showAndWait();
+
+
+
 			} catch (InvalidEmailException e) {
 				statusRegister.setText("Invalid email. Please try again.");
 			} catch (EmailIsTakenException e) {
