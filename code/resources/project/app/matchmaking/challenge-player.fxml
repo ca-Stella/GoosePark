@@ -69,7 +69,7 @@
                </VBox>
                <VBox alignment="CENTER">
                   <children>
-                     <Button maxHeight="52.0" minHeight="52.0" minWidth="256.0" mnemonicParsing="false" onAction="#onChallengePressed" text="Challenge!">
+                     <Button fx:id="challengeButton" maxHeight="52.0" minHeight="52.0" minWidth="256.0" mnemonicParsing="false" onAction="#onChallengePressed" text="Challenge!">
                         <font>
                            <Font name="Doctor Soos Bold" size="26.0" />
                         </font>

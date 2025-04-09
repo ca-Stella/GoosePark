@@ -55,4 +55,8 @@ public class ChallengeSearchResult extends AbstractController {
 
     }
 
+    public User getUser() {
+        return user;
+    }
+
 }

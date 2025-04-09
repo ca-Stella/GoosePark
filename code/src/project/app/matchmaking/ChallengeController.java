@@ -1,6 +1,7 @@
 package project.app.matchmaking;
 
 import javafx.application.Platform;
+import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.layout.*;
@@ -24,6 +25,7 @@ import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.Pane;
 import project.net.Message;
 import project.net.MessageType;
+import javafx.scene.input.MouseEvent;
 
 import java.util.Timer;
 import java.util.TimerTask;
@@ -41,6 +43,7 @@ public class ChallengeController extends ListeningWindowController {
     @FXML private AnchorPane profilePane;
 
     @FXML private TextField searchProfileTextField;
+    @FXML private Button challengeButton;
 
     @FXML private AnchorPane searchResultAnchorPane;
     @FXML private VBox searchResultVBox;
@@ -54,12 +57,10 @@ public class ChallengeController extends ListeningWindowController {
     private User selectedUser;
     ArrayList<User> users;
 
-
     public ChallengeController(Stage stage, MatchManager.GameType gameType) {
         super(stage, "challenge-player.fxml");
         this.gameType = gameType;
         matchingUserResults = new ArrayList<>();
-
 //        updateTimer.scheduleAtFixedRate(new TimerTask() {
 //            @Override
 //            public void run() {
@@ -78,6 +79,7 @@ public class ChallengeController extends ListeningWindowController {
         logoutButton = (Button) new LogoutButton(getStage()).load();
         logoutPane.getChildren().add(logoutButton);
 
+        challengeButton.setDisable(true);
         updatePlayerView();
         onSearched(null);
     }
@@ -101,12 +103,44 @@ public class ChallengeController extends ListeningWindowController {
                 // If there is a match, create profile search result
                 ChallengeSearchResult res = new ChallengeSearchResult(getStage(), user, gameType, this);
                 HBox resHBox = (HBox) res.load();
+
+                // Set click response
+                resHBox.setOnMouseReleased(new EventHandler<MouseEvent>() {
+                    @Override
+                    public void handle(MouseEvent mouseEvent) {
+                        // If none have been selected before, designate selected and enable challenge button
+                        if (selectedUser == null) {
+                            setSelected(res.getUser());
+                            challengeButton.setDisable(false);
+                        } else {
+                            if (res.getUser().equals(selectedUser)) {
+                                // If they are cancelling their choice, clear selected and remove style and disable
+                                // the challenge button
+                                setSelected(null);
+                                resHBox.getStyleClass().removeAll("selected-challenge-result");
+                                challengeButton.setDisable(true);
+                            } else {
+                                // Else, clear all selections and then style and set as selected
+                                clearAllSelection();
+                                resHBox.getStyleClass().add("selected-challenge-result");
+                                setSelected(res.getUser());
+                            }
+                        }
+                    }
+                });
                 matchingUserResults.add(resHBox);
             }
         }
         updateResultPane();
     }
 
+
+    private void clearAllSelection() {
+        for (HBox res : matchingUserResults) {
+            res.getStyleClass().removeAll("selected-challenge-result");
+            setSelected(null);
+        }
+    }
     @Override
     public void update(Message message) {
         super.update(message);
