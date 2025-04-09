@@ -278,7 +278,7 @@ public class LeaderboardManager {
             return 0.00f;
         }
         float winRate = (float) wins / (wins + losses);
-        winRate = Float.parseFloat(String.format("%.2f", winRate));
+        winRate = Float.parseFloat(String.format("%.2f", winRate)) * 100.0f;
         return winRate;
     }
 
