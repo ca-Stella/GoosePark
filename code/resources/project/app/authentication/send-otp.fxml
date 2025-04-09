@@ -21,7 +21,7 @@
                         <children>
                             <HBox alignment="CENTER" maxHeight="116.0" minHeight="116.0" prefHeight="116.0" spacing="13.0">
                                 <children>
-                                    <Label fx:id="gameName" alignment="CENTER" prefHeight="116.0" prefWidth="609.0" text="RESET PASSWORD" textAlignment="CENTER">
+                                    <Label fx:id="gameName" alignment="CENTER" maxWidth="1.7976931348623157E308" prefHeight="116.0" prefWidth="800.0" text="RESET PASSWORD" textAlignment="CENTER">
                                         <font>
                                             <Font name="Doctor Soos Bold" size="72.0" />
                                         </font>
