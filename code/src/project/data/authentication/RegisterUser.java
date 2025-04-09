@@ -45,12 +45,14 @@ public class RegisterUser {
         if (Database.readAllUsersFromDB() != null) {
             for(User u: Database.readAllUsersFromDB()) {
                 // If the username already is being used by a User in the database, throws an exception
-                if (u.getUsername().equals(username)) {
-                    throw new UsernameIsInDatabaseException("Username is already taken!");
-                }
-                // If the email is already being used by a User in the database, throws an exception
-                if (u.getEmail().equals(username)) {
-                    throw new EmailIsTakenException("There is already an account associated with this email!");
+                if(u != null) {
+                    if (u.getUsername().equals(username)) {
+                        throw new UsernameIsInDatabaseException("Username is already taken!");
+                    }
+                    // If the email is already being used by a User in the database, throws an exception
+                    if (u.getEmail().equals(username)) {
+                        throw new EmailIsTakenException("There is already an account associated with this email!");
+                    }
                 }
             }
         }

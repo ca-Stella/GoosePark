@@ -55,34 +55,34 @@ public class ClientTest {
         assertNull(Client.getUser());
     }
 
-//    @Test
-//    public void handleSyncronousResponse() {
-//        Client.handleResponse(new Message(MessageType.SYNCHRONOUS_RESPONSE, "some response"));
-//        // no way to check responseQueue
-//
-//    }
-//
-//    @Test
-//    public void addNewObserver() {
-//        Client.addObserver(new Observer()); // should add to list
-//        // no way to check observerList
-//    }
-//
-//    @Test
-//    public void addExistingObserver() {
-//        Observer observer = new Observer();
-//        Client.addObserver(observer);
-//        Client.removeObserver(observer); // should remove from list
-//        // no way to check observerList
-//    }
-//
-//    @Test
-//    public void removeExistingObserver() {
-//        Observer observer = new Observer(); // have to make actual listener
-//        Client.addObserver(observer);
-//        Client.addObserver(observer); // should not add this
-//        // no way to check observerList
-//    }
+    @Test
+    public void handleSyncronousResponse() {
+        Client.handleResponse(new Message(MessageType.SYNCHRONOUS_RESPONSE, "some response"));
+        // no way to check responseQueue
+
+    }
+
+    @Test
+    public void addNewObserver() {
+        Client.addObserver(new Observer()); // should add to list
+        // no way to check observerList
+    }
+
+    @Test
+    public void addExistingObserver() {
+        Observer observer = new Observer();
+        Client.addObserver(observer);
+        Client.removeObserver(observer); // should remove from list
+        // no way to check observerList
+    }
+
+    @Test
+    public void removeExistingObserver() {
+        Observer observer = new Observer(); // have to make actual listener
+        Client.addObserver(observer);
+        Client.addObserver(observer); // should not add this
+        // no way to check observerList
+    }
 
 
     /**
