@@ -1,10 +1,8 @@
 package project.data.leaderboard;
 
 import org.apache.commons.logging.Log;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.*;
 import project.data.authentication.*;
-import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions.*;
 import project.data.matchmaking.MatchManager;
 import project.net.Client;
@@ -21,20 +19,20 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 public class LeaderboardManagerTest {
     private LeaderboardManager testLeaderboardManager;
-    private User p1 = null;
-    private User p2 = null;
-    private User p3 = null;
-    private User p4 = null;
+    private static User p1 = null;
+    private static User p2 = null;
+    private static User p3 = null;
+    private static User p4 = null;
 
-    ArrayList<User> players = new ArrayList<>();
+    static ArrayList<User> players = new ArrayList<>();
 
-    LeaderboardManager leaderboard;
+    static LeaderboardManager leaderboard;
 
     /**
      * Copied from MatchTest.java
      */
-    @BeforeEach
-    void setUp() {
+    @BeforeAll
+    static void setUp() {
         // Create test users
         p1 = Database.readUserFromDBWithEmail("player1@example.com");
         p2 = Database.readUserFromDBWithEmail("player2@example.com");
@@ -168,8 +166,8 @@ public class LeaderboardManagerTest {
         };
     }
 
-    @AfterEach
-    void logOutUsers() {
+    @AfterAll
+    static void logOutUsers() {
         p1.logOut();
         p2.logOut();
         p3.logOut();
