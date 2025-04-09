@@ -22,7 +22,7 @@ import java.util.Optional;
 public class ChessGameLogic {
     ChessBoard board;
     WinState winState = WinState.NONE;
-    double gambleSuccess = 0.125;
+    double gambleSuccess = 1.0;
     //write java doc
     //main function to help us test
 

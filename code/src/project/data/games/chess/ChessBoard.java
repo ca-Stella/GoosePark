@@ -492,6 +492,12 @@ public class ChessBoard extends AbstractBoard {
                 System.out.println("Gamble successful");
                 PieceType pieceType = chessGameLogic.piecePromotionChoice(piece.isWhite());
                 selectedPiece = chessGameLogic.replacePawn(this, piece, pieceType);
+                ArrayList<ChessTile> potentialCheck = selectedPiece.showValidMoves(this, selectedPiece, chessGameLogic);
+                for (ChessTile chessTile : potentialCheck) {
+                    if (chessTile.getPiece() != null && chessTile.getPiece().getType() == PieceType.KING) {
+                        check = true;
+                    }
+                }
                 Client.sendMove(new ChessMove(selectedPiece.getX(), selectedPiece.getY(), selectedPiece.getX(), selectedPiece.getY(), check, piecePromoted, selectedPiece.getType()));
             } else {
                 PieceType pieceType = PieceType.NULL;
