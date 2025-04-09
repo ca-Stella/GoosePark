@@ -3,6 +3,7 @@ package project.data.authentication;
 import project.data.authentication.exceptions.AccountLockedException;
 import project.data.authentication.exceptions.PasswordDoesNotMatchException;
 import project.data.authentication.exceptions.InvalidEmailException;
+import project.net.Client;
 
 /**
  * LogInUserSession
@@ -53,6 +54,7 @@ public class LogInUser {
         player.setNumberOfLoginAttempts(0);//Resets the number of log in attempts after the user successfully logged in
         player.setLoginStatus(true);//Changes log in state to signify that the user is logged in
         Database.updateUserInfoDB(player);//Updates the user in the database
+        Client.loginUser(player);//Sends a login request to the server
         return player;
         //----------------------------------------------------
     }
