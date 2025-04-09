@@ -78,4 +78,17 @@ public class ClientHandlerTest {
         clientHandler.sendResponse("Test response");
         // Make sure client gets response
     }
+
+    @Test
+    public void testListenForRequests_MalformedRequest() {
+        assertEquals(Boolean.FALSE, Client.sendRequestToServer(null, MessageType.LOGIN));
+    }
+
+    @Test
+    public void testSendResponse_SocketClosed() {
+        Client.disconnect();
+        assertDoesNotThrow(() -> {
+            clientHandler.sendResponse(new Message(MessageType.ACKNOWLEDGEMENT, "Test"));
+        });
+    }
 }

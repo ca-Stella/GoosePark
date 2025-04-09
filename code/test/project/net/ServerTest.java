@@ -127,7 +127,20 @@ public class ServerTest {
         assertTrue(result, "SEND_CHAT_MESSAGE should return true when sent to online recipient.");
     }
 
+    @Test
+    public void getClientHandlerByID_validUserId_returnsClientHandler() {
+        // register and log in user
+        User user = RegisterUser.registerAccount("ValidUser", "valid@abc.com", "123456!");
+        Client.connectToServer("127.0.0.1", Server.getServerPort());
+        Client.loginUser(user);
 
+        // get client handler from the server
+        ClientHandler handler = Server.getClientHandlerByID(user.getUserID());
+
+        // it should not be null and contain the correct user
+        assertNotNull(handler, "ClientHandler should be found for valid user ID.");
+        assertEquals(user.getUserID(), handler.getUser().getUserID(), "Handler should match the logged-in user.");
+    }
 
     @Test
     public void testOnlineUsersListContainsLoggedInUser() throws IOException {
@@ -171,5 +184,11 @@ public class ServerTest {
         Message message = new Message(MessageType.MATCH_REQUEST, challengeRequest);
         boolean response = Server.handleRequest(message, user.getUserID());
         assertEquals(false, response);
+    }
+
+    @Test
+    public void testHandleRequest_ChallengePlayer_ValidTarget() {
+        Client.ChallengeRequest challengeRequest = new Client.ChallengeRequest(user.getUserID(), user.getUserID(), MatchManager.GameType.TIC_TAC_TOE);
+        assertTrue(Client.challengePlayer(challengeRequest));
     }
 }
