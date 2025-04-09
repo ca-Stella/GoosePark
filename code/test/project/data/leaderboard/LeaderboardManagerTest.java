@@ -304,9 +304,9 @@ public class LeaderboardManagerTest {
     @Test
     public void sortLeaderboardByWinsAscendingTicTacToeTest(){
         ArrayList<User> users = new ArrayList<>();
-        users.add(p1);
-        users.add(p2);
         users.add(p3);
+        users.add(p2);
+        users.add(p1);
         testLeaderboardManager.sortLeaderboardByWins(MatchManager.GameType.TIC_TAC_TOE);
         testLeaderboardManager.setAscendingTrue();
         ArrayList<User> leaderboardReturned = testLeaderboardManager.getLeaderboardUsers();
@@ -316,9 +316,42 @@ public class LeaderboardManagerTest {
         }
     }
 
-    public void sortLeaderboardByWinsDescendingAll(){
+    /**
+     * @author Mekyah Stephenson
+     * Attempts to sort the leaderboard in descending order of wins across All Games.
+     */
+    @Test
+    public void sortLeaderboardByWinsDescendingAllTest(){
         ArrayList<User> users = new ArrayList<>();
+        users.add(p1);
+        users.add(p2);
+        users.add(p3);
+        testLeaderboardManager.sortLeaderboardByWins(null);
+        testLeaderboardManager.setDescendingTrue();
+        ArrayList<User> leaderboardReturned = testLeaderboardManager.getLeaderboardUsers();
+        assertEquals(users.size(), leaderboardReturned.size());
+        for (int i = 0; i < users.size(); i++) {
+            assertEquals(users.get(i), leaderboardReturned.get(i));
+        }
+    }
 
+    /**
+     * @author Mekyah Stephenson
+     * Attempts to sort the leaderboard in ascending order of wins across All Games.
+     */
+    @Test
+    public void sortLeaderboardByWinsAscendingAllTest(){
+        ArrayList<User> users = new ArrayList<>();
+        users.add(p3);
+        users.add(p2);
+        users.add(p1);
+        testLeaderboardManager.sortLeaderboardByWins(null);
+        testLeaderboardManager.setAscendingTrue();
+        ArrayList<User> leaderboardReturned = testLeaderboardManager.getLeaderboardUsers();
+        assertEquals(users.size(), leaderboardReturned.size());
+        for (int i = 0; i < users.size(); i++) {
+            assertEquals(users.get(i), leaderboardReturned.get(i));
+        }
     }
 
 }
