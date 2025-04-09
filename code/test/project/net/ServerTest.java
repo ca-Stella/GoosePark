@@ -11,6 +11,7 @@ import project.net.*;
 
 import java.io.IOException;
 import java.net.ServerSocket;
+import java.net.Socket;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -24,15 +25,15 @@ public class ServerTest {
     private static ServerSocket serverSocketTest;
 
     @BeforeAll
-    public static void setup() {
+    public static void setup(){
         serverThread = new Thread(() -> Server.main(new String[0]));
         serverThread.start();
-        user = RegisterUser.registerAccount("daddyGoose", "abc123@abc.ca", "123456!"); // i changed the user name to be of length greater than 6 because the code wont work
+        user = RegisterUser.registerAccount("Test123", "abc123@abc.ca", "123456!"); // i changed the user name to be of length greater than 6 because the code wont work
         Client.connectToServer("127.0.0.1", 5000);
     }
 
     @AfterAll
-    public static void cleanup() {
+    public static void cleanup(){
         serverThread.interrupt();
     }
 
@@ -65,7 +66,9 @@ public class ServerTest {
         requestData.add(user);
         requestData.add(MatchManager.GameType.TIC_TAC_TOE); // add the game that we want to leave
 
-        Message message = new Message(MessageType.LEAVE_QUEUE,requestData);
+        Message message = new Message(MessageType.JOIN_QUEUE,requestData);
+
+        Message message1 = new Message(MessageType.LEAVE_QUEUE,requestData);
         boolean result = Server.handleRequest(message,user.getUserID());
 
         assertTrue(result,"Leaving queue should return true");
@@ -191,4 +194,31 @@ public class ServerTest {
         Client.ChallengeRequest challengeRequest = new Client.ChallengeRequest(user.getUserID(), user.getUserID(), MatchManager.GameType.TIC_TAC_TOE);
         assertTrue(Client.challengePlayer(challengeRequest));
     }
+    @Test
+    public void handleRequest_sendFriendRequest_validTarget_sendsMessage() throws IOException {
+        // Register sender and recipient
+        User sender = RegisterUser.registerAccount("Sender", "sender@abc.com", "123456!");
+        User recipient = RegisterUser.registerAccount("Recipient", "recipient@abc.com", "123456!");
+       // serverSocketTest = new ServerSocket(PORT_TEST);  // added this line because i keep getting nullPointerException
+
+
+        // Simulate logging in the sender
+        Client.connectToServer("127.0.0.1", Server.getServerPort());
+        Client.loginUser(sender);
+
+        // Simulate logging in the recipient
+        Client.connectToServer("127.0.0.1", Server.getServerPort());
+        Client.loginUser(recipient);
+
+        // Create a ClientHandler for the recipient and add it to the server
+        Socket mocksocket = serverSocketTest.accept();
+        ClientHandler recipientHandler = new ClientHandler(mocksocket);
+        Server.clients.add(recipientHandler);
+
+
+        Message message = new Message(MessageType.SEND_FRIEND_REQUEST, sender);
+        boolean response = Server.handleRequest(message, sender.getUserID());
+        assertTrue(response, "Handle request should return true when sent to online recipient.");
+    }
+
 }
