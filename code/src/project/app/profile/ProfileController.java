@@ -10,6 +10,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.stage.Stage;
 import project.app.ListeningWindowController;
+import project.app.MainMenuController;
 import project.app.authentication.LogoutButton;
 import project.data.authentication.Database;
 import project.data.authentication.GameData;
@@ -23,7 +24,7 @@ public class ProfileController extends ListeningWindowController {
 
 	@FXML private Button backButton;
 
-	@FXML private Label numLossLabel;
+	@FXML private Label numLossesLabel;
 	@FXML private Label numRankLabel;
 	@FXML private Label numWinsLabel;
 
@@ -54,7 +55,7 @@ public class ProfileController extends ListeningWindowController {
 
 		// Set game stats
 		numWinsLabel.setText(String.valueOf(user.getWinCount()));
-		numLossLabel.setText(String.valueOf(user.getLossCount()));
+		numLossesLabel.setText(String.valueOf(user.getLossCount()));
 		//numRankLabel.setText(String.valueOf(user.getRank()));
 
 		// Set status
@@ -128,6 +129,6 @@ public class ProfileController extends ListeningWindowController {
 
 	@FXML
 	void onBackButton() {
-		getStage().close(); // or navigate back
+		switchWindow(new MainMenuController(getStage()));
 	}
 }
