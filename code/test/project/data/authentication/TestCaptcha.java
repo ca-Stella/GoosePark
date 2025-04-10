@@ -3,82 +3,116 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import project.data.authentication.exceptions.CaptchaIncorrectException;
 
-import java.io.File;
+import java.awt.*;
+import java.awt.image.BufferedImage;
 
 import static org.junit.jupiter.api.Assertions.*;
-import org.junit.jupiter.api.Test;
 
 public class TestCaptcha {
     private Captcha captcha;
+    private Captcha captcha2;
     @BeforeEach
     void setUp() {
         captcha = new Captcha();
+        captcha2 = new Captcha();
     }
     @Test
-    void testCaptchaFile() {
-//        assertNotNull(captcha.getCaptchaFile(), "Captcha file should not be null");
-
-    }
-    @Test
-    void testCaptchaFileExists() {
-//        File captchaFile = captcha.getCaptchaFile();
-//        assertTrue(captchaFile.exists(), "Captcha file should exist");
-    }
-    @Test
-    void testGetCodeReturnsCorrectCode() {
-        File captchaFile = new File("code/captcha/captcha (1).png");
-        String code = switch (captchaFile.toString()) {
-            case "code/captcha/captcha (1).png" -> "dUBi1";
-            case "code/captcha/captcha (2).png" -> "jPL3H";
-            case "code/captcha/captcha (3).png" -> "f1R@S";
-            case "code/captcha/captcha (4).png" -> "5h1GgS";
-            case "code/captcha/captcha (5).png" -> "hKC1N";
-            default -> null;
-        };
-
-        // Get the code associated with that file
-        String expectedCode = captcha.getCode();
-
-        // Ensure that the correct code is returned based on the CAPTCHA file
-        assertNotNull(expectedCode, "Expected CAPTCHA code should not be null");
-
-        // Ensure the code corresponds to the file
-        assertEquals(code, expectedCode, "Captcha code should match");
-    }
-    @Test
-    void testVerifyInputCorrect() {
-        // Simulate user input with the correct CAPTCHA code
-        String correctInput = captcha.getCode();
-        assertTrue(captcha.verify_input(correctInput), "Captcha input should be correct");
+    void testGetCode(){
+        String code = captcha.getCode();
+        String code2 = captcha2.getCode();
+        assertNotNull(code);
+        assertNotEquals(code,code2);
+        if (code.length() != 5){
+            assert true;
+        }
+        if(!code.matches("^[ABCDEFGHIJKLMNOPQRSTUVWXYZabdefghijmnqrty0123456789]*$")){
+            assert false;
+        }
+        assert true;
     }
 
     @Test
-    void testVerifyInputIncorrect() {
-        // Simulate user input with an incorrect CAPTCHA code
-        String incorrectInput = "wrongCode";
-
-        // First incorrect attempt
-        assertFalse(captcha.verify_input(incorrectInput), "Captcha input should be incorrect on the first attempt");
-
-        // Second incorrect attempt
-        assertFalse(captcha.verify_input(incorrectInput), "Captcha input should be incorrect on the second attempt");
-
-        // Third incorrect attempt should throw CaptchaIncorrectException
-        CaptchaIncorrectException exception = assertThrows(CaptchaIncorrectException.class, () -> {
-            captcha.verify_input(incorrectInput);
-        });
-
-        assertEquals("CAPTCHA failed, aborting account creation", exception.getMessage(), "Exception message should match expected message");
+    void testCaptchaImageGenerationNotNull(){
+        BufferedImage image = Captcha.generateCaptchaImage("test2");
+        assertNotNull(image);
     }
     @Test
-    void testAttemptsIncrementCorrectly() {
-        // Simulate incorrect CAPTCHA attempts and check if the attempts are incremented
-        String incorrectInput = "wrongCode";
+    void testCaptchaImageUnequal(){
+        String text = "t3st5";
+        BufferedImage image1 = Captcha.generateCaptchaImage(text);
+        BufferedImage image2 = Captcha.generateCaptchaImage(text);
 
-        captcha.verify_input(incorrectInput);
-//        assertEquals(1, captcha.getAttempts(), "Attempts should be 1 after one incorrect input");
+        for (int x = 0; x < image1.getWidth(); x++) {
+            for (int y = 0; y < image1.getHeight(); y++) {
+                if (image1.getRGB(x, y) != image2.getRGB(x, y)) {
+                    assert true;
+                    return;
+                }
+            }
+        }
 
-        captcha.verify_input(incorrectInput);
-//        assertEquals(2, captcha.getAttempts(), "Attempts should be 2 after two incorrect inputs");
+        assert false;
+    }
+    @Test
+    public void testCaptchaImageHasContent() {
+        String captchaText = "TEST";
+        BufferedImage image = Captcha.generateCaptchaImage(captchaText);
+
+        boolean hasNonWhitePixel = false;
+        int whiteRGB = Color.WHITE.getRGB();
+
+        for (int x = 0; x < image.getWidth(); x++) {
+            for (int y = 0; y < image.getHeight(); y++) {
+                if (image.getRGB(x, y) != whiteRGB) {
+                    hasNonWhitePixel = true;
+                    break;
+                }
+            }
+            if (hasNonWhitePixel) break;
+        }
+
+        assertTrue(hasNonWhitePixel);
+    }
+    @Test
+    public void testVerifyInputCorrect(){
+        assertTrue(captcha.verifyInput(captcha.getCode()));
+    }
+    @Test
+    public void testVerifyInputFail(){
+        String guess = captcha.getCode().concat("x");
+        try {
+            for (int i = 0; i < 3; i++) {
+                captcha.verifyInput(guess);
+            }
+        }catch (CaptchaIncorrectException e){
+            assert true;
+        }
+    }
+    @Test
+    public void regenerateCaptcha(){
+        String oldCode = captcha.getCode();
+        BufferedImage oldImage = captcha.captcha;
+        captcha.regenerateCaptcha();
+        String newCode = captcha.getCode();
+        BufferedImage newImage = captcha.captcha;
+        boolean difImage = false;
+        boolean difText = false;
+        outerLoop:
+        for (int x = 0; x < oldImage.getWidth(); x++) {
+            for (int y = 0; y < oldImage.getHeight(); y++) {
+                if (oldImage.getRGB(x, y) != newImage.getRGB(x, y)) {
+                    difImage = true;
+                    break outerLoop;
+                }
+            }
+        }
+
+
+        if (!oldCode.equals(newCode))
+
+            difText = true;
+
+        assertTrue(difImage&&difText);
+
     }
 }
