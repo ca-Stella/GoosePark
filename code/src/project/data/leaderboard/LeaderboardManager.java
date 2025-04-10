@@ -247,7 +247,9 @@ public class LeaderboardManager {
             if (wins == 0 && losses == 0) {
                 return 0.00f;
             }
-            return Float.parseFloat(String.format("%.2f",(float) ( wins / (wins + losses) ) * 100));
+            float winRate = (float) wins / (wins + losses);
+            winRate = Float.parseFloat(String.format("%.2f", winRate)) * 100.0f;
+            return winRate;
         }
 
         return wins;
