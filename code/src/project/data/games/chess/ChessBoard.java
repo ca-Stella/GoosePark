@@ -252,7 +252,6 @@ public class ChessBoard extends AbstractBoard {
                                             tile.resetOverlayTile();
                                             // announce which king in check;
                                             if (chessGameLogic.checkGameEnd()){
-                                                System.out.println("GAME OVER HAH");
                                                 if (chessGameLogic.winState == WinState.WIN) {
                                                     if (Client.getUser().getUserID().equals(match.getStartingPlayer().getUserID()) == !whitePlayer) {
                                                         Client.endGame(match.getGameID(), match.getStartingPlayer().getUserID());
@@ -435,7 +434,6 @@ public class ChessBoard extends AbstractBoard {
                     ChessTile capturedTile = new ChessTile(capturedWhitePieces.size() - 1, 0);
                     capturedTile.setPiece(new Pawn(true, targetx+1, targety ));
                     topGrid.add(capturedTile, capturedWhitePieces.size() - 1, 0);
-                    System.out.println("WHITE PIECE HAS BEEN CAPTURED");
                     gamblePawnTokensBlack += 1;
                     System.out.println(gamblePawnTokensBlack);
                     updateTokenLabel();
@@ -449,7 +447,6 @@ public class ChessBoard extends AbstractBoard {
                     ChessTile capturedTile = new ChessTile(capturedBlackPieces.size() - 1, 0);
                     capturedTile.setPiece(new Pawn(false, targetx+1, targety ));
                     bottomGrid.add(capturedTile, capturedBlackPieces.size() - 1, 0);
-                    System.out.println("BLACK PIECE HAS BEEN CAPTURED");
                     gamblePawnTokensWhite += 1;
                     updateTokenLabel();
                 }
@@ -466,20 +463,11 @@ public class ChessBoard extends AbstractBoard {
         }
 
         board.get(targetx).get(targety).setPiece(piece);
-        // board.get(targetx).get(targety).setPieceType(piece.getType().toString());
-        //System.out.println("Piece successfully moved " + board.get(targetx).get(targety).getPiece().getType() + board.get(targetx).get(targety).getPiece().isWhite());
         // remove old piece
 
         board.get(piece.getX()).get(piece.getY()).setPiece(null);
 
-//        if (piece.getType() == PieceType.PAWN && targety - piece.getY() == 1) {
-//            board.get(piece.getX()).get(piece.getY()+1).setPiece(null);
-//        }else if (piece.getType() == PieceType.PAWN && targety - piece.getY() == -1) {
-//            board.get(piece.getX()).get(piece.getY()-1).setPiece(null);
-//        }
-        //remove piece from white or black pieces list
-
-        // set new piece location
+        // checking for en passant possibility, if a pawn has just moved 2 spaces, it is eligible to be in an en passant
         if (piece.getType() == PieceType.PAWN  && (Math.abs(piece.getX() - targetx) == 2)){
             ((Pawn) piece).setEnPassant(true);
         } else if (piece.getType() == PieceType.PAWN){
@@ -488,8 +476,8 @@ public class ChessBoard extends AbstractBoard {
         piece.setX(targetx);
         piece.setY(targety);
 
+        // used to help check if the very last move was a pawn that has moved 2 spaces in Pawns show valid moves
         lastMovedPiece = piece;
-
         // add piece to white or black pieces list
         if(piece.isWhite()){
             whitePieces.add(piece);
