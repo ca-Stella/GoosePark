@@ -194,18 +194,13 @@ public class ServerTest {
         assertTrue(Client.challengePlayer(challengeRequest));
     }
     @Test
-    public void handleRequest_sendFriendRequest_validTarget_sendsMessage() throws IOException {
+    public void handleRequest_sendFriendRequest_validTarget_sendsMessage(){
         // Register sender and recipient
         User sender = RegisterUser.registerAccount("Sender", "sender@abc.com", "123456!");
         User recipient = RegisterUser.registerAccount("Recipient", "recipient@abc.com", "123456!");
-       // serverSocketTest = new ServerSocket(PORT_TEST);  // added this line because i keep getting nullPointerException
-
-
-        // Simulate logging in the sender
+        //Login sender and recipient
         Client.connectToServer("127.0.0.1", Server.getServerPort());
         Client.loginUser(sender);
-
-        // Simulate logging in the recipient
         Client.connectToServer("127.0.0.1", Server.getServerPort());
         Client.loginUser(recipient);
 
@@ -219,5 +214,6 @@ public class ServerTest {
         boolean response = Server.handleRequest(message, sender.getUserID());
         assertTrue(response, "Handle request should return true when sent to online recipient.");
     }
+
 
 }
