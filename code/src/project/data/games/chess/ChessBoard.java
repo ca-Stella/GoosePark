@@ -221,6 +221,7 @@ public class ChessBoard extends AbstractBoard {
                                             //check if you force stalemated the other player
                                             endGame = chessGameLogic.checkGameEnd();
                                             if (endGame) {
+                                                Client.endGame(match.getGameID(), null);
                                                 System.out.println("game over");
                                             }
                                             flipBoard();
@@ -293,7 +294,8 @@ public class ChessBoard extends AbstractBoard {
                                             //check if you force stalemated the other player
                                             endGame = chessGameLogic.checkGameEnd();
                                             if (endGame) {
-
+                                                Client.endGame(match.getGameID(), null);
+                                                System.out.println("game over");
                                             }
                                             flipBoard();
                                             turn = !turn;
