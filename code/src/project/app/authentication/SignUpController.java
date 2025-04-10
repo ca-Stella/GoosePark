@@ -66,11 +66,11 @@ public class SignUpController extends AbstractController {
 
 		// send the user back to the login screen
 		// we could also send them straight to the main menu but would have to set the client user at this point
-		onLogin();
+		onBack();
 	}
 
 	@FXML
-	private void onLogin() {
+	private void onBack() {
 		LogInController logInController = new LogInController(getStage());
 		logInController.start();
 	}

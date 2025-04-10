@@ -90,4 +90,31 @@ public class TestCaptcha2 {
             assert true;
         }
     }
+    @Test
+    public void regenerateCaptcha(){
+        String oldCode = captcha.getCode();
+        BufferedImage oldImage = captcha.captcha;
+        captcha.regenerateCaptcha();
+        String newCode = captcha.getCode();
+        BufferedImage newImage = captcha.captcha;
+        boolean difImage = false;
+        boolean difText = false;
+        outerLoop:
+        for (int x = 0; x < oldImage.getWidth(); x++) {
+            for (int y = 0; y < oldImage.getHeight(); y++) {
+                if (oldImage.getRGB(x, y) != newImage.getRGB(x, y)) {
+                    difImage = true;
+                    break outerLoop;
+                }
+            }
+        }
+
+
+        if (!oldCode.equals(newCode))
+
+            difText = true;
+
+        assertTrue(difImage&&difText);
+
+    }
 }

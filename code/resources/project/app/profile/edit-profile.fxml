@@ -13,7 +13,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
-
+<?import javafx.scene.text.Font?>
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
    <children>
@@ -23,14 +23,17 @@
                <children>
                   <HBox>
                      <children>
-                        <VBox alignment="TOP_CENTER" prefHeight="200.0" prefWidth="100.0" spacing="4.0">
+                        <VBox alignment="TOP_CENTER" prefHeight="200.0" prefWidth="100.0" spacing="16.0">
                            <children>
-                              <ImageView fx:id="avatarImage" fitHeight="200.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fx:id="avatarImage" fitHeight="162.0" fitWidth="162.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../../../assets/bent_neck_goose_cropped.png" />
                                  </image>
                               </ImageView>
-                              <Button mnemonicParsing="false" onAction="#onSelectAvatar" text="SELECT AVATAR" />
+                              <Button mnemonicParsing="false" onAction="#onSelectAvatar" styleClass="important-buttons" text="SELECT AVATAR">
+                                 <font>
+                                    <Font name="Doctor Soos Bold" size="18.0" />
+                                 </font></Button>
                            </children>
                            <HBox.margin>
                               <Insets />
@@ -46,15 +49,32 @@
                           </columnConstraints>
                           <rowConstraints>
                             <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="NEVER" />
+                              <RowConstraints maxHeight="5.0" minHeight="5.0" prefHeight="30.0" vgrow="NEVER" />
                             <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="NEVER" />
+                              <RowConstraints maxHeight="5.0" minHeight="5.0" prefHeight="30.0" vgrow="NEVER" />
                               <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="NEVER" />
                           </rowConstraints>
                            <children>
-                              <Label text="USERNAME" />
-                              <Label text="EMAIL" GridPane.rowIndex="1" />
-                              <TextField fx:id="usernameField" promptText="username" GridPane.columnIndex="1" />
-                              <TextField fx:id="emailField" promptText="email" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                              <Button contentDisplay="TOP" mnemonicParsing="false" onAction="#onResetPassword" prefHeight="26.0" prefWidth="270.0" text="Reset Password" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.hgrow="ALWAYS" GridPane.rowIndex="2" GridPane.vgrow="NEVER" />
+                              <Label text="USERNAME">
+                                 <font>
+                                    <Font name="Doctor Soos Bold" size="18.0" />
+                                 </font></Label>
+                              <Label text="EMAIL" GridPane.rowIndex="2">
+                                 <font>
+                                    <Font name="Doctor Soos Bold" size="18.0" />
+                                 </font></Label>
+                              <TextField fx:id="usernameField" promptText="username" GridPane.columnIndex="1">
+                                 <font>
+                                    <Font name="Doctor Soos Bold" size="18.0" />
+                                 </font></TextField>
+                              <TextField fx:id="emailField" promptText="email" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                                 <font>
+                                    <Font name="Doctor Soos Bold" size="18.0" />
+                                 </font></TextField>
+                              <Button contentDisplay="TOP" mnemonicParsing="false" onAction="#onResetPassword" prefHeight="26.0" prefWidth="270.0" styleClass="important-buttons" text="Reset Password" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.hgrow="ALWAYS" GridPane.rowIndex="4" GridPane.vgrow="NEVER">
+                                 <font>
+                                    <Font name="Doctor Soos Bold" size="18.0" />
+                                 </font></Button>
                            </children>
                            <padding>
                               <Insets bottom="4.0" left="4.0" right="4.0" />
@@ -71,14 +91,23 @@
                </VBox.margin>
             </AnchorPane>
             <Separator prefWidth="200.0" />
-            <HBox alignment="CENTER_RIGHT" prefHeight="40.0" prefWidth="200.0" spacing="8.0">
+            <HBox alignment="CENTER_RIGHT" prefHeight="40.0" prefWidth="200.0" spacing="16.0">
                <padding>
                   <Insets bottom="4.0" left="16.0" right="16.0" top="4.0" />
                </padding>
                <children>
-                  <Button alignment="CENTER_RIGHT" cancelButton="true" mnemonicParsing="false" onAction="#onCancel" text="Cancel" />
-                  <Button alignment="CENTER_RIGHT" mnemonicParsing="false" onAction="#onReset" text="Reset" />
-                  <Button alignment="CENTER_RIGHT" defaultButton="true" mnemonicParsing="false" onAction="#onSave" text="Save" />
+                  <Button alignment="CENTER_RIGHT" cancelButton="true" mnemonicParsing="false" onAction="#onCancel" styleClass="dialog-buttons" text="Cancel">
+                     <font>
+                        <Font name="Doctor Soos Bold" size="18.0" />
+                     </font></Button>
+                  <Button alignment="CENTER_RIGHT" mnemonicParsing="false" onAction="#onReset" styleClass="dialog-buttons" text="Reset">
+                     <font>
+                        <Font name="Doctor Soos Bold" size="18.0" />
+                     </font></Button>
+                  <Button alignment="CENTER_RIGHT" defaultButton="true" mnemonicParsing="false" onAction="#onSave" styleClass="dialog-buttons" text="Save">
+                     <font>
+                        <Font name="Doctor Soos Bold" size="18.0" />
+                     </font></Button>
                </children>
             </HBox>
          </children>
