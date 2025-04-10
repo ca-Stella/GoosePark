@@ -2,12 +2,16 @@ package project.net;
 
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import project.app.ChatController;
+import project.app.ListeningWindowController;
 import project.data.authentication.RegisterUser;
 import project.data.authentication.User;
 import project.data.matchmaking.MatchManager;
 
 import java.net.ServerSocket;
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.concurrent.SynchronousQueue;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -54,31 +58,33 @@ public class ClientTest {
 
     @Test
     public void handleSyncronousResponse() {
-        Client.handleResponse(new Message(MessageType.SYNCHRONOUS_RESPONSE, "some response"));
-        // no way to check responseQueue
-
+        Object data = new Object();
+        Client.handleResponse(new Message(MessageType.SYNCHRONOUS_RESPONSE, data));
+        SynchronousQueue<Object> testResponseQueue = new SynchronousQueue<>();
+        testResponseQueue.add(data);
+        assertEquals(Client.responseQueue, testResponseQueue);
     }
 
     @Test
-    public void addNewObserver() {
-        Client.addObserver(new Observer()); // should add to list
-        // no way to check observerList
+    public void addRemoveObserver() {
+        Observer observer = new ChatController(new Stage(), user.getUserID()); // this is NOT right
+        Client.addObserver(observer); // should add to observerList
+        ArrayList<Observer> testObserverList = new ArrayList<>();
+        testObserverList.add(observer); // only one observer
+        assertEquals(Client.observerList, testObserverList);
+
+        Client.removeObserver(observer); // should remove from observerList
+        testObserverList.remove(observer);
+        assertEquals(Client.observerList, testObserverList);
     }
 
     @Test
     public void addExistingObserver() {
-        Observer observer = new Observer();
+        Observer observer = new ChatController(new Stage(), user.getUserID()); // this is NOT right
         Client.addObserver(observer);
-        Client.removeObserver(observer); // should remove from list
-        // no way to check observerList
-    }
-
-    @Test
-    public void removeExistingObserver() {
-        Observer observer = new Observer(); // have to make actual listener
-        Client.addObserver(observer);
-        Client.addObserver(observer); // should not add this
-        // no way to check observerList
+        Client.addObserver(observer); // should not add to observerList
+        ArrayList<Observer> obsList = new ArrayList<>();
+        assertEquals(Client.observerList, obsList);
     }
 
 
