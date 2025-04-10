@@ -59,7 +59,6 @@ public class ChallengeController extends ListeningWindowController implements Ob
     private MatchManager.GameType gameType;
     private ArrayList<HBox> matchingUserResults;
     private User selectedUser;
-    private Timer timeoutTimer = new Timer();
     ArrayList<User> users;
 
     public ChallengeController(Stage stage, MatchManager.GameType gameType) {
@@ -163,7 +162,7 @@ public class ChallengeController extends ListeningWindowController implements Ob
                     return;
                 }
             }
-            this.timeoutTimer.cancel();
+            updateTimer.cancel();
             switchWindow(controller);
         }
     }
@@ -177,7 +176,7 @@ public class ChallengeController extends ListeningWindowController implements Ob
 
     @FXML
     void onBack(ActionEvent event) {
-        timeoutTimer.cancel();
+        updateTimer.cancel();
         switchWindow(new GameSelectMenuController(getStage()));
     }
 
@@ -187,7 +186,6 @@ public class ChallengeController extends ListeningWindowController implements Ob
 
     @FXML
     void onChallengePressed(){
-        updateTimer.cancel();
         if (selectedUser == null){
             System.out.println("Selected user: null");
             return;

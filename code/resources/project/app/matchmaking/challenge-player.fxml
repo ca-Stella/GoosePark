@@ -94,7 +94,7 @@
                </Button>
             </children>
          </VBox>
-         <Pane fx:id="waitingPane" focusTraversable="true" prefHeight="592.0" prefWidth="500.0" style="-fx-background-color: #ffffff;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <Pane fx:id="waitingPane" focusTraversable="true" prefHeight="592.0" prefWidth="500.0" style="-fx-background-color: #ffffff;" visible="false" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
             <children>
                <ImageView fitHeight="149.0" fitWidth="444.0" layoutX="259.0" layoutY="249.0" pickOnBounds="true" preserveRatio="true">
                   <image>
@@ -111,7 +111,7 @@
                      <Image url="@../../../assets/dotdotdot.gif" />
                   </image>
                </ImageView>
-               <Button fx:id="waitingBackButton" layoutX="307.0" layoutY="467.0" maxHeight="48.0" maxWidth="314.0" minHeight="48.0" minWidth="56.0" mnemonicParsing="false" onAction="#onReturnToChallenge" prefHeight="48.0" prefWidth="314.0" text="Back to challenge">
+               <Button fx:id="waitingBackButton" layoutX="307.0" layoutY="467.0" maxHeight="48.0" maxWidth="314.0" minHeight="48.0" minWidth="56.0" mnemonicParsing="false" onAction="#onReturnToChallenge" prefHeight="48.0" prefWidth="314.0" text="Back to challenge select">
                   <font>
                      <Font name="Doctor Soos Bold" size="24.0" />
                   </font>
