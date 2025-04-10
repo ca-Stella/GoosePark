@@ -29,18 +29,27 @@ class QueueManagerTest {
         // Create QueueManager
         queueManager = new QueueManager(MatchManager.GameType.CHESS);
 
-        // Set up players
-        p1 = Database.readUserFromDBWithEmail("queue_player1@example.com");
-        p2 = Database.readUserFromDBWithEmail("queue_player2@example.com");
-        p3 = Database.readUserFromDBWithEmail("queue_player3@example.com");
-        if (p1 == null) p1 = RegisterUser.registerAccount("player1", "queue_player1@example.com", "pass");
-        if (p2 == null) p2 = RegisterUser.registerAccount("player2", "queue_player2@example.com", "pass");
-        if (p3 == null) p3 = RegisterUser.registerAccount("player3", "queue_player3@example.com", "pass");
+        // Create test users
+        p1 = Database.readUserFromDBWithEmail("player1@gmail.com");
+        p2 = Database.readUserFromDBWithEmail("player2@gmail.com");
+        p3 = Database.readUserFromDBWithEmail("player3@gmail.com");
+
+        if (p1 == null) {
+            p1 = RegisterUser.registerAccount("player01", "player1@gmail.com", "password!123");
+        }
+
+        if (p2 == null) {
+            p2 = RegisterUser.registerAccount("player02", "player2@gmail.com", "password!123");
+        }
+
+        if (p3 == null) {
+            p3 = RegisterUser.registerAccount("player03", "player3@gmail.com", "password!123");
+        }
 
         // Log in players
-        LogInUser.login("queue_player1@example.com", "pass");
-        LogInUser.login("queue_player2@example.com", "pass");
-        LogInUser.login("queue_player3@example.com", "pass");
+        LogInUser.login("player1@gmail.com", "password!123");
+        LogInUser.login("player2@gmail.com", "password!123");
+        LogInUser.login("player3@gmail.com", "password!123");
 
         // Set elos
         UserInformationManager.changeElo(p1, 1000, MatchManager.GameType.CHESS);
