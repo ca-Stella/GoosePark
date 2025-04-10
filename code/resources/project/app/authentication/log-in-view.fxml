@@ -7,6 +7,7 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
@@ -23,8 +24,15 @@
                   <children>
                      <HBox alignment="CENTER" maxHeight="180.0" minHeight="180.0" prefHeight="180.0" spacing="13.0">
                         <children>
-                           <Button mnemonicParsing="false" prefHeight="180.0" prefWidth="180.0" text="Logo" />
-                           <Label fx:id="gameName" prefHeight="208.0" prefWidth="475.0" text="GOOSE PARK">
+                           <Button fx:id="logoButton" mnemonicParsing="false" prefHeight="180.0" prefWidth="180.0" style="-fx-background-color: transparent;">
+                              <graphic>
+                                 <ImageView fitHeight="172.0" fitWidth="172.0" pickOnBounds="true" preserveRatio="true">
+                                    <image>
+                                       <Image url="@../../../assets/bent_neck_goose_cropped.png" />
+                                    </image>
+                                 </ImageView>
+                              </graphic></Button>
+                           <Label fx:id="gameTitleName" prefHeight="208.0" prefWidth="475.0" text="GOOSE PARK">
                               <font>
                                  <Font name="Doctor Soos Bold" size="96.0" />
                               </font>
@@ -34,7 +42,7 @@
                            </Label>
                         </children>
                      </HBox>
-                     <VBox maxWidth="600.0" minHeight="192.0" minWidth="384.0" prefWidth="384.0" spacing="16.0">
+                     <VBox maxWidth="600.0" minHeight="192.0" minWidth="384.0" prefWidth="384.0" spacing="8.0">
                         <children>
                            <VBox alignment="TOP_CENTER" spacing="8.0">
                               <children>
@@ -75,7 +83,7 @@
                                              <Insets left="80.0" />
                                           </HBox.margin>
                                        </VBox>
-                                       <Button fx:id="loginButton" maxHeight="32.0" maxWidth="64.0" minHeight="48.0" minWidth="96.0" mnemonicParsing="false" onAction="#onLogin" prefHeight="32.0" prefWidth="64.0" text="LOGIN">
+                                       <Button fx:id="loginButton" maxHeight="32.0" maxWidth="64.0" minHeight="50.0" minWidth="96.0" mnemonicParsing="false" onAction="#onLogin" prefHeight="32.0" prefWidth="64.0" styleClass="playOptionButtons" text="LOGIN">
                                           <font>
                                              <Font name="Doctor Soos Bold" size="24.0" />
                                           </font>
@@ -84,14 +92,22 @@
                                  </HBox>
                               </children>
                            </VBox>
+                           <Label fx:id="loginStatusText" alignment="CENTER" prefWidth="600.0" styleClass="loginLabels" text="status" textFill="RED">
+                              <font>
+                                 <Font name="Doctor Soos Bold" size="20.0" />
+                              </font>
+                              <VBox.margin>
+                                 <Insets top="-8.0" />
+                              </VBox.margin>
+                           </Label>
                            <HBox alignment="CENTER" maxWidth="384.0" minWidth="384.0" prefWidth="384.0" spacing="24.0">
                               <children>
-                                 <Button maxHeight="40.0" maxWidth="180.0" minHeight="40.0" minWidth="180.0" mnemonicParsing="false" onAction="#onSignUp" prefHeight="40.0" prefWidth="180.0" styleClass="loginChoicesButtons" text="SIGN UP">
+                                 <Button maxHeight="40.0" maxWidth="180.0" minHeight="48.0" minWidth="180.0" mnemonicParsing="false" onAction="#onSignUp" prefHeight="40.0" prefWidth="180.0" styleClass="important-buttons" text="SIGN UP">
                                     <font>
                                        <Font name="Doctor Soos Bold" size="20.0" />
                                     </font>
                                  </Button>
-                                 <Button maxHeight="40.0" maxWidth="180.0" minHeight="40.0" minWidth="180.0" mnemonicParsing="false" onAction="#onForgotPassword" prefHeight="40.0" prefWidth="180.0" styleClass="loginChoicesButtons" text="FORGOT PASSWORD?">
+                                 <Button maxHeight="40.0" maxWidth="180.0" minHeight="48.0" minWidth="180.0" mnemonicParsing="false" onAction="#onForgotPassword" prefHeight="40.0" prefWidth="180.0" styleClass="important-buttons" text="FORGOT PASSWORD?">
                                     <font>
                                        <Font name="Doctor Soos Bold" size="20.0" />
                                     </font>
@@ -103,11 +119,6 @@
                            </HBox>
                         </children>
                      </VBox>
-                     <Label fx:id="loginStatusText" styleClass="loginLabels" text="status">
-                        <font>
-                           <Font name="Doctor Soos Bold" size="25.0" />
-                        </font>
-                     </Label>
                   </children>
                </VBox>
                <AnchorPane fx:id="captchaAnchorPane" maxHeight="120.0" maxWidth="420.0" minHeight="120.0" minWidth="420.0" prefHeight="120.0" prefWidth="420.0" visible="false" StackPane.alignment="CENTER">

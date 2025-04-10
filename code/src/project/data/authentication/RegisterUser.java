@@ -47,7 +47,7 @@ public class RegisterUser {
             throw new InvalidUsernameException("Username cannot contain spaces!");
         }
         if (username.length()>20 || username.length()<6){
-            throw new InvalidUsernameException("Username must be between 6 and 12 characters");
+            throw new InvalidUsernameException("Username must be between 6 and 20 characters");
         }
         // Checks if is username contains enough characters (6), and throws an exception if not
         if (password.length()<6){
@@ -62,18 +62,15 @@ public class RegisterUser {
             throw new InvalidEmailException("Email is not recognized!");
         }
         // Iterates through the database of users to checking for potential violations
-        if (Database.readAllUsersFromDB() != null) {
-            for(User u: Database.readAllUsersFromDB()) {
+        if (Database.readUserFromDBWithUsername(username) != null) {
                 // If the username already is being used by a User in the database, throws an exception
-                if (u.getUsername().equals(username)) {
-                    throw new UsernameIsInDatabaseException("Username is already taken!");
-                }
-                // If the email is already being used by a User in the database, throws an exception
-                if (u.getEmail().equals(email)) {
-                    throw new EmailIsTakenException("There is already an account associated with this email!");
-                }
-            }
+            throw new UsernameIsInDatabaseException("Username is already taken!");
         }
+                // If the email is already being used by a User in the database, throws an exception
+        if (Database.readUserFromDBWithEmail(email) != null) {
+            throw new EmailIsTakenException("There is already an account associated with this email!");
+                }
+
         // Hashes password before storing in database
         String hashed_password = PasswordUtility.hashPassword(password);
         User user = new User(username, email, hashed_password, Database.generateUserID());

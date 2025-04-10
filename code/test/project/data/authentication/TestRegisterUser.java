@@ -46,8 +46,8 @@ public class TestRegisterUser {
     public void testEmailIsInDatabaseException() {
 
         try {
-            User existingUser = RegisterUser.registerAccount("Snoopy10", "charliebrown@hotmail.com", "12345!6");
-            User newUser = RegisterUser.registerAccount("Woodstalk13", "charliebrown@hotmail.com", "12345!67");
+            User existingUser = RegisterUser.registerAccount("Snoopy11", "charliebrown@hotmail.com", "12345!6");
+            User newUser = RegisterUser.registerAccount("Woodstalk14", "charliebrown@hotmail.com", "12345!67");
             Database.deleteUserFromDB(existingUser.getUserID());
             Database.deleteUserFromDB(newUser.getUserID());
             assert false;//Reaches here if no exception was thrown
