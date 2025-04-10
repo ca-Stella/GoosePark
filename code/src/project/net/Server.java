@@ -401,5 +401,17 @@ public final class Server {
             return false;
         }
     }
+    private static boolean cancelChallengeRequest(Client.ChallengeRequest cancelRequest) {
+        ClientHandler senderHandler = getClientHandlerByID(cancelRequest.senderID());
+        ClientHandler targetHandler = getClientHandlerByID(cancelRequest.targetID());
+
+        if(senderHandler == null || targetHandler == null){
+            return false;
+        }
+        senderHandler.sendResponse(new Message(MessageType.CANCEL_CHALLENGE_REQUEST, cancelRequest));
+        targetHandler.sendResponse(new Message(MessageType.CANCEL_CHALLENGE_REQUEST, cancelRequest));
+
+        return true;
+    }
 
 }

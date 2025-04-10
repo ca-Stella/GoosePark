@@ -379,4 +379,7 @@ public class Client {
     public static boolean createMatchRequest(ChallengeRequest challengeRequest){
         return Boolean.TRUE.equals(sendRequestToServer(challengeRequest, MessageType.MATCH_REQUEST));
     }
+    public static boolean cancelMatchRequest(ChallengeRequest challengeRequest){
+        return Boolean.TRUE.equals(sendRequestToServer(challengeRequest, MessageType.CANCEL_CHALLENGE_REQUEST));
+    }
 }
