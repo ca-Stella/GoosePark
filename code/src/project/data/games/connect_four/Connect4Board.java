@@ -30,6 +30,7 @@ public class Connect4Board extends AbstractBoard {
     private final int ROWS = size;
     private final int COLS = size;
 
+    //TODO this is not being used so consider deleting
     public Map<ChipType, Image> getPlayerChips() {
         return playerChips;
     }
@@ -42,6 +43,7 @@ public class Connect4Board extends AbstractBoard {
 
     private final Map<ChipType,Image> opponentChips = new HashMap<>();
 
+    //TODO this is not being used so consider deleting
     public GridPane getGridPane() {
         return gridPane;
     }
@@ -52,6 +54,7 @@ public class Connect4Board extends AbstractBoard {
 
     private GridPane gridPane;
 
+    //TODO this is not being used so consider deleting
     public ImageView getBoardImgView() {
         return boardImgView;
     }
@@ -129,7 +132,7 @@ public class Connect4Board extends AbstractBoard {
 
 
     }
-
+    //TODO this is not being used so consider deleting
     public ChipType getPlayer_chip() {
         return player_chip;
     }
@@ -174,6 +177,10 @@ public class Connect4Board extends AbstractBoard {
         return sb.toString();
     }
 
+    /**
+     * This method returns the board with each tile being a boolean value from the player's perspective.
+     * @return returns the board.
+     */
     public String playerPerTile(){
         StringBuilder sb = new StringBuilder();
         for (Connect4Tile[] tiles : board) {
@@ -187,7 +194,7 @@ public class Connect4Board extends AbstractBoard {
                 else if (!tile.getPlayer()){
                     sb.append(" --FALSE- ");
                 }
-                else {sb.append(" --ERROR- ");}
+                else {sb.append(" --ERROR- ");}  //TODO this is not needed as .getPlayer() can only return null true false
             }
             sb.append("\n");
         }
@@ -195,6 +202,10 @@ public class Connect4Board extends AbstractBoard {
         return sb.toString();
     }
 
+    /**
+     * This method returns the board but each tile is the visibility of the player.
+     * @return returns the board.
+     */
     public String visibilityPerTile(){
         StringBuilder sb = new StringBuilder();
         for (Connect4Tile[] tiles : board) {
@@ -546,7 +557,7 @@ public class Connect4Board extends AbstractBoard {
      * @param imageView The ImageView to be rotated.
      * @param angle The angle to rotate by (positive for clockwise).
      */
-    public void animateRotation(ImageView imageView, double angle,Runnable function) {
+    private void animateRotation(ImageView imageView, double angle,Runnable function) {
 
         gridPane.setVisible(false);
 
@@ -628,6 +639,8 @@ public class Connect4Board extends AbstractBoard {
         int row = getDropRow(col);
         dropChipAnimation(-1,-1,row,col,chipType,isPlayer,false,isUnpack,function);
     }
+
+    //TODO this is not being used so consider deleting
     public void dropChipAnimation(int col,ChipType chipType,Boolean isPlayer,boolean isUnpack){
         int row = getDropRow(col);
         dropChipAnimation(-1,-1,row,col,chipType,isPlayer,false,isUnpack,null);
@@ -646,7 +659,7 @@ public class Connect4Board extends AbstractBoard {
      * drop chip animation for adding newchips to the board aka: animates from outside the board
      * @param end_row
      * @param end_col
-     * @param chipType
+     * @param chipType          //TODO this is not being used so consider deleting
      * @param isPlayer
      */
     public void dropChipAnimation(int end_row,int end_col, ChipType  chipType, Boolean isPlayer){
@@ -662,7 +675,7 @@ public class Connect4Board extends AbstractBoard {
      * @param isPlayer  enables player resources, if false enables opponent resources.
      * @param isGravityAnimation used to disable pakcing of Actions.
      */
-    public void dropChipAnimation(int str_row,int str_col,int end_row,int end_col, ChipType  chipType, Boolean isPlayer,boolean isGravityAnimation, boolean isUnpack, Runnable onAnimationEnd) {
+    private void dropChipAnimation(int str_row,int str_col,int end_row,int end_col, ChipType  chipType, Boolean isPlayer,boolean isGravityAnimation, boolean isUnpack, Runnable onAnimationEnd) {
         ImageView fallingChip;
         if(isPlayer == null){
             return;
