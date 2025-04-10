@@ -1,6 +1,5 @@
 package project.net;
 
-import project.data.authentication.GameData;
 import project.data.authentication.User;
 import project.data.matchmaking.Match;
 import project.data.matchmaking.MatchManager;
@@ -12,9 +11,9 @@ import java.io.*;
 
 public final class Server {
     private static final ArrayList<ClientHandler> clients = new ArrayList<>();
-    static final MatchManager matchManager = new MatchManager();
+    private static final MatchManager matchManager = new MatchManager();
     private static final String IP_ADDRESS = "127.0.0.1";
-    private static int PORT = 5000;
+    private static int PORT = 3333;
     private static final String PORT_FILE = "target/port";
     private static ServerSocket serverSocket;
     private static final HashMap<MatchManager.GameType, QueueManager> queueManagers = new HashMap<>();
@@ -37,7 +36,7 @@ public final class Server {
             writer.write(Integer.toString(PORT));
             System.out.println("Server running on port " + PORT);
         } catch (IOException e) {
-	        throw new RuntimeException(e);
+            throw new RuntimeException(e);
         }
 
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
@@ -49,20 +48,20 @@ public final class Server {
     }
 
     public static int getServerPort() {
-            File file = new File(PORT_FILE);
+        File file = new File(PORT_FILE);
 
-            if (!file.exists()) {
-                System.out.println("Port file not found!");
-                return PORT;
-            }
-
-            try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
-                String portString = reader.readLine();
-                return Integer.parseInt(portString.trim());
-            } catch (IOException | NumberFormatException e) {
-                e.printStackTrace();
-            }
+        if (!file.exists()) {
+            System.out.println("Port file not found!");
             return PORT;
+        }
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+            String portString = reader.readLine();
+            return Integer.parseInt(portString.trim());
+        } catch (IOException | NumberFormatException e) {
+            e.printStackTrace();
+        }
+        return PORT;
     }
 
     public static void main(String[] args) {
@@ -306,12 +305,12 @@ public final class Server {
     private static boolean endGame(String gameID, String winnerID) {
         Match match = matchManager.getMatch(gameID);
         try {
-            GameData[] datas = match.completeMatch(winnerID);
+            match.completeMatch(winnerID);
             ArrayList<User> players = match.getPlayers();
-            for (int i = 0; i < players.size(); i++) {
-                ClientHandler playerClientHandler = getClientHandlerByID(players.get(i).getUserID());
+            for (User player : players) {
+                ClientHandler playerClientHandler = getClientHandlerByID(player.getUserID());
                 if (playerClientHandler != null) {
-                    playerClientHandler.sendResponse(new Message(MessageType.END_GAME, datas[i]));
+                    playerClientHandler.sendResponse(new Message(MessageType.END_GAME, winnerID));
                     playerClientHandler.sendResponse(new Message(MessageType.USER_INFORMATION_UPDATED, winnerID));
                 }
             }

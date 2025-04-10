@@ -9,6 +9,7 @@ import javafx.scene.layout.*;
 import javafx.scene.shape.Circle;
 import javafx.stage.Stage;
 import project.app.ListeningWindowController;
+import project.app.MainMenuController;
 import project.app.authentication.LogoutButton;
 import project.data.authentication.Database;
 import project.data.authentication.GameData;
@@ -25,7 +26,13 @@ import java.util.regex.Pattern;
 
 import java.util.ArrayList;
 
-
+/**
+ * ProfileSearchController
+ *
+ * This class is the controller for the search that allows users to search for other player's profile.
+ *
+ * @author Stella Heo
+ */
 public class ProfileSearchController extends ListeningWindowController {
 	@FXML private Button backButton;
 
@@ -39,7 +46,6 @@ public class ProfileSearchController extends ListeningWindowController {
 	@FXML private VBox searchResultVBox;
 	@FXML private Button logoutButton;
 	@FXML private Button profileButton;
-	private User user;
 	private ArrayList<HBox> matchingUserResults;
 	ArrayList<User> users;
 
@@ -58,15 +64,22 @@ public class ProfileSearchController extends ListeningWindowController {
 
 	@Override
 	protected void connect() {
+		// Read all users once
 		users = Database.readAllUsersFromDB();
+
+		// Add profile button and logout button to scene
 		profileButton = (Button) new ProfileButton(getStage(), Client.getUser()).load();
-		//		profileButton = (Button) new ProfileButton(getStage(), Client.getUser()).load();
 		profilePane.getChildren().add(profileButton);
 		logoutButton = (Button) new LogoutButton(getStage()).load();
 		logoutPane.getChildren().add(logoutButton);
 
+		// Initialize profile search list to have all users
+		onSearched(null);
 	}
 
+	/**
+	 * At every key released, search the list from the database for matching usernames.
+	 * */
 	@FXML
 	void onSearched(KeyEvent event) {
 		// regular expression matching code was adapted from:
@@ -85,7 +98,9 @@ public class ProfileSearchController extends ListeningWindowController {
 		updateResultPane();
 	}
 
-
+/**
+ * Updates the search result pane to have the search result HBox.
+* */
 	@FXML
 	private void updateResultPane() {
 		searchResultVBox.getChildren().clear();
@@ -94,9 +109,13 @@ public class ProfileSearchController extends ListeningWindowController {
 		}
 	}
 
+	/**
+	 * Returns to main menu.
+	 * */
 	@FXML
 	void onBack(ActionEvent event) {
-
+		MainMenuController mainMenuController = new MainMenuController(getStage());
+		mainMenuController.start();
 	}
 
 

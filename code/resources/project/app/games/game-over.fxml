@@ -44,12 +44,12 @@
                            </Pane>
                            <VBox alignment="CENTER" minWidth="256.0" spacing="32.0">
                               <children>
-                                 <Button minHeight="48.0" minWidth="200.0" mnemonicParsing="false" onAction="#onPlayAgain" text="PLAY AGAIN">
+                                 <Button minHeight="48.0" minWidth="200.0" mnemonicParsing="false" onAction="#onPlayAgain" styleClass="important-buttons" text="PLAY AGAIN">
                                     <font>
                                        <Font name="Doctor Soos Bold" size="20.0" />
                                     </font>
                                  </Button>
-                                 <Button minHeight="48.0" minWidth="200.0" mnemonicParsing="false" onAction="#onMainMenu" text="MAIN MENU">
+                                 <Button minHeight="48.0" minWidth="200.0" mnemonicParsing="false" onAction="#onMainMenu" styleClass="important-buttons" text="MAIN MENU">
                                     <font>
                                        <Font name="Doctor Soos Bold" size="20.0" />
                                     </font>
@@ -63,7 +63,7 @@
                               <children>
                                  <StackPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="256.0" prefWidth="256.0">
                                     <children>
-                                       <Pane fx:id="opponentPane" maxHeight="216.0" maxWidth="216.0" prefHeight="216.0" prefWidth="216.0" StackPane.alignment="BOTTOM_RIGHT" />
+                                       <Pane fx:id="opponentPane" maxHeight="216.0" maxWidth="216.0" prefHeight="216.0" prefWidth="216.0" StackPane.alignment="BOTTOM_LEFT" />
                                        <ImageView fx:id="opponentImageView" fitHeight="256.0" fitWidth="256.0" pickOnBounds="true" preserveRatio="true" />
                                     </children>
                                  </StackPane>
@@ -73,27 +73,53 @@
                      </HBox>
                   </children>
                </VBox>
-               <HBox alignment="TOP_CENTER" maxWidth="300.0" prefHeight="48.0" prefWidth="300.0" spacing="16.0">
+               <HBox maxWidth="836.0" prefHeight="48.0" prefWidth="836.0" spacing="124.0">
                   <children>
-                     <Label alignment="CENTER_RIGHT" prefWidth="120.0" text="elo" textAlignment="RIGHT">
+                     <HBox spacing="12.0">
+                        <children>
+                           <Label fx:id="clientElo" alignment="CENTER_RIGHT" prefWidth="95.0" text="elo" textAlignment="RIGHT">
+                              <font>
+                                 <Font name="Doctor Soos Bold" size="32.0" />
+                              </font>
+                           </Label>
+                           <Label text="l">
+                              <font>
+                                 <Font name="Doctor Soos Bold" size="32.0" />
+                              </font>
+                           </Label>
+                           <Label fx:id="clientChange" alignment="TOP_LEFT" prefHeight="18.0" prefWidth="95.0" text="change">
+                              <font>
+                                 <Font name="Doctor Soos Bold" size="32.0" />
+                              </font>
+                           </Label>
+                        </children>
+                     </HBox>
+                     <HBox spacing="12.0">
+                        <children>
+                           <Label fx:id="opponentElo" alignment="CENTER_RIGHT" prefWidth="95.0" text="elo" textAlignment="RIGHT">
+                              <font>
+                                 <Font name="Doctor Soos Bold" size="32.0" />
+                              </font>
+                           </Label>
+                           <Label text="l">
+                              <font>
+                                 <Font name="Doctor Soos Bold" size="32.0" />
+                              </font>
+                           </Label>
+                           <Label fx:id="opponentChange" alignment="TOP_LEFT" prefHeight="18.0" prefWidth="95.0" text="change">
+                              <font>
+                                 <Font name="Doctor Soos Bold" size="32.0" />
+                              </font>
+                           </Label>
+                        </children>
                         <HBox.margin>
-                           <Insets />
+                           <Insets left="132.0" />
                         </HBox.margin>
-                        <font>
-                           <Font name="Doctor Soos Bold" size="32.0" />
-                        </font>
-                     </Label>
-                     <Label text="l">
-                        <font>
-                           <Font name="Doctor Soos Bold" size="32.0" />
-                        </font>
-                     </Label>
-                     <Label fx:id="eloLabel" alignment="TOP_LEFT" prefHeight="18.0" prefWidth="95.0" text="change">
-                        <font>
-                           <Font name="Doctor Soos Bold" size="32.0" />
-                        </font>
-                     </Label>
+                     </HBox>
                   </children>
+                  <VBox.margin>
+                     <Insets left="48.0" />
+                  </VBox.margin>
                </HBox>
             </children>
          </VBox>

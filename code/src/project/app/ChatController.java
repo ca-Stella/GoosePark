@@ -12,6 +12,7 @@ import project.net.Message;
 import project.net.MessageType;
 import project.net.Observer;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -23,7 +24,7 @@ import java.util.List;
  *
  * @author Fred Dilger
  */
-public class ChatController extends AbstractController implements Observer {
+public class ChatController extends ListeningWindowController {
 	@FXML private TextArea chatTextArea;
 	@FXML private TextField messageTextField;
 	private final ArrayList<ChatMessage> chatHistory = new ArrayList<>();
@@ -32,7 +33,6 @@ public class ChatController extends AbstractController implements Observer {
 	public ChatController(Stage stage, String ... chatUserIDs) {
 		super(stage, "chat.fxml");
 		this.chatUsers.addAll(List.of(chatUserIDs));
-		Client.addObserver(this);
 	}
 
 	/**
@@ -77,5 +77,10 @@ public class ChatController extends AbstractController implements Observer {
 			}
 			receiveMessage(chatMessage);
 		}
+	}
+
+	@Override
+	protected void connect() throws IOException {
+
 	}
 }
