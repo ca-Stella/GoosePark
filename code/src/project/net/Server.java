@@ -109,7 +109,13 @@ public final class Server {
                 try {
                     synchronized (queueManager) {
                         synchronized (matchManager) {
-                            ArrayList<User> users = queueManager.popMatch(100);
+                            if (queueManager.size() < 2) {
+                                continue;
+                            }
+                            ArrayList<User> users = queueManager.popMatch();
+                            if (users.isEmpty()) {
+                                continue;
+                            }
                             String matchID = matchManager.createMatch(gameType, users.get(0), users.get(1));
                             Match match = matchManager.getMatch(matchID);
                             match.startMatch();
