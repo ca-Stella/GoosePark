@@ -21,7 +21,6 @@ import static org.junit.jupiter.api.Assertions.*;
 public class ServerTest {
     public static Thread serverThread;
     public static User user;
-    private static final int PORT_TEST = 5000;
     private static ServerSocket serverSocketTest;
 
     @BeforeAll
@@ -29,7 +28,7 @@ public class ServerTest {
         serverThread = new Thread(() -> Server.main(new String[0]));
         serverThread.start();
         user = RegisterUser.registerAccount("Test123", "abc123@abc.ca", "123456!"); // i changed the user name to be of length greater than 6 because the code wont work
-        Client.connectToServer("127.0.0.1", 5000);
+        Client.connectToServer("127.0.0.1", Server.getServerPort());
     }
 
     @AfterAll

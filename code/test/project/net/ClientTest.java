@@ -18,7 +18,6 @@ public class ClientTest {
 
     public static Thread serverThread;
     public static User user;
-    private static final int PORT_TEST = 5000;
     private static ServerSocket serverSocketTest;
 
     @BeforeAll
@@ -26,13 +25,13 @@ public class ClientTest {
         serverThread = new Thread(() -> Server.main(new String[0]));
         serverThread.start();
         user = RegisterUser.registerAccount("Test", "abc123@abc.ca", "123456!");
-        boolean connected = Client.connectToServer("127.0.0.1", PORT_TEST);
+        boolean connected = Client.connectToServer("127.0.0.1", Server.getServerPort());
         assertTrue(connected); // test connection
     }
 
     @Test
     public void connectToServerAlreadyConnected() {
-        assertFalse(Client.connectToServer("127.0.0.1", PORT_TEST)); // attempt to connect when already connected
+        assertFalse(Client.connectToServer("127.0.0.1", Server.getServerPort())); // attempt to connect when already connected
 
     }
 

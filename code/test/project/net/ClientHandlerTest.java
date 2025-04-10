@@ -21,7 +21,7 @@ public class ClientHandlerTest {
         serverThread = new Thread(() -> Server.main(new String[0]));
         serverThread.start();
         user = RegisterUser.registerAccount("Test", "", "");
-        Client.connectToServer("127.0.0.1", 5000);
+        Client.connectToServer("127.0.0.1", Server.getServerPort());
     }
 
     @AfterAll
