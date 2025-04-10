@@ -21,11 +21,15 @@ We at Goose Park hope you enjoy your time using the O.M.G. platform!
 The O.M.G. platform currently supports three games: Tic-tac-toe, Connect 4, and Chess. This platform is designed to bring players together, so they can enjoy gaming with one another.
 
 ### Tic-tac-toe
-Two players take turns marking a 3x3 board with their respective symbol: "x" for one player and "o" for the other.
+Two players take turns marking a 3x3 board which are the normal tic-tac-toe boards.
+
+Making a move on a board in the 9x9 board takes you to the tic-tac-toe board at that position.
+
+Win on one board swaps the board with a random board.
 
 The player who marks a horizontal, vertical, or diagonal line with their respective symbol wins!
 
-The game may end in a tie if all 9 spaces have been marked and no player has met the win condition.
+The game may end in a tie if all 9 boards have been marked and no player has met the win condition.
 
 ### Connect 4
 Two players take turns dropping their piece from the top of the board. The pieces fall vertically down until it reaches its lowest available space in its column.
