@@ -83,13 +83,12 @@ public class ServerTest {
         ArrayList<Object> requestData = new ArrayList<>();
         requestData.add(user1);
         requestData.add(MatchManager.GameType.TIC_TAC_TOE); // add the game that we want to leave
-
         Message message = new Message(MessageType.JOIN_QUEUE,requestData);
-
-        Message message1 = new Message(MessageType.LEAVE_QUEUE,requestData);
         boolean result = Server.handleRequest(message,user1.getUserID());
-
-        assertTrue(result,"Leaving queue should return true");
+        assertEquals(true, result);
+        Message message1 = new Message(MessageType.LEAVE_QUEUE,requestData);
+        boolean result1 = Server.handleRequest(message1,user1.getUserID());
+        assertEquals(true, result1);
 
     }
 
