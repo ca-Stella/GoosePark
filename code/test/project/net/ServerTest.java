@@ -98,25 +98,19 @@ public class ServerTest {
     @Test
     public void testSendMove() throws Exception {
         // create and register sender and opponent
-        User sender = RegisterUser.registerAccount("Sender", "sender@abc.com", "123456!");
-        User opponent = RegisterUser.registerAccount("Opponent", "opponent@abc.com", "123456!");
-
+        Client.loginUser(user1);
+        Client.loginUser(user2);
         // login both users to associate them with ClientHandlers
-        Client.connectToServer("127.0.0.1", Server.getServerPort());
-        Client.loginUser(sender);
-
-        Client.connectToServer("127.0.0.1", Server.getServerPort());
-        Client.loginUser(opponent);
 
         // simulate a match between sender and opponent
-        Server.matchManager.createMatch(MatchManager.GameType.TIC_TAC_TOE, sender, opponent);
+        Server.matchManager.createMatch(MatchManager.GameType.TIC_TAC_TOE, user1, user2);
 
         // create a move message
         String moveData = "move-X-at-0-0";
         Message moveMessage = new Message(MessageType.SEND_MOVE, moveData);
 
         // call Server.handleRequest with sender's user ID
-        boolean result = Server.handleRequest(moveMessage, sender.getUserID());
+        boolean result = Server.handleRequest(moveMessage, user1.getUserID());
 
         assertTrue(result, "SEND_MOVE should return true if the opponent is connected and received the move.");
     }
@@ -125,28 +119,21 @@ public class ServerTest {
     @Test
     public void testSendChatMessage() throws Exception{
         // register sender and recipient
-        User sender = RegisterUser.registerAccount("Sender", "sender@abc.com", "123456!");
-        User recipient = RegisterUser.registerAccount("Recipient", "recipient@abc.com", "123456!");
-
-        // add both to the server by logging them in
-        Client.connectToServer("127.0.0.1", Server.getServerPort());
-        Client.loginUser(sender);
-
-        Client.connectToServer("127.0.0.1", Server.getServerPort());
-        Client.loginUser(recipient);
+        Client.loginUser(user1);
+        Client.loginUser(user2);
 
         // manually simulate a match (needed if message needs to reach known opponent)
-        Server.matchManager.createMatch(MatchManager.GameType.TIC_TAC_TOE, sender, recipient);
+        Server.matchManager.createMatch(MatchManager.GameType.TIC_TAC_TOE, user1, user2);
 
         // build a valid chat message
         HashSet<String> recipientIDs = new HashSet<>();
-        recipientIDs.add(recipient.getUserID());
-        Client.ChatMessage chat = new Client.ChatMessage(sender, "Hey there!", recipientIDs);
+        recipientIDs.add(user2.getUserID());
+        Client.ChatMessage chat = new Client.ChatMessage(user1, "hey dawg!", recipientIDs);
 
         // cast as a Message
         Message message = new Message(MessageType.SEND_CHAT_MESSAGE, chat);
 
-        boolean result = Server.handleRequest(message, sender.getUserID());
+        boolean result = Server.handleRequest(message, user1.getUserID());
         assertTrue(result, "SEND_CHAT_MESSAGE should return true when sent to online recipient.");
     }
 
