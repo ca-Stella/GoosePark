@@ -176,6 +176,9 @@ public final class Server {
             case SEND_REVOKE_FRIEND_REQUEST:
                 Client.FriendRequest revokeRequest = (Client.FriendRequest) request.data;
                 return revokeFriendRequest(revokeRequest);
+            case CANCEL_CHALLENGE_REQUEST:
+                Client.ChallengeRequest cancelRequest = (Client.ChallengeRequest) request.data;
+                return cancelChallengeRequest(cancelRequest);
             default:
                 return false;
         }
@@ -400,6 +403,18 @@ public final class Server {
         }catch (Exception e){
             return false;
         }
+    }
+    private static boolean cancelChallengeRequest(Client.ChallengeRequest cancelRequest) {
+        ClientHandler senderHandler = getClientHandlerByID(cancelRequest.senderID());
+        ClientHandler targetHandler = getClientHandlerByID(cancelRequest.targetID());
+
+        if(senderHandler == null || targetHandler == null){
+            return false;
+        }
+        senderHandler.sendResponse(new Message(MessageType.CANCEL_CHALLENGE_REQUEST, cancelRequest));
+        targetHandler.sendResponse(new Message(MessageType.CANCEL_CHALLENGE_REQUEST, cancelRequest));
+
+        return true;
     }
 
 }
