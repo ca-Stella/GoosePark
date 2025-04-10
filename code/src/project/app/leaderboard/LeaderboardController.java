@@ -200,7 +200,8 @@ public class LeaderboardController extends ListeningWindowController {
 	/**
 	 * Refreshes the table view based on the toggle buttons chosen on the side.
 	 */
-	@FXMLvoid refreshTable() {
+	@FXML
+	void refreshTable() {
 		// Sort the leaderboard
 		if (winButton.isSelected()) {
 			ldb.sortLeaderboardByWins(gameType);

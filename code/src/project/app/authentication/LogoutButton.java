@@ -24,7 +24,7 @@ public class LogoutButton extends AbstractController {
      * Logs the player out of the application and returns them to the login page.
      */
     @FXML
-    private void onLogout() {
+    void onLogout() {
         Client.logoutUser();
         Client.getUser().logOut();
 
