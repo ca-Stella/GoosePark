@@ -38,7 +38,7 @@
                         <Font name="Doctor Soos Bold" size="24.0" />
                      </font>
                   </Button>
-                  <Button maxHeight="48.0" maxWidth="168.0" minHeight="48.0" minWidth="168.0" mnemonicParsing="false" onAction="#onCancel" prefHeight="48.0" prefWidth="168.0" styleClass="dialog-buttons" text="CANCEL" textAlignment="CENTER">
+                  <Button alignment="CENTER" maxHeight="48.0" maxWidth="168.0" minHeight="48.0" minWidth="168.0" mnemonicParsing="false" onAction="#onCancel" prefHeight="48.0" prefWidth="168.0" styleClass="dialog-buttons" text="CANCEL" textAlignment="CENTER">
                      <font>
                         <Font name="Doctor Soos Bold" size="24.0" />
                      </font>
