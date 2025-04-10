@@ -10,6 +10,7 @@ import project.data.matchmaking.MatchManager;
 import project.net.*;
 
 import java.io.IOException;
+import java.io.ObjectOutputStream;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.ArrayList;
@@ -205,7 +206,10 @@ public class ServerTest {
         Client.loginUser(recipient);
 
         // Create a ClientHandler for the recipient and add it to the server
-        Socket mocksocket = serverSocketTest.accept();
+        Socket mocksocket = new Socket("127.0.0.1", Server.getServerPort());
+
+        ObjectOutputStream sjfdhejgie = new ObjectOutputStream(mocksocket.getOutputStream());
+        sjfdhejgie.writeObject(new Message(MessageType.LOGIN, recipient));
         ClientHandler recipientHandler = new ClientHandler(mocksocket);
         Server.clients.add(recipientHandler);
 

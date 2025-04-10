@@ -4,8 +4,10 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import project.app.ChatController;
 import project.app.ListeningWindowController;
+import project.data.authentication.Database;
 import project.data.authentication.RegisterUser;
 import project.data.authentication.User;
+import project.data.matchmaking.Match;
 import project.data.matchmaking.MatchManager;
 
 import java.net.ServerSocket;
@@ -26,7 +28,10 @@ public class ClientTest {
     public static void setup() {
         serverThread = new Thread(() -> Server.main(new String[0]));
         serverThread.start();
-        user = RegisterUser.registerAccount("Test", "abc123@abc.ca", "123456!");
+        user = Database.readUserFromDBWithEmail("abc123@abc.ca");
+        if (user == null) {
+            user = RegisterUser.registerAccount("Test1234", "abc123@abc.ca", "123456!");
+        }
         boolean connected = Client.connectToServer("127.0.0.1", Server.getServerPort());
         assertTrue(connected); // test connection
     }
@@ -178,5 +183,19 @@ public class ClientTest {
         boolean result = Client.sendChatMessage(chat);
 
         assertTrue(result, "Chat message should be successfully sent to recipient");
+    }
+    @Test
+    public void endGame_validGameAndWinner_returnsTrue() throws Match.GameIDExistsException {
+       User user1 = RegisterUser.registerAccount("dAddy12", "senderdaddy@example.com", "Password1!");
+       User user2 = RegisterUser.registerAccount("dAddy21", "user2daddy@example.com", "Password2!");
+
+       Client.connectToServer("127.0.0.1", Server.getServerPort());
+       Client.loginUser(user1);
+
+        String gameID = Server.matchManager.createMatch(MatchManager.GameType.TIC_TAC_TOE,user1,user2);
+
+        boolean result = Client.endGame(gameID, user1.getUserID());
+
+        assertTrue(result, "endGame should return true when ending a valid match with a valid winner.");
     }
 }
