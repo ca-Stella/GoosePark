@@ -1,5 +1,6 @@
 package project.data.authentication;
 
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import project.data.authentication.exceptions.InvalidEmailException;
 
@@ -14,6 +15,28 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class TestEmailVerificationSession {
 
+    User user1 = null;
+    User user2 = null;
+
+    /**
+     * Removes the test users added after each unit test
+     *
+     * @author Jason Duong
+     */
+    @AfterEach
+    public void clearUser() {
+        if (user1 != null){//If user1 has been added to the DB
+            Database.deleteUserFromDB(user1.getUserID());//Deletes one of the newly added test users
+            user1 = null;
+        }
+        if (user2 != null){//If user2 has been added to the DB
+            Database.deleteUserFromDB(user2.getUserID());//Deletes one of the other newly added test users
+            user2 = null;
+        }
+    }
+
+
+
     /**
      * Tests if EmailVerificationSession.sendEmailOTP() correctly sends an OTP to the provided email
      *
@@ -21,10 +44,10 @@ public class TestEmailVerificationSession {
      */
     @Test
     public void sendEmailOTPSuccess() {
-        User user = RegisterUser.registerAccount("VALIDUSER", "omgverify300@gmail.com", "i_love_water");
+        user1 = RegisterUser.registerAccount("emailTest", "emailTest@example.com", "i_love_water!");
         EmailVerificationSession session = new EmailVerificationSession();
         try{
-            session.sendEmailOTP(user.getEmail());
+            session.sendEmailOTP(user1.getEmail());
             assert true;//Expected to not throw an exception
         } catch (RuntimeException e){
             assert false;//Not expected to catch an exception
@@ -56,12 +79,12 @@ public class TestEmailVerificationSession {
      */
     @Test
     public void validateOTPReturnsTrue() {
-        User user = RegisterUser.registerAccount("germanjoe", "omgverify300@gmail.com", "joe isn't really german");
+        user1 = RegisterUser.registerAccount("validateOTP", "validateTest@gmail.com", "password!!");
         EmailVerificationSession session = new EmailVerificationSession();
         try {
-            session.sendEmailOTP(user.getEmail());
+            session.sendEmailOTP(user1.getEmail());
             String correctOTP = session.getOTP();
-            assertTrue(session.validateOTP(correctOTP, "omgverify300@gmail.com"));//validateOTP() should return true because the OTP sent is the one it's looking for
+            assertTrue(session.validateOTP(correctOTP, "validateTest@gmail.com"));//validateOTP() should return true because the OTP sent is the one it's looking for
         } catch (RuntimeException e){
             assert false;//Not expected to catch an exception
         }
@@ -75,8 +98,8 @@ public class TestEmailVerificationSession {
     @Test
     public void validateOTPReturnsFalse() {
         EmailVerificationSession session = new EmailVerificationSession();
-        User user = RegisterUser.registerAccount("VALIDUSER", "omgverify300@gmail.com", "i_love_water");
-        session.sendEmailOTP(user.getEmail());
-        assertFalse(session.validateOTP("gibbyyyyy", "omgverify300@gmail.com"));//Threw in some input that is NOT supposed to be a valid OTP. validate.OTP() expected to return false
+        user2 = RegisterUser.registerAccount("badValidate", "badValidate@test.com", "invalid!!");
+        session.sendEmailOTP(user2.getEmail());
+        assertFalse(session.validateOTP("gibbyyyyy", "badValidate@test.com"));//Threw in some input that is NOT supposed to be a valid OTP. validate.OTP() expected to return false
     }
 }
