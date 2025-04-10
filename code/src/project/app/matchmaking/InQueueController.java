@@ -53,7 +53,7 @@ public class InQueueController extends ListeningWindowController {
 	 * Overrides parent connect method instead of using initialize
 	 */
 	@Override
-	protected void initialize() throws IOException {
+	protected void connect() throws IOException {
 		// Initialize queue timer
 		queueTimer = new Timeline(
 				new KeyFrame(Duration.seconds(1), e -> {

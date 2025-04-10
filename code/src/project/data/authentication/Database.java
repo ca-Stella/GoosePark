@@ -27,7 +27,7 @@ public class Database {
         // Use a service account
         try {
             if (FirebaseApp.getApps().isEmpty()) {  // Check if no FirebaseApp exists
-                File file = new File("code/resources/project/app/seng300-w25-db-firebase-adminsdk-fbsvc-b24bed2551.json");
+                File file = new File("code/resources/project/app/testing-seng300-firebase-adminsdk-fbsvc-9c97a9a1d7.json");
                 InputStream serviceAccount = new FileInputStream(file);
                 GoogleCredentials credentials = GoogleCredentials.fromStream(serviceAccount);
                 FirebaseOptions options = new FirebaseOptions.Builder()
@@ -305,7 +305,7 @@ public class Database {
 
                 ArrayList<String> historyList = (ArrayList<String>) resp.get("history");
                 for (String game : historyList) {
-                    String[] historySplit = game.split("|");
+                    String[] historySplit = game.split("\\|");
 
                     GameData.GameResult gameResult = null;
 
