@@ -54,8 +54,6 @@ public class ChallengeController extends ListeningWindowController implements Ob
     @FXML private Pane waitingPane;
     @FXML private VBox mainVBox;
 
-    private Timer updateTimer = new Timer();
-
     private MatchManager.GameType gameType;
     private ArrayList<HBox> matchingUserResults;
     private User selectedUser;
@@ -65,14 +63,6 @@ public class ChallengeController extends ListeningWindowController implements Ob
         super(stage, "challenge-player.fxml");
         this.gameType = gameType;
         matchingUserResults = new ArrayList<>();
-        updateTimer.scheduleAtFixedRate(new TimerTask() {
-            @Override
-            public void run() {
-                // TODO: if there are no players online, return to the game select menu
-                // preferably open a dialog box telling the user this before sending them back
-                Platform.runLater(() -> updatePlayerView());
-            }
-        }, 5000, 10000);
     }
 
     @Override
@@ -98,6 +88,7 @@ public class ChallengeController extends ListeningWindowController implements Ob
     void onSearched(KeyEvent event) {
         // regular expression matching code was adapted from:
         // https://www.w3schools.com/java/java_regex.asp
+        updatePlayerView();
         matchingUserResults = new ArrayList<>();
         Pattern pattern = Pattern.compile(".*("+searchProfileTextField.getText()+").*", Pattern.CASE_INSENSITIVE);
         for (User user : users) {
@@ -162,7 +153,6 @@ public class ChallengeController extends ListeningWindowController implements Ob
                     return;
                 }
             }
-            updateTimer.cancel();
             switchWindow(controller);
         }
     }
@@ -176,7 +166,6 @@ public class ChallengeController extends ListeningWindowController implements Ob
 
     @FXML
     void onBack(ActionEvent event) {
-        updateTimer.cancel();
         switchWindow(new GameSelectMenuController(getStage()));
     }
 
