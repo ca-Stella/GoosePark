@@ -536,7 +536,7 @@ public class Connect4Board extends AbstractBoard {
                 }
             }
         }
-
+        System.out.println();
     }
 
     public String printBoard(){
@@ -576,7 +576,11 @@ public class Connect4Board extends AbstractBoard {
             for (int row = size-1; row >=0; row--) {
 
                 if(helper[row][col].getChip() != ChipType.NONE && helper[row][col].getChip() != ChipType.GRAVITY){
+                    //check if it can actually move
+
+
                     int end_row = getDropRowGravity(row,col,true) - found;
+
                     //int end_row = getDropRow(row,col);
                     //ensure chips that will go against physics or outside of board are never animated
                     if(end_row <= 0){
@@ -699,10 +703,10 @@ public class Connect4Board extends AbstractBoard {
         }
         //when you know start and end.
         else {
-            //remove chip from starting location
-            getTile(str_row,str_col).setChip(ChipType.NONE,null);
+            //remove chip from starting location//TODO: this is teh problem
+            //getTile(str_row,str_col).setChip(ChipType.NONE,null);
             //ensure old location its visible even if null
-            getTile(str_row,str_col).getStackPane().getChildren().get(1).setVisible(true);
+            //getTile(str_row,str_col).getStackPane().getChildren().get(1).setVisible(true);
             //update Y starting position
             startX = Math.round(gridPane.getLayoutX()) + (long) tile_size * end_col;
             startY = Math.round(gridPane.getLayoutY()) + (long) tile_size * str_row;
@@ -724,7 +728,6 @@ public class Connect4Board extends AbstractBoard {
         TranslateTransition drop = new TranslateTransition(Duration.seconds(time), fallingChip);
         if (str_row == -1 && str_col == -1) {
             drop.setToY(tile_size + (end_row * tile_size));
-            System.out.println("OUCH");
         } else {
             drop.setToY(((end_row-str_row) * tile_size));
         }
@@ -733,8 +736,11 @@ public class Connect4Board extends AbstractBoard {
         drop.setOnFinished(e -> {
 
             TranslateTransition bounceUpwards = new TranslateTransition(Duration.seconds((time/4) ), fallingChip);
-
-            bounceUpwards.setToY(distance_2 - (distance_2 / ((end_row-str_row) * tile_size)-90));      // Ending Y position
+            double bounce_distance = distance_2 - (distance_2 / ((end_row-str_row) * tile_size)-90);
+            if((end_row-str_row) < 2){
+                bounce_distance = distance_2 - (distance_2 / ((end_row-str_row) * tile_size));
+            }
+            bounceUpwards.setToY(bounce_distance);      // Ending Y position
             bounceUpwards.setCycleCount(2);  // Run only once
             bounceUpwards.setAutoReverse(true);  // No reverse motion
 
@@ -858,6 +864,21 @@ public class Connect4Board extends AbstractBoard {
         return -1;
     }
 
+    private int findHighestGravityChip(int col) {
+        int topmostGravity = -1;
+
+        //find the highest gravity chip in the column
+        for (int row = ROWS - 1; row >= 0; row--) {
+            ChipType chip = board[row][col].getChip();
+
+            if (chip == ChipType.GRAVITY) {
+                //get highest most grav chip
+                topmostGravity = row;
+            }
+        }
+        return topmostGravity;
+    }
+
     public int getDropRowGravity(int starting_row,int col,boolean ignoreInvisible) {
         int topmostGravity = -1;
 
@@ -865,7 +886,7 @@ public class Connect4Board extends AbstractBoard {
         for (int row = ROWS - 1; row >= 0; row--) {
             ChipType chip = board[row][col].getChip();
 
-            if (chip == ChipType.GRAVITY ) {
+            if (chip == ChipType.GRAVITY) {
                 //get highest most grav chip
                 topmostGravity = row;
             }
@@ -874,7 +895,11 @@ public class Connect4Board extends AbstractBoard {
         // at least one grav chip in column
         if ((topmostGravity != -1 ) && (starting_row < topmostGravity)) {
             for (int above = topmostGravity - 1; above >= 0; above--) {
-                if (board[above][col].isEmpty()) {
+                ChipType chip = board[above][col].getChip();
+                if (chip == ChipType.NONE || chip == ChipType.HOLLOW ) {
+                    return above;
+                }
+                if (ignoreInvisible && !board[above][col].getStackPane().getChildren().get(1).isVisible()) {
                     return above;
                 }
             }

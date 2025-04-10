@@ -276,12 +276,17 @@ public class Connect4Controller extends AbstractGameController {
         }
 
         switch (game.getGameEndState()) {
-            case WIN, LOSE -> {
+            case WIN -> {
                 //if this check is not from an unpacked move then we can end game.
                 if (!isUnpacked) {
                     endGame(u);
                 }
                 setUI(false);
+            }
+            case LOSE -> {
+
+                setUI(false);
+
             }
             case TIE -> {
                 setUI(false);
