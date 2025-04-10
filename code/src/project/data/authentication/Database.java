@@ -201,13 +201,13 @@ public class Database {
                 user.setElo(MatchManager.GameType.TIC_TAC_TOE, Math.toIntExact((long)resp.get("TTT_elo")));
                 user.setLoginStatus((boolean)resp.get("isLoggedin"));
                 switch ((String)resp.get("currentAvatar")){
-                    case "GOOSE_TOKEN_BLUE": user.setProfileAvatar(ProfileAvatar.GOOSE_TOKEN_BLUE);
-                    case "GOOSE_KNIFE": user.setProfileAvatar(ProfileAvatar.GOOSE_KNIFE);
-                    case "GOOSE_GLASSES": user.setProfileAvatar(ProfileAvatar.GOOSE_GLASSES);
-                    case "BLUSHY": user.setProfileAvatar(ProfileAvatar.BLUSHY);
-                    case "BENT_NECK_GOOSE_BLUSH": user.setProfileAvatar(ProfileAvatar.BENT_NECK_GOOSE_BLUSH);
-                    case "BENT_NECK_GOOSE": user.setProfileAvatar(ProfileAvatar.BENT_NECK_GOOSE);
-                    default: user.setProfileAvatar(ProfileAvatar.GOOSE_TOKEN_BLUE);
+                    case "GOOSE_TOKEN_BLUE"-> user.setProfileAvatar(ProfileAvatar.GOOSE_TOKEN_BLUE);
+                    case "GOOSE_KNIFE"-> user.setProfileAvatar(ProfileAvatar.GOOSE_KNIFE);
+                    case "GOOSE_GLASSES"-> user.setProfileAvatar(ProfileAvatar.GOOSE_GLASSES);
+                    case "BLUSHY"-> user.setProfileAvatar(ProfileAvatar.BLUSHY);
+                    case "BENT_NECK_GOOSE_BLUSH"-> user.setProfileAvatar(ProfileAvatar.BENT_NECK_GOOSE_BLUSH);
+                    case "BENT_NECK_GOOSE"-> user.setProfileAvatar(ProfileAvatar.BENT_NECK_GOOSE);
+                    default-> user.setProfileAvatar(ProfileAvatar.GOOSE_TOKEN_BLUE);
                 }
                 user.setNumberOfLoginAttempts(((Long) resp.get("numberOfLoginAttempts")).intValue());
 
@@ -298,6 +298,101 @@ public class Database {
                 user.setElo(MatchManager.GameType.TIC_TAC_TOE, ((Long) resp.get("TTT_elo")).intValue());
                 user.setLoginStatus((boolean)resp.get("isLoggedin"));
                 switch ((String)resp.get("currentAvatar")){
+                    case "GOOSE_KNIFE" -> user.setProfileAvatar(ProfileAvatar.GOOSE_KNIFE);
+                    case "GOOSE_GLASSES" -> user.setProfileAvatar(ProfileAvatar.GOOSE_GLASSES);
+                    case "BLUSHY" -> user.setProfileAvatar(ProfileAvatar.BLUSHY);
+                    case "BENT_NECK_GOOSE_BLUSH" -> user.setProfileAvatar(ProfileAvatar.BENT_NECK_GOOSE_BLUSH);
+                    case "BENT_NECK_GOOSE" -> user.setProfileAvatar(ProfileAvatar.BENT_NECK_GOOSE);
+                    default -> user.setProfileAvatar(ProfileAvatar.GOOSE_TOKEN_BLUE);
+                }
+                user.setNumberOfLoginAttempts(((Long) resp.get("numberOfLoginAttempts")).intValue());
+
+                ArrayList<String> historyList = (ArrayList<String>) resp.get("history");
+                for (String game : historyList) {
+                    String[] historySplit = game.split("\\|");
+
+                    GameData.GameResult gameResult = switch (historySplit[1]) {
+                        case "W" -> GameData.GameResult.WIN;
+                        case "L" -> GameData.GameResult.DEFEAT;
+                        case "D" -> GameData.GameResult.DRAW;
+                        default -> null;
+                    };
+
+                    GameData gameData = new GameData(gameResult, historySplit[0], Integer.parseInt(historySplit[2]),
+                            historySplit[3]);
+
+                    user.setGameHistory(gameData);
+                }
+
+                ArrayList<String> friendsList = (ArrayList<String>) resp.get("friends");
+                for (String friendID : friendsList) {
+                    user.addFriend(friendID);
+                }
+
+                ArrayList<String> pendingFriendsList = (ArrayList<String>) resp.get("pendingFriendRequests");
+                for (String friendID : pendingFriendsList) {
+                    user.addFriendRequest(friendID);
+                }
+
+                return user;
+
+            } else {
+                System.out.println("That user does not exist!");
+                return null;
+            }
+        } catch (Exception e) {
+            System.out.println("readUserFromDBWithEmail " + e);
+            return null;
+        }
+
+    }
+
+    /**
+     * Looks up user in the database. Takes in the email as param. The method then makes a request to the DB using the
+     * username and then the DB returns the rest of the attributes that the user should have. With the information from
+     * the DB a new user object is made and returned.
+     *
+     * @param username The email of the user to read from the DB
+     * @return A new user object with new information from the DB
+     * */
+    public static User readUserFromDBWithUsername(String username) {
+        try {
+            db = initDB();
+
+            if (username == null || username.trim().isEmpty()) {
+                System.out.println("Username is null or empty.");
+                return null;
+            }
+
+            ApiFuture<QuerySnapshot> future = db.collection(DB_NAME)
+                    .whereEqualTo("user_name", username)
+                    .get();
+
+            List<QueryDocumentSnapshot> documents = future.get().getDocuments();
+
+            if (documents.size() == 0) {
+                System.out.println("No user found with this username.");
+                return null;
+            } else if (documents.size() > 1) {
+                System.out.println("Multiple users found with this username.");
+                return null;
+            }
+
+            DocumentSnapshot document = documents.get(0);
+            String userID = document.getId();
+
+            if (document.exists()) {
+                Map<String, Object> resp = document.getData();
+
+                User user = new User((String)resp.get("user_name"), (String)resp.get("email"), (String)resp.get("password"),
+                        (String)userID);
+
+                user.setNumberOfLoginAttempts(((Long) resp.get("numberOfLoginAttempts")).intValue());
+                user.setElo(MatchManager.GameType.CHESS, ((Long) resp.get("CHE_elo")).intValue());
+                user.setElo(MatchManager.GameType.CONNECT4, ((Long) resp.get("CT4_elo")).intValue());
+                user.setElo(MatchManager.GameType.TIC_TAC_TOE, ((Long) resp.get("TTT_elo")).intValue());
+                user.setLoginStatus((boolean)resp.get("isLoggedin"));
+                switch ((String)resp.get("currentAvatar")){
                     case "GOOSE_TOKEN_BLUE": user.setProfileAvatar(ProfileAvatar.GOOSE_TOKEN_BLUE);
                     case "GOOSE_KNIFE": user.setProfileAvatar(ProfileAvatar.GOOSE_KNIFE);
                     case "GOOSE_GLASSES": user.setProfileAvatar(ProfileAvatar.GOOSE_GLASSES);
@@ -346,7 +441,7 @@ public class Database {
                 return null;
             }
         } catch (Exception e) {
-            System.out.println("readUserFromDBWithEmail " + e);
+            System.out.println("readUserFromDBWithUsername " + e);
             return null;
         }
 
@@ -360,26 +455,78 @@ public class Database {
     public static ArrayList<User> readAllUsersFromDB() {
         try {
             db = initDB();
-
             ArrayList<User> listToReturn = new ArrayList<>();
 
-            // asynchronously retrieve all documents
             ApiFuture<QuerySnapshot> future = db.collection(DB_NAME).get();
-
-            // gets all documents in collection
             List<QueryDocumentSnapshot> documents = future.get().getDocuments();
 
-            // adds all users in DB to a list to return
-            for (QueryDocumentSnapshot document : documents) {
-                listToReturn.add(readUserFromDBWithUID(document.getId()));
+            for (QueryDocumentSnapshot doc : documents) {
+                Map<String, Object> resp = doc.getData();
+                String userID = doc.getId();
+
+                User user = new User((String)resp.get("user_name"), (String)resp.get("email"), (String)resp.get("password"),
+                        userID);
+
+                user.setAccountLockedStatus((boolean)resp.get("locked_out"));
+                user.setElo(MatchManager.GameType.CHESS, Math.toIntExact((long)resp.get("CHE_elo")));
+                user.setElo(MatchManager.GameType.CONNECT4, Math.toIntExact((long)resp.get("CT4_elo")));
+                user.setElo(MatchManager.GameType.TIC_TAC_TOE, Math.toIntExact((long)resp.get("TTT_elo")));
+                user.setLoginStatus((boolean)resp.get("isLoggedin"));
+
+                switch ((String)resp.get("currentAvatar")){
+                    case "GOOSE_TOKEN_BLUE" -> user.setProfileAvatar(ProfileAvatar.GOOSE_TOKEN_BLUE);
+                    case "GOOSE_KNIFE" -> user.setProfileAvatar(ProfileAvatar.GOOSE_KNIFE);
+                    case "GOOSE_GLASSES" -> user.setProfileAvatar(ProfileAvatar.GOOSE_GLASSES);
+                    case "BLUSHY" -> user.setProfileAvatar(ProfileAvatar.BLUSHY);
+                    case "BENT_NECK_GOOSE_BLUSH" -> user.setProfileAvatar(ProfileAvatar.BENT_NECK_GOOSE_BLUSH);
+                    case "BENT_NECK_GOOSE" -> user.setProfileAvatar(ProfileAvatar.BENT_NECK_GOOSE);
+                    default -> user.setProfileAvatar(ProfileAvatar.GOOSE_TOKEN_BLUE);
+                }
+
+                user.setNumberOfLoginAttempts(((Long) resp.get("numberOfLoginAttempts")).intValue());
+
+                ArrayList<String> historyList = (ArrayList<String>) resp.get("history");
+                if (historyList != null) {
+                    for (String game : historyList) {
+                        String[] historySplit = game.split("\\|");
+                        GameData.GameResult gameResult = switch (historySplit[1]) {
+                            case "W" -> GameData.GameResult.WIN;
+                            case "L" -> GameData.GameResult.DEFEAT;
+                            case "D" -> GameData.GameResult.DRAW;
+                            default -> null;
+                        };
+                        GameData gameData = new GameData(gameResult, historySplit[0], Integer.parseInt(historySplit[2]),
+                                historySplit[3]);
+                        user.setGameHistory(gameData);
+                    }
+                }
+
+                ArrayList<String> friendsList = (ArrayList<String>) resp.get("friends");
+                if (friendsList != null) {
+                    for (String friendID : friendsList) {
+                        user.addFriend(friendID);
+                    }
+                }
+
+                ArrayList<String> pendingFriendsList = (ArrayList<String>) resp.get("pendingFriendRequests");
+                if (pendingFriendsList != null) {
+                    for (String friendID : pendingFriendsList) {
+                        user.addFriendRequest(friendID);
+                    }
+                }
+
+                listToReturn.add(user);
             }
 
             return listToReturn;
+
         } catch (Exception e) {
             System.out.println("readAllUsersFromDB " + e);
             return null;
         }
     }
+
+
 
     /**
      * Looks up user in the database. Takes in a User object as param, the user to be editted on the DB. The method then

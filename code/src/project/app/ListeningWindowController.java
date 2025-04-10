@@ -2,14 +2,14 @@ package project.app;
 
 import javafx.stage.Stage;
 import project.app.matchmaking.AcceptChallengeDialog;
+import project.app.matchmaking.ChallengeController;
 import project.app.matchmaking.ChallengePlayerController;
-import project.data.authentication.Database;
-import project.data.matchmaking.MatchManager;
 import project.net.Client;
 import project.net.Message;
 import project.net.MessageType;
 import project.net.Observer;
 
+import java.io.IOException;
 import java.util.Optional;
 
 /**

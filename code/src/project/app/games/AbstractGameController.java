@@ -63,7 +63,6 @@ public abstract class AbstractGameController extends ListeningWindowController {
 	/**
 	 * Attempts to load the game FXML, connect the controller and attach it to the base window.
 	 * As well as insert an instance of Chat into the window.
-	 * @throws IOException if there is an error loading any FXML file.
 	 */
 	@Override
 	protected void connect() throws IOException {
@@ -83,9 +82,10 @@ public abstract class AbstractGameController extends ListeningWindowController {
 	}
 
 	/**
-	 * Idk
+	 * If the child class needs to connect components this method should be overridden
+	 * Intializes extra components after the parent controller has been loaded.
 	 */
-	protected void initialize(){}
+	protected abstract void initialize();
 
 	/**
 	 * Listening for a GameData object indicating that the match has ended.
@@ -107,6 +107,9 @@ public abstract class AbstractGameController extends ListeningWindowController {
 	 * @param winner The user that has won the game, null if there is a tie.
 	 */
 	protected void endGame(User winner)  {
+		if (winner == null){
+			Client.endGame(match.getGameID(), null);
+		}
 		Client.endGame(match.getGameID(), winner.getUserID());
 	}
 
