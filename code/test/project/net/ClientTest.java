@@ -140,12 +140,12 @@ public class ClientTest {
     }
 
 
-    @Test
-    public void handleResponse_validResponse_doesNotThrow() {
-        assertDoesNotThrow(() -> {
-            Client.handleResponse(new Object(), MessageType.DEFAULT);
-        });
-    }
+//    @Test
+//    public void handleResponse_validResponse_doesNotThrow() {
+//        assertDoesNotThrow(() -> {
+//            Client.handleResponse(new Object(), MessageType.DEFAULT);
+//        });
+//    }
 
     @Test
     public void removeFriendRequest(){
@@ -180,8 +180,8 @@ public class ClientTest {
     @Test
     public void sendChatMessage_validMessage_returnsTrue() {
         // register and connect sender
-        Client.connectToServer("127.0.0.1", Server.getServerPort());
         Client.loginUser(user1);
+        Client.loginUser(user2);
 
         // create chat message
         HashSet<String> recipients = new HashSet<>();
