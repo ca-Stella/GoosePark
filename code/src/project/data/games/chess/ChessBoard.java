@@ -49,7 +49,7 @@ public class ChessBoard extends AbstractBoard {
 
     }
 
-    protected boolean whitePlayer; // if the player is white
+    public boolean whitePlayer; // if the player is white
     private boolean moveEnabled = false; // if a piece is selected
     public Piece selectedPiece; // the piece that is selected
     public boolean whiteTurn = true; // if it is white's turn
@@ -619,15 +619,15 @@ public class ChessBoard extends AbstractBoard {
 
 
 
-    public ChessMove flipMove(ChessMove move) {
-        // when we receive a move, since both players will have their colour at the bottom we need to flip the coordinates
-        // this will ensure the "opponents" pieces will move from the top down
-        int flippedStartX = 7 - move.startX;
-        int flippedStartY = 7 - move.startY;
-        int flippedEndX = 7 - move.endX;
-        int flippedEndY = 7 - move.endY;
-        return new ChessMove(flippedStartX, flippedStartY, flippedEndX, flippedEndY, move.check, move.promotion, move.promotionType);
-    }
+//    public ChessMove flipMove(ChessMove move) {
+//        // when we receive a move, since both players will have their colour at the bottom we need to flip the coordinates
+//        // this will ensure the "opponents" pieces will move from the top down
+//        int flippedStartX = 7 - move.startX;
+//        int flippedStartY = 7 - move.startY;
+//        int flippedEndX = 7 - move.endX;
+//        int flippedEndY = 7 - move.endY;
+//        return new ChessMove(flippedStartX, flippedStartY, flippedEndX, flippedEndY, move.check, move.promotion, move.promotionType);
+//    }
 
     public void updateHighlightingAfterMove(Boolean check) {
         if(check){

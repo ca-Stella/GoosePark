@@ -63,16 +63,19 @@ public class TestPiece {
         return grid;
     }
 
-    @BeforeAll
-    public static void initJFX() throws InterruptedException {
-        // Only run Platform.startup once.
-        final CountDownLatch latch = new CountDownLatch(1);
-        Platform.startup(() -> {
-            // no-op
-            latch.countDown();
-        });
-        latch.await();
-    }
+//    @BeforeAll
+//    public static void initJFX() throws InterruptedException {
+//        // Only run Platform.startup once.
+//        if (Platform.isFxApplicationThread()) {
+//            return; // JavaFX is already initialized
+//        }
+//        final CountDownLatch latch = new CountDownLatch(1);
+//        Platform.startup(() -> {
+//            // no-op
+//            latch.countDown();
+//        });
+//        latch.await();
+//    }
 
     @BeforeEach
     public void setUp() throws Exception {
@@ -606,6 +609,8 @@ public class TestPiece {
         pawn.setEnPassant(true);
         assertTrue(pawn.getEnPassant());
     }
+
+
 
 }
 

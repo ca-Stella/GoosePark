@@ -5,6 +5,8 @@ import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.input.MouseButton;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.RowConstraints;
@@ -61,6 +63,9 @@ public class TestChessBoard{
     @BeforeAll
     public static void initJFX() throws InterruptedException {
         // Only run Platform.startup once.
+        if (Platform.isFxApplicationThread()) {
+            return; // JavaFX is already initialized
+        }
         final CountDownLatch latch = new CountDownLatch(1);
         Platform.startup(() -> {
             // no-op
@@ -96,27 +101,70 @@ public class TestChessBoard{
     }
 
     @Test
-    public void testInitializePieces() {
-        // test board is empty
-        try {
-            ChessBoard b = quickSetUp();
-            for (int i = 0; i < 8; i++) {
-                for (int j = 0; j < 8; j++) {
-                    Assertions.assertNull(b.getBoard().get(i).get(j).getPiece());
-                }
-            }
-        } catch (Exception e) {
-            Assertions.fail("initializePieces empty board test failed");
-        }
-        // test board has pieces
-        try {
-            Piece piece = new Rook(true, 0, 0);
-            ChessBoard b = quickSetUp(piece);
-            Assertions.assertNotNull(b.getBoard().get(0).get(0).getPiece());
-        } catch (Exception e) {
-            Assertions.fail("initializePieces piece test failed");
+    public void testInitializePieces() throws Exception {
+        // test initialize pieces
+        ChessBoard b = quickSetUp();
+        b.initializePieces();
+        // test that all pieces are initialized
+        for(int i = 0; i < 8; i++){
+            Assertions.assertNotEquals(null, b.getBoard().get(1).get(i).getPiece());
+            Assertions.assertNotEquals(null, b.getBoard().get(6).get(i).getPiece());
+            Assertions.assertNotEquals(null, b.getBoard().get(0).get(i).getPiece());
+            Assertions.assertNotEquals(null, b.getBoard().get(7).get(i).getPiece());
         }
 
+
+    }
+
+    @Test
+    public void testMouseClickEvent() throws Exception {
+        // Set up the board with a piece
+        Piece pawn = new Pawn(true, 6, 0);
+        ChessBoard b = quickSetUp(pawn);
+
+        // Get the tile where the pawn is located
+        ChessTile tile = b.getBoard().get(6).get(0);
+
+        // Get the tile where we want to move the pawn
+        ChessTile targetTile = b.getBoard().get(5).get(0);
+
+        // Create a CountDownLatch to wait for UI updates
+        CountDownLatch latch = new CountDownLatch(2);
+
+        // Fire the event on the tile to select the piece
+        Platform.runLater(() -> {
+            tile.fireEvent(new MouseEvent(
+                    MouseEvent.MOUSE_CLICKED,
+                    0, 0, 0, 0,
+                    MouseButton.PRIMARY,
+                    1,
+                    true, true, true, true,
+                    true, true, true, true,
+                    true, true, null
+            ));
+            latch.countDown();
+        });
+
+        // Fire the event on the target tile to move the piece
+        Platform.runLater(() -> {
+            targetTile.fireEvent(new MouseEvent(
+                    MouseEvent.MOUSE_CLICKED,
+                    0, 0, 0, 0,
+                    MouseButton.PRIMARY,
+                    1,
+                    true, true, true, true,
+                    true, true, true, true,
+                    true, true, null
+            ));
+            latch.countDown();
+        });
+
+        // Wait for the events to complete
+        latch.await();
+
+        //check if the pawn is now in the target tile
+        Assertions.assertNotNull(targetTile.getPiece());
+        Assertions.assertEquals(targetTile.getPiece(), pawn);
     }
 
     @Test
@@ -218,6 +266,55 @@ public class TestChessBoard{
 
 
     }
+
+    @Test void receiveMoveCapture() throws Exception {
+        // test receive move capture
+        Piece pawn = new Pawn(true, 0, 0);
+        Piece pawn2 = new Pawn(false, 1, 1);
+        ChessBoard b = quickSetUp(pawn, pawn2);
+        ChessBoard.ChessMove move = new ChessBoard.ChessMove(0,0,1,1,true,false,PieceType.PAWN);
+        b.flipBoard(); // simulates white player making move
+        b.receiveMove(move); // black player receives move
+        b.flipBoard(); // simulates black moving so now it is back to whites turn
+        Assertions.assertNotNull(b.getBoard().get(1).get(1).getPiece());
+        Assertions.assertEquals(b.capturedBlackPieces.get(0), pawn2);
+    }
+
+
+    @Test void receiveMovePromotion() throws Exception {
+        // test receive move promotion
+        Piece pawn = new Pawn(true, 1, 0);
+        ChessBoard b = quickSetUp(pawn);
+        ChessBoard.ChessMove move = new ChessBoard.ChessMove(1,0,0,0,false,true,PieceType.QUEEN);
+        b.flipBoard(); // simulates white player making move
+        b.receiveMove(move); // black player receives move
+        b.flipBoard(); // simulates black moving so now it is back to whites turn
+        //check that the pawn is now a queen in correct location
+        Assertions.assertNotNull(b.getBoard().get(0).get(0).getPiece());
+        Assertions.assertEquals(b.getBoard().get(0).get(0).getPiece().getType(), PieceType.QUEEN);
+    }
+
+    @Test void testUpdateHighlight() throws Exception {
+        // test update highlight
+        Piece king = new King(true, 0, 0);
+        ChessBoard b = quickSetUp(king);
+        // add king to white pieces
+        b.whitePieces.add(king);
+        b.updateHighlightingAfterMove(true);
+        Assertions.assertNotNull(b.getBoard().get(0).get(0).overlay);
+    }
+
+    @Test void testUpdateHighlightBlackKing() throws Exception {
+        // test update highlight
+        Piece king = new King(false, 0, 0);
+        ChessBoard b = quickSetUp(king);
+        // add king to black pieces
+        b.blackPieces.add(king);
+        b.whitePlayer = false;
+        b.updateHighlightingAfterMove(true);
+        Assertions.assertNotNull(b.getBoard().get(0).get(0).overlay);
+    }
+
     @Test void gamblePawnFalse() throws Exception {
         Piece pawn = new Pawn(true, 0, 0);
         ChessBoard b = quickSetUp(pawn);
@@ -232,5 +329,7 @@ public class TestChessBoard{
         chessGameLogic = new ChessGameLogic(b, 1.0);
         b.gamblePawn(pawn);
     }
+
+
 
 }

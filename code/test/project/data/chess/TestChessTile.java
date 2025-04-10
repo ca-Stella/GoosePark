@@ -24,16 +24,19 @@ public class TestChessTile {
     Button gamblePawn;
     Label counter;
 
-    @BeforeAll
-    public static void initJFX() throws InterruptedException {
-        // Only run Platform.startup once.
-        final CountDownLatch latch = new CountDownLatch(1);
-        Platform.startup(() -> {
-            // no-op
-            latch.countDown();
-        });
-        latch.await();
-    }
+//    @BeforeAll
+//    public static void initJFX() throws InterruptedException {
+//        // Only run Platform.startup once.
+//        if (Platform.isFxApplicationThread()) {
+//            return; // JavaFX is already initialized
+//        }
+//        final CountDownLatch latch = new CountDownLatch(1);
+//        Platform.startup(() -> {
+//            // no-op
+//            latch.countDown();
+//        });
+//        latch.await();
+//    }
     public ChessBoard quickSetUp(Piece ... pieces) throws Exception {
         grid = create8x8GridPane();
         topGrid = create8x8GridPane();
@@ -148,4 +151,6 @@ public class TestChessTile {
         //check if the piece is incorrect
         Assertions.assertNotEquals(new Pawn(true, 2, 2), tile.getPiece());
     }
+
+
 }

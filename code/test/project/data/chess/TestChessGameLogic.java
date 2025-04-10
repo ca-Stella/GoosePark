@@ -78,16 +78,20 @@ public class TestChessGameLogic {
     public void tearDown() throws Exception {
     }
 
-    @BeforeAll
-    public static void initJFX() throws InterruptedException {
-        // Only run Platform.startup once.
-        final CountDownLatch latch = new CountDownLatch(1);
-        Platform.startup(() -> {
-            // no-op
-            latch.countDown();
-        });
-        latch.await();
-    }
+//    @BeforeAll
+//    public static void initJFX() throws InterruptedException {
+//        // Only run Platform.startup once.
+//        //check if toolkit is already initialized
+//        if (Platform.isFxApplicationThread()) {
+//            return; // JavaFX is already initialized
+//        }
+//        final CountDownLatch latch = new CountDownLatch(1);
+//        Platform.startup(() -> {
+//            // no-op
+//            latch.countDown();
+//        });
+//        latch.await();
+//    }
 
     @Test
     public void checkForCheckWhiteKing() throws Exception {
@@ -224,4 +228,7 @@ public class TestChessGameLogic {
         // test capture is on a piece of the same color
         Assertions.assertFalse(chessGameLogic.checkForCapture(3, 3, pawn, b));
     }
+
+
+
 }
