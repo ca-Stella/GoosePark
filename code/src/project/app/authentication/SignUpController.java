@@ -90,7 +90,7 @@ public class SignUpController extends AbstractController {
 			//TODO by GUI team: modify loginRegister as needed here (font type, font size, font color, etc)
 
 			//-------------------------------------------------------------------------------------
-		} else {
+		} else if(password.equals(passwordField2.getText())) {
 			if (!captchaComplete) { // Checks if the CAPTCHA has been complete once for this instance of registration
 
 				//If not, creates a new CAPTCHA dialog and wait
@@ -106,32 +106,36 @@ public class SignUpController extends AbstractController {
 					}
 				}
 			}
-		if(captchaComplete) { // If the CAPTCHA has been complete try to register the user
-			try {
-				statusRegister.setText("Loading..."); // Set text to loading (in case of slow database calls)
-				statusRegister.setVisible(true);
+			if (captchaComplete) { // If the CAPTCHA has been complete try to register the user
+				try {
+					statusRegister.setText("Loading..."); // Set text to loading (in case of slow database calls)
+					statusRegister.setVisible(true);
 
-				user = RegisterUser.registerAccount(username, email, password); // Try to register user
-				// If registration successful, send to Log in screen with success message
-				loginWithStatus("Account successfully created.");
+					user = RegisterUser.registerAccount(username, email, password); // Try to register user
+					// If registration successful, send to Log in screen with success message
+					loginWithStatus("Account successfully created.");
 
-			} catch (InvalidEmailException e) { // If the email is not formatted correctly
-				statusRegister.setText("Email not recognized. Please try again."); // display proper error
-				statusRegister.setVisible(true);
-			} catch (EmailIsTakenException e) { // If the email is already in the DB
-				// display error message to user
-				statusRegister.setText("This email is already associated with an account. Try logging in.");
-				statusRegister.setVisible(true);
-			} catch (UsernameIsInDatabaseException e) { // If the username is taken (in DB)
-				// display error message to user
-				statusRegister.setText("This username is taken.");
-				statusRegister.setVisible(true);
-			} catch (InvalidUsernameException | InvalidPasswordException e) {
-				// Check if the username is invalid or password is invalid, and display the error, along with a
-				// specific message
-				statusRegister.setText(e.getMessage());
-				statusRegister.setVisible(true);
+				} catch (InvalidEmailException e) { // If the email is not formatted correctly
+					statusRegister.setText("Email not recognized. Please try again."); // display proper error
+					statusRegister.setVisible(true);
+				} catch (EmailIsTakenException e) { // If the email is already in the DB
+					// display error message to user
+					statusRegister.setText("This email is already associated with an account. Try logging in.");
+					statusRegister.setVisible(true);
+				} catch (UsernameIsInDatabaseException e) { // If the username is taken (in DB)
+					// display error message to user
+					statusRegister.setText("This username is taken.");
+					statusRegister.setVisible(true);
+				} catch (InvalidUsernameException | InvalidPasswordException e) {
+					// Check if the username is invalid or password is invalid, and display the error, along with a
+					// specific message
+					statusRegister.setText(e.getMessage());
+					statusRegister.setVisible(true);
+				}
 			}
+		}else{
+			statusRegister.setText("Passwords do not match!");
+			statusRegister.setVisible(true);
 		}
 
 
@@ -142,13 +146,13 @@ public class SignUpController extends AbstractController {
 				return;
 			}
 
-			statusRegister.setText(" ");
 
 			// send the user back to the login screen
 			// we could also send them straight to the main menu but would have to set the client user at this point
-		}
+
 
 	}
+
 
 
 
