@@ -62,7 +62,7 @@ public class MatchManagerTest {
      */
     @Test
     void getActiveMatchesTest_notEmpty() throws Match.GameIDExistsException {
-        String gameID = testMatchManager.createMatch(CHESS, player1, player2);
+        testMatchManager.createMatch(CHESS, player1, player2);
         assertNotNull(testMatchManager.getActiveMatches().get(0));
     }
 
@@ -72,7 +72,7 @@ public class MatchManagerTest {
      */
     @Test
     void getActiveMatchesTest2() throws Match.GameIDExistsException {
-        String gameID = testMatchManager.createMatch(CHESS, player1, player2);
+        testMatchManager.createMatch(CHESS, player1, player2);
         assertTrue(testMatchManager.getActiveMatches(TIC_TAC_TOE).isEmpty());
         assertNotNull(testMatchManager.getActiveMatches(CHESS).get(0));
     }
@@ -83,12 +83,12 @@ public class MatchManagerTest {
      */
     @Test
     void getActiveMatchesTest3() throws Match.GameIDExistsException {
-        String gameID = testMatchManager.createMatch(CHESS, player1, player2);
-        String gameID2 = testMatchManager.createMatch(CONNECT4, player1, player2);
+        testMatchManager.createMatch(CHESS, player1, player2);
+        testMatchManager.createMatch(CONNECT4, player1, player2);
         assertTrue(testMatchManager.getActiveMatches(TIC_TAC_TOE).isEmpty());
         assertNotNull(testMatchManager.getActiveMatches(CHESS).get(0));
         assertNotNull(testMatchManager.getActiveMatches(CONNECT4).get(0));
-        String gameID3 = testMatchManager.createMatch(TIC_TAC_TOE, player1, player2);
+        testMatchManager.createMatch(TIC_TAC_TOE, player1, player2);
         assertNotNull(testMatchManager.getActiveMatches(CONNECT4).get(0));
     }
 
@@ -98,10 +98,10 @@ public class MatchManagerTest {
      */
     @Test
     void getActiveMatchesTest4() throws Match.GameIDExistsException {
-        String gameID1 = testMatchManager.createMatch(CHESS, player1, player2);
-        String gameID2 = testMatchManager.createMatch(CHESS, player1, player2);
-        String gameID4 = testMatchManager.createMatch(TIC_TAC_TOE, player1, player2);
-        String gameID3 = testMatchManager.createMatch(CHESS, player1, player2);
+        testMatchManager.createMatch(CHESS, player1, player2);
+        testMatchManager.createMatch(CHESS, player1, player2);
+        testMatchManager.createMatch(TIC_TAC_TOE, player1, player2);
+        testMatchManager.createMatch(CHESS, player1, player2);
         int counter = 0;
         ArrayList<Match> testMatchListChess = testMatchManager.getActiveMatches(CHESS);
         for(Match match : testMatchListChess){
@@ -119,10 +119,10 @@ public class MatchManagerTest {
      */
     @Test
     void getActiveMatchesTest5() throws Match.GameIDExistsException {
-        String gameID1 = testMatchManager.createMatch(CHESS, player1, player2);
-        String gameID2 = testMatchManager.createMatch(CONNECT4, player1, player2);
-        String gameID4 = testMatchManager.createMatch(TIC_TAC_TOE, player1, player2);
-        String gameID3 = testMatchManager.createMatch(CHESS, player1, player2);
+        testMatchManager.createMatch(CHESS, player1, player2);
+        testMatchManager.createMatch(CONNECT4, player1, player2);
+        testMatchManager.createMatch(TIC_TAC_TOE, player1, player2);
+        testMatchManager.createMatch(CHESS, player1, player2);
         int counter = 0;
         ArrayList<Match> testMatchListChess = testMatchManager.getActiveMatches();
         for(Match match : testMatchListChess){
@@ -151,10 +151,10 @@ public class MatchManagerTest {
      * Tests that a match cannot be created with 2 of the same player
      */
     @Test
-    void createMatchTest_inValidInput1() throws Match.GameIDExistsException {
+    void createMatchTest_inValidInput1() {
 
         Exception exception = assertThrows(NullPointerException.class, () ->{
-            String gameID = testMatchManager.createMatch(CHESS, player1, player1);
+            testMatchManager.createMatch(CHESS, player1, player1);
         });
 
         assertEquals("Parameters cannot be null or equal", exception.getMessage());
@@ -294,7 +294,7 @@ public class MatchManagerTest {
     @Test
     void generateGameIDTest_3() throws Match.GameIDExistsException, Match.InvalidStateException {
         String gameID1 = testMatchManager.createMatch(CHESS, player1, player2);
-        String gameID2 = testMatchManager.createMatch(CHESS, player1, player2);
+        testMatchManager.createMatch(CHESS, player1, player2);
         String gameID3 = testMatchManager.createMatch(CHESS, player1, player2);
         testMatchManager.getMatch(gameID1).setState(IN_PROGRESS);
         testMatchManager.getMatch(gameID1).setState(COMPLETE);
@@ -313,7 +313,7 @@ public class MatchManagerTest {
      */
     @Test
     void getOpponentUserIDTest_valid1() throws Match.GameIDExistsException {
-        String gameID1 = testMatchManager.createMatch(CHESS, player1, player2);
+        testMatchManager.createMatch(CHESS, player1, player2);
         String oppID = testMatchManager.getOpponentUserID("userID0");
         assertEquals(oppID, "userID1");
     }
@@ -348,7 +348,7 @@ public class MatchManagerTest {
      * Tests that the getOpponentUserID method returns null after the match with the target player has been removed.
      */
     @Test
-    void getOpponentUserIDTest_invalid2() throws Match.GameIDExistsException {
+    void getOpponentUserIDTest_invalid2() {
         String oppID = testMatchManager.getOpponentUserID("userID0");
         assertNull(oppID);
     }
@@ -420,7 +420,7 @@ public class MatchManagerTest {
     @Test
     void getChessGameCounterTest() throws Match.GameIDExistsException {
         assertEquals(testMatchManager.getChessGameCounter(), 0);
-        String gameID1 = testMatchManager.createMatch(CHESS, player1, player2);
+        testMatchManager.createMatch(CHESS, player1, player2);
         assertEquals(testMatchManager.getChessGameCounter(), 1);
     }
 
@@ -431,7 +431,7 @@ public class MatchManagerTest {
     @Test
     void getTicTacToeGameCounterTest() throws Match.GameIDExistsException {
         assertEquals(testMatchManager.getTicTacToeGameCounter(), 0);
-        String gameID1 = testMatchManager.createMatch(TIC_TAC_TOE, player1, player2);
+        testMatchManager.createMatch(TIC_TAC_TOE, player1, player2);
         assertEquals(testMatchManager.getTicTacToeGameCounter(), 1);
     }
 
@@ -442,7 +442,7 @@ public class MatchManagerTest {
     @Test
     void getConnect4GameCounterTest() throws Match.GameIDExistsException {
         assertEquals(testMatchManager.getConnect4GameCounter(), 0);
-        String gameID1 = testMatchManager.createMatch(CONNECT4, player1, player2);
+        testMatchManager.createMatch(CONNECT4, player1, player2);
         assertEquals(testMatchManager.getConnect4GameCounter(), 1);
     }
 
@@ -455,35 +455,35 @@ public class MatchManagerTest {
         assertEquals(testMatchManager.getConnect4GameCounter(), 0);
         assertEquals(testMatchManager.getTicTacToeGameCounter(), 0);
         assertEquals(testMatchManager.getChessGameCounter(), 0);
-        String gameID1 = testMatchManager.createMatch(CHESS, player1, player2);
+        testMatchManager.createMatch(CHESS, player1, player2);
         assertEquals(testMatchManager.getConnect4GameCounter(), 0);
         assertEquals(testMatchManager.getTicTacToeGameCounter(), 0);
         assertEquals(testMatchManager.getChessGameCounter(), 1);
-        String gameID2 = testMatchManager.createMatch(CHESS, player1, player2);
+        testMatchManager.createMatch(CHESS, player1, player2);
         assertEquals(testMatchManager.getConnect4GameCounter(), 0);
         assertEquals(testMatchManager.getTicTacToeGameCounter(), 0);
         assertEquals(testMatchManager.getChessGameCounter(), 2);
-        String gameID3 = testMatchManager.createMatch(CONNECT4, player1, player2);
+        testMatchManager.createMatch(CONNECT4, player1, player2);
         assertEquals(testMatchManager.getConnect4GameCounter(), 1);
         assertEquals(testMatchManager.getTicTacToeGameCounter(), 0);
         assertEquals(testMatchManager.getChessGameCounter(), 2);
-        String gameID4 = testMatchManager.createMatch(TIC_TAC_TOE, player1, player2);
+        testMatchManager.createMatch(TIC_TAC_TOE, player1, player2);
         assertEquals(testMatchManager.getConnect4GameCounter(), 1);
         assertEquals(testMatchManager.getTicTacToeGameCounter(), 1);
         assertEquals(testMatchManager.getChessGameCounter(), 2);
-        String gameID5 = testMatchManager.createMatch(CONNECT4, player1, player2);
+        testMatchManager.createMatch(CONNECT4, player1, player2);
         assertEquals(testMatchManager.getConnect4GameCounter(), 2);
         assertEquals(testMatchManager.getTicTacToeGameCounter(), 1);
         assertEquals(testMatchManager.getChessGameCounter(), 2);
-        String gameID7 = testMatchManager.createMatch(CHESS, player1, player2);
+        testMatchManager.createMatch(CHESS, player1, player2);
         assertEquals(testMatchManager.getConnect4GameCounter(), 2);
         assertEquals(testMatchManager.getTicTacToeGameCounter(), 1);
         assertEquals(testMatchManager.getChessGameCounter(), 3);
-        String gameID8 = testMatchManager.createMatch(TIC_TAC_TOE, player1, player2);
+        testMatchManager.createMatch(TIC_TAC_TOE, player1, player2);
         assertEquals(testMatchManager.getConnect4GameCounter(), 2);
         assertEquals(testMatchManager.getTicTacToeGameCounter(), 2);
         assertEquals(testMatchManager.getChessGameCounter(), 3);
-        String gameID9 = testMatchManager.createMatch(TIC_TAC_TOE, player1, player2);
+        testMatchManager.createMatch(TIC_TAC_TOE, player1, player2);
         assertEquals(testMatchManager.getConnect4GameCounter(), 2);
         assertEquals(testMatchManager.getTicTacToeGameCounter(), 3);
         assertEquals(testMatchManager.getChessGameCounter(), 3);
@@ -497,7 +497,7 @@ public class MatchManagerTest {
     void setChessGameCounterTest() throws Match.GameIDExistsException {
         testMatchManager.setChessGameCounter(5);
         assertEquals(testMatchManager.getChessGameCounter(), 5);
-        String gameID1 = testMatchManager.createMatch(CHESS, player1, player2);
+        testMatchManager.createMatch(CHESS, player1, player2);
         assertEquals(testMatchManager.getChessGameCounter(), 6);
     }
 
@@ -509,7 +509,7 @@ public class MatchManagerTest {
     void setTicTacToeGameCounterTest() throws Match.GameIDExistsException {
         testMatchManager.setTicTacToeGameCounter(12);
         assertEquals(12,testMatchManager.getTicTacToeGameCounter());
-        String gameID1 = testMatchManager.createMatch(TIC_TAC_TOE, player1, player2);
+        testMatchManager.createMatch(TIC_TAC_TOE, player1, player2);
         assertEquals(testMatchManager.getTicTacToeGameCounter(), 13);
     }
 
@@ -521,7 +521,7 @@ public class MatchManagerTest {
     void setConnect4GameCounterTest() throws Match.GameIDExistsException {
         testMatchManager.setConnect4GameCounter(3);
         assertEquals(testMatchManager.getConnect4GameCounter(), 3);
-        String gameID1 = testMatchManager.createMatch(CONNECT4, player1, player2);
+        testMatchManager.createMatch(CONNECT4, player1, player2);
         assertEquals(testMatchManager.getConnect4GameCounter(), 4);
     }
 
