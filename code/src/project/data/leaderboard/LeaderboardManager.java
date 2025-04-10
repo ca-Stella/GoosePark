@@ -42,11 +42,9 @@ public class LeaderboardManager {
 
         createNormalLeaderboard(); // Display Players = All Players (Default)
 
-        sortLeaderboardByElo(null); // GameType = All Games (Default) and Sorting Method = Elo (Default)
-
         setDescendingTrue(); // Ascending or Descending = Descending (Default)
 
-        //return toString(); // returns the complete string.
+        sortLeaderboardByElo(null); // GameType = All Games (Default) and Sorting Method = Elo (Default)
     }
 
     public void setGameTypeChess() {
