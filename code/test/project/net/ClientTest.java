@@ -92,7 +92,7 @@ public class ClientTest {
 
     @Test
     public void addRemoveObserver() {
-        Observer observer = new ChatController(new Stage(), user1.getUserID()); // this is NOT right
+        Observer observer = new TestObserver(new Object()); // use test observer
         Client.addObserver(observer); // should add to observerList
         ArrayList<Observer> testObserverList = new ArrayList<>();
         testObserverList.add(observer); // only one observer
@@ -105,9 +105,9 @@ public class ClientTest {
 
     @Test
     public void addExistingObserver() {
-        Observer observer = new ChatController(new Stage(), user1.getUserID()); // this is NOT right
+        Observer observer = new TestObserver(new Object()); // use test observer
         Client.addObserver(observer);
-        Client.addObserver(observer); // should not add to observerList
+        Client.addObserver(observer); // second observer should not add to observerList
         ArrayList<Observer> obsList = new ArrayList<>();
         assertEquals(Client.observerList, obsList);
     }
