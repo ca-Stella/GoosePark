@@ -1,4 +1,5 @@
 package project.data.games.connect_four;
+import javafx.application.Platform;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import org.junit.jupiter.api.*;
@@ -9,6 +10,7 @@ import static org.junit.jupiter.api.Assertions.*;
 public class Connect4BoardTest {
 
     private Connect4Board board;
+    private Connect4GameLogic game;
     ChipType green = ChipType.GREEN;
     ChipType red = ChipType.RED;
     ChipType grav = ChipType.GRAVITY;
@@ -17,21 +19,52 @@ public class Connect4BoardTest {
 
     @BeforeEach
     public void setUp(){
-        this.board = new Connect4Board();
+        try {
+            Platform.startup(() -> {});
+        } catch (IllegalStateException e) {
+            // already initialized, ignore
+        }
+        this.game = new Connect4GameLogic(true);
+        this.board = game.getBoard();
+        board.setGridPane(new GridPane());
+        board.setBoardImgView(new ImageView());
+
+        //idk if this is gonnan affect other tests?
+        //i only saw it in one function
         board.setTesting(true);
     }
 
     @AfterEach
     public void tearDown(){
+        game = null;
         board = null;
     }
+
+    /***
+     * This test is a Bug case that needs a patch
+     */
+    @Test
+    void spinLeftTest_1(){
+        board.setTile(3,0, green, true);
+        board.setTile(4,0, red, false);
+        board.setTile(5,0, green, true);
+        board.setTile(6,0, red, false);
+
+        board.applyGravityRotation(Direction.LEFT,null);
+
+        assertEquals(true,board.getTile(6,3).getPlayer());
+        assertEquals(false,board.getTile(6,4).getPlayer());
+        assertEquals(true,board.getTile(6,5).getPlayer());
+        assertEquals(false,board.getTile(6,6).getPlayer());
+
+    }
+
 
     @Test
     void applyGravToColumn_OnlyGravChipNoMovement(){
         board.setTile(4,6, grav, true);
         board.applyGravityToColumn(6);
         assertEquals(grav, board.getTile(4, 6).getChip());
-
     }
 
     @Test
