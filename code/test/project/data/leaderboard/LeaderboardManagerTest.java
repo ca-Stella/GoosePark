@@ -32,8 +32,6 @@ public class LeaderboardManagerTest {
      */
     @BeforeAll
     static void setUp() {
-        Client.connectToServer("127.0.0.1", Server.getServerPort());
-
         // Create test users
         p1 = Database.readUserFromDBWithEmail("player1@gmail.com");
         p2 = Database.readUserFromDBWithEmail("player2@gmail.com");
@@ -69,10 +67,10 @@ public class LeaderboardManagerTest {
         }
 
         // Log in players
-        LogInUser.login("player1@gmail.com", "password!123");
-        LogInUser.login("player2@gmail.com", "password!123");
-        LogInUser.login("player3@gmail.com", "password!123");
-        LogInUser.login("player4@gmail.com", "password!123");
+        p1 = LogInUser.login("player1@gmail.com", "password!123");
+        p2 = LogInUser.login("player2@gmail.com", "password!123");
+        p3 = LogInUser.login("player3@gmail.com", "password!123");
+        p4 = LogInUser.login("player4@gmail.com", "password!123");
 
         /*
         Data Set:
