@@ -11,6 +11,7 @@ import project.app.profile.ProfileButton;
 import project.data.authentication.Database;
 import project.data.authentication.GameData;
 import project.data.authentication.User;
+import project.data.matchmaking.MatchManager;
 import project.net.Client;
 
 import java.io.IOException;
@@ -26,7 +27,10 @@ import java.io.IOException;
 public class GameOverController extends ListeningWindowController {
 	@FXML private Pane clientPane;
 	@FXML private Pane opponentPane;
-	@FXML private Label eloLabel;
+	@FXML private Label clientChange;
+	@FXML private Label clientElo;
+	@FXML private Label opponentChange;
+	@FXML private Label opponentElo;
 	@FXML private Label gameResultLabel;
 	private final GameData gameData;
 
@@ -44,9 +48,19 @@ public class GameOverController extends ListeningWindowController {
 	 */
 	@Override
 	protected void connect() throws IOException {
-		clientPane.getChildren().add((Button) new ProfileButton(getStage(), Client.getUser()).load());
-		opponentPane.getChildren().add((Button) new ProfileButton(getStage(), Database.readUserFromDBWithUID(gameData.getOpponentID())).load());
-		eloLabel.setText(String.valueOf(gameData.getChangeInElo()));
+		clientPane.getChildren().add((Button) new SquareProfileButton(getStage(), Client.getUser()).load());
+		opponentPane.getChildren().add((Button) new SquareProfileButton(getStage(), Database.readUserFromDBWithUID(gameData.getOpponentID())).load());
+
+		try {
+			// Show elo by getting GameType from GameType.fromGameID(gameData.getGameID())
+			clientElo.setText(String.valueOf(gameData.getChangeInElo() + Client.getUser().getElo(MatchManager.GameType.fromGameID(gameData.getGameID()))));
+			opponentElo.setText(String.valueOf(Database.readUserFromDBWithUID(gameData.getOpponentID()).getElo(MatchManager.GameType.fromGameID(gameData.getGameID()))));
+		} catch (Exception e) {
+			System.out.println(e);
+		}
+		clientChange.setText(String.valueOf(gameData.getChangeInElo()));
+		opponentChange.setText(String.valueOf(-1 * gameData.getChangeInElo()));
+
 		gameResultLabel.setText(gameData.getGameResult().name());
 	}
 

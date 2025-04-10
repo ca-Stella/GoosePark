@@ -15,6 +15,7 @@ public class SquareProfileButton extends AbstractController {
     @FXML
     private ImageView profileImageView;
     @FXML private Button profileButton;
+    @FXML private Label nameLabel;
     private User user;
 
     public SquareProfileButton(Stage stage, User user) {
@@ -25,12 +26,11 @@ public class SquareProfileButton extends AbstractController {
     @Override
     protected void connect() {
         if (user == null) {
-            profileButton.setText("PROFILE");
+            nameLabel.setText("PROFILE");
             return;
         } else {
-            profileButton.setText(user.getUsername());
+            nameLabel.setText(user.getUsername());
         }
-        profileButton.setText(user.getUsername());
 		if (user.getCurrentAvatar() != null) {
 			profileImageView.setImage(user.getCurrentAvatar().getImage());
 		}
