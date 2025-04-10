@@ -4,12 +4,15 @@ package project.net;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import project.data.authentication.Database;
 import project.data.authentication.RegisterUser;
 import project.data.authentication.User;
 import project.data.matchmaking.MatchManager;
 import project.net.*;
 
 import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.ArrayList;
@@ -20,14 +23,30 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class ServerTest {
     public static Thread serverThread;
-    public static User user;
-    private static ServerSocket serverSocketTest;
+    public static User user1;
+    public static User user2;
+    public static Socket user2Socket;
+    public static ObjectInputStream user2ois;
+    public static ObjectOutputStream user2oos;
 
     @BeforeAll
-    public static void setup(){
+    public static void setup() throws IOException {
         serverThread = new Thread(() -> Server.main(new String[0]));
         serverThread.start();
-        user = RegisterUser.registerAccount("Test123", "abc123@abc.ca", "123456!"); // i changed the user name to be of length greater than 6 because the code wont work
+        user1 = Database.readUserFromDBWithEmail("abc123@abc.ca");
+        if (user1 == null) {
+            user1 = RegisterUser.registerAccount("Test123", "abc123@abc.ca", "123456!"); // i changed the user name to be of length greater than 6 because the code wont work
+        }
+        user2 = Database.readUserFromDBWithEmail("abc456@abc.ca");
+        if (user2 == null) {
+            user2 = RegisterUser.registerAccount("Test456", "abc456@abc.ca", "123456!");
+        }
+
+        user2Socket = new Socket("127.0.0.1", Server.getServerPort());
+        user2oos = new ObjectOutputStream(user2Socket.getOutputStream());
+        user2oos.flush();
+        user2ois = new ObjectInputStream(user2Socket.getInputStream());
+
         Client.connectToServer("127.0.0.1", Server.getServerPort());
     }
 
@@ -49,11 +68,11 @@ public class ServerTest {
     @Test
     public void testJoinQueue(){
         ArrayList<Object> requestData = new ArrayList<>();
-        requestData.add(user); // register user
+        requestData.add(user1); // register user
         requestData.add(MatchManager.GameType.TIC_TAC_TOE); // add the game they want to join
 
         Message message = new Message(MessageType.JOIN_QUEUE,requestData);
-        boolean result = Server.handleRequest(message,user.getUserID());
+        boolean result = Server.handleRequest(message,user1.getUserID());
 
         assertTrue(result,"Joining queue should return true");
     }
@@ -62,13 +81,13 @@ public class ServerTest {
     public void testLeaveQueue() {
 
         ArrayList<Object> requestData = new ArrayList<>();
-        requestData.add(user);
+        requestData.add(user1);
         requestData.add(MatchManager.GameType.TIC_TAC_TOE); // add the game that we want to leave
 
         Message message = new Message(MessageType.JOIN_QUEUE,requestData);
 
         Message message1 = new Message(MessageType.LEAVE_QUEUE,requestData);
-        boolean result = Server.handleRequest(message,user.getUserID());
+        boolean result = Server.handleRequest(message,user1.getUserID());
 
         assertTrue(result,"Leaving queue should return true");
 
@@ -165,58 +184,43 @@ public class ServerTest {
 
     @Test
     public void testGetOnlineUsers(){
-        Client.loginUser(user);
+        Client.loginUser(user1);
         ArrayList<User> onlineUsers = Server.getOnlineUsers();
         ArrayList<User> expected = new ArrayList<>();
-        expected.add(user);
+        expected.add(user1);
         assertEquals(expected, onlineUsers);
     }
 
     @Test
     public void revokeFriendRequestNoFriend(){
-        Client.FriendRequest friendRequest = new Client.FriendRequest(user.getUserID(), "123456789");
+        Client.FriendRequest friendRequest = new Client.FriendRequest(user1.getUserID(), "123456789");
         Message message = new Message(MessageType.SEND_REVOKE_FRIEND_REQUEST, friendRequest);
-        boolean response = Server.handleRequest(message, user.getUserID());
+        boolean response = Server.handleRequest(message, user1.getUserID());
         assertEquals(false, response);
     }
 
     @Test
     public void testRequestMatchUserError(){
-        Client.ChallengeRequest challengeRequest = new Client.ChallengeRequest(user.getUserID(), "123123123", MatchManager.GameType.TIC_TAC_TOE);
+        Client.ChallengeRequest challengeRequest = new Client.ChallengeRequest(user1.getUserID(), "123123123", MatchManager.GameType.TIC_TAC_TOE);
         Message message = new Message(MessageType.MATCH_REQUEST, challengeRequest);
-        boolean response = Server.handleRequest(message, user.getUserID());
+        boolean response = Server.handleRequest(message, user1.getUserID());
         assertEquals(false, response);
     }
 
     @Test
     public void testHandleRequest_ChallengePlayer_ValidTarget() {
-        Client.ChallengeRequest challengeRequest = new Client.ChallengeRequest(user.getUserID(), user.getUserID(), MatchManager.GameType.TIC_TAC_TOE);
+        Client.ChallengeRequest challengeRequest = new Client.ChallengeRequest(user1.getUserID(), user1.getUserID(), MatchManager.GameType.TIC_TAC_TOE);
         assertTrue(Client.challengePlayer(challengeRequest));
     }
     @Test
     public void handleRequest_sendFriendRequest_validTarget_sendsMessage() throws IOException {
-        // Register sender and recipient
-        User sender = RegisterUser.registerAccount("Sender", "sender@abc.com", "123456!");
-        User recipient = RegisterUser.registerAccount("Recipient", "recipient@abc.com", "123456!");
-       // serverSocketTest = new ServerSocket(PORT_TEST);  // added this line because i keep getting nullPointerException
-
 
         // Simulate logging in the sender
         Client.connectToServer("127.0.0.1", Server.getServerPort());
-        Client.loginUser(sender);
+        Client.loginUser(user1);
 
-        // Simulate logging in the recipient
-        Client.connectToServer("127.0.0.1", Server.getServerPort());
-        Client.loginUser(recipient);
-
-        // Create a ClientHandler for the recipient and add it to the server
-        Socket mocksocket = serverSocketTest.accept();
-        ClientHandler recipientHandler = new ClientHandler(mocksocket);
-        Server.clients.add(recipientHandler);
-
-
-        Message message = new Message(MessageType.SEND_FRIEND_REQUEST, sender);
-        boolean response = Server.handleRequest(message, sender.getUserID());
+        Message message = new Message(MessageType.SEND_FRIEND_REQUEST, user2);
+        boolean response = Server.handleRequest(message, user2.getUserID());
         assertTrue(response, "Handle request should return true when sent to online recipient.");
     }
 

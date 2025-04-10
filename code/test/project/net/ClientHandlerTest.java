@@ -4,6 +4,7 @@ package project.net;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import project.data.authentication.Database;
 import project.data.authentication.RegisterUser;
 import project.data.authentication.User;
 import java.io.ObjectInputStream;
@@ -20,7 +21,10 @@ public class ClientHandlerTest {
     public static void setup() {
         serverThread = new Thread(() -> Server.main(new String[0]));
         serverThread.start();
-        user = RegisterUser.registerAccount("Test", "", "");
+        user = Database.readUserFromDBWithEmail("abc123@abc.ca");
+        if (user == null) {
+            user = RegisterUser.registerAccount("Test123", "abc123@abc.ca", "123456!"); // i changed the user name to be of length greater than 6 because the code wont work
+        }
         Client.connectToServer("127.0.0.1", Server.getServerPort());
     }
 

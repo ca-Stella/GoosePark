@@ -4,11 +4,16 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import project.app.ChatController;
 import project.app.ListeningWindowController;
+import project.data.authentication.Database;
 import project.data.authentication.RegisterUser;
 import project.data.authentication.User;
 import project.data.matchmaking.MatchManager;
 
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.net.ServerSocket;
+import java.net.Socket;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.concurrent.SynchronousQueue;
@@ -19,14 +24,31 @@ import static org.junit.jupiter.api.Assertions.*;
 public class ClientTest {
 
     public static Thread serverThread;
-    public static User user;
+    public static User user1;
+    public static User user2;
+    public static Socket user2Socket;
+    public static ObjectInputStream user2ois;
+    public static ObjectOutputStream user2oos;
     private static ServerSocket serverSocketTest;
 
     @BeforeAll
-    public static void setup() {
+    public static void setup() throws IOException {
         serverThread = new Thread(() -> Server.main(new String[0]));
         serverThread.start();
-        user = RegisterUser.registerAccount("Test", "abc123@abc.ca", "123456!");
+        user1 = Database.readUserFromDBWithEmail("abc123@abc.ca");
+        if (user1 == null) {
+            user1 = RegisterUser.registerAccount("Test123", "abc123@abc.ca", "123456!"); // i changed the user name to be of length greater than 6 because the code wont work
+        }
+        user2 = Database.readUserFromDBWithEmail("abc456@abc.ca");
+        if (user2 == null) {
+            user2 = RegisterUser.registerAccount("Test456", "abc456@abc.ca", "123456!");
+        }
+
+        user2Socket = new Socket("127.0.0.1", Server.getServerPort());
+        user2oos = new ObjectOutputStream(user2Socket.getOutputStream());
+        user2oos.flush();
+        user2ois = new ObjectInputStream(user2Socket.getInputStream());
+
         boolean connected = Client.connectToServer("127.0.0.1", Server.getServerPort());
         assertTrue(connected); // test connection
     }
@@ -39,19 +61,19 @@ public class ClientTest {
 
     @Test
     public void sendValidRequestToServer() {
-        Object response = Client.sendRequestToServer(user, MessageType.LOGIN);
-        assertEquals(new Message(MessageType.LOGIN, user), response); // Dipti double check this
+        Object response = Client.sendRequestToServer(user1, MessageType.LOGIN);
+        assertEquals(new Message(MessageType.LOGIN, user1), response); // Dipti double check this
     }
 
     @Test
     public void clientLoginValidUser() {
-        assertTrue(Client.loginUser(user));
-        assertEquals(Client.getUser(), user);
+        assertTrue(Client.loginUser(user1));
+        assertEquals(Client.getUser(), user1);
     }
 
     @Test
     public void clientLogoutValidUser() {
-        Client.loginUser(user);
+        Client.loginUser(user1);
         assertTrue(Client.logoutUser());
         assertNull(Client.getUser());
     }
@@ -67,7 +89,7 @@ public class ClientTest {
 
     @Test
     public void addRemoveObserver() {
-        Observer observer = new ChatController(new Stage(), user.getUserID()); // this is NOT right
+        Observer observer = new ChatController(new Stage(), user1.getUserID()); // this is NOT right
         Client.addObserver(observer); // should add to observerList
         ArrayList<Observer> testObserverList = new ArrayList<>();
         testObserverList.add(observer); // only one observer
@@ -80,7 +102,7 @@ public class ClientTest {
 
     @Test
     public void addExistingObserver() {
-        Observer observer = new ChatController(new Stage(), user.getUserID()); // this is NOT right
+        Observer observer = new ChatController(new Stage(), user1.getUserID()); // this is NOT right
         Client.addObserver(observer);
         Client.addObserver(observer); // should not add to observerList
         ArrayList<Observer> obsList = new ArrayList<>();
@@ -124,35 +146,30 @@ public class ClientTest {
 
     @Test
     public void removeFriendRequest(){
-        User user = RegisterUser.registerAccount("Test", "abc123@abc.ca", "123456!");
-        Client.FriendRequest friendRequest = new Client.FriendRequest(user.getUserID(), "12321");
+        Client.FriendRequest friendRequest = new Client.FriendRequest(user1.getUserID(), "12321");
         boolean response = Client.removeFriendRequest(friendRequest);
         assertEquals(false, response);
     }
     @Test
     public void joinQueueSuccessful(){
-        User user = RegisterUser.registerAccount("Test", "abc123@abc.ca", "123456!");
-        boolean response = Client.joinQueue(user, MatchManager.GameType.TIC_TAC_TOE);
+        boolean response = Client.joinQueue(user1, MatchManager.GameType.TIC_TAC_TOE);
         assertEquals(true, response);
     }
     @Test
     public void leaveQueueUnsuccessful(){
-        User user = RegisterUser.registerAccount("Test", "abc123@abc.ca", "123456!");
-        boolean response = Client.leaveQueue(user, MatchManager.GameType.TIC_TAC_TOE);
+        boolean response = Client.leaveQueue(user1, MatchManager.GameType.TIC_TAC_TOE);
         assertEquals(false, response);
     }
     @Test
     public void leaveQueueSuccessful(){
-        User user = RegisterUser.registerAccount("Test", "abc123@abc.ca", "123456!");
-        boolean join = Client.joinQueue(user, MatchManager.GameType.TIC_TAC_TOE);
+        boolean join = Client.joinQueue(user1, MatchManager.GameType.TIC_TAC_TOE);
         assertEquals(true, join);
-        boolean leave = Client.leaveQueue(user, MatchManager.GameType.TIC_TAC_TOE);
+        boolean leave = Client.leaveQueue(user1, MatchManager.GameType.TIC_TAC_TOE);
         assertEquals(false, leave);
     }
     @Test
     public void matchRequestUnsuccessful(){
-        User user = RegisterUser.registerAccount("Test", "abc123@abc.ca", "123456!");
-        Client.ChallengeRequest challengeRequest = new Client.ChallengeRequest(user.getUserID(),"123123", MatchManager.GameType.TIC_TAC_TOE);
+        Client.ChallengeRequest challengeRequest = new Client.ChallengeRequest(user1.getUserID(),"123123", MatchManager.GameType.TIC_TAC_TOE);
         boolean response = Client.createMatchRequest(challengeRequest);
         assertEquals(false, response);
     }
@@ -160,19 +177,14 @@ public class ClientTest {
     @Test
     public void sendChatMessage_validMessage_returnsTrue() {
         // register and connect sender
-        User sender = RegisterUser.registerAccount("Sender", "sender@example.com", "Password1!");
         Client.connectToServer("127.0.0.1", Server.getServerPort());
-        Client.loginUser(sender);
-
-        User recipient = RegisterUser.registerAccount("Recipient", "recipient@example.com", "Password2!");
-        Client.connectToServer("127.0.0.1", Server.getServerPort());
-        Client.loginUser(recipient);
+        Client.loginUser(user1);
 
         // create chat message
         HashSet<String> recipients = new HashSet<>();
-        recipients.add(recipient.getUserID());
+        recipients.add(user2.getUserID());
 
-        Client.ChatMessage chat = new Client.ChatMessage(sender, "hey dawg!", recipients);
+        Client.ChatMessage chat = new Client.ChatMessage(user1, "hey dawg!", recipients);
 
         // send message
         boolean result = Client.sendChatMessage(chat);
