@@ -65,14 +65,6 @@ public class Connect4Tile {
 
     }
 
-    /**
-     *
-     * @return true for this is player, false for is opponent;
-     */
-    public Boolean getPlayer() {
-        return isPlayer;
-    }
-
     /***
      * gets most important info from tile and presents it as a string
      * @return String "[row,col,ChipType]"
@@ -114,7 +106,6 @@ public class Connect4Tile {
                 case GREEN -> chip_view.setImage(catalog.get(ChipType.GREEN));
                 case BOMB -> chip_view.setImage(catalog.get(ChipType.BOMB));
                 case GRAVITY -> chip_view.setImage(catalog.get(ChipType.GRAVITY));
-                case NOPE -> chip_view.setImage(catalog.get(ChipType.NOPE));
                 case HOLLOW -> chip_view.setImage(catalog.get(ChipType.HOLLOW));
                 case NONE -> this.chip_view.setImage(null);
             }
@@ -123,7 +114,6 @@ public class Connect4Tile {
                 case RED -> chip_view.setImage(catalog.get(ChipType.RED));
                 case BOMB -> chip_view.setImage(catalog.get(ChipType.BOMB));
                 case GRAVITY -> chip_view.setImage(catalog.get(ChipType.GRAVITY));
-                case NOPE -> chip_view.setImage(catalog.get(ChipType.NOPE));
                 case HOLLOW -> chip_view.setImage(catalog.get(ChipType.HOLLOW));
                 case NONE -> this.chip_view.setImage(null);
             }
@@ -162,7 +152,12 @@ public class Connect4Tile {
         return stackPane;
     }
 
-
-
+    /**
+     *
+     * @return true for this is player, false for is opponent;
+     */
+    public Boolean getPlayer() {
+        return this.isPlayer;
+    }
 
 }

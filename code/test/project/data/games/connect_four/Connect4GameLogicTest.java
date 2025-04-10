@@ -19,9 +19,8 @@ public class Connect4GameLogicTest {
 
     @BeforeEach
     public void setUp(){
-
-        this.board = new Connect4Board();
         this.gameLogic = new Connect4GameLogic(true);
+        this.board = gameLogic.getBoard();
     }
     @AfterEach
     public void tearDown(){
@@ -78,10 +77,18 @@ public class Connect4GameLogicTest {
 
     @Test
     void checkWin2(){
-        board.setTile(0,4,ChipType.GRAVITY, false);
-        board.setTile(1,3,ChipType.GRAVITY, false);
-        board.setTile(2,2,ChipType.GRAVITY, false);
-        board.setTile(3,1,ChipType.GRAVITY, false);
-        assertEquals(gameLogic.checkWin(), ChipType.RED);
+        board.setTile(0,4,ChipType.GREEN, true);
+        board.setTile(1,3,ChipType.GREEN, true);
+        board.setTile(2,2,ChipType.GREEN, true);
+        board.setTile(3,1,ChipType.GREEN, true);
+
+        board.setTile(3,2,ChipType.RED, false);
+        board.setTile(3,3,ChipType.RED, false);
+        board.setTile(3,4,ChipType.RED, false);
+        board.setTile(3,5,ChipType.RED, false);
+
+        System.out.println(board);
+        assertEquals(gameLogic.checkWin(), ChipType.NONE);
+        assertEquals(gameLogic.getGameEndState(),WinState.TIE);
     }
 }

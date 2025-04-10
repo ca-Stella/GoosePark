@@ -95,7 +95,6 @@ public class Connect4Board extends AbstractBoard {
         playerChips.put(ChipType.GREEN,pc_1);
         playerChips.put(ChipType.BOMB,pc_2);
         playerChips.put(ChipType.GRAVITY,pc_3);
-        playerChips.put(ChipType.NOPE,pc_4);
         playerChips.put(ChipType.HOLLOW,pc_5);
         playerChips.put(ChipType.NONE,null);
 
@@ -108,7 +107,6 @@ public class Connect4Board extends AbstractBoard {
         opponentChips.put(ChipType.RED,oc_1);
         opponentChips.put(ChipType.BOMB,oc_2);
         opponentChips.put(ChipType.GRAVITY,oc_3);
-        opponentChips.put(ChipType.NOPE,oc_4);
         opponentChips.put(ChipType.HOLLOW,pc_5);
         opponentChips.put(ChipType.NONE,null);
 

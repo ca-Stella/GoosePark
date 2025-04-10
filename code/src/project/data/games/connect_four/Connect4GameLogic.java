@@ -12,12 +12,9 @@ public class Connect4GameLogic implements IGameLogic {
 
     private Connect4Board board;
     private String rulesPath;
-    private ChipType chip;
     private WinState gameState;
     private final int WIN = 4;
-   private  boolean isPlayer_1; // User id == initial currentPlayer()
-
-
+    private  boolean isPlayer_1; // User id == initial currentPlayer()
 
 
     public Connect4GameLogic(boolean isPlayer_1){
@@ -26,40 +23,6 @@ public class Connect4GameLogic implements IGameLogic {
         this.isPlayer_1 = isPlayer_1;
     }
 
-    public void startGame(){
-
-        if(this.isPlayer_1){
-            //TODO: ENABLE BOARD ACTIONS
-        }else {
-            //TODO: WAITING ON PLAYER ONE TO PLAY (MAYBE SPINNING ANIMATION WHILE WAITING)
-        }
-
-
-    }
-
-    /***
-     * Purpose: Updates UI with visual indication of invalid move.
-     */
-    public void showInvalidMove() {
-        //TODO: enable invalid move ui in controller.
-    }
-
-    /**
-     * Create board from string
-     */
-    public AbstractBoard toBoard() {
-        return null;
-    }
-
-    /**
-     * Send the current board (in string) to network.
-     *
-     * @param string String representation of the board
-     * @return true if successful; false otherwise
-     */
-    public boolean sendToNet(String string) {
-        return false;
-    }
 
     /**
      * Check the current state of the game.
@@ -71,13 +34,6 @@ public class Connect4GameLogic implements IGameLogic {
         return this.gameState;
     }
 
-    /**
-     * This method is used to play a turn.
-     */
-    @Override
-    public void playTurn() {
-
-    }
 
     /**
      * This method is used to check for win on the entire board
@@ -85,20 +41,19 @@ public class Connect4GameLogic implements IGameLogic {
      */
     public ChipType checkWin() {
         //gets the board for easier iteration through it
-        Connect4Tile[][] grid = board.getBoard();
         for (int i = 0; i < board.getBoardSize(); i++) {            //iterates through all the rows
             for (int j = 0; j < board.getBoardSize(); j++) {        //iterates through each chip
-                if (grid[i][j].getPlayer() != null) {               //if the player is not null, then it checks for win
-                    Boolean player = grid[i][j].getPlayer();        //gets the boolean as it represents player or opponent
-                    if (player && checkWin(player, grid)){          //if it is the player, and it is a win for the player
-                        if (checkWin(false, grid)){          //checks if the opp wins too for a special case.
+                if (board.getTile(i,j).getPlayer() != null) {               //if the player is not null, then it checks for win
+                    Boolean player = board.getTile(i,j).getPlayer();        //gets the boolean as it represents player or opponent
+                    if (player && checkWin(player)){          //if it is the player, and it is a win for the player
+                        if (checkWin(false)){          //checks if the opp wins too for a special case.
                             this.gameState = WinState.TIE;          //makes the game a tie if both the players and opp won
                             return ChipType.NONE;                   //returns ChipType None as both of them won.
                         }
                         this.gameState = WinState.WIN;          //makes the gameState Win as only the player won
                         return ChipType.GREEN;                  //returns the ChipType Green.
                     }
-                    else if (checkWin(player, grid)){           //else, we are checking for a win for the opponent only
+                    else if (checkWin(player)){           //else, we are checking for a win for the opponent only
                         this.gameState = WinState.LOSE;         //if the opp won, makes the gameState Lose and
                         return ChipType.RED;                    //returns ChipType Red.
                     }
@@ -118,10 +73,9 @@ public class Connect4GameLogic implements IGameLogic {
     /**
      * This method is used to check for a win on each tile.
      * @param player is the boolean that represents if we are checking for the player or not.
-     * @param grid is the map
      * @return true if the player won or not.
      */
-    private boolean checkWin(boolean player, Connect4Tile[][] grid){
+    private boolean checkWin(boolean player){
         for (int i = 0; i < board.getBoardSize(); i++) {
             for (int j = 0; j < board.getBoardSize(); j++) {
                 int connect = 0;                            //sets connect as 0
@@ -134,9 +88,9 @@ public class Connect4GameLogic implements IGameLogic {
                 //If connect == 4, 4 has been connected so returns true.
                 //row-- and column++ so checks for the appropriate line.
 
-                while (isValidMove(row, column) && grid[row][column].getPlayer() != null && grid[row][column].getPlayer() == player){
+                while (isValidMove(row, column) && board.getTile(i,j).getPlayer() != null && board.getTile(i,j).getPlayer() == player){
                     connect++;
-                    if (connect == 4){
+                    if (connect == WIN){
                         return true;
                     }
                     row--;
@@ -153,9 +107,9 @@ public class Connect4GameLogic implements IGameLogic {
                 //Same logic as above but its row++ and column++.
                 //Exits if connect is 4.
 
-                while (isValidMove(row, column) && grid[row][column].getPlayer() != null && grid[row][column].getPlayer() == player){
+                while (isValidMove(row, column) && board.getTile(i,j).getPlayer() != null && board.getTile(i,j).getPlayer() == player){
                     connect++;
-                    if (connect == 4){
+                    if (connect == WIN){
                         return true;
                     }
                     row++;
@@ -172,9 +126,9 @@ public class Connect4GameLogic implements IGameLogic {
                 //It only adds to the rows, so it checks for the same column down the rows.
                 //If there are 4 in a row in a column (heh), it returns true.
 
-                while (isValidMove(row, column) && grid[row][column].getPlayer() != null  && grid[row][column].getPlayer() == player){
+                while (isValidMove(row, column) && board.getTile(i,j).getPlayer() != null  && board.getTile(i,j).getPlayer() == player){
                     connect++;
-                    if (connect == 4){
+                    if (connect == WIN){
                         return true;
                     }
                     row++;
@@ -188,9 +142,9 @@ public class Connect4GameLogic implements IGameLogic {
                 //This while loop checks for win in a row by going down the columns.
                 //Same logic and exit conditions.
 
-                while (isValidMove(row, column) && grid[row][column].getPlayer() != null  && grid[row][column].getPlayer() == player){
+                while (isValidMove(row, column) && board.getTile(i,j).getPlayer() != null  && board.getTile(i,j).getPlayer() == player){
                     connect++;
-                    if (connect == 4){
+                    if (connect == WIN){
                         return true;
                     }
                     column++;
@@ -218,23 +172,10 @@ public class Connect4GameLogic implements IGameLogic {
     public void updateBoard() {
     }
 
-    /**
-     *   Purpose: Updates board from an incoming board from the server.
-     *
-     */
-    @Override
-    public void receiveMove(AbstractBoard board) {
-            this.board = (Connect4Board) board;
-    }
 
     public Connect4Board getBoard(){
 
         return this.board;
     }
 
-    public void testGetImgView_and_gridpane(ImageView iv, GridPane gp){
-
-
-
-    }
 }

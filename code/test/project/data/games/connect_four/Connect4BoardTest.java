@@ -10,7 +10,6 @@ import static org.junit.jupiter.api.Assertions.*;
 public class Connect4BoardTest {
 
     private Connect4Board board;
-    private Connect4GameLogic game;
     ChipType green = ChipType.GREEN;
     ChipType red = ChipType.RED;
     ChipType grav = ChipType.GRAVITY;
@@ -24,8 +23,7 @@ public class Connect4BoardTest {
         } catch (IllegalStateException e) {
             // already initialized, ignore
         }
-        this.game = new Connect4GameLogic(true);
-        this.board = game.getBoard();
+        this.board = new Connect4Board();
         board.setGridPane(new GridPane());
         board.setBoardImgView(new ImageView());
 
@@ -36,7 +34,6 @@ public class Connect4BoardTest {
 
     @AfterEach
     public void tearDown(){
-        game = null;
         board = null;
     }
 
