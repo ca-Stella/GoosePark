@@ -7,10 +7,9 @@ import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 import project.app.ListeningWindowController;
 import project.app.MainMenuController;
-import project.app.profile.ProfileButton;
+import project.app.profile.SquareProfileButton;
 import project.data.authentication.Database;
 import project.data.authentication.GameData;
-import project.data.authentication.User;
 import project.data.matchmaking.MatchManager;
 import project.net.Client;
 

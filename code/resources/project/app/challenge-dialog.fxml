@@ -10,12 +10,11 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-
 <AnchorPane minHeight="160.0" minWidth="320.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <HBox alignment="CENTER" layoutX="16.0" layoutY="16.0" minHeight="148.0" spacing="12.0" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="20.0">
+      <HBox alignment="CENTER" layoutX="16.0" layoutY="16.0" minHeight="148.0" spacing="16.0" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="20.0">
          <children>
-            <Label fx:id="profileImage" alignment="CENTER" contentDisplay="CENTER" minHeight="96.0" minWidth="96.0">
+            <Label fx:id="profileImage" alignment="TOP_CENTER" contentDisplay="CENTER" minHeight="96.0" minWidth="96.0">
                <HBox.margin>
                   <Insets />
                </HBox.margin>
@@ -29,7 +28,7 @@
             </Label>
             <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="112.0" prefWidth="160.0">
                <children>
-                  <VBox maxWidth="178.0" prefWidth="178.0">
+                  <VBox alignment="TOP_CENTER" maxWidth="178.0" prefWidth="178.0">
                      <children>
                         <Label fx:id="challengerName" alignment="CENTER" maxWidth="1.7976931348623157E308" text="(Name)" textAlignment="CENTER">
                            <font>
@@ -54,13 +53,19 @@
                         </Label>
                      </children>
                      <padding>
-                        <Insets bottom="2.0" top="2.0" />
+                        <Insets bottom="8.0" />
                      </padding>
                   </VBox>
-                  <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="8.0">
+                  <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="24.0">
                      <children>
-                        <Button minHeight="52.0" minWidth="52.0" mnemonicParsing="false" onAction="#onAccept" text="OK" />
-                        <Button minHeight="52.0" minWidth="52.0" mnemonicParsing="false" onAction="#onDeny" text="NO" />
+                        <Button minHeight="52.0" minWidth="52.0" mnemonicParsing="false" onAction="#onAccept" styleClass="important-buttons" text="OK">
+                           <font>
+                              <Font name="Doctor Soos Bold" size="18.0" />
+                           </font></Button>
+                        <Button minHeight="52.0" minWidth="52.0" mnemonicParsing="false" onAction="#onDeny" styleClass="dialog-buttons" text="NO">
+                           <font>
+                              <Font name="Doctor Soos Bold" size="18.0" />
+                           </font></Button>
                      </children>
                   </HBox>
                </children>

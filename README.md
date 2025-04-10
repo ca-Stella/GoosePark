@@ -1,148 +1,72 @@
-# seng300-w25-project
-Group P- 19
-## Project Iteration 1 Deliverables/Checklist
-- [ ] Add ALL TAs and instructors as Developers
-- [ ] `gitlab_link.txt` 
-  - Submit to private Dropbox
-- [ ] Planning documents (use throughout project)
-  - List of milestones
-  - Task completion dates
-  - etc.
-  - Do not include personal/group info
-  - Submit to public Dropbox
-- [ ] `class_diagram.png` or `class_diagram.svg`
-  - Most important, vital, complex parts 
-  - Feel free to abstract what isn't essential
-  - Do not include personal/group info
-  - Submit to public Dropbox
-- [ ] `use_case_descriptions.pdf`
-  - Use case diagram
-  - Use cases
-  - Most important interactions
-  - Do not include personal/group info
-  - Submit to public Dropbox
-- [ ] Other diagrams/documentation
-  - Whatever would help third party understand development strategy and be able to critique it
-  - Do not include personal/group info
-  - Submit to public Dropbox
+# SENG300 W25 Project (Group P-19)
 
+## Running the Program
+The O.M.G. platform utilizes a fully functional server that exists locally on the player's device. As such, the server must run alongside the main application.
 
+To run the program:
+- Navigate to `code/src/project/net/Server.java`. Run `Server.java`.
+- Navigate to `code/src/project/app/MainApplication.java`. Run `MainApplication.java` and do not close `Server.java`.
 
+The platform has successfully connected to the server when clicking the "Login" button causes an invalid email message to return to the screen
 
-## Project Iteration 2 Deliverables/Checklist
-- [ ] Letter directed to the reviewed teams
-  - General critique of design (strengths and weaknesses)
-  - Diagram corrections/changes (annotate/edit original diagrams for errors)
-  - Feature requests (two changes/improvements to functionality the original team will need to implement)
-  - Constructive feedback (suggestions for readability, consistency, design patterns)
-- [ ] Planning document review to the reviewed teams
-  - Identification of timing issues, missed milestones, unrealistic deadlines
-  - Highlight risks impacting completion (dependencies between tasks, resource allocation issues)
-  - Suggestions for improving timeline/reordering tasks to mitigate risks
-- [ ] Annotated documentation with feedback
-  - Annotated versions of design documents with inline feedback (comments, suggested edits)
-    - orrections to diagrams
-    - suggestions to improve structure or flow
-    - highlight missing components/sections that need more detail
-- [ ] Feature proposal document
-  - Description of two requested feature changes that need to include high-level description of features, expected impacts on the systems
-  - Suggestions for implementation/design
-- [ ] Grade letter proposal
-  - Letter grade for the reviewed team (forms their preliminary grade of P1)
-  - Must be justified (commenting on design/documentation, planning/timeline, originality/functionality)
-  - Separate D2L dropbox
-- [ ] Grade adjustment table 
-  - For our team members based on contract created
-  - Separate D2L dropbox
-    - Accountability system (page 9)
-    
+If a different message appears, try to mark the following directories:
+- `code/resources` -> Mark as `Resources Root`
+- `code/src` -> Mark as `Sources Root`
 
-## Getting started
+Perform the same steps above and the platform will be connected to the server.
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+We at Goose Park hope you enjoy your time using the O.M.G. platform!
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+## Game Objective
+The O.M.G. platform currently supports three games: Tic-tac-toe, Connect 4, and Chess. This platform is designed to bring players together, so they can enjoy gaming with one another.
 
-## Add your files
+### Tic-tac-toe
+Two players take turns marking a 3x3 board with their respective symbol: "x" for one player and "o" for the other.
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+The player who marks a horizontal, vertical, or diagonal line with their respective symbol wins!
 
-```
-cd existing_repo
-git remote add origin https://csgit.ucalgary.ca/frederick.dilger/seng300-project.git
-git branch -M main
-git push -uf origin main
-```
+The game may end in a tie if all 9 spaces have been marked and no player has met the win condition.
 
-## Integrate with your tools
+### Connect 4
+Two players take turns dropping their piece from the top of the board. The pieces fall vertically down until it reaches its lowest available space in its column.
 
-- [ ] [Set up project integrations](https://csgit.ucalgary.ca/frederick.dilger/seng300-project/-/settings/integrations)
+The first player to form a horizontal, vertical, or diagonal line with four of their own pieces wins!
 
-## Collaborate with your team
+The game may end in a tie if the board is completely full and no player has met the win condition.
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
+### Chess
+Two players take turns moving their respective pieces on a board. Each player has 16 pieces, 1 king, 1 queen, 2 rooks, 2 bishops, 2 knights, and 8 pawns, with each type of piece possessing its own pattern of movement. An enemy piece can be captured (removed from the game) by moving one's own piece onto the space that it occupies.
 
-## Test and Deploy
+The player to checkmate the enemy king - preventing it from escaping capture - wins!
 
-Use the built-in continuous integration in GitLab.
+The game may end in a tie if no player is able to checkmate the other.
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+## Project Structure Overview
+At the highest level, the project is split into two directories: `code` (where the code that allows this platform to function live in) and `documentation` (where project-related files, that are not Java code, live in)
 
-***
+### The Code Project Structure
+![](documentation/read-me-image1.png)
 
-# Editing this README
+This consists of four directories: `src`, `test`, `resources`, and `captcha`.
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+- `src` contains all non-test-related Java files. These files have been placed into additional directories for organizational purposes.
+  - `src/project/app` contains code files specifically used to display, and allow the player to interact with, the GUI.
+  - `src/project/data` contains code files used to manage the back-end of the GUI code.
+  - `src/project/net` contains code files relating to the server. 
+- `test` contains all test files that were used to error-proof this project. This has been divided further into test files specific to the sub-teams that made them.
+- `resources` contains all files used to style the GUI. These files have been placed into additional directories for organizational purposes.
+  - `resources/assets` contains non-fxml files. These files range from images (avatars, icons, etc.), to font formatting.
+  - `resources/project/app` contains all fxml files used in creating the GUIs players see. These files are divided further for organizational purposes.
+- `captcha` contains all used captcha assets.
 
-## Suggestions for a good README
+### The Documentation Project Structure 
+![](documentation/read-me-image2.png)
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+This consists of five directories: `contracts`, `gui_design`, `planning_documents`, `structure_diagrams`, and `use_case_descriptions`.
 
-## Name
-Choose a self-explaining name for your project.
+- `contracts` contains files that outline expected behaviors all group members must adhere to.
+- `gui_design` contains preliminary GUI-related designs made in the planning iteration of the project.
+- `planning_documents` contains planning files relating to team organization.
+- `structure_diagrams` contains the class structure diagrams made in the planning iteration of the project.
+- `use_case_decriptions` contains the use case descriptions made in the planning iteration of the project.
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
