@@ -27,6 +27,7 @@ public class LogInController extends AbstractController {
 	@FXML private Button logoButton;
 
 	@FXML private TextField captchaTextField;
+	private String pendingStatus;
 	private User user;//Holds the reference to the user's object (initialized after successful login or registration)
 
 	@FXML private Label loginStatusText;//Text that should sit somewhere on the GUI. Tells the user if their login information is incorrect
@@ -44,7 +45,16 @@ public class LogInController extends AbstractController {
 		rt.setInterpolator(Interpolator.LINEAR);
 		rt.play();
 
-		loginStatusText.setText(" ");
+
+		if (pendingStatus != null && !pendingStatus.isBlank()) { // If there is a pending status
+			loginStatusText.setText(pendingStatus); // Set the loginStatusText to the pending status
+			loginStatusText.setVisible(true);
+			pendingStatus = null; // clear it after use
+		}else{
+			loginStatusText.setText(" "); // set to empty if no pending status
+		}
+
+
 
 		//TODO ALL TEST CODE
 		//TODO once testing is concluded -> Delete the below lines of code
@@ -221,6 +231,19 @@ public class LogInController extends AbstractController {
 		SignUpController signUpController = new SignUpController(getStage());
 		signUpController.start();
 	}
+	/**
+	 * processes status message from registration
+	 * @Author Nick Holt
+	 */
+	public void registerStatus(String msg) {
+		if (loginStatusText != null) { // if the loginStatusText is loaded
+			loginStatusText.setText(msg); // set the text to the appropriate message
+			loginStatusText.setVisible(true);
+		}else{ // if the loginStatusText is not loaded
+			pendingStatus = msg; // save the message as a variable
+		}
+	}
+
 
 	/**
 	 * Send the user to another window to reset their password
