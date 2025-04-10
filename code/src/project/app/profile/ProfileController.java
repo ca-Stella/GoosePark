@@ -1,6 +1,7 @@
 package project.app.profile;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.image.ImageView;
@@ -16,6 +17,8 @@ import project.data.authentication.Database;
 import project.data.authentication.FriendsListManager;
 import project.data.authentication.GameData;
 import project.data.authentication.User;
+import project.data.matchmaking.Match;
+import project.data.matchmaking.MatchManager;
 import project.net.Client;
 
 import java.io.IOException;
@@ -27,9 +30,9 @@ public class ProfileController extends ListeningWindowController {
 	@FXML private Button backButton;
 
 	@FXML private Label numLossesLabel;
-	@FXML private Label numRankLabel;
 	@FXML private Label numWinsLabel;
 
+	@FXML private Label eloLabel;
 	@FXML private Label statusLabel;
 	@FXML private Circle statusCircle;
 	@FXML private Label usernameLabel;
@@ -69,9 +72,15 @@ public class ProfileController extends ListeningWindowController {
 			statusCircle.setFill(Color.web("#888888"));
 		}
 
-		// Set game history list
-		gameHistoryListView.getItems().setAll(user.getGameHistory());
+		// Set label values
+		eloLabel.setText(Integer.toString(user.getElo(MatchManager.GameType.CHESS) + user.getElo(MatchManager.GameType.CONNECT4) + user.getElo(MatchManager.GameType.TIC_TAC_TOE)));
+		numWinsLabel.setText(Integer.toString(user.getWinCount()));
+		numLossesLabel.setText(Integer.toString(user.getLossCount()));
 
+		// Set game history list
+		ArrayList<GameData> gameHist = user.getGameHistory();
+
+		gameHistoryListView.getItems().addAll(gameHist);
 
 		// Set friends list
 		List<String> friendIDs = user.getFriendsList();

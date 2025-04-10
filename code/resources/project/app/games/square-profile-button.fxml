@@ -6,7 +6,8 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<Button fx:id="profileButton" alignment="CENTER" contentDisplay="CENTER" graphicTextGap="12.0" maxHeight="216.0" maxWidth="216.0" minHeight="216.0" minWidth="216.0" mnemonicParsing="false" prefHeight="216.0" prefWidth="216.0" textAlignment="CENTER" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+
+<Button fx:id="profileButton" alignment="CENTER" contentDisplay="CENTER" graphicTextGap="12.0" maxHeight="216.0" maxWidth="216.0" minHeight="216.0" minWidth="216.0" mnemonicParsing="false" onMouseReleased="#onViewProfile" prefHeight="216.0" prefWidth="216.0" textAlignment="CENTER" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
     <font>
         <Font name="Doctor Soos Bold" size="36.0" />
     </font>
