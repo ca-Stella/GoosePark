@@ -25,21 +25,7 @@
 <Scene xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
    <AnchorPane maxHeight="592.0" maxWidth="928.0" minHeight="592.0" minWidth="928.0" prefHeight="592.0" prefWidth="928.0" style="-fx-background-color: #ffffff;">
       <children>
-         <Pane fx:id="waitingPane" focusTraversable="true" prefHeight="592.0" prefWidth="928.0" style="-fx-background-color: #ffffff;" visible="false" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
-            <children>
-               <ImageView fitHeight="420.0" fitWidth="928.0" layoutY="100.0" pickOnBounds="true" preserveRatio="true">
-                  <image>
-                     <Image url="@../../../assets/goosefight.gif" />
-                  </image>
-               </ImageView>
-               <Text layoutX="96.0" layoutY="192.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Waiting for Opponent to Accept Challenge">
-                  <font>
-                     <Font name="Doctor Soos Bold" size="48.0" />
-                  </font>
-               </Text>
-            </children>
-         </Pane>
-         <VBox prefHeight="528.0" prefWidth="864.0" AnchorPane.bottomAnchor="32.0" AnchorPane.leftAnchor="32.0" AnchorPane.rightAnchor="32.0" AnchorPane.topAnchor="32.0">
+         <VBox fx:id="mainVBox" prefHeight="528.0" prefWidth="864.0" AnchorPane.bottomAnchor="32.0" AnchorPane.leftAnchor="32.0" AnchorPane.rightAnchor="32.0" AnchorPane.topAnchor="32.0">
             <children>
                <HBox alignment="CENTER_LEFT" maxHeight="80.0" maxWidth="864.0" minHeight="80.0" minWidth="864.0" prefHeight="80.0" prefWidth="864.0" spacing="8.0">
                   <children>
@@ -86,7 +72,7 @@
                </VBox>
                <VBox alignment="CENTER">
                   <children>
-                     <Button fx:id="challengeButton" maxHeight="52.0" minHeight="52.0" minWidth="256.0" mnemonicParsing="false" onAction="#onChallengePressed" text="Challenge!">
+                     <Button fx:id="challengeButton" maxHeight="52.0" minHeight="52.0" minWidth="256.0" mnemonicParsing="false" onAction="#onChallengePressed" styleClass="important-buttons" text="Challenge!">
                         <font>
                            <Font name="Doctor Soos Bold" size="26.0" />
                         </font>
@@ -103,9 +89,38 @@
                   <styleClass>
                      <String fx:value="backButton" />
                      <String fx:value="selectableButtons" />
+                     <String fx:value="dialog-buttons" />
                   </styleClass>
                </Button>
             </children>
          </VBox>
+         <Pane fx:id="waitingPane" focusTraversable="true" prefHeight="592.0" prefWidth="500.0" style="-fx-background-color: #ffffff;" visible="false" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <children>
+               <ImageView fitHeight="149.0" fitWidth="444.0" layoutX="259.0" layoutY="249.0" pickOnBounds="true" preserveRatio="true">
+                  <image>
+                     <Image url="@../../../assets/goosefight.gif" />
+                  </image>
+               </ImageView>
+               <Text layoutX="96.0" layoutY="192.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Waiting for Opponent to Accept Challenge">
+                  <font>
+                     <Font name="Doctor Soos Bold" size="48.0" />
+                  </font>
+               </Text>
+               <ImageView fitHeight="73.0" fitWidth="150.0" layoutX="427.0" layoutY="223.0" pickOnBounds="true" preserveRatio="true">
+                  <image>
+                     <Image url="@../../../assets/dotdotdot.gif" />
+                  </image>
+               </ImageView>
+               <Button fx:id="waitingBackButton" layoutX="307.0" layoutY="467.0" maxHeight="48.0" maxWidth="314.0" minHeight="48.0" minWidth="56.0" mnemonicParsing="false" onAction="#onReturnToChallenge" prefHeight="48.0" prefWidth="314.0" text="Back to challenge select">
+                  <font>
+                     <Font name="Doctor Soos Bold" size="24.0" />
+                  </font>
+                  <styleClass>
+                     <String fx:value="dialog-buttons" />
+                     <String fx:value="selectableButtons" />
+                  </styleClass>
+               </Button>
+            </children>
+         </Pane>
       </children></AnchorPane>
 </Scene>

@@ -35,37 +35,27 @@ public class TicTacToeGameLogic implements IGameLogic {
 
 
     /**
-     * This method checks for win for all the games.
-     *
-     * @return true if the game results a win for any of the player, else returns false.
-     */
-    public boolean checkGameEnd() {
-        if (board.makeValidMini().isEmpty()){
-            return true;
-        }
-        return board.checkWin() != null;
-    }
-
-    /**
      * Check the current state of the game.
      *
      * @return WIN/LOSS/TIE/NONE for the player based on game state.
      */
     @Override
     public WinState getGameEndState() {
-        if (checkGameEnd()) {       //only true when the board is full, or when checkWin returns a piece type
-            PieceType pieceType = board.checkWin();
-            if (pieceType != null && pieceType != player){    //if player won
-                return WinState.LOSE;        //returns win
-            }
-            else if (pieceType == player){   //else if win is not null or player
-                return WinState.WIN;       //returns lose
-            }
-            return WinState.TIE;        //else returns null because board is full
+        if(board.isFull()){                                     //if the board is full
+            return WinState.TIE;                                //return  tie
         }
-        else {
-            return WinState.NONE;       //else returns NONE because game is on going.
+        boolean X = board.checkWin(PieceType.X);                //gets the boolean win for Piece X and O
+        boolean O = board.checkWin(PieceType.O);
+        if (X && O){                    //if both of the pieces won which can happen for a very rare swap
+            return WinState.TIE;        //returns tie
         }
+        if ((player == PieceType.X && X) || (player == PieceType.O && O)){ //if the player's piece type wins
+            return WinState.WIN;                                                //returns win
+        }
+        if ((player != PieceType.X && X) || (player != PieceType.O && O)){ //if the opponent's piece type wins
+            return WinState.LOSE;                                               //returns lose
+        }
+        return WinState.NONE;       //else returns NONE because game is on going.
     }
 
     /**

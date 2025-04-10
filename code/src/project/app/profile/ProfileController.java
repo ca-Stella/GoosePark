@@ -43,7 +43,7 @@ public class ProfileController extends ListeningWindowController {
 
 	public ProfileController(Stage stage, User user) {
 		super(stage, "profile-view.fxml");
-		this.user = Client.getUser();
+		this.user = user;
 	}
 
 	@Override

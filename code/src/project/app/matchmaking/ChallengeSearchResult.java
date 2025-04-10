@@ -43,7 +43,6 @@ public class ChallengeSearchResult extends AbstractController {
     }
 
     @FXML void onClicked(MouseEvent event) {
-        System.out.println(user.getUsername());
         if (resultHBox.getStyleClass().contains("selected-challenge-result")) {
             resultHBox.getStyleClass().removeAll("selected-challenge-result");
         } else {

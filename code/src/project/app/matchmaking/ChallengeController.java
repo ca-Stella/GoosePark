@@ -26,6 +26,7 @@ import javafx.scene.layout.Pane;
 import project.net.Message;
 import project.net.MessageType;
 import javafx.scene.input.MouseEvent;
+import project.net.Observer;
 
 import java.util.Timer;
 import java.util.TimerTask;
@@ -35,7 +36,7 @@ import java.util.regex.Pattern;
 import java.util.ArrayList;
 
 
-public class ChallengeController extends ListeningWindowController {
+public class ChallengeController extends ListeningWindowController implements Observer {
     @FXML private Button backButton;
 
     @FXML private Pane logoutPane;
@@ -58,7 +59,6 @@ public class ChallengeController extends ListeningWindowController {
     private MatchManager.GameType gameType;
     private ArrayList<HBox> matchingUserResults;
     private User selectedUser;
-    private Timer timeoutTimer = new Timer();
     ArrayList<User> users;
 
     public ChallengeController(Stage stage, MatchManager.GameType gameType) {
@@ -162,7 +162,7 @@ public class ChallengeController extends ListeningWindowController {
                     return;
                 }
             }
-            this.timeoutTimer.cancel();
+            updateTimer.cancel();
             switchWindow(controller);
         }
     }
@@ -176,7 +176,7 @@ public class ChallengeController extends ListeningWindowController {
 
     @FXML
     void onBack(ActionEvent event) {
-        timeoutTimer.cancel();
+        updateTimer.cancel();
         switchWindow(new GameSelectMenuController(getStage()));
     }
 
@@ -186,11 +186,11 @@ public class ChallengeController extends ListeningWindowController {
 
     @FXML
     void onChallengePressed(){
-        updateTimer.cancel();
         if (selectedUser == null){
+            System.out.println("Selected user: null");
             return;
         }
-        try {
+//        try {
             Client.challengePlayer(new Client.ChallengeRequest(
                     Client.getUser().getUserID(),
                     selectedUser.getUserID(),
@@ -201,22 +201,21 @@ public class ChallengeController extends ListeningWindowController {
             System.out.println("Player challenged!");
 
 
-        } catch (NullPointerException e) {
-            System.out.println("Client user is null.");
-        }
+//        } catch (NullPointerException e) {
+//            System.out.println("Client user is null.");
+//        }
+    }
+
+    @FXML
+    void onReturnToChallenge(){
+        //TODO Cancel challenge request across server
+        mainVBox.setVisible(true);
+        waitingPane.setVisible(false);
     }
 
     public void waitingForResponse() {
         mainVBox.setVisible(false);
         waitingPane.setVisible(true);
-        timeoutTimer.schedule(new TimerTask() {
-            @Override
-            public void run() {
-                // TODO: Dialog saying that the challenge request has timed out
-                // on dialog close, return the player to the game select screen
-                Platform.runLater(() -> switchWindow(new GameSelectMenuController(getStage())));
-            }
-        }, 15000); // 15 seconds ?
     }
 
 
