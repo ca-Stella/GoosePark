@@ -80,6 +80,20 @@ public class ClientHandlerTest {
     }
 
     @Test
+    public void run_threadStarts_callsListenForRequests() {
+        User newUser = RegisterUser.registerAccount("testdude", "testerdude@abc.com", "Password!");
+        assertTrue(Client.loginUser(newUser));
+        ClientHandler handler = Server.getClientHandlerByID(newUser.getUserID());
+        assertNotNull(handler, "Handler should be created and listening.");
+    }
+    @Test
+    public void sendResponse_validMessage_sendsWithoutError() {
+        Message msg = new Message(MessageType.ACKNOWLEDGEMENT, "Hello test!");
+        // no error encountered!
+        assertDoesNotThrow(() -> clientHandler.sendResponse(msg));
+    }
+
+    @Test
     public void testListenForRequests_MalformedRequest() {
         assertEquals(Boolean.FALSE, Client.sendRequestToServer(null, MessageType.LOGIN));
     }
