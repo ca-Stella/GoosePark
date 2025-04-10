@@ -160,12 +160,6 @@ public class UserInformationManager {
         }
         //--------------------------------------------
 
-        //--Checks if the player is logged in--
-        if (!player.getLoginStatus()){//Player is not logged in
-            throw new NotLoggedInException("");
-        }
-        //-------------------------------------
-
         //--Checks if the password is <6--
         if (newPassword.length() < 6){
             throw new InvalidPasswordException("Password is too short (< 6 characters)");
@@ -313,12 +307,6 @@ public class UserInformationManager {
             throw new UserDoesNotExistException("User is null");
         }
         //--------------------------------
-
-        //--Check if the user's avatar is the same--
-        if (player.getCurrentAvatar().equals(newAvatar)) {
-            return;
-        }
-        //------------------------------------------
 
         //--Checks if the player is logged in--
         if (!player.getLoginStatus()){//Player is not logged in
