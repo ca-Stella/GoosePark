@@ -77,7 +77,7 @@ public class TicTacToeBoardTest {
         board.getMini(Position.MIDRIGHT).setIsFull();
         board.getMini(Position.BOTLEFT).setIsFull();
 
-        assertEquals(someValid, board.makeValidMini(), "midright and botleft not excluded");
+        assertEquals(someValid, board.GetAllEmptyMini(), "midright and botleft not excluded");
     }
 
     @Test
@@ -117,11 +117,11 @@ public class TicTacToeBoardTest {
         board.getMini(Position.BOTLEFT).placePiece(Position.TOPRIGHT, PieceType.X);
         board.getMini(Position.BOTLEFT).placePiece(Position.MID, PieceType.X);
         board.getMini(Position.BOTLEFT).placePiece(Position.BOTLEFT, PieceType.X);
-        assertEquals(board.checkWin(), PieceType.X);
+        assertTrue(board.checkWin(PieceType.X));
     }
 
     @Test
-    void testTTTBoardCheckWinNull(){
+    void testTTTBoardCheckWinFalse(){
         board.getMini(Position.TOPLEFT).placePiece(Position.TOPLEFT, PieceType.X);
         board.getMini(Position.TOPLEFT).placePiece(Position.TOPRIGHT, PieceType.X);
         board.getMini(Position.TOPLEFT).placePiece(Position.TOP, PieceType.X);
@@ -142,12 +142,12 @@ public class TicTacToeBoardTest {
         board.getMini(Position.BOTRIGHT).placePiece(Position.BOTRIGHT, PieceType.X);
         board.getMini(Position.BOTRIGHT).placePiece(Position.BOT, PieceType.X);
 
-        assertNull(board.checkWin());
+        assertFalse(board.checkWin(PieceType.X) || board.checkWin(PieceType.O));
     }
 
     @Test
     void tesTTTBoardCheckWinNull2(){
-        assertNull(board.checkWin());
+        assertFalse(board.checkWin(PieceType.X) || board.checkWin(PieceType.O));
     }
 
     @Test
@@ -166,7 +166,7 @@ public class TicTacToeBoardTest {
         board.getMini(Position.BOTRIGHT).placePiece(Position.TOPRIGHT, PieceType.X);
         board.getMini(Position.BOTRIGHT).placePiece(Position.MID, PieceType.X);
         board.getMini(Position.BOTRIGHT).placePiece(Position.BOTLEFT, PieceType.X);
-        assertEquals(board.checkWin(), PieceType.X);
+        assertTrue(board.checkWin(PieceType.X));
     }
 
     @Test
@@ -183,7 +183,7 @@ public class TicTacToeBoardTest {
         board.getMini(Position.BOTLEFT).placePiece(Position.TOPLEFT, PieceType.X);
         board.getMini(Position.BOTLEFT).placePiece(Position.MID, PieceType.X);
         board.getMini(Position.BOTLEFT).placePiece(Position.BOTRIGHT, PieceType.X);
-        assertNull(board.checkWin());
+        assertFalse(board.checkWin(PieceType.X) || board.checkWin(PieceType.O));
     }
 
     @Test
@@ -197,7 +197,7 @@ public class TicTacToeBoardTest {
         board.getMini(Position.BOTLEFT).placePiece(Position.TOPRIGHT, PieceType.X);
         board.getMini(Position.BOTLEFT).placePiece(Position.MID, PieceType.X);
         board.getMini(Position.BOTLEFT).placePiece(Position.BOTLEFT, PieceType.X);
-        assertEquals(board.checkWin(), PieceType.X);
+        assertTrue(board.checkWin(PieceType.X));
     }
 
     @Test
@@ -211,7 +211,7 @@ public class TicTacToeBoardTest {
         board.getMini(Position.TOP).placePiece(Position.TOPRIGHT, PieceType.X);
         board.getMini(Position.TOP).placePiece(Position.MIDRIGHT, PieceType.X);
         board.getMini(Position.TOP).placePiece(Position.BOTRIGHT, PieceType.X);
-        assertEquals(board.checkWin(), pieceX);
+        assertTrue(board.checkWin(PieceType.X));
     }
 
     @Test
@@ -228,6 +228,41 @@ public class TicTacToeBoardTest {
         board.getMini(Position.MIDLEFT).placePiece(Position.MIDRIGHT, PieceType.X);
         board.getMini(Position.MIDLEFT).placePiece(Position.BOTRIGHT, PieceType.X);
 
-        assertNull(board.checkWin());
+        assertFalse(board.checkWin(PieceType.X) || board.checkWin(PieceType.O));
+    }
+
+    @Test
+    void testTTTBoardCheckWin3(){
+        board.getMini(Position.TOPLEFT).placePiece(Position.TOPRIGHT, PieceType.X);
+        board.getMini(Position.TOPLEFT).placePiece(Position.MIDRIGHT, PieceType.X);
+        board.getMini(Position.TOPLEFT).placePiece(Position.BOTRIGHT, PieceType.X);
+
+        board.getMini(Position.TOP).placePiece(Position.TOPRIGHT, PieceType.X);
+        board.getMini(Position.TOP).placePiece(Position.MIDRIGHT, PieceType.X);
+        board.getMini(Position.TOP).placePiece(Position.BOTRIGHT, PieceType.X);
+
+        assertFalse(board.checkWin(PieceType.X));
+    }
+
+    @Test
+    void testTTTBoardIsFullTrue(){
+        board.getMini(Position.TOPLEFT).setIsFull();
+        board.getMini(Position.TOP).setIsFull();
+        board.getMini(Position.TOPRIGHT).setIsFull();
+        board.getMini(Position.MIDLEFT).setIsFull();
+        board.getMini(Position.MID).setIsFull();
+        board.getMini(Position.MIDRIGHT).setIsFull();
+        board.getMini(Position.BOTLEFT).setIsFull();
+        board.getMini(Position.BOT).setIsFull();
+        board.getMini(Position.BOTRIGHT).setIsFull();
+
+        assertTrue(board.isFull());
+    }
+
+    @Test
+    void testTTTBoardIsFullFalse(){
+        board.getMini(Position.MID).setIsFull();
+
+        assertFalse(board.isFull());
     }
 }

@@ -8,17 +8,14 @@ import project.data.authentication.RegisterUser;
 import project.data.authentication.User;
 import project.data.matchmaking.Match;
 import project.data.matchmaking.MatchManager;
-import project.net.Client;
-import project.net.Message;
-import project.net.MessageType;
-import project.net.Observer;
+import project.net.*;
 
 import java.util.ArrayList;
 
 public class ttt_user1 extends Application implements Observer {
     private Stage stage;
     public static void main(String[] args) {
-        Client.connectToServer("127.0.0.1", 5000);
+        Client.connectToServer("127.0.0.1", Server.getServerPort());
         launch(args);
     }
 
@@ -26,27 +23,17 @@ public class ttt_user1 extends Application implements Observer {
     public void start(Stage stage) throws Exception {
         this.stage = stage;
         Client.addObserver(this);
-//        User user1 = Database.readUserFromDBWithEmail("cheerfulgoose@hotmail.com");
-//        User user2 = Database.readUserFromDBWithEmail("frustratedg@gmail.com");
-//        if (user1 == null) {
-//            try {
-//                user1 = RegisterUser.registerAccount("CheerfulGoose", "cheerfulgoose@hotmail.com", "Password123!");
-//                Database.updateUserInfoDB(user1);
-//            } catch (Exception e) {
-//                System.out.println(e.getMessage());
-//                return;
-//            }
-//        }
-//        if (user2 == null) {
-//            try {
-//                user2 = RegisterUser.registerAccount("FrustratedGoose", "goose.frstrtd@gmail.com", "Grrr01!");
-//                Database.updateUserInfoDB(user2);
-//            } catch (Exception e) {
-//                System.out.println(e.getMessage());
-//                return;
-//            }
-//        }
-        User user1 = RegisterUser.registerAccount("CuriousGoose", "CG@gmail.com", "Password124!");
+        User user1 = Database.readUserFromDBWithEmail("CG@gmail2.com");
+        if (user1 == null) {
+            try {
+                user1 = RegisterUser.registerAccount("CuriousGoose2", "CG@gmail2.com", "Password124!2");
+                Database.updateUserInfoDB(user1);
+            } catch (Exception e) {
+                System.out.println(e.getMessage());
+                return;
+            }
+        }
+//        User user1 = RegisterUser.registerAccount("CuriousGoose", "CG@gmail.com", "Password124!");
 
         Client.loginUser(user1);
         ChatController controller = new ChatController(stage, user1.getUserID());

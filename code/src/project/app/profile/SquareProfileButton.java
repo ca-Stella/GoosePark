@@ -1,20 +1,16 @@
-package project.app.games;
+package project.app.profile;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import project.app.AbstractController;
-import project.app.profile.ProfileController;
 import project.data.authentication.User;
 
-
 public class SquareProfileButton extends AbstractController {
-    @FXML
-    private ImageView profileImageView;
-    @FXML private Button profileButton;
+    @FXML private ImageView profileImageView;
+    @FXML private Button profileSquareButton;
     private User user;
 
     public SquareProfileButton(Stage stage, User user) {
@@ -25,15 +21,15 @@ public class SquareProfileButton extends AbstractController {
     @Override
     protected void connect() {
         if (user == null) {
-            profileButton.setText("PROFILE");
+            profileSquareButton.setText("PROFILE");
             return;
         } else {
-            profileButton.setText(user.getUsername());
+            profileSquareButton.setText(user.getUsername());
         }
-        profileButton.setText(user.getUsername());
-		if (user.getCurrentAvatar() != null) {
-			profileImageView.setImage(user.getCurrentAvatar().getImage());
-		}
+        if (user.getCurrentAvatar() != null) {
+                profileImageView.setImage(user.getCurrentAvatar().getImage());
+        }
+        profileSquareButton.setFont(Font.font("Doctor Soos Bold", 20));
     }
 
     @Deprecated
@@ -41,10 +37,11 @@ public class SquareProfileButton extends AbstractController {
 
     @FXML
     private void onViewProfile() {
+        System.out.println("Clickity click clack");
         switchWindow(new ProfileController(getStage(), user));
     }
 
     public void disable() {
-        profileButton.setDisable(true);
+        profileSquareButton.setDisable(true);
     }
 }

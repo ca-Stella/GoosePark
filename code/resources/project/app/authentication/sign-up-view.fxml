@@ -6,6 +6,8 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
@@ -20,14 +22,21 @@
                   <children>
                      <HBox alignment="TOP_CENTER" maxHeight="104.0" maxWidth="400.0" minHeight="128.0" minWidth="400.0" prefHeight="128.0" prefWidth="400.0">
                         <children>
-                           <Button minHeight="128.0" minWidth="128.0" mnemonicParsing="false" text="Starter Icon">
+                           <Button minHeight="128.0" minWidth="128.0" mnemonicParsing="false" style="-fx-background-color: transparent;">
                               <HBox.margin>
                                  <Insets />
                               </HBox.margin>
+                              <graphic>
+                                 <ImageView fx:id="logoButton" fitHeight="128.0" fitWidth="128.0" pickOnBounds="true" preserveRatio="true">
+                                    <image>
+                                       <Image url="@../../../assets/images/avatars/goose_token_blue.png" />
+                                    </image>
+                                 </ImageView>
+                              </graphic>
                            </Button>
                            <Label maxHeight="256.0" prefHeight="104.0" text="WELCOME!">
                               <font>
-                                 <Font name="Doctor Soos Bold" size="48.0" />
+                                 <Font name="Doctor Soos Bold" size="64.0" />
                               </font>
                               <HBox.margin>
                                  <Insets left="8.0" />
@@ -107,7 +116,7 @@
                                        <Insets top="-8.0" />
                                     </VBox.margin>
                                  </HBox>
-                                 <Label fx:id="passwordsMustMatchLabel" alignment="CENTER" prefWidth="400.0" text="PASSWORDS MUST MATCH" textAlignment="CENTER" textFill="RED" visible="false" />
+                                 <Label fx:id="statusRegister" alignment="CENTER" prefWidth="400.0" text="PASSWORDS MUST MATCH" textAlignment="CENTER" textFill="RED" visible="false" />
                               </children>
                               <HBox.margin>
                                  <Insets top="16.0" />

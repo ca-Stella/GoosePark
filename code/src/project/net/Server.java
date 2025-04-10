@@ -1,5 +1,6 @@
 package project.net;
 
+import project.data.authentication.GameData;
 import project.data.authentication.User;
 import project.data.matchmaking.Match;
 import project.data.matchmaking.MatchManager;
@@ -13,7 +14,7 @@ public final class Server {
     private static final ArrayList<ClientHandler> clients = new ArrayList<>();
     private static final MatchManager matchManager = new MatchManager();
     private static final String IP_ADDRESS = "127.0.0.1";
-    private static int PORT = 5000;
+    private static int PORT = 3333;
     private static final String PORT_FILE = "target/port";
     private static ServerSocket serverSocket;
     private static final HashMap<MatchManager.GameType, QueueManager> queueManagers = new HashMap<>();
@@ -106,15 +107,25 @@ public final class Server {
                 MatchManager.GameType gameType = entry.getKey();
                 QueueManager queueManager = entry.getValue();
                 try {
-                    ArrayList<User> users = queueManager.popMatch(100);
-                    String matchID = matchManager.createMatch(gameType, users.get(0), users.get(1));
-                    Match match = matchManager.getMatch(matchID);
-                    match.startMatch();
-                    ClientHandler user1 = getClientHandlerByID(users.get(0).getUserID());
-                    ClientHandler user2 = getClientHandlerByID(users.get(1).getUserID());
-                    //send response
-                    user1.sendResponse(new Message(MessageType.MATCH_CREATED, match));
-                    user2.sendResponse(new Message(MessageType.MATCH_CREATED, match));
+                    synchronized (queueManager) {
+                        synchronized (matchManager) {
+                            if (queueManager.size() < 2) {
+                                continue;
+                            }
+                            ArrayList<User> users = queueManager.popMatch();
+                            if (users.isEmpty()) {
+                                continue;
+                            }
+                            String matchID = matchManager.createMatch(gameType, users.get(0), users.get(1));
+                            Match match = matchManager.getMatch(matchID);
+                            match.startMatch();
+                            ClientHandler user1 = getClientHandlerByID(users.get(0).getUserID());
+                            ClientHandler user2 = getClientHandlerByID(users.get(1).getUserID());
+                            //send response
+                            user1.sendResponse(new Message(MessageType.MATCH_CREATED, match));
+                            user2.sendResponse(new Message(MessageType.MATCH_CREATED, match));
+                        }
+                    }
 
                 } catch (Exception e){
                 }
@@ -171,6 +182,9 @@ public final class Server {
             case SEND_REVOKE_FRIEND_REQUEST:
                 Client.FriendRequest revokeRequest = (Client.FriendRequest) request.data;
                 return revokeFriendRequest(revokeRequest);
+            case CANCEL_CHALLENGE_REQUEST:
+                Client.ChallengeRequest cancelRequest = (Client.ChallengeRequest) request.data;
+                return cancelChallengeRequest(cancelRequest);
             default:
                 return false;
         }
@@ -185,14 +199,16 @@ public final class Server {
      * @return ClientHandler of user, null if user not found
      */
      static ClientHandler getClientHandlerByID(String userID) {
-        for (int i = 0; i < clients.size(); i++) {
-            ClientHandler handler = clients.get(i);
-            User user = handler.getUser();
-            if (user != null && user.getUserID().equals(userID)) {
-                return handler;
-            }
-        }
-        return null;
+         synchronized (clients) {
+             for (int i = 0; i < clients.size(); i++) {
+                 ClientHandler handler = clients.get(i);
+                 User user = handler.getUser();
+                 if (user != null && user.getUserID().equals(userID)) {
+                     return handler;
+                 }
+             }
+         }
+         return null;
     }
 
 
@@ -203,11 +219,13 @@ public final class Server {
      */
     public static ArrayList<User> getOnlineUsers() {
         ArrayList<User> onlineUsers = new ArrayList<>();
-        for (int i = 0; i < clients.size(); i++) {
-            ClientHandler clientHandler = clients.get(i);
-            User user = clientHandler.getUser();
-            if (user != null && user.getUsername() != null) {
-                onlineUsers.add(user);
+        synchronized (clients) {
+            for (int i = 0; i < clients.size(); i++) {
+                ClientHandler clientHandler = clients.get(i);
+                User user = clientHandler.getUser();
+                if (user != null && user.getUsername() != null) {
+                    onlineUsers.add(user);
+                }
             }
         }
         return onlineUsers;
@@ -222,15 +240,17 @@ public final class Server {
      * @return true if the opponent is found and sent the move, false if opponent cannot be found
      */
     private static boolean sendMove(Object moveUpdate, String originUserID) {
-        String opponentUserID = matchManager.getOpponentUserID(originUserID);
-        if (opponentUserID == null) {
-            return false;
+        synchronized (matchManager) {
+            String opponentUserID = matchManager.getOpponentUserID(originUserID);
+            if (opponentUserID == null) {
+                return false;
+            }
+            ClientHandler opponentClientHandler = getClientHandlerByID(opponentUserID);
+            if (opponentClientHandler == null) {
+                return false;
+            }
+            opponentClientHandler.sendResponse(new Message(MessageType.RECEIVE_MOVE, moveUpdate));
         }
-        ClientHandler opponentClientHandler = getClientHandlerByID(opponentUserID);
-        if (opponentClientHandler == null) {
-            return false;
-        }
-        opponentClientHandler.sendResponse(new Message(MessageType.RECEIVE_MOVE, moveUpdate));
         return true;
     }
 
@@ -246,7 +266,9 @@ public final class Server {
     private static boolean joinQueue(User user, MatchManager.GameType gameType){
         try{
             QueueManager queue = queueManagers.get(gameType);
-            queue.joinQueue(user);
+            synchronized (queue) {
+                queue.joinQueue(user);
+            }
         }catch (Exception e) {
             return false;
         }
@@ -264,7 +286,9 @@ public final class Server {
     private static boolean leaveQueue(User user, MatchManager.GameType gameType){
         try{
             QueueManager queue = queueManagers.get(gameType);
-            queue.leaveQueue(user);
+            synchronized (queue) {
+                queue.leaveQueue(user);
+            }
         }catch (Exception e) {
             return false;
         }
@@ -303,21 +327,23 @@ public final class Server {
      * @return true if the match was ended successfully, false otherwise
      */
     private static boolean endGame(String gameID, String winnerID) {
-        Match match = matchManager.getMatch(gameID);
-        try {
-            match.completeMatch(winnerID);
-            ArrayList<User> players = match.getPlayers();
-            for (User player : players) {
-                ClientHandler playerClientHandler = getClientHandlerByID(player.getUserID());
-                if (playerClientHandler != null) {
-                    playerClientHandler.sendResponse(new Message(MessageType.END_GAME, winnerID));
-                    playerClientHandler.sendResponse(new Message(MessageType.USER_INFORMATION_UPDATED, winnerID));
+        synchronized (matchManager) {
+            Match match = matchManager.getMatch(gameID);
+            try {
+                GameData[] datas = match.completeMatch(winnerID);
+                ArrayList<User> players = match.getPlayers();
+                for (int i = 0; i < players.size(); i++) {
+                    ClientHandler playerClientHandler = getClientHandlerByID(players.get(i).getUserID());
+                    if (playerClientHandler != null) {
+                        playerClientHandler.sendResponse(new Message(MessageType.END_GAME, datas[i]));
+                        playerClientHandler.sendResponse(new Message(MessageType.USER_INFORMATION_UPDATED, winnerID));
+                    }
                 }
+                matchManager.removeMatch(gameID);
+            } catch (Exception e) {
+                System.out.println(e);
+                return false;
             }
-            matchManager.removeMatch(gameID);
-        } catch (Exception e) {
-            System.out.println(e);
-            return false;
         }
         return true;
     }
@@ -372,15 +398,29 @@ public final class Server {
         ClientHandler senderHandler = getClientHandlerByID(challengeRequest.senderID());
         ClientHandler targetHandler = getClientHandlerByID(challengeRequest.targetID());
         try {
-            String matchID = matchManager.createMatch(challengeRequest.gameType(), senderHandler.getUser(), targetHandler.getUser());
-            Match match = matchManager.getMatch(matchID);
-            match.startMatch();
-            senderHandler.sendResponse(new Message(MessageType.MATCH_CREATED, match));
-            targetHandler.sendResponse(new Message(MessageType.MATCH_CREATED, match));
+            synchronized (matchManager) {
+                String matchID = matchManager.createMatch(challengeRequest.gameType(), senderHandler.getUser(), targetHandler.getUser());
+                Match match = matchManager.getMatch(matchID);
+                match.startMatch();
+                senderHandler.sendResponse(new Message(MessageType.MATCH_CREATED, match));
+                targetHandler.sendResponse(new Message(MessageType.MATCH_CREATED, match));
+            }
             return true;
         }catch (Exception e){
             return false;
         }
+    }
+    private static boolean cancelChallengeRequest(Client.ChallengeRequest cancelRequest) {
+        ClientHandler senderHandler = getClientHandlerByID(cancelRequest.senderID());
+        ClientHandler targetHandler = getClientHandlerByID(cancelRequest.targetID());
+
+        if(senderHandler == null || targetHandler == null){
+            return false;
+        }
+        senderHandler.sendResponse(new Message(MessageType.CANCEL_CHALLENGE_REQUEST, cancelRequest));
+        targetHandler.sendResponse(new Message(MessageType.CANCEL_CHALLENGE_REQUEST, cancelRequest));
+
+        return true;
     }
 
 }

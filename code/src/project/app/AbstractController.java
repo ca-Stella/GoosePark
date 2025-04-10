@@ -6,6 +6,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.stage.Stage;
+import javafx.scene.text.Font;
 
 import java.io.IOException;
 import java.net.URL;
@@ -28,6 +29,7 @@ public abstract class AbstractController {
 	 */
 	public AbstractController(Stage stage, String fxmlPath) {
 		this(stage, fxmlPath, null);
+		Font.loadFont(getClass().getResourceAsStream("/assets/fonts/DoctorSoosBold.ttf"), 16);
 	}
 
 	/**
@@ -37,6 +39,7 @@ public abstract class AbstractController {
 	 */
 	public AbstractController(Stage stage, String fxmlPath, Class<? extends AbstractController> controllerClass) {
 		setResource(fxmlPath, controllerClass);
+		Font.loadFont(getClass().getResourceAsStream("/assets/fonts/DoctorSoosBold.ttf"), 16);
 		this.stage = stage;
 	}
 
@@ -55,6 +58,8 @@ public abstract class AbstractController {
 
 		if (node != null) {
 			node.getStylesheets().add("global-style.css");
+//			Font.loadFont(getClass().getResourceAsStream("/assets/fonts/DoctorSoosBold.ttf"), 16);
+
 			stage.setScene(node);
 			stage.show();
 		}
@@ -86,9 +91,10 @@ public abstract class AbstractController {
 	 * Intializes extra components after the parent controller has been loaded.
 	 * @throws IOException if there is an issue loading an FXML file or connecting components.
 	 */
-	protected void connect() throws IOException {}
+	protected abstract void connect() throws IOException;
 
 	protected void switchWindow(AbstractController controller) {
+		controller.getStage().getScene().getStylesheets().add("global-style.css");
 		controller.start();
 	}
 

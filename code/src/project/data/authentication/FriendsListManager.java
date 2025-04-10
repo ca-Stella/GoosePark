@@ -19,7 +19,7 @@ public class FriendsListManager {
      * @param  player Player that the request will be sent to
      * @param  playerToAdd Player that sends the request
      * @throws UserDoesNotExistException If either player or playerToAdd are null. See exception message for details
-     * @throws NotLoggedInException If player is not logged in
+     * @throws NotLoggedInException If playerToAdd is not logged in
      * @author Jason Duong
      */
     static public void sendFriendRequest(User player, User playerToAdd) throws UserDoesNotExistException, NotLoggedInException {

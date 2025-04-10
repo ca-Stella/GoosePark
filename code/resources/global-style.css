@@ -1,21 +1,26 @@
-@font-face {
-    -fx-font-family: "Doctor Soos Bold";
-    src: url("assets/fonts/DoctorSoosBold.ttf");
-}
+/*@font-face {*/
+/*    -fx-font-family: "Doctor Soos Bold";*/
+/*    src: url("/assets/fonts/DoctorSoosBold.ttf");*/
+/*}*/
+
+/** {*/
+/*    -fx-font-family: "Doctor Soos Bold";*/
+/*}*/
 
 .root  {
    -fx-menu-button-color: rgba(209, 235, 235, 1);
    -fx-menu-button-color-hover: rgba(70, 147, 147, 1);
+   -fx-imp-button-color: rgb(184, 229, 214);
+   -fx-imp-button-color-hover: rgb(59, 141, 130);
     -fx-menu-button-text-color-hover: white;
-    -fx-logout-button-color: rgba(194, 203, 204, 1);
-    -fx-logout-button-color-hover: rgba(96, 102, 103, 1);
+    -fx-logout-button-color: rgb(200, 204, 204);
+    -fx-logout-button-color-hover: rgb(99, 105, 107);
     -fx-logout-button-text-color-hover: white;
     -fx-play-options-button-color: rgb(210, 218, 250);
     -fx-play-options-button-color-hover: rgba(135, 144, 185, 1);
     -fx-play-options-button-text-color-hover: white;
     -fx-font-family: "Doctor Soos Bold";
 }
-
 
 /* General */
 .dialog-buttons {
@@ -30,11 +35,11 @@
 }
 
 .important-buttons {
-    -fx-background-color:  -fx-menu-button-color;
+    -fx-background-color:  -fx-imp-button-color;
 }
 
 .important-buttons:hover {
-    -fx-background-color:  -fx-menu-button-color-hover;
+    -fx-background-color:  -fx-imp-button-color-hover;
     -fx-text-fill: -fx-menu-button-text-color-hover;
 }
 
@@ -48,7 +53,7 @@
     -fx-font-size: 25px;
 }
 
-#gameName {
+#gameTitleName {
     -fx-font: 96px "Doctor Soos Bold";
 }
 
@@ -117,19 +122,22 @@
 .playOptionButtons:selected, .playOptionButtons:hover {
     -fx-background-color: -fx-play-options-button-color-hover;
     -fx-text-fill: -fx-play-options-button-text-color-hover;
-    -fx-effect: dropshadow(three-pass-box, rgb(214, 225, 222), 30, 0.2, 0, 0);
+    -fx-effect: dropshadow(three-pass-box, rgb(228, 228, 231), 30, 0.2, 0, 0);
 }
 
 #playChessButton {
-    -fx-background-color: rgba(248, 150, 80, 0.2);
+    -fx-background-color: rgb(248, 150, 80);
+    -fx-opacity: 0.2;
 }
 
 #playConnect4Button {
-    -fx-background-color: rgba(238, 93, 121, 0.2);
+    -fx-background-color: rgb(238, 93, 121);
+    -fx-opacity: 0.2;
 }
 
 #playTicTacToeButton {
-    -fx-background-color: rgba(231, 203, 64, 0.2);
+    -fx-background-color: rgb(231, 203, 64);
+    -fx-opacity: 0.2;
 }
 
 #playTicTacToeButton:selected, #playConnect4Button:selected, #playChessButton:selected {
@@ -138,17 +146,17 @@
 
 
 #playChessButton:hover, #playChessButton:selected {
-    -fx-background-color: rgb(248, 150, 80);
+    -fx-opacity: 1;
     -fx-text-fill: white;
 }
 
 #playConnect4Button:hover, #playConnect4Button:selected {
-    -fx-background-color: rgb(238, 93, 121);
+    -fx-opacity: 1;
     -fx-text-fill: white;
 }
 
 #playTicTacToeButton:hover, #playTicTacToeButton:selected {
-    -fx-background-color: rgb(231, 203, 64);
+    -fx-opacity: 1;
     -fx-text-fill: white;
 }
 
@@ -213,6 +221,10 @@
 
 
 /* game-view */
+#opponentLabel {
+    -fx-font-family: "Doctor Soos Bold";
+}
+
 #forfeitButton {
     -fx-background-color: -fx-menu-button-color;
     -fx-background-radius: 100;
@@ -223,4 +235,50 @@
 #forfeitButton:hover {
     -fx-background-color: -fx-menu-button-color-hover;
     -fx-text-fill: -fx-menu-button-text-color-hover;
+}
+
+/* challenge */
+.selected-challenge-result {
+    -fx-background-color: #eeaaaa;
+}
+
+/* Profile button */
+#profileButton {
+    -fx-background-image: url("assets/images/profile-button-background.png");
+    -fx-background-color: transparent;
+}
+
+#profileButton:disabled {
+    -fx-background-image: url("assets/images/profile-button-background-opponent.png");
+    -fx-background-color: transparent;
+    -fx-opacity: 1.0;
+    -fx-text-fill: white;
+}
+#profileButton:hover, #profileButton:selected, #profileButton:pressed {
+    -fx-background-image: url("assets/images/profile-button-background-opponent.png");
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+}
+
+#profileSquareButton {
+    -fx-background-image: url("assets/images/profile-button-square.png");
+    -fx-background-color: transparent;
+}
+
+#profileSquareButton:hover {
+    -fx-background-image: url("assets/images/profile-button-square-hover.png");
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+}
+
+
+.avatarSelectButton {
+    -fx-padding: 5px;
+    -fx-border-insets: 5px;
+    -fx-background-insets: 5px;
+}
+
+.avatarSelectButton:selected {
+    -fx-border-color: #ef7e7e;
+    -fx-border-width: 3px;
 }

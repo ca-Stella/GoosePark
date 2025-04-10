@@ -7,6 +7,7 @@ import javafx.scene.control.Dialog;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
+import java.io.IOException;
 import java.util.Optional;
 
 public class AbstractDialog<ReturnType> extends AbstractController {
@@ -18,10 +19,16 @@ public class AbstractDialog<ReturnType> extends AbstractController {
 		dialogStage = new Stage();
 	}
 
+	@Override
+	protected void connect() throws IOException {
+
+	}
+
 	public Optional<ReturnType> showAndWait() {
 		dialogStage.initModality(Modality.APPLICATION_MODAL);
 
 		dialogStage.setScene(new Scene((Parent) load()));
+		dialogStage.getScene().setUserAgentStylesheet("global-style.css");
 		dialogStage.showAndWait();
 
 		if (input != null) {

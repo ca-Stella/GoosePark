@@ -91,6 +91,7 @@ public class ChallengePlayerController extends ListeningWindowController impleme
 			Client.getUser().getUserID(),
 			selectedPlayer.getUserID(),
 			gameType));
+
 		waitingForResponse();
 	}
 
