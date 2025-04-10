@@ -11,8 +11,8 @@ import java.net.*;
 import java.io.*;
 
 public final class Server {
-    static final ArrayList<ClientHandler> clients = new ArrayList<>();
-    static final MatchManager matchManager = new MatchManager();
+    private static final ArrayList<ClientHandler> clients = new ArrayList<>();
+    private static final MatchManager matchManager = new MatchManager();
     private static final String IP_ADDRESS = "127.0.0.1";
     private static int PORT = 5000;
     private static final String PORT_FILE = "target/port";
@@ -37,7 +37,7 @@ public final class Server {
             writer.write(Integer.toString(PORT));
             System.out.println("Server running on port " + PORT);
         } catch (IOException e) {
-	        throw new RuntimeException(e);
+            throw new RuntimeException(e);
         }
 
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
@@ -49,20 +49,20 @@ public final class Server {
     }
 
     public static int getServerPort() {
-            File file = new File(PORT_FILE);
+        File file = new File(PORT_FILE);
 
-            if (!file.exists()) {
-                System.out.println("Port file not found!");
-                return PORT;
-            }
-
-            try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
-                String portString = reader.readLine();
-                return Integer.parseInt(portString.trim());
-            } catch (IOException | NumberFormatException e) {
-                e.printStackTrace();
-            }
+        if (!file.exists()) {
+            System.out.println("Port file not found!");
             return PORT;
+        }
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+            String portString = reader.readLine();
+            return Integer.parseInt(portString.trim());
+        } catch (IOException | NumberFormatException e) {
+            e.printStackTrace();
+        }
+        return PORT;
     }
 
     public static void main(String[] args) {
@@ -109,7 +109,13 @@ public final class Server {
                 try {
                     synchronized (queueManager) {
                         synchronized (matchManager) {
-                            ArrayList<User> users = queueManager.popMatch(100);
+                            if (queueManager.size() < 2) {
+                                continue;
+                            }
+                            ArrayList<User> users = queueManager.popMatch();
+                            if (users.isEmpty()) {
+                                continue;
+                            }
                             String matchID = matchManager.createMatch(gameType, users.get(0), users.get(1));
                             Match match = matchManager.getMatch(matchID);
                             match.startMatch();
