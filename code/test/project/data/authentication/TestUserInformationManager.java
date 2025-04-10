@@ -552,7 +552,7 @@ public class TestUserInformationManager {
             ArrayList<GameData> gameHistory = newUser.getGameHistory();
             assertEquals(properData, gameHistory.get(gameHistory.size() - 1));//Asserts that the game history was successfully changed
             UserInformationManager.changeGameHistory(user1, properData);
-            assertEquals(properData, user1.getGameHistory().getLast());
+            assertEquals(properData, user1.getGameHistory().get(user1.getGameHistory().size()-1));
         } catch (RuntimeException e) {//Catches general exceptions
             assert false;//Intentionally will cause the test to fail (not expected to throw an exception)
         }

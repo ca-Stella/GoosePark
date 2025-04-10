@@ -198,7 +198,7 @@ public class TestFriendsListManager {
             ArrayList<String> friendRequests = validUser.getFriendRequests();
             assertEquals(validUser2.getUserID(), friendRequests.get(friendRequests.size() - 1));//Asserts that the most recent friend request of bob is gibby
             FriendsListManager.sendFriendRequest(user1, user2);
-            assertEquals(user2.getUserID(), user1.getFriendRequests().getLast());//Asserts that the most recent friend request of bob is gibby
+            assertEquals(user2.getUserID(), user1.getFriendRequests().get(user1.getFriendRequests().size()-1));//Asserts that the most recent friend request of bob is gibby
         } catch (RuntimeException e){
             assert false;//Intentionally fails the test because no exception should be thrown
         }
