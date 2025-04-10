@@ -41,6 +41,11 @@
                                             <Font name="Doctor Soos Bold" size="20.0" />
                                         </font>
                                     </Button>
+                           <Button fx:id="rejectFriendRequestButton" maxHeight="48.0" maxWidth="160.0" minHeight="48.0" minWidth="160.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="160.0" styleClass="important-buttons" text="REJECT FRIEND REQUEST">
+                              <font>
+                                 <Font name="Doctor Soos Bold" size="20.0" />
+                              </font>
+                           </Button>
                         </children>
                         <HBox.margin>
                            <Insets top="-36.0" />
