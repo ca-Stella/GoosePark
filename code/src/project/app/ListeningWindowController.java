@@ -68,6 +68,11 @@ public abstract class ListeningWindowController extends AbstractController imple
 
 			challengeRequest.showAndWait().ifPresent(response -> {
 				if (response) {
+					for (AbstractDialog<Boolean> fortnite : challengeRequestDialogs) {
+						fortnite.close();
+					}
+					challengeRequestDialogs.clear();
+
 					System.out.println("Challenge accepted");
 					ChallengeController controller = new ChallengeController(getStage(), request.gameType());
 					switchWindow(controller);
@@ -79,10 +84,17 @@ public abstract class ListeningWindowController extends AbstractController imple
 			});
 		} else if (message.type == MessageType.CANCEL_CHALLENGE_REQUEST){
 			Client.ChallengeRequest challengeRequest = (Client.ChallengeRequest) message.data;
+
+			AbstractDialog<Boolean> requestToRemove = null;
+
 			for (AbstractDialog<Boolean> request : challengeRequestDialogs){
 				if (((AcceptChallengeDialog) request).getOpponentID().equals(challengeRequest.senderID())){
 					request.close();
+					requestToRemove = request;
 				}
+			}
+			if (requestToRemove != null){
+				challengeRequestDialogs.remove(requestToRemove);
 			}
 		}
 	}
