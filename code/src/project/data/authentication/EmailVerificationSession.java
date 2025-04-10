@@ -51,9 +51,7 @@ public class EmailVerificationSession {
             throw new InvalidEmailException("Email is not recognized");
         } else {
             //send email to user.getEmail() with the OTP
-            Client.sendEmail(email, "Your OTP", "Your OTP is: " + getOTP());
-            System.out.println(this.OTP);
-        }
+            Client.sendEmail(email, "Your OTP", "Your OTP is: " + getOTP());}
         //make this.email = email
         this.email = email;
     }

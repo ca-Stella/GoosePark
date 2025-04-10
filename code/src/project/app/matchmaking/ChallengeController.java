@@ -200,6 +200,12 @@ public class ChallengeController extends ListeningWindowController implements Ob
         //TODO Cancel challenge request across server
         mainVBox.setVisible(true);
         waitingPane.setVisible(false);
+        // Cancel Challenge
+        Client.cancelMatchRequest(new Client.ChallengeRequest(
+                Client.getUser().getUserID(),
+                selectedUser.getUserID(),
+                gameType
+        ));
     }
 
     public void waitingForResponse() {

@@ -309,7 +309,7 @@ public class MatchManagerTest {
 
     /**
      * @author Hayden Dusyk
-     * Tests that the updateMatchStatus, updates the status of the match with target gameID.
+     * Tests that the updateMatchStatus updates the status of the match with target gameID.
      */
     @Test
     void updateMatchStatusTest1() throws Match.GameIDExistsException, Match.InvalidStateException {
@@ -321,7 +321,132 @@ public class MatchManagerTest {
         assertEquals(testMatchManager.getMatch(gameID).getState(), COMPLETE);
     }
 
+    /**
+     * @author Hayden Dusyk
+     * Tests that the updateMatchStatus updates the status of the match with target gameID, but with multiple active matches.
+     */
+    @Test
+    void updateMatchStatusTest2() throws Match.GameIDExistsException, Match.InvalidStateException {
+        String gameID1 = testMatchManager.createMatch(CHESS, player1, player2);
+        assertEquals(testMatchManager.getMatch(gameID1).getState(), NOT_STARTED);
+        String gameID2 = testMatchManager.createMatch(CHESS, player1, player2);
+        assertEquals(testMatchManager.getMatch(gameID2).getState(), NOT_STARTED);
+        testMatchManager.updateMatchStatus(gameID1, IN_PROGRESS);
+        assertEquals(testMatchManager.getMatch(gameID2).getState(), NOT_STARTED);
+        assertEquals(testMatchManager.getMatch(gameID1).getState(), IN_PROGRESS);
+    }
 
+    /**
+     * @author Hayden Dusyk
+     * Tests that the getChesGameCounter method works corectly.
+     */
+    @Test
+    void getChessGameCounterTest() throws Match.GameIDExistsException {
+        assertEquals(testMatchManager.getChessGameCounter(), 0);
+        String gameID1 = testMatchManager.createMatch(CHESS, player1, player2);
+        assertEquals(testMatchManager.getChessGameCounter(), 1);
+    }
+
+    /**
+     * @author Hayden Dusyk
+     * Tests that the getTicTacToeGameCounter method works corectly.
+     */
+    @Test
+    void getTicTacToeGameCounterTest() throws Match.GameIDExistsException {
+        assertEquals(testMatchManager.getTicTacToeGameCounter(), 0);
+        String gameID1 = testMatchManager.createMatch(TIC_TAC_TOE, player1, player2);
+        assertEquals(testMatchManager.getTicTacToeGameCounter(), 1);
+    }
+
+    /**
+     * @author Hayden Dusyk
+     * Tests that the getConnect4GameCounter method works corectly.
+     */
+    @Test
+    void getConnect4GameCounterTest() throws Match.GameIDExistsException {
+        assertEquals(testMatchManager.getConnect4GameCounter(), 0);
+        String gameID1 = testMatchManager.createMatch(CONNECT4, player1, player2);
+        assertEquals(testMatchManager.getConnect4GameCounter(), 1);
+    }
+
+    /**
+     * @author Hayden Dusyk
+     * Tests that the counter getter methods from the matchManager class works corectly, when ran in seqence with each other.
+     */
+    @Test
+    void getCountersTest1() throws Match.GameIDExistsException {
+        assertEquals(testMatchManager.getConnect4GameCounter(), 0);
+        assertEquals(testMatchManager.getTicTacToeGameCounter(), 0);
+        assertEquals(testMatchManager.getChessGameCounter(), 0);
+        String gameID1 = testMatchManager.createMatch(CHESS, player1, player2);
+        assertEquals(testMatchManager.getConnect4GameCounter(), 0);
+        assertEquals(testMatchManager.getTicTacToeGameCounter(), 0);
+        assertEquals(testMatchManager.getChessGameCounter(), 1);
+        String gameID2 = testMatchManager.createMatch(CHESS, player1, player2);
+        assertEquals(testMatchManager.getConnect4GameCounter(), 0);
+        assertEquals(testMatchManager.getTicTacToeGameCounter(), 0);
+        assertEquals(testMatchManager.getChessGameCounter(), 2);
+        String gameID3 = testMatchManager.createMatch(CONNECT4, player1, player2);
+        assertEquals(testMatchManager.getConnect4GameCounter(), 1);
+        assertEquals(testMatchManager.getTicTacToeGameCounter(), 0);
+        assertEquals(testMatchManager.getChessGameCounter(), 2);
+        String gameID4 = testMatchManager.createMatch(TIC_TAC_TOE, player1, player2);
+        assertEquals(testMatchManager.getConnect4GameCounter(), 1);
+        assertEquals(testMatchManager.getTicTacToeGameCounter(), 1);
+        assertEquals(testMatchManager.getChessGameCounter(), 2);
+        String gameID5 = testMatchManager.createMatch(CONNECT4, player1, player2);
+        assertEquals(testMatchManager.getConnect4GameCounter(), 2);
+        assertEquals(testMatchManager.getTicTacToeGameCounter(), 1);
+        assertEquals(testMatchManager.getChessGameCounter(), 2);
+        String gameID7 = testMatchManager.createMatch(CHESS, player1, player2);
+        assertEquals(testMatchManager.getConnect4GameCounter(), 2);
+        assertEquals(testMatchManager.getTicTacToeGameCounter(), 1);
+        assertEquals(testMatchManager.getChessGameCounter(), 3);
+        String gameID8 = testMatchManager.createMatch(TIC_TAC_TOE, player1, player2);
+        assertEquals(testMatchManager.getConnect4GameCounter(), 2);
+        assertEquals(testMatchManager.getTicTacToeGameCounter(), 2);
+        assertEquals(testMatchManager.getChessGameCounter(), 3);
+        String gameID9 = testMatchManager.createMatch(TIC_TAC_TOE, player1, player2);
+        assertEquals(testMatchManager.getConnect4GameCounter(), 2);
+        assertEquals(testMatchManager.getTicTacToeGameCounter(), 3);
+        assertEquals(testMatchManager.getChessGameCounter(), 3);
+    }
+
+    /**
+     * @author Hayden Dusyk
+     * Tests that the setChesGameCounter method works corectly.
+     */
+    @Test
+    void setChessGameCounterTest() throws Match.GameIDExistsException {
+        testMatchManager.setChessGameCounter(5);
+        assertEquals(testMatchManager.getChessGameCounter(), 5);
+        String gameID1 = testMatchManager.createMatch(CHESS, player1, player2);
+        assertEquals(testMatchManager.getChessGameCounter(), 6);
+    }
+
+    /**
+     * @author Hayden Dusyk
+     * Tests that the setTicTacToeGameCounter method works corectly.
+     */
+    @Test
+    void setTicTacToeGameCounterTest() throws Match.GameIDExistsException {
+        testMatchManager.setTicTacToeGameCounter(12);
+        assertEquals(12,testMatchManager.getTicTacToeGameCounter());
+        String gameID1 = testMatchManager.createMatch(TIC_TAC_TOE, player1, player2);
+        assertEquals(testMatchManager.getTicTacToeGameCounter(), 13);
+    }
+
+    /**
+     * @author Hayden Dusyk
+     * Tests that the setConnect4GameCounter method works corectly.
+     */
+    @Test
+    void setConnect4GameCounterTest() throws Match.GameIDExistsException {
+        testMatchManager.setConnect4GameCounter(3);
+        assertEquals(testMatchManager.getConnect4GameCounter(), 3);
+        String gameID1 = testMatchManager.createMatch(CONNECT4, player1, player2);
+        assertEquals(testMatchManager.getConnect4GameCounter(), 4);
+    }
 
 }
 
