@@ -61,10 +61,10 @@ public class UserInformationManager {
         }
         //---------------------------------------
 
-        //--Checks if the new username is too short (< 5) or too long (> 12)--
-        if (newUsername.length() < 5){//The new username is too short
+        //--Checks if the new username is too short (< 6) or too long (> 20)--
+        if (newUsername.length() < 6){//The new username is too short
             throw new InvalidUsernameException("Username is too short");
-        } else if (newUsername.length() > 12){//The new username is too long
+        } else if (newUsername.length() > 20){//The new username is too long
             throw new InvalidUsernameException("Username is too long");
         }
         //--------------------------------------------------------------------

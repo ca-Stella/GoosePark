@@ -11,8 +11,10 @@ import java.util.ArrayList;
  * @author Spike Mellino
  */
 public class QueueManager {
+  private float TOLERANCE_STEP = 10;
   private ArrayList<User> matchQueue = new ArrayList<>();
   private MatchManager.GameType type;
+  private float tolerance = 0;
 
   /**
    * Public constructor for QueueManager.
@@ -49,9 +51,28 @@ public class QueueManager {
       throw new NotInQueueException();
     }
   }
+
+  /**
+   * Calls popMatch(), and if a MatchNotPossibleException has been reached,
+   * increases the tolerance and returns and empty array.
+   * NOTE: This method will increase the tolerance if it's called when the queue
+   * is empty. Make sure to call it when the queue has at least two users, so it will
+   * only increase tolerance when those users have too much of an elo difference.
+   * @return A list of users in a match; an empty array if no matches can be made.
+   */
+  public ArrayList<User> popMatch() {
+    try {
+      ArrayList<User> match = popMatch(tolerance);
+      tolerance = 0;
+      return match;
+    } catch(MatchNotPossibleException e) {
+      tolerance += TOLERANCE_STEP;
+      return new ArrayList<User>();
+    }
+  }
   
 
-  /*
+  /**
    * Pops two players based on a tolerance level t.
    * It begins by finding two players with the lowest elo difference.
    * If that difference is smaller than t, it pops those players from
@@ -73,7 +94,7 @@ public class QueueManager {
         leaveQueue(toAdd[0]);
         leaveQueue(toAdd[1]);
       } catch (NotInQueueException e) {
-        System.out.println(e);
+        System.out.println(e.toString());
       }
     }
 

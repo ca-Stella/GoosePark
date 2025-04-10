@@ -25,21 +25,26 @@ public class LeaderboardManager {
 
     ArrayList<User> leaderboard;
 
+    ArrayList<User> initialUsers;
+
     SortType sortType = SortType.ELO;
+
+    public LeaderboardManager() {
+        getUsersFromDB();
+        leaderboard = new ArrayList<>();
+    }
 
     /**
      * @author Mekyah Stephenson, Linus Yang
      * @return The list of sorted users, with the format: All Players, All Games, Elo, Descending Order.
      */
-    public String returnDefaultLeaderboard() {
+    public void returnDefaultLeaderboard() {
 
         createNormalLeaderboard(); // Display Players = All Players (Default)
 
-        sortLeaderboardByElo(null); // GameType = All Games (Default) and Sorting Method = Elo (Default)
-
         setDescendingTrue(); // Ascending or Descending = Descending (Default)
 
-        return toString(); // returns the complete string.
+        sortLeaderboardByElo(null); // GameType = All Games (Default) and Sorting Method = Elo (Default)
     }
 
     public void setGameTypeChess() {
@@ -67,12 +72,40 @@ public class LeaderboardManager {
     }
 
     public ArrayList<User> getLeaderboardUsers() {
-        return leaderboard;
+        if (descending) {
+            return leaderboard;
+        }
+        else {
+            ArrayList<User> reversed = new ArrayList<>();
+            for (int i = leaderboard.size() - 1; i >= 0; i--) {
+                reversed.add(leaderboard.get(i));
+            }
+            return reversed;
+        }
     }
 
+    /**
+     * Gets all users from the DB, made to be called when leaderboard is refreshed and upon initial creation
+     * @author Mekyah Stephenson, Linus Yang
+     */
+    public void getUsersFromDB() {
+        initialUsers = Database.readAllUsersFromDB();
+    }
+
+    /**
+     * Creates the leaderboard for users that have played at least one match
+     * @author Mekyah Stephenson, Linus Yang
+     */
     public void createNormalLeaderboard() {
         leaderboard.clear();
-        leaderboard = Database.readAllUsersFromDB();
+
+        //TODO delete and UNCOMMENT AFTER
+        leaderboard.addAll(initialUsers);
+//        for (User u : initialUsers) {
+//            if (!u.getGameHistory().isEmpty()) {
+//                leaderboard.add(u);
+//            }
+//        }
     }
     /**
      * Creates the leaderboard for the user and their friends.
@@ -82,13 +115,14 @@ public class LeaderboardManager {
         leaderboard.clear(); // empties the current leaderboard
 
         User self = Client.getUser(); // self refers to the user
-        ArrayList<User> users = Database.readAllUsersFromDB(); // all users in the database are in this array list
 
         ArrayList<String> friendsList = self.getFriendsList();
         for (String friend : friendsList) {
-            assert users != null;
-            for (User user : users) {
-                if (user.getUsername().equals(friend)) {
+            assert initialUsers != null;
+            for (User user : initialUsers) {
+                if (user.getUserID().equals(friend) ) {
+                    //TODO INCLUDE AS CONDITION:  && !user.getGameHistory().isEmpty()
+
                     leaderboard.add(user);
                 }
             }
@@ -104,22 +138,21 @@ public class LeaderboardManager {
 
     public void sortLeaderboardByElo (MatchManager.GameType GameType) {
         sortType = SortType.ELO;
-        ArrayList<User> users = new ArrayList<>(leaderboard);
         if (GameType == null) {
-            users.sort((o1, o2) -> {
+            leaderboard.sort((o1, o2) -> {
                 int o1TotalElo = getTotalElo(o1);
 
                 int o2TotalElo = getTotalElo(o2);
 
-                return Integer.compare(o1TotalElo, o2TotalElo);
+                return Integer.compare(o2TotalElo, o1TotalElo);
                 }
             );
         }
         else {
-            users.sort((o1, o2) -> {
+            leaderboard.sort((o1, o2) -> {
                         int o1Elo = o1.getElo(GameType);
                         int o2Elo = o2.getElo(GameType);
-                        return Integer.compare(o1Elo, o2Elo);
+                        return Integer.compare(o2Elo, o1Elo);
                     }
             );
         }
@@ -132,26 +165,26 @@ public class LeaderboardManager {
      */
     public void sortLeaderboardByWins (MatchManager.GameType GameType) {
         sortType = SortType.WINS;
-        ArrayList<User> users = new ArrayList<>(leaderboard);
         if (GameType == null) {
-            users.sort((o1, o2) -> {
+            leaderboard.sort((o1, o2) -> {
                         int o1Wins = o1.getWinCount();
 
                         int o2Wins = o2.getWinCount();
 
-                        return Integer.compare(o1Wins, o2Wins);
+                        return Integer.compare(o2Wins, o1Wins);
                     }
             );
         }
         else {
-            users.sort((o1, o2) -> {
+            leaderboard.sort((o1, o2) -> {
                         int o1Wins = (int) calculateGameHistory(o1, GameType, false);
                         int o2Wins = (int) calculateGameHistory(o2, GameType, false);
 
-                        return Integer.compare(o1Wins, o2Wins);
+                        return Integer.compare(o2Wins, o1Wins);
                     }
             );
         }
+
     }
 
     /**
@@ -161,82 +194,24 @@ public class LeaderboardManager {
      */
     public void sortLeaderboardByWinRate (MatchManager.GameType GameType) {
         sortType = SortType.WINRATE;
-        ArrayList<User> users = new ArrayList<>(leaderboard);
         if (GameType == null) {
-            users.sort((o1, o2) -> {
+            leaderboard.sort((o1, o2) -> {
                         float o1OverallWinRate = calculateWinRate(o1);
 
                         float o2OverallWinRate = calculateWinRate(o2);
 
-                        return Float.compare(o1OverallWinRate, o2OverallWinRate);
+                        return Float.compare(o2OverallWinRate, o1OverallWinRate);
                     }
             );
         }
         else {
-            users.sort((o1, o2) -> {
+            leaderboard.sort((o1, o2) -> {
                         float o1WinRate = calculateGameHistory(o1, GameType, true);
                         float o2WinRate = calculateGameHistory(o2, GameType, true);
 
-                        return Float.compare(o1WinRate, o2WinRate);
+                        return Float.compare(o2WinRate, o1WinRate);
                     }
             );
-        }
-    }
-
-    /**
-     * @author Linus Yang, Mekyah Stephenson
-     * @return The modified leaderboard
-     */
-    public String toString() {
-        StringBuilder leaderboardString = new StringBuilder();
-        if (descending) {
-            // means that we need to assemble the string in the order from [n - 1] to [0] inclusive
-            for (int i = leaderboard.size() - 1; i >= 0; i--) {
-                leaderboardString.append(i + " ");
-                User user = leaderboard.get(i);
-                leaderboardString.append(user.getUsername() + " "); // NOT FINISHED
-                if (gameType == null) {
-                    switch (sortType) {
-                        case ELO:
-                            leaderboardString.append(getTotalElo(user) + "\n");
-                            break;
-                        case WINS:
-                            leaderboardString.append(user.getWinCount() + "\n");
-                            break;
-                        case WINRATE:
-                            int wins = user.getWinCount();
-                            int losses = user.getLossCount();
-                            leaderboardString.append(Float.parseFloat(
-                                    String.format("%.2f",(float) ( wins / (wins + losses) ) * 100) + "\n")
-                            );
-                    }
-                }
-            }
-            return leaderboardString.toString();
-
-        } else {
-            // means that we simply assemble the string in the order from [0] to [n - 1] inclusive
-            for (int i = 0; i <= leaderboard.size() - 1; i++) {
-                leaderboardString.append(i + " ");
-                User user = leaderboard.get(i);
-                leaderboardString.append(user.getUsername() + " "); // NOT FINISHED
-                if (gameType == null) {
-                    switch (sortType) {
-                        case ELO:
-                            leaderboardString.append(user.getElo(gameType) + "\n");
-                            break;
-                        case WINS:
-                            leaderboardString.append((int) calculateGameHistory(user, gameType, false) + "\n");
-                            break;
-                        case WINRATE:
-                            float winRate = calculateGameHistory(user, gameType, true);
-                            leaderboardString.append(Float.parseFloat(winRate + "\n")
-                            );
-                    }
-                }
-            }
-            return leaderboardString.toString();
-
         }
     }
 
@@ -270,7 +245,9 @@ public class LeaderboardManager {
             if (wins == 0 && losses == 0) {
                 return 0.00f;
             }
-            return Float.parseFloat(String.format("%.2f",(float) ( wins / (wins + losses) ) * 100));
+            float winRate = (float) wins / (wins + losses);
+            winRate = Float.parseFloat(String.format("%.2f", winRate)) * 100.0f;
+            return winRate;
         }
 
         return wins;
@@ -301,7 +278,7 @@ public class LeaderboardManager {
             return 0.00f;
         }
         float winRate = (float) wins / (wins + losses);
-        winRate = Float.parseFloat(String.format("%.2f", winRate));
+        winRate = Float.parseFloat(String.format("%.2f", winRate)) * 100.0f;
         return winRate;
     }
 
