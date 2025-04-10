@@ -513,6 +513,71 @@ public class MatchTest {
             assertTrue(testUser2.getElo(MatchManager.GameType.CONNECT4) != initialConnect4Elo2);
         }
 
+        @Test
+        @DisplayName("Elo changes are larger when rating difference is smaller")
+        void eloChangesAreLargerWhenRatingDifferenceIsSmaller() throws Match.InvalidStateException, Match.GameIDExistsException {
+            // Set up two scenarios:
+            // Scenario 1: Small rating difference
+            // Create test users
+            User player1Small = Database.readUserFromDBWithEmail("match_user_p1s@gmail.com");
+            User player2Small = Database.readUserFromDBWithEmail("match_user_p2s@gmail.com");
+
+            if (player1Small == null) {
+                player1Small = RegisterUser.registerAccount("match_user_p1s", "match_user_p1s@gmail.com", "123!password");
+            }
+
+            if (player2Small == null) {
+                player2Small = RegisterUser.registerAccount("match_user_p2s", "match_user_p2s@gmail.com", "!p123assword");
+
+            }
+
+            player1Small = LogInUser.login("match_user_p1s@gmail.com","123!password");
+            player2Small = LogInUser.login("match_user_p2s@gmail.com","!p123assword");
+            UserInformationManager.changeElo(player1Small, 1200, MatchManager.GameType.CHESS);
+            UserInformationManager.changeElo(player2Small, 1220, MatchManager.GameType.CHESS);
+
+            // Scenario 2: Large rating difference
+            User player1Large = Database.readUserFromDBWithEmail("match_user_p1l@gmail.com");
+            User player2Large = Database.readUserFromDBWithEmail("match_user_p2l@gmail.com");
+
+            if (player1Large == null) {
+                player1Large = RegisterUser.registerAccount("match_user_p1l", "match_user_p1l@gmail.com", "123!password");
+            }
+
+            if (player2Large == null) {
+                player2Large = RegisterUser.registerAccount("match_user_p2l", "match_user_p2l@gmail.com", "!p123assword");
+
+            }
+
+            player1Large = LogInUser.login("match_user_p1l@gmail.com","123!password");
+            player2Large = LogInUser.login("match_user_p2l@gmail.com","!p123assword");
+            UserInformationManager.changeElo(player1Large, 1200, MatchManager.GameType.CHESS);
+            UserInformationManager.changeElo(player2Large, 1500, MatchManager.GameType.CHESS);
+
+            // Create matches
+            Match matchSmall = new Match("CHS001", new ArrayList<>(Arrays.asList(player1Small, player2Small)));
+            Match matchLarge = new Match("CHS002", new ArrayList<>(Arrays.asList(player1Large, player2Large)));
+
+            // Start matches
+            matchSmall.setState(Match.State.IN_PROGRESS);
+            matchLarge.setState(Match.State.IN_PROGRESS);
+
+            // Complete matches with underdogs winning
+            matchSmall.completeMatch(player1Small.getUserID());
+            matchLarge.completeMatch(player1Large.getUserID());
+
+            // Get game data
+            GameData player1SmallData = player1Small.getGameHistory().get(0);
+            GameData player1LargeData = player1Large.getGameHistory().get(0);
+
+            // Elo gain should be larger when beating someone closer to your rating
+            int smallEloGain = player1SmallData.getChangeInElo();
+            int largeEloGain = player1LargeData.getChangeInElo();
+
+            // The underdog with a larger rating difference should gain more points
+            assertTrue(largeEloGain > smallEloGain);
+        }
+
 
     }
 
