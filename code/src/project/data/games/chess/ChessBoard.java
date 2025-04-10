@@ -515,7 +515,7 @@ public class ChessBoard extends AbstractBoard {
         int checks = chessGameLogic.checkForCheck(this, piece,piece.getX(), piece.getY(), true);
         if ((checks == 2 && whiteTurn) || (checks == 1 && !whiteTurn) || (checks == 0)) {
             piecePromoted = true;
-            if (chessGameLogic.gambleSuccess()) {
+            if (gamblePawnSuccess()) {
                 System.out.println("Gamble successful");
                 PieceType pieceType = chessGameLogic.piecePromotionChoice(piece.isWhite());
                 selectedPiece = chessGameLogic.replacePawn(this, piece, pieceType);
@@ -668,6 +668,10 @@ public class ChessBoard extends AbstractBoard {
         } else {
             tokenCount.setText(String.valueOf(gamblePawnTokensBlack));
         }
+    }
+
+    protected boolean gamblePawnSuccess(){
+        return chessGameLogic.gambleSuccess();
     }
 
 }

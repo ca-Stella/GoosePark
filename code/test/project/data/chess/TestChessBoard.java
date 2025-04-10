@@ -17,7 +17,7 @@ import java.util.concurrent.CountDownLatch;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class TestChessBoard {
+public class TestChessBoard{
     @FXML
     GridPane grid;
     Match match;
@@ -25,7 +25,8 @@ public class TestChessBoard {
     GridPane bottomGrid;
     Button gamblePawn;
     Label counter;
-
+    ChessGameLogic chessGameLogic;
+    private boolean forcedGambleOutcome;
 
     public ChessBoard quickSetUp(Piece... pieces) throws Exception {
         grid = create8x8GridPane();
@@ -211,14 +212,20 @@ public class TestChessBoard {
         ChessBoard b = quickSetUp(pawn);
         ChessBoard.ChessMove move = new ChessBoard.ChessMove(0,0,1,0,false,false,PieceType.PAWN);
         b.flipBoard(); // simulates white player making move
-        b.receiveMove(move);
+        b.receiveMove(move); // black player receives move
         b.flipBoard(); // simulates black moving so now it is back to whites turn
         Assertions.assertNotNull(b.getBoard().get(1).get(0).getPiece());
 
 
     }
-    @Test void gamblePawn() throws Exception {
-
+    @Test void gamblePawnFalse() throws Exception {
+        Piece pawn = new Pawn(true, 0, 0);
+        ChessBoard b = quickSetUp(pawn);
+        chessGameLogic = new ChessGameLogic(b);
+        chessGameLogic.gambleSuccess = 0.0;
+        b.gamblePawn(pawn);
+        assertNull(b.getBoard().get(0).get(0).getPiece());
     }
+
 
 }
