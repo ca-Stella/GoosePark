@@ -93,7 +93,7 @@ class QueueManagerTest {
 		assertThrows(QueueManager.NotInQueueException.class, () -> {
 			queueManager.leaveQueue(p2);
 		});
-        System.out.println("Passed 1");
+                System.out.println("Passed 1");
 		// Make p1 leave twice--see if the second time causes a NotInQueueException
 		queueManager.leaveQueue(p1);
 		assertThrows(QueueManager.NotInQueueException.class, () -> {
@@ -132,12 +132,12 @@ class QueueManagerTest {
 			queueManager.popMatch(512);
 		});
 
-        System.out.println("Passed 1");
+                System.out.println("Passed 1");
 
 		// But this *should* be possible, if we increase our tolerance level...
 		assertFalse(queueManager.isMatchPossible(1024));
 
-        System.out.println("Passed 2");
+                System.out.println("Passed 2");
 
 		// Now matches should be possible (with our earlier tolerance level)!
 		queueManager.joinQueue(p2);
