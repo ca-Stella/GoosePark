@@ -4,7 +4,7 @@
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.text.Font?>
 
-<Button fx:id="profileButton" alignment="CENTER" contentDisplay="TOP" graphicTextGap="6.0" maxHeight="216.0" maxWidth="216.0" minHeight="216.0" minWidth="216.0" mnemonicParsing="false" onAction="#onViewProfile" prefHeight="216.0" prefWidth="216.0" font="Doctor Soos Bold" text="USERNAME" textAlignment="CENTER" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+<Button fx:id="profileButton" alignment="CENTER" contentDisplay="TOP" graphicTextGap="6.0" maxHeight="216.0" maxWidth="216.0" minHeight="216.0" minWidth="216.0" mnemonicParsing="false" onAction="#onViewProfile" prefHeight="216.0" prefWidth="216.0" text="USERNAME" textAlignment="CENTER" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
     <font>
         <Font size="20.0" />
     </font>
