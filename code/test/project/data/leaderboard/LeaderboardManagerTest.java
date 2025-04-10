@@ -25,7 +25,7 @@ public class LeaderboardManagerTest {
     private static User p3 = null;
     private static User p4 = null;
 
-    static ArrayList<User> players = new ArrayList<>();
+    private static ArrayList<User> players = new ArrayList<>();
 
     /**
      * Copied from MatchTest.java
