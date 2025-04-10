@@ -3,6 +3,9 @@
 ## Running the Program
 The O.M.G. platform utilizes a fully functional server that exists locally on the player's device. As such, the server must run alongside the main application.
 
+This program requires Java Development Kit version 17 to run (JDK 17). Please ensure that the correct version of JDK is installed before attempting to run the program.
+
+### Running the Program Using an IDE
 To run the program:
 - Navigate to `code/src/project/net/Server.java`. Run `Server.java`.
 - Navigate to `code/src/project/app/MainApplication.java`. Run `MainApplication.java` and do not close `Server.java`.
@@ -14,6 +17,9 @@ If a different message appears, try to mark the following directories:
 - `code/src` -> Mark as `Sources Root`
 
 Perform the same steps above and the platform will be connected to the server.
+
+### Running the Program using Terminal
+idk
 
 We at Goose Park hope you enjoy your time using the O.M.G. platform!
 
@@ -74,3 +80,16 @@ This consists of five directories: `contracts`, `gui_design`, `planning_document
 - `structure_diagrams` contains the class structure diagrams made in the planning iteration of the project.
 - `use_case_decriptions` contains the use case descriptions made in the planning iteration of the project.
 
+## External Libraries
+The following external libraries are used in O.M.G. platform:
+
+- `Firebase Admin SDK 9.2.0` is used to interact with the Firestore database and manage stored users.
+- `Google Cloud 2.20.0` is used to access Google Cloud libraries.
+- `Google Cloud Firestore 3.14.0` is used to directly access the Firestore database.
+- `Google Authentication Library Credentials 1.19.0` and `Google Authentication Library OAuth2 1.19.0` are authentication services used for interacting with Google's services.
+- `JavaFX 21` - specifically `JavaFX Controls 21`, `JavaFX FXML 21`, `JavaFX Media 21`, and `JavaFX Graphics 21` - are all libraries used for building the platform's GUI applications.
+- `FXGL 17.3` is used alongside JavaFX to incorporate physics and provide additional scene management with the platform's GUI applications.
+- `Maven` is used to manage, build, and run the program.
+- `jBCrypt 0.4` is used to hash player passwords using the bcrypt algorithm. 
+- `Angus Mail 2.0.3` and `Jakarta Mail API 2.1.3` are used to implement the platform's email service.
+- `JUnit Jupiter API 5.10.2` and `JUnit Jupiter Engine 5.10.2` are used to write unit tests that ensure this platform is robust and error-free.
