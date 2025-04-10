@@ -58,6 +58,16 @@ public class MatchManagerTest {
 
     /**
      * @author Hayden Dusyk
+     * Test to verify that the array of active matches is not empty when there is an active match.
+     */
+    @Test
+    void getActiveMatchesTest_notEmpty() throws Match.GameIDExistsException {
+        String gameID = testMatchManager.createMatch(CHESS, player1, player2);
+        assertNotNull(testMatchManager.getActiveMatches().get(0));
+    }
+
+    /**
+     * @author Hayden Dusyk
      * Tests that the getActiveMatches method works corectly, when passed a GameType.
      */
     @Test
