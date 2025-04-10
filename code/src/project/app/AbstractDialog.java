@@ -28,6 +28,7 @@ public class AbstractDialog<ReturnType> extends AbstractController {
 		dialogStage.initModality(Modality.APPLICATION_MODAL);
 
 		dialogStage.setScene(new Scene((Parent) load()));
+		dialogStage.getScene().setUserAgentStylesheet("global-style.css");
 		dialogStage.showAndWait();
 
 		if (input != null) {
