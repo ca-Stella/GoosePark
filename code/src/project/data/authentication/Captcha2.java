@@ -22,21 +22,21 @@ import java.awt.Graphics2D;
  * @ Nick Holt
  */
 public class Captcha2 {
-    private int attempts;
+    public int attempts;
 
-    private final String code;
+    public String code;
 
-    private final BufferedImage captcha;
+    public BufferedImage captcha;
     private static final int WIDTH = 500;   // Width of the CAPTCHA image
     private static final int HEIGHT = 200;   // Height of the CAPTCHA image
-    private static final String CHARACTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabdefghijmnqrty0123456789";  // Possible CAPTCHA characters
+    private static final String CHARACTERS = "ABCDEFGHJKLMNOPQRSTWXYZabdefghijmnqrty0123456789";  // Possible CAPTCHA characters
 
 
     public String getCode() {
         return code;
     }
 
-    protected Captcha2(){
+    public Captcha2(){
         this.attempts = 0;
         this.code = makeCode();
         this.captcha = generateCaptchaImage(this.code);
@@ -97,7 +97,7 @@ public class Captcha2 {
             g.scale(horizontalStretch, verticalStretch);
 
             // Random vertical displacement
-            int verticalShift = random.nextInt(15) - 7; // Shift each character vertically
+            int verticalShift = random.nextInt(10) - 5; // Shift each character vertically
 
             // Color each character
             g.setColor(new Color(random.nextInt(255), random.nextInt(255), random.nextInt(255)));
@@ -111,13 +111,18 @@ public class Captcha2 {
 
             // Reset transformations (to avoid them applying to the next character)
             g.scale(1 / horizontalStretch, 1 / verticalStretch); // Reset scale to normal
-            g.rotate(-Math.toRadians(rotationAngle), 30 + (i * 30), HEIGHT / 2);
+            g.rotate(-Math.toRadians(rotationAngle), 30 + (i * 40), HEIGHT / 2);
         }
 
 
         g.dispose();
         // Save image to package
         return image;
+    }
+
+    public void regenerateCaptcha(){
+        this.code = makeCode();
+        this.captcha = generateCaptchaImage(code);
     }
 
 

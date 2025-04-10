@@ -9,6 +9,7 @@ import javafx.scene.layout.*;
 import javafx.scene.shape.Circle;
 import javafx.stage.Stage;
 import project.app.ListeningWindowController;
+import project.app.MainMenuController;
 import project.app.authentication.LogoutButton;
 import project.data.authentication.Database;
 import project.data.authentication.GameData;
@@ -96,7 +97,8 @@ public class ProfileSearchController extends ListeningWindowController {
 
 	@FXML
 	void onBack(ActionEvent event) {
-
+		MainMenuController mainMenuController = new MainMenuController(getStage());
+		mainMenuController.start();
 	}
 
 

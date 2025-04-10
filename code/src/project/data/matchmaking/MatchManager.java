@@ -194,43 +194,6 @@ public class MatchManager {
         if (newMatch != null) {
             activeMatches.add(newMatch);
 
-            // Update the appropriate counter if needed based on the match's game ID
-            // This ensures counter values stay in sync when matches are added directly
-            String gameID = newMatch.getGameID();
-            GameType gameType = GameType.fromGameID(gameID);
-
-            /*
-            if (gameType != null) {
-                try {
-                    // Extract the numeric part of the game ID and update the counter if necessary
-                    String numericPart = gameID.substring(gameType.getPrefix().length());
-                    int gameNumber = Integer.parseInt(numericPart);
-
-                    // If the extracted number is greater than or equal to our current counter,
-                    // update the counter to be one higher to avoid duplicates in future
-                    switch (gameType) {
-                        case CHESS:
-                            if (gameNumber >= chessGameCounter) {
-                                chessGameCounter = gameNumber + 1;
-                            }
-                            break;
-                        case TIC_TAC_TOE:
-                            if (gameNumber >= ticTacToeGameCounter) {
-                                ticTacToeGameCounter = gameNumber + 1;
-                            }
-                            break;
-                        case CONNECT4:
-                            if (gameNumber >= connect4GameCounter) {
-                                connect4GameCounter = gameNumber + 1;
-                            }
-                            break;
-                    }
-                } catch (NumberFormatException | IndexOutOfBoundsException e) {
-                    // Log but don't throw an exception as this is a secondary operation
-                    System.err.println("Warning: Could not parse game number from ID: " + gameID);
-                }
-            }
-        */
         } else throw new NullPointerException("Match cannot be null");
     }
 
@@ -244,7 +207,7 @@ public class MatchManager {
      * @throws Match.GameIDExistsException if the game ID already exists
      */
     public String createMatch(GameType gameType, User player1, User player2) throws Match.GameIDExistsException {
-        if ((gameType != null) && (player1 != null) && (player2 != null)) {
+        if ((gameType != null) && (player1 != null) && (player2 != null) && (!player1.equals(player2))) {
             // Generate a unique game ID based on the game type
             String gameID = generateGameID(gameType);
 
@@ -256,7 +219,7 @@ public class MatchManager {
             addMatch(newMatch);
 
             return gameID;
-        } else throw new NullPointerException("parameters cannot be null");
+        } else throw new NullPointerException("Parameters cannot be null or equal");
     }
 
     /**
@@ -372,4 +335,15 @@ public class MatchManager {
         // Player not found in any match, or no opponent found
         return null;
     }
+
+    /**
+     * @author Hayden Dusyk
+     * method mostly to clean up testing, allows the state of a match to be change throgh matchmanger, by passing game id
+     */
+    void updateMatchStatus(String gameID, Match.State state) throws Match.InvalidStateException {
+        getMatch(gameID).setState(state);
+        return;
+    }
+
+
 }
