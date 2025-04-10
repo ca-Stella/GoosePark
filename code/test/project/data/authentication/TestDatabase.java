@@ -44,6 +44,9 @@ public class TestDatabase {
         newUser.setLoginStatus(true);
         newUser.setElo(MatchManager.GameType.CHESS, 2000);
         newUser.setProfileAvatar(ProfileAvatar.BENT_NECK_GOOSE);
+
+        newUser.setGameHistory(new GameData(GameData.GameResult.WIN,"CHS002", 27, "AfEWhAQGlmWogmi0zPRp"));
+
         Database.updateUserInfoDB(newUser);
 
         User userFromDB = Database.readUserFromDBWithUID(newUser.getUserID());
