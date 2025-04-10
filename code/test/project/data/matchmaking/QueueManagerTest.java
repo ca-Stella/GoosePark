@@ -1,8 +1,6 @@
 package project.data.matchmaking;
 
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import project.data.authentication.*;
 
 import java.util.ArrayList;
@@ -14,20 +12,20 @@ import static org.junit.jupiter.api.Assertions.*;
  * @author Spike Mellino
  */
 class QueueManagerTest {
-    private QueueManager queueManager;
+    private static QueueManager queueManager;
 
-    private User p1;
+    private static User p1;
 
-    private User p2;
+    private static User p2;
 
-    private User p3;
+    private static User p3;
 
 
     /**
      * Setup copied partly from MatchManagerTest.
      */
-    @BeforeEach
-    void setUp() {
+    @BeforeAll
+    static void setUp() {
         // Create QueueManager
         queueManager = new QueueManager(MatchManager.GameType.CHESS);
 
@@ -53,8 +51,8 @@ class QueueManagerTest {
     /**
      * Destroys users from the database.
      */
-    @AfterEach
-    void cleanUp() {
+    @AfterAll
+    static void cleanUp() {
         p1.logOut();
         p2.logOut();
         p3.logOut();
