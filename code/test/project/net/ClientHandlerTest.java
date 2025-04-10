@@ -10,6 +10,7 @@ import project.data.authentication.RegisterUser;
 import project.data.authentication.User;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -43,12 +44,53 @@ public class ClientHandlerTest {
     }
 
     @Test
+    public void getUserAfterLogin() {
+        Client.sendRequestToServer(user, MessageType.LOGIN);
+        assertEquals(user, clientHandler.getUser());
+    }
+
+    @Test
     public void testClientHandlerLogout() {
         Client.sendRequestToServer(user, MessageType.LOGIN);
-        Client.sendRequestToServer(null, MessageType.LOGOUT);
-        ClientHandler handler = Server.getClientHandlerByID("Test");
-        assertNull(handler.getUser());
+        Client.sendRequestToServer(user, MessageType.LOGOUT);
+        clientHandler= Server.getClientHandlerByID("Test123");
+        assertNull(clientHandler);
     }
+
+    @Test
+    public void getUserAfterLogout() {
+        Client.sendRequestToServer(user, MessageType.LOGIN);
+        Client.sendRequestToServer(user, MessageType.LOGOUT);
+        clientHandler= Server.getClientHandlerByID("Test123");
+        assertNotNull(clientHandler);
+        assertNull(clientHandler.getUser());
+    }
+
+    @Test
+    public void handleRequest_loginValidUser_setsUserAndReturnsAck() { // need to double-check this
+        clientHandler= Server.getClientHandlerByID("Test123");
+        assertNotNull(clientHandler);
+        clientHandler.handleRequest(new Message(MessageType.LOGIN, user));
+        assertEquals(clientHandler.getUser(), user); // test for setting user
+
+        ArrayList<MessageType> testQueue= new ArrayList<>();
+        testQueue.add(MessageType.ACKNOWLEDGEMENT);
+        assertEquals(Client.responseQueue, testQueue); // test if returned Ack to client
+    }
+
+    @Test
+    public void handleRequest_logoutUser_setsUserNullAndReturnsAck() { // need to double-check this
+        clientHandler= Server.getClientHandlerByID("Test123");
+        assertNotNull(clientHandler);
+        clientHandler.handleRequest(new Message(MessageType.LOGIN, user));
+        clientHandler.handleRequest(new Message(MessageType.LOGOUT, user));
+        assertEquals(clientHandler.getUser(), null); // test for setting user to null
+
+        ArrayList<MessageType> testQueue= new ArrayList<>();
+        testQueue.add(MessageType.ACKNOWLEDGEMENT);
+        assertEquals(Client.responseQueue, testQueue); // test if returned Ack to client
+    }
+
 
     @Test
     public void testClientHandlerSendResponse() {
