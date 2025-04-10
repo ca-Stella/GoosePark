@@ -6,6 +6,7 @@ import project.data.authentication.*;
 import org.junit.jupiter.api.Assertions.*;
 import project.data.matchmaking.MatchManager;
 import project.net.Client;
+import project.net.Server;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -31,45 +32,47 @@ public class LeaderboardManagerTest {
      */
     @BeforeAll
     static void setUp() {
+        Client.connectToServer("127.0.0.1", Server.getServerPort());
+
         // Create test users
-        p1 = Database.readUserFromDBWithEmail("player1@example.com");
-        p2 = Database.readUserFromDBWithEmail("player2@example.com");
-        p3 = Database.readUserFromDBWithEmail("player3@example.com");
-        p4 = Database.readUserFromDBWithEmail("player4@example.com");
+        p1 = Database.readUserFromDBWithEmail("player1@gmail.com");
+        p2 = Database.readUserFromDBWithEmail("player2@gmail.com");
+        p3 = Database.readUserFromDBWithEmail("player3@gmail.com");
+        p4 = Database.readUserFromDBWithEmail("player4@gmail.com");
 
         if (p1 == null) {
-            p1 = RegisterUser.registerAccount("player1", "player1@example.com", "password!123");
+            p1 = RegisterUser.registerAccount("player01", "player1@gmail.com", "password!123");
             UserInformationManager.changeElo(p1, 800, MatchManager.GameType.CHESS);
             UserInformationManager.changeElo(p1, 1000, MatchManager.GameType.TIC_TAC_TOE);
             UserInformationManager.changeElo(p1, 1300, MatchManager.GameType.CONNECT4);
         }
 
         if (p2 == null) {
-            p2 = RegisterUser.registerAccount("player2", "player2@example.com", "password!123");
+            p2 = RegisterUser.registerAccount("player02", "player2@gmail.com", "password!123");
             UserInformationManager.changeElo(p2, 1600, MatchManager.GameType.CHESS);
             UserInformationManager.changeElo(p2, 1100, MatchManager.GameType.TIC_TAC_TOE);
             UserInformationManager.changeElo(p2, 1250, MatchManager.GameType.CONNECT4);
         }
 
         if (p3 == null) {
-            p3 = RegisterUser.registerAccount("player3", "player3@example.com", "password!123");
+            p3 = RegisterUser.registerAccount("player03", "player3@gmail.com", "password!123");
             UserInformationManager.changeElo(p3, 0, MatchManager.GameType.CHESS);
             UserInformationManager.changeElo(p3, 800, MatchManager.GameType.TIC_TAC_TOE);
             UserInformationManager.changeElo(p3, 800, MatchManager.GameType.CONNECT4);
         }
 
         if (p4 == null) {
-            p4 = RegisterUser.registerAccount("player4", "player4@example.com", "password!123");
+            p4 = RegisterUser.registerAccount("player04", "player4@gmail.com", "password!123");
             UserInformationManager.changeElo(p4, 1000, MatchManager.GameType.CHESS);
             UserInformationManager.changeElo(p4, 1000, MatchManager.GameType.TIC_TAC_TOE);
             UserInformationManager.changeElo(p4, 1000, MatchManager.GameType.CONNECT4);
         }
 
         // Log in players
-        LogInUser.login("player1@example.com", "password!123");
-        LogInUser.login("player2@example.com", "password!123");
-        LogInUser.login("player3@example.com", "password!123");
-        LogInUser.login("player4@example.com", "password!123");
+        LogInUser.login("player1@gmail.com", "password!123");
+        LogInUser.login("player2@gmail.com", "password!123");
+        LogInUser.login("player3@gmail.com", "password!123");
+        LogInUser.login("player4@gmail.com", "password!123");
 
         /*
         Data Set:
