@@ -112,18 +112,6 @@ public class TicTacToeGameLogic implements IGameLogic {
         return miniBoard.isValidMove(pos);
     }
 
-    /**
-     * Update timer, etc. that we might add
-     */
-    public void playTurn(){
-        //TODO EDIT COMMENT when decided what we are going to do
-    }
-
-    @Override
-    public void receiveMove(AbstractBoard board) {
-
-    }
-
 
     /**
      * Gets a random mini board after a mini board is won to swap with.

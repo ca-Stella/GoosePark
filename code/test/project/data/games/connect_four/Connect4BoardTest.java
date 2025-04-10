@@ -10,7 +10,6 @@ import static org.junit.jupiter.api.Assertions.*;
 public class Connect4BoardTest {
 
     private Connect4Board board;
-    private Connect4GameLogic game;
     ChipType green = ChipType.GREEN;
     ChipType red = ChipType.RED;
     ChipType grav = ChipType.GRAVITY;
@@ -24,8 +23,7 @@ public class Connect4BoardTest {
         } catch (IllegalStateException e) {
             // already initialized, ignore
         }
-        this.game = new Connect4GameLogic(true);
-        this.board = game.getBoard();
+        this.board = new Connect4Board();
         board.setGridPane(new GridPane());
         board.setBoardImgView(new ImageView());
 
@@ -36,7 +34,6 @@ public class Connect4BoardTest {
 
     @AfterEach
     public void tearDown(){
-        game = null;
         board = null;
     }
 
@@ -50,7 +47,14 @@ public class Connect4BoardTest {
         board.setTile(5,0, green, true);
         board.setTile(6,0, red, false);
 
+
+        //TODO the boards printed are the same and when you run with coverage
+        //TODO you can see that the line to rotate left is never being accessed.
+        System.out.println(board);
+
         board.applyGravityRotation(Direction.LEFT,null);
+
+        System.out.println(board);
 
         assertEquals(true,board.getTile(6,3).getPlayer());
         assertEquals(false,board.getTile(6,4).getPlayer());
@@ -239,6 +243,7 @@ public class Connect4BoardTest {
     @Test
     void placeGravChip_ValidPlacement(){
         board.placeGravityChip(3, 3, true,null);
+        System.out.println(board);
         assertEquals(ChipType.GRAVITY, board.getTile(3,3).getChip());
     }
     @Test

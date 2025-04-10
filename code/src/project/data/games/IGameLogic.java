@@ -14,11 +14,4 @@ public interface IGameLogic {
      */
     WinState getGameEndState();
 
-    /**
-     * This method is used to play a turn.
-     */
-    void playTurn();
-
-
-    void receiveMove(AbstractBoard board);
 }

@@ -96,7 +96,6 @@ public class Connect4Controller extends AbstractGameController {
         System.out.println("Opponent: " + getOpponent());
         System.out.println("Player: " + isPlayersTurn());
         //start gane logic
-        game.startGame();
         startGame();
     }
 
