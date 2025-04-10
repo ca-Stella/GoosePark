@@ -23,6 +23,7 @@ import javafx.stage.Popup;
 import javafx.stage.Stage;
 import project.app.games.AbstractGameController;
 import project.data.authentication.Database;
+import project.data.authentication.GameData;
 import project.data.authentication.User;
 import project.data.games.WinState;
 import project.data.games.tictactoe.*;
@@ -262,11 +263,15 @@ public class TicTacToeController extends AbstractGameController {
                 enableValidButtons();
             }
         } else if (message.type == MessageType.END_GAME) {
-            User winner = Database.readUserFromDBWithUID(((ArrayList<String>) message.data).get(1));
-            if (winner.equals(Client.getUser())) {
+//            User winner = Database.readUserFromDBWithUID(((ArrayList<String>) message.data).get(1));
+            GameData gameData = (GameData) message.data;
+            if (gameData.getGameResult() == null) {
+                endGame(null);
+                System.out.println("\tENDGAME - tie");
+            } else if (gameData.getGameResult() == GameData.GameResult.WIN) {
                 endGame(Client.getUser());
                 System.out.println("\tENDGAME - win");
-            } else if (winner.equals(this.getOpponent())) {
+            } else if (gameData.getGameResult() == GameData.GameResult.DEFEAT) {
                 endGame(this.getOpponent());
                 System.out.println("\tENDGAME - lose");
             } else {
