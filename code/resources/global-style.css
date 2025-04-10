@@ -22,7 +22,6 @@
     -fx-font-family: "Doctor Soos Bold";
 }
 
-
 /* General */
 .dialog-buttons {
     -fx-background-color: -fx-logout-button-color;
@@ -248,14 +247,26 @@
     -fx-background-image: url("assets/images/profile-button-background.png");
     -fx-background-color: transparent;
 }
+
 #profileButton:disabled {
     -fx-background-image: url("assets/images/profile-button-background-opponent.png");
     -fx-background-color: transparent;
     -fx-opacity: 1.0;
     -fx-text-fill: white;
 }
-#profileButton:hover {
+#profileButton:hover, #profileButton:selected, #profileButton:pressed {
     -fx-background-image: url("assets/images/profile-button-background-opponent.png");
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+}
+
+#profileSquareButton {
+    -fx-background-image: url("assets/images/profile-button-square.png");
+    -fx-background-color: transparent;
+}
+
+#profileSquareButton:hover {
+    -fx-background-image: url("assets/images/profile-button-square-hover.png");
     -fx-background-color: transparent;
     -fx-text-fill: white;
 }

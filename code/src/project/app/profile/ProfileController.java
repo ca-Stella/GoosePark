@@ -23,6 +23,7 @@ import project.net.Client;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class ProfileController extends ListeningWindowController {
@@ -79,6 +80,7 @@ public class ProfileController extends ListeningWindowController {
 
 		// Set game history list
 		ArrayList<GameData> gameHist = user.getGameHistory();
+		Collections.reverse(gameHist);
 
 		gameHistoryListView.getItems().addAll(gameHist);
 

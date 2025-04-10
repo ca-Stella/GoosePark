@@ -40,7 +40,6 @@ public abstract class AbstractController {
 	public AbstractController(Stage stage, String fxmlPath, Class<? extends AbstractController> controllerClass) {
 		setResource(fxmlPath, controllerClass);
 		Font.loadFont(getClass().getResourceAsStream("/assets/fonts/DoctorSoosBold.ttf"), 16);
-
 		this.stage = stage;
 	}
 
@@ -95,6 +94,7 @@ public abstract class AbstractController {
 	protected abstract void connect() throws IOException;
 
 	protected void switchWindow(AbstractController controller) {
+		controller.getStage().getScene().getStylesheets().add("global-style.css");
 		controller.start();
 	}
 
