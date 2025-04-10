@@ -3,7 +3,9 @@ package project.app.games;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
+import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 import project.app.ListeningWindowController;
 import project.app.MainMenuController;
@@ -31,6 +33,8 @@ public class GameOverController extends ListeningWindowController {
 	@FXML private Label opponentChange;
 	@FXML private Label opponentElo;
 	@FXML private Label gameResultLabel;
+	@FXML private ImageView opponentImageView;
+	@FXML private ImageView clientImageView;
 	private final GameData gameData;
 
 	/**
@@ -61,6 +65,20 @@ public class GameOverController extends ListeningWindowController {
 		opponentChange.setText(String.valueOf(-1 * gameData.getChangeInElo()));
 
 		gameResultLabel.setText(gameData.getGameResult().name());
+
+		if (gameData.getChangeInElo() < 0) {
+			// You won!
+			opponentImageView.setVisible(true);
+			clientImageView.setVisible(false);
+			opponentChange.setTextFill(Color.GREEN);
+			clientChange.setTextFill(Color.MAROON);
+		} else if (gameData.getChangeInElo() > 0) {
+			// You lost!
+			opponentImageView.setVisible(false);
+			clientImageView.setVisible(true);
+			clientChange.setTextFill(Color.GREEN);
+			opponentChange.setTextFill(Color.MAROON);
+		}
 	}
 
 	/**
