@@ -221,11 +221,16 @@ public class TestChessBoard{
     @Test void gamblePawnFalse() throws Exception {
         Piece pawn = new Pawn(true, 0, 0);
         ChessBoard b = quickSetUp(pawn);
-        chessGameLogic = new ChessGameLogic(b);
-        chessGameLogic.gambleSuccess = 0.0;
+        chessGameLogic = new ChessGameLogic(b, 0.0);
         b.gamblePawn(pawn);
         assertNull(b.getBoard().get(0).get(0).getPiece());
     }
 
+    @Test void gamblePawnTrue() throws Exception {
+        Piece pawn = new Pawn(true, 0, 0);
+        ChessBoard b = quickSetUp(pawn);
+        chessGameLogic = new ChessGameLogic(b, 1.0);
+        b.gamblePawn(pawn);
+    }
 
 }

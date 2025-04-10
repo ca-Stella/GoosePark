@@ -76,7 +76,7 @@ public class TestPiece {
 
     @BeforeEach
     public void setUp() throws Exception {
-        logic = new ChessGameLogic(board);
+        logic = new ChessGameLogic(board, 0.0);
 
     }
 
@@ -107,14 +107,13 @@ public class TestPiece {
         Assertions.assertFalse(canMove2spaces);
 
         // test pawn that has moved, should only have 1 space
-        pawn2 = new Pawn(true, 1, 3);
-        board = quickSetUp(pawn, pawn2);
-        board.movePiece(5, 3, pawn);
-        board.movePiece(5, 3, pawn2);
+        pawn = new Pawn(true, 6, 3);
+        board = quickSetUp(pawn);
+        pawn.setHasMoved(true);
         validMoves = pawn.showValidMoves(board, pawn, logic);
         Assertions.assertEquals(1, validMoves.size());
-        canMove1space = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 4 && chessTile.getYtile() == 3);
-        canMove2spaces = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 3 && chessTile.getYtile() == 3);
+        canMove1space = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 5 && chessTile.getYtile() == 3);
+        canMove2spaces = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 4 && chessTile.getYtile() == 3);
         Assertions.assertTrue(canMove1space);
         Assertions.assertFalse(canMove2spaces);
 
@@ -591,6 +590,21 @@ public class TestPiece {
     @Test
     public void blackKingInStalemate() {
 
+    }
+
+    @Test
+    public void testGetFalseEnPassant() throws Exception {
+        Pawn pawn = new Pawn(true, 6, 3);
+        board = quickSetUp(pawn);
+        assertFalse(pawn.getEnPassant());
+    }
+
+    @Test
+    public void testGetTrueEnPassant() throws Exception {
+        Pawn pawn = new Pawn(true, 6, 3);
+        board = quickSetUp(pawn);
+        pawn.setEnPassant(true);
+        assertTrue(pawn.getEnPassant());
     }
 
 }

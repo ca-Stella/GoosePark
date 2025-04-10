@@ -22,7 +22,7 @@ import java.util.Optional;
 public class ChessGameLogic {
     ChessBoard board;
     WinState winState = WinState.NONE;
-    public double gambleSuccess = 0.125;
+    private double gambleSuccess = 0.125;
     //write java doc
     //main function to help us test
 
@@ -31,8 +31,9 @@ public class ChessGameLogic {
      *
      * @param board the chess board
      */
-    public ChessGameLogic(ChessBoard board) {
+    public ChessGameLogic(ChessBoard board, double gambleSuccess) {
         this.board = board;
+        this.gambleSuccess = gambleSuccess;
     }
 
     /**
@@ -289,10 +290,6 @@ public class ChessGameLogic {
      * This method gets the game end state
      * @return WinState
      */
-
-    public WinState getGameEndState() {
-        return winState;
-    }
 
     private int checkingForCheckWhenMoving(ChessBoard board, Piece piece, int x, int y){
         board.isCheckingCurrently = true; // set the board to checking

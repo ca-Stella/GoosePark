@@ -55,7 +55,7 @@ public class ChessBoard extends AbstractBoard {
     public boolean whiteTurn = true; // if it is white's turn
     private ArrayList<ChessTile> validMoves = new ArrayList<>() ; // the valid moves for the selected piece
     private ArrayList<int[]> kingPositions = new ArrayList<>(); // the positions of the kings
-    ChessGameLogic chessGameLogic = new ChessGameLogic(this); // the chess game logic
+    ChessGameLogic chessGameLogic = new ChessGameLogic(this, 0.125); // the chess game logic
     public ArrayList<Piece> whitePieces = new ArrayList<>(); // the white pieces
     public ArrayList<Piece> blackPieces = new ArrayList<>(); // the black pieces
     public boolean flipSide = false; // if the board is flipped

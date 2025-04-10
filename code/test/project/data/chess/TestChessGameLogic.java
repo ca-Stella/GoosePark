@@ -1,6 +1,7 @@
 package project.data.chess;
 
 
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -12,6 +13,7 @@ import project.data.games.chess.*;
 import project.data.matchmaking.Match;
 
 import java.util.concurrent.Callable;
+import java.util.concurrent.CountDownLatch;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -70,12 +72,21 @@ public class TestChessGameLogic {
         gamblePawn = new Button("Gamble Pawn");
         counter = new Label();
         new ChessBoard(grid, true, topGrid, bottomGrid, gamblePawn, counter, match);
-        chessGameLogic = new ChessGameLogic(board);
+        chessGameLogic = new ChessGameLogic(board, 0.0);
     }
     @AfterEach
     public void tearDown() throws Exception {
+    }
 
-
+    @BeforeAll
+    public static void initJFX() throws InterruptedException {
+        // Only run Platform.startup once.
+        final CountDownLatch latch = new CountDownLatch(1);
+        Platform.startup(() -> {
+            // no-op
+            latch.countDown();
+        });
+        latch.await();
     }
 
     @Test
@@ -115,10 +126,10 @@ public class TestChessGameLogic {
 
     @Test
     public void checkForBlackKingCheckmate() throws Exception {
-        King king = new King(true, 0, 0);
-        Pawn pawn = new Pawn(false, 2, 2);
-        Queen queen = new Queen(false, 7, 4);
-        Queen queen2 = new Queen(false, 4, 7);
+        King king = new King(false, 7, 7);
+        Pawn pawn = new Pawn(true, 5, 5);
+        Queen queen = new Queen(true, 7, 4);
+        Queen queen2 = new Queen(true, 4, 7);
         board = quickSetUp(king, pawn, queen2, queen);
         assertTrue(chessGameLogic.checkForCheckmate(board, board.blackPieces, false));
     }
