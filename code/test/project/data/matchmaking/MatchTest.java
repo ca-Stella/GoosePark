@@ -57,6 +57,12 @@ public class MatchTest {
         validGameID = "CHS123";
     }
 
+    @AfterAll
+    static void logOutUsers() {
+        testUser1.logOut();
+        testUser2.logOut();
+    }
+
     @Nested
     @DisplayName("Constructor Tests")
     class ConstructorTests {
