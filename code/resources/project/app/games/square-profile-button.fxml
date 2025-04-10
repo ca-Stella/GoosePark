@@ -11,9 +11,9 @@
         <Font name="Doctor Soos Bold" size="36.0" />
     </font>
     <graphic>
-      <VBox alignment="CENTER" maxHeight="216.0" maxWidth="216.0" minHeight="216.0" minWidth="216.0" onMouseReleased="#onViewProfile" prefHeight="216.0" prefWidth="216.0" spacing="6.0">
+      <VBox alignment="CENTER" maxHeight="216.0" maxWidth="216.0" minHeight="216.0" minWidth="216.0" onMouseClicked="#onViewProfile" prefHeight="216.0" prefWidth="216.0" spacing="6.0">
          <children>
-              <ImageView fx:id="profileImageView" fitHeight="168.0" fitWidth="168.0" pickOnBounds="true" preserveRatio="true" />
+              <ImageView fx:id="profileImageView" fitHeight="168.0" fitWidth="168.0" pickOnBounds="true" preserveRatio="true" VBox.vgrow="NEVER" />
             <Label fx:id="nameLabel" text="USERNAME">
                <font>
                   <Font name="Doctor Soos Bold" size="20.0" />

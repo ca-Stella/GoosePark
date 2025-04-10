@@ -10,6 +10,8 @@ import project.app.AbstractController;
 import project.app.profile.ProfileController;
 import project.data.authentication.User;
 
+import java.awt.event.MouseEvent;
+
 
 public class SquareProfileButton extends AbstractController {
     @FXML
@@ -40,7 +42,7 @@ public class SquareProfileButton extends AbstractController {
     public void start() {}
 
     @FXML
-    private void onViewProfile() {
+    private void onViewProfile(MouseEvent event) {
         switchWindow(new ProfileController(getStage(), user));
     }
 
