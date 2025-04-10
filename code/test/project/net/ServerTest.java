@@ -89,6 +89,15 @@ public class ServerTest {
         assertEquals(true, result1);
 
     }
+    @Test
+    public void testLeaveQueue_NotInQueue(){
+        ArrayList<Object> requestData = new ArrayList<>();
+        requestData.add(user);
+        requestData.add(MatchManager.GameType.TIC_TAC_TOE); // add the game that we want to leave
+        Message message = new Message(MessageType.LEAVE_QUEUE,requestData);
+        boolean result = Server.handleRequest(message,user.getUserID());
+        assertEquals(false, result);
+    }
 
     @Test
     public void testSendMove() throws Exception {
