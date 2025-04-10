@@ -209,10 +209,16 @@ public class TestChessBoard {
         // test receive move normal
         Piece pawn = new Pawn(true, 0, 0);
         ChessBoard b = quickSetUp(pawn);
-        ChessBoard.ChessMove move = new ChessBoard.ChessMove(0,0,1,1,false,false,PieceType.PAWN);
+        ChessBoard.ChessMove move = new ChessBoard.ChessMove(0,0,1,0,false,false,PieceType.PAWN);
+        b.flipBoard(); // simulates white player making move
         b.receiveMove(move);
-        Assertions.assertNotNull(b.getBoard().get(1).get(1).getPiece());
+        b.flipBoard(); // simulates black moving so now it is back to whites turn
+        Assertions.assertNotNull(b.getBoard().get(1).get(0).getPiece());
 
 
     }
+    @Test void gamblePawn() throws Exception {
+
+    }
+
 }
