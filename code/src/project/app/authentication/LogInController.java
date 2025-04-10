@@ -142,8 +142,6 @@ public class LogInController extends AbstractController {
 				loginStatusText.setText("Account has been locked. Press Forgot Password to unlock this account.");
 				//-------------------------------------------------------------------------
 			}
-
-			loginStatusText.setText(" ");
 		}
 
 

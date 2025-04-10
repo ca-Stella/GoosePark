@@ -123,7 +123,7 @@
 .playOptionButtons:selected, .playOptionButtons:hover {
     -fx-background-color: -fx-play-options-button-color-hover;
     -fx-text-fill: -fx-play-options-button-text-color-hover;
-    -fx-effect: dropshadow(three-pass-box, rgb(214, 225, 222), 30, 0.2, 0, 0);
+    -fx-effect: dropshadow(three-pass-box, rgb(228, 228, 231), 30, 0.2, 0, 0);
 }
 
 #playChessButton {
@@ -222,6 +222,10 @@
 
 
 /* game-view */
+#opponentLabel {
+    -fx-font-family: "Doctor Soos Bold";
+}
+
 #forfeitButton {
     -fx-background-color: -fx-menu-button-color;
     -fx-background-radius: 100;
@@ -236,5 +240,34 @@
 
 /* challenge */
 .selected-challenge-result {
-    -fx-background-color: red;
+    -fx-background-color: #eeaaaa;
+}
+
+/* Profile button */
+#profileButton {
+    -fx-background-image: url("assets/images/profile-button-background.png");
+    -fx-background-color: transparent;
+}
+#profileButton:disabled {
+    -fx-background-image: url("assets/images/profile-button-background-opponent.png");
+    -fx-background-color: transparent;
+    -fx-opacity: 1.0;
+    -fx-text-fill: white;
+}
+#profileButton:hover {
+    -fx-background-image: url("assets/images/profile-button-background-opponent.png");
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+}
+
+
+.avatarSelectButton {
+    -fx-padding: 5px;
+    -fx-border-insets: 5px;
+    -fx-background-insets: 5px;
+}
+
+.avatarSelectButton:selected {
+    -fx-border-color: #ef7e7e;
+    -fx-border-width: 3px;
 }

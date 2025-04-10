@@ -39,7 +39,7 @@ public class ProfileController extends ListeningWindowController {
 	@FXML private ImageView profileImageView;
 	@FXML private Button logoutButton;
 	@FXML private Pane logoutPane;
-	@FXML private Button profileButton;
+	@FXML private Button profilesButton;
 	@FXML private Button rejectFriendRequestButton;//Only used and only available when viewing another player's profile, and they sent you a friend request
 	@FXML private ListView<GameData> gameHistoryListView;
 	@FXML private ListView<User> friendsListView;
@@ -95,31 +95,31 @@ public class ProfileController extends ListeningWindowController {
 
 		friendsListView.getItems().setAll(friendObjects);
 
-		profileButton.setDisable(false);//Allows the button to register clicks
+		profilesButton.setDisable(false);//Allows the button to register clicks
 		rejectFriendRequestButton.setDisable(true);//Prevents this button from registering clicks
 		rejectFriendRequestButton.setVisible(false);//Prevents this button from being seen
 
 		// Setup profile button
 		if (user.equals(Client.getUser())) {
-			profileButton.setText("Edit Profile");
-			profileButton.setOnAction(event -> onEditProfile());
+			profilesButton.setText("Edit Profile");
+			profilesButton.setOnAction(event -> onEditProfile());
 		} else {
 			if (Client.getUser().getFriendsList().contains(user)) {
-				profileButton.setText("Remove Friend");
-				profileButton.setOnAction(event -> onRemoveFriend());
+				profilesButton.setText("Remove Friend");
+				profilesButton.setOnAction(event -> onRemoveFriend());
 			} else if(user.getFriendRequests().contains(Client.getUser())) {//If the client user already sent a friend request to the other user
-				profileButton.setText("Pending");
-				profileButton.setDisable(true);//Prevents the button from registering any clicking
+				profilesButton.setText("Pending");
+				profilesButton.setDisable(true);//Prevents the button from registering any clicking
 			} else if(Client.getUser().getFriendRequests().contains(user)){//If the other user has sent the client user a friend request
-				profileButton.setText("Accept Friend Request");
-				profileButton.setOnAction(event -> onAddFriend());
+				profilesButton.setText("Accept Friend Request");
+				profilesButton.setOnAction(event -> onAddFriend());
 				rejectFriendRequestButton.setDisable(false);//Allows the button to register clicks
 				rejectFriendRequestButton.setVisible(true);//Allows this button to be seen
 				rejectFriendRequestButton.setText("Reject Friend Request");
 				rejectFriendRequestButton.setOnAction(event -> onRejectFriendRequest());
 			} else {//The client has not sent any friend requests to this user, and the user has not sent any friend requests back
-				profileButton.setText("Add Friend");
-				profileButton.setOnAction(event -> onSendFriendRequest());
+				profilesButton.setText("Add Friend");
+				profilesButton.setOnAction(event -> onSendFriendRequest());
 			}
 		}
 	}
@@ -144,8 +144,8 @@ public class ProfileController extends ListeningWindowController {
 
 	@FXML
 	private void onRejectFriendRequest() {
-		profileButton.setText("Add Friend");
-		profileButton.setOnAction(event -> onSendFriendRequest());
+		profilesButton.setText("Add Friend");
+		profilesButton.setOnAction(event -> onSendFriendRequest());
 		Client.removeFriendRequest(new Client.FriendRequest(Client.getUser().getUserID(), user.getUserID()));
 		FriendsListManager.rejectFriendRequest(Client.getUser(), user);//The client user rejects user's friend request
 		rejectFriendRequestButton.setDisable(true);//Prevents this button from registering clicks
@@ -155,8 +155,8 @@ public class ProfileController extends ListeningWindowController {
 
 	@FXML
 	private void onSendFriendRequest() {
-		profileButton.setText("Pending");
-		profileButton.setDisable(true);//Prevents the button from registering any clicking
+		profilesButton.setText("Pending");
+		profilesButton.setDisable(true);//Prevents the button from registering any clicking
 		Client.sendFriendRequest(new Client.FriendRequest(Client.getUser().getUserID(), user.getUserID()));
 		FriendsListManager.sendFriendRequest(user, Client.getUser());//The client user sends a friend request to user
 		// TODO: refresh view if needed (idk I leave this here in case you guys have to refresh the view somehow)
@@ -164,8 +164,8 @@ public class ProfileController extends ListeningWindowController {
 
 	@FXML
 	private void onAddFriend() {
-		profileButton.setText("Remove Friend");
-		profileButton.setOnAction(event -> onRemoveFriend());
+		profilesButton.setText("Remove Friend");
+		profilesButton.setOnAction(event -> onRemoveFriend());
 		// TODO: Is the below line of code the proper way to add a friend via the server? If not change it
 		Client.sendFriendRequest(new Client.FriendRequest(Client.getUser().getUserID(), user.getUserID()));
 		FriendsListManager.acceptFriendRequest(Client.getUser(), user);//The client user accepts the friend request sent by user
@@ -174,8 +174,8 @@ public class ProfileController extends ListeningWindowController {
 
 	@FXML
 	private void onRemoveFriend() {
-		profileButton.setText("Add Friend");
-		profileButton.setOnAction(event -> onSendFriendRequest());
+		profilesButton.setText("Add Friend");
+		profilesButton.setOnAction(event -> onSendFriendRequest());
 		FriendsListManager.deleteFriend(Client.getUser(), user);//The client user deletes the user from their friends list
 		// TODO: refresh view
 	}

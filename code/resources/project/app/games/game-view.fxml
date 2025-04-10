@@ -22,7 +22,7 @@
                         <children>
                            <VBox maxHeight="96.0" maxWidth="432.0" minHeight="96.0" minWidth="432.0" prefHeight="96.0" prefWidth="432.0" spacing="2.0">
                               <children>
-                                 <Label maxHeight="16.0" minHeight="16.0" prefHeight="16.0" text="OPPONENT">
+                                 <Label fx:id="opponentLabel" maxHeight="16.0" minHeight="16.0" prefHeight="16.0" text="OPPONENT">
                                     <font>
                                        <Font name="Doctor Soos Light" size="16.0" />
                                     </font>
