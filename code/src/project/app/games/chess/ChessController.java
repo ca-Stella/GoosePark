@@ -174,8 +174,4 @@ public class ChessController extends AbstractGameController {
 			}
 		}
 	}
-	private void populateChessGridWithTiles(GridPane chessGrid) {
-
-	}
-
 }
