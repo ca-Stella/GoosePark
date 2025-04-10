@@ -26,7 +26,7 @@ import java.io.IOException;
 import java.util.Map;
 
 public class Connect4Controller extends AbstractGameController {
-    private Connect4GameLogic game;
+	private Connect4GameLogic game;
 
     private User player;
 
@@ -82,7 +82,7 @@ public class Connect4Controller extends AbstractGameController {
         this.game = new Connect4GameLogic(!match.getStartingPlayer().equals(super.getOpponent()));
 	}
 
-    @FXML
+    //@FXML
     public void generateGame() {
         c4GridPane.setVgap(0);
         c4GridPane.setHgap(0);
@@ -105,7 +105,7 @@ public class Connect4Controller extends AbstractGameController {
 
 
     }
-    //@Override
+    @Override
     protected void initialize(){
         //fxml done being init.
         game.getBoard().setGridPane(c4GridPane);
@@ -335,6 +335,7 @@ public class Connect4Controller extends AbstractGameController {
 
 
     }
+
 
 
 

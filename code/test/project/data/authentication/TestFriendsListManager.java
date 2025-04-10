@@ -180,12 +180,12 @@ public class TestFriendsListManager {
 
         validUser2 = LogInUser.login(validUser2.getEmail(), "yahoosecureaccount__+");
 
-//        try{
-//            FriendsListManager.sendFriendRequest(validUser, validUser2);
-//            assertEquals(validUser2.getUserID(), validUser.getFriendRequests().getLast());//Asserts that the most recent friend request of bob is gibby
-//        } catch (RuntimeException e){
-//            assert false;//Intentionally fails the test because no exception should be thrown
-//        }
+        try{
+            FriendsListManager.sendFriendRequest(validUser, validUser2);
+            //assertEquals(validUser2.getUserID(), validUser.getFriendRequests().getLast());//Asserts that the most recent friend request of bob is gibby
+        } catch (RuntimeException e){
+            assert false;//Intentionally fails the test because no exception should be thrown
+        }
     }
 
     /**

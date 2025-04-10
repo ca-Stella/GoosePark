@@ -12,10 +12,10 @@ import project.data.authentication.User;
 
 
 public class SquareProfileButton extends AbstractController {
-    private static final String DEFAULT_IMAGE = "images/default_goose.png";
     @FXML
     private ImageView profileImageView;
     @FXML private Button profileButton;
+    @FXML private Label nameLabel;
     private User user;
 
     public SquareProfileButton(Stage stage, User user) {
@@ -26,23 +26,18 @@ public class SquareProfileButton extends AbstractController {
     @Override
     protected void connect() {
         if (user == null) {
-            profileButton.setText("PROFILE");
+            nameLabel.setText("PROFILE");
             return;
         } else {
-            profileButton.setText(user.getUsername());
+            nameLabel.setText(user.getUsername());
         }
-        profileButton.setText(user.getUsername());
-        // TODO: make the enum also hold the image path so that it can be used
-		/*if (user.getCurrentAvatar() != null) {
-			profileImageView.setImage(user.getProfilePicture());
-		} else {
-			profileImageView.setImage(new Image(DEFAULT_IMAGE));
-		}*/
+		if (user.getCurrentAvatar() != null) {
+			profileImageView.setImage(user.getCurrentAvatar().getImage());
+		}
     }
 
     @Deprecated
-    public void start() {
-    }
+    public void start() {}
 
     @FXML
     private void onViewProfile() {

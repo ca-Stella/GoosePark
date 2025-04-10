@@ -8,6 +8,7 @@ import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 import project.app.ListeningWindowController;
 import project.app.authentication.LogoutButton;
+import project.app.matchmaking.ChallengeController;
 import project.data.matchmaking.MatchManager;
 import project.app.MainMenuController;
 import project.app.authentication.LogInController;
@@ -43,12 +44,10 @@ public class GameSelectMenuController extends ListeningWindowController {
 	@FXML private Button logoutButton;
 	@FXML private Pane logoutPane;
 
-	private MatchManager.GameType selectedGame; // TODO: use GameType enum
+	private MatchManager.GameType selectedGame;
 
 	public GameSelectMenuController(Stage stage) {
 		super(stage, "game-select-menu.fxml");
-
-
 	}
 
 	@Override
@@ -77,7 +76,9 @@ public class GameSelectMenuController extends ListeningWindowController {
 	 */
 	@FXML
 	protected void onChallengePlayer() {
-		switchWindow(new ChallengePlayerController(getStage(), selectedGame));
+		if (selectedGame != null) {
+			switchWindow(new ChallengeController(getStage(), selectedGame));
+		}
 	}
 
 	/**
@@ -89,7 +90,7 @@ public class GameSelectMenuController extends ListeningWindowController {
 		if (selectedGame == null) {
 			return;
 		}
-//		Client.joinQueue(Client.getUser(), selectedGame);
+		Client.joinQueue(Client.getUser(), selectedGame);
 		switchWindow(new InQueueController(getStage(), selectedGame));
 	}
 
