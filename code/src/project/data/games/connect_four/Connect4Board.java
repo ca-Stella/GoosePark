@@ -949,7 +949,9 @@ public class Connect4Board extends AbstractBoard {
             setTile(row, col, ChipType.GRAVITY, isPlayer);
             packLastMove(Action.GRAVITY_CHIP, row, col);
             storeOnClickCoordinates(row, col);
-            function.run();
+            if (function != null) {     //required for testing
+                function.run();
+            }
         }
     }
 
