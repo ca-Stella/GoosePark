@@ -3,8 +3,6 @@ package project.data.authentication;
 import project.data.authentication.exceptions.*;
 import project.data.matchmaking.MatchManager;
 
-import java.security.InvalidAlgorithmParameterException;
-import java.util.ArrayList;
 import java.util.regex.Pattern;
 
 /**
@@ -35,30 +33,23 @@ public class UserInformationManager {
         }
         //--------------------------------
 
-        //--Check if the user's username is the same--
-        if (player.getUsername().equals(newUsername)) {
-            return;
-        }
-        //--------------------------------------------
-
         //--Checks if the player is logged in--
         if (!player.getLoginStatus()){//Player is not logged in
             throw new NotLoggedInException("");
         }
         //-------------------------------------
 
-        //--Send the user an OTP before they are able to change the username--
-        //session.sendEmailOTP(player.getEmail());
-        //session.validateOTP(, player.getEmail());
-        //--Checks if the new username is taken--
-
-
+        //--Check if the user's username is the same--
+        if (player.getUsername().equals(newUsername)) {
+            return;
+        }
+        //--------------------------------------------
 
         //--Checks if the new username is too short (< 6) or too long (> 20)--
         if (newUsername.length() < 6){//The new username is too short
-            throw new InvalidUsernameException("Username is too short");
+            throw new InvalidUsernameException("Username is too short (<6 characters)");
         } else if (newUsername.length() > 20){//The new username is too long
-            throw new InvalidUsernameException("Username is too long");
+            throw new InvalidUsernameException("Username is too long (>20 characters)");
         }
         //--------------------------------------------------------------------
 
@@ -68,15 +59,11 @@ public class UserInformationManager {
         }
         //--------------------------------------------------
 
-        // Tries to read a user from DB with the new username to see if the username is taken
-
+        //--Checks if the new username is taken--
         if (Database.readUserFromDBWithUsername(newUsername)!=null) {//If there's a player with the same username
             throw new UsernameIsInDatabaseException("");
         }
-
         //---------------------------------------
-
-
 
         //--Updates username--
         player.setUsername(newUsername);//Changes the player's username once all input checks have been passed
@@ -103,17 +90,17 @@ public class UserInformationManager {
         }
         //--------------------------------
 
-        //--Check if the user's email is the same--
-        if (player.getEmail().equals(newEmail)) {
-            return;
-        }
-        //-----------------------------------------
-
         //--Checks if the player is logged in--
         if (!player.getLoginStatus()){//Player is not logged in
             throw new NotLoggedInException("");
         }
         //-------------------------------------
+
+        //--Check if the user's email is the same--
+        if (player.getEmail().equals(newEmail)) {
+            return;
+        }
+        //-----------------------------------------
 
         //--Checks if the email is in the format of 'text@text.text'--
         Pattern p = Pattern.compile("^(?![_.-])[A-Za-z0-9._%+-]+(?:[A-Za-z0-9._%+-]*[A-Za-z0-9])?@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$");//Creates a regex expression in the form of 'text@text.text'
@@ -123,17 +110,10 @@ public class UserInformationManager {
         //------------------------------------------------------------
 
         //--Checks if the new email is taken--
-
-
-        //Tries to find a user in DB with the newEmail
-
         if (Database.readUserFromDBWithEmail(newEmail)!=null) {//If there's a player with the same email
             throw new EmailIsTakenException("");
         }
-
         //---------------------------------------
-
-
 
         //--Updates email--
         player.setEmail(newEmail);
@@ -202,17 +182,17 @@ public class UserInformationManager {
         }
         //--------------------------------
 
-        //--Check if the user's elo is the same--
-        if (player.getElo(gameType) == newElo) {
-            return;
-        }
-        //---------------------------------------
-
         //--Checks if the player is logged in--
         if (!player.getLoginStatus()){//Player is not logged in
             throw new NotLoggedInException("");
         }
         //-------------------------------------
+
+        //--Check if the user's elo is the same--
+        if (player.getElo(gameType) == newElo) {
+            return;
+        }
+        //---------------------------------------
 
         //--Check if the new elo is <0--
         if (newElo < 0){//Elo provided is negative
@@ -244,17 +224,17 @@ public class UserInformationManager {
         }
         //--------------------------------
 
-        //--Check if the user already has this game in their history--
-        if (player.getGameHistory().contains(data)) {
-            return;
-        }
-        //------------------------------------------------------------
-
         //--Checks if the player is logged in--
         if (!player.getLoginStatus()){//Player is not logged in
             throw new NotLoggedInException("");
         }
         //-------------------------------------
+
+        //--Check if the user already has this game in their history--
+        if (player.getGameHistory().contains(data)) {
+            return;
+        }
+        //------------------------------------------------------------
 
         //--Checks if data.getGameID() returns a proper game ID--
         if (!(data.getGameID().substring(0,3).equalsIgnoreCase("CHS") || data.getGameID().substring(0,3).equalsIgnoreCase("TTT") || data.getGameID().substring(0,3).equalsIgnoreCase("CT4"))){//Checks if gameID does not pertain to an actual game
@@ -278,17 +258,17 @@ public class UserInformationManager {
         }
         //-----------------------------------------------------------------------------------------
 
-        //--Checks if data.getOpponentID() returns a valid ID that corresponds to a player in the database--
-        if (Database.readUserFromDBWithUID(data.getOpponentID()) == null){//If there is no user with this user ID in the database
-            throw new UserDoesNotExistException("Opponent ID cannot be found in the database");
-        }
-        //--------------------------------------------------------------------------------------------------
-
         //--Checks if change in elo matches the game result (cannot gain elo if you lose)--
         if ((data.getChangeInElo() > 0 && data.getGameResult() == GameData.GameResult.DEFEAT) || (data.getChangeInElo() < 0 && data.getGameResult() == GameData.GameResult.WIN)){
             throw new CannotUpdateUserInformationException("Illegal change in elo after game result");
         }
         //---------------------------------------------------------------------------------
+
+        //--Checks if data.getOpponentID() returns a valid ID that corresponds to a player in the database--
+        if (Database.readUserFromDBWithUID(data.getOpponentID()) == null){//If there is no user with this user ID in the database
+            throw new UserDoesNotExistException("Opponent ID cannot be found in the database");
+        }
+        //--------------------------------------------------------------------------------------------------
 
         //--Update user's game history--
         player.setGameHistory(data);
