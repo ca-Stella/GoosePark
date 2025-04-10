@@ -2,10 +2,8 @@ package project.net;
 
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import project.app.ListeningWindowController;
 import project.data.authentication.RegisterUser;
 import project.data.authentication.User;
-import project.*;
 import project.data.matchmaking.MatchManager;
 
 import java.net.ServerSocket;
