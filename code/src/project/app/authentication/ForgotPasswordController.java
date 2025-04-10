@@ -44,7 +44,7 @@ public class ForgotPasswordController extends AbstractController {
 			EnterOTPDialog dialog = new EnterOTPDialog(getStage(), emailTextField.getText(), session);
 			dialog.showAndWait().ifPresent(response -> {
 				if (response) {
-					new ResetPasswordDialog(getStage()).showAndWait().ifPresent(password -> {
+					new ResetPasswordDialog(getStage(), emailTextField.getText()).showAndWait().ifPresent(password -> {
 						resetStatusLabel.setText("Password reset successfully.");
 						resetStatusLabel.setTextFill(Color.GREEN);
 					});
@@ -54,8 +54,6 @@ public class ForgotPasswordController extends AbstractController {
 			});
 
 	}
-
-
 
 	@FXML
 	private void onCancel() {
