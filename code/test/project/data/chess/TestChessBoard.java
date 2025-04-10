@@ -1,6 +1,7 @@
 package project.data.chess;
 
 
+import io.grpc.xds.shaded.io.envoyproxy.envoy.admin.v3.EcdsConfigDump;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -14,6 +15,8 @@ import org.junit.jupiter.api.*;
 import project.data.games.chess.*;
 import project.data.matchmaking.Match;
 
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
 import java.util.ArrayList;
 import java.util.concurrent.CountDownLatch;
 
@@ -117,7 +120,7 @@ public class TestChessBoard{
     }
 
     @Test
-    public void testMouseClickEvent() throws Exception {
+    public void testMouseClickEventWhiteNormal() throws Exception {
         // Set up the board with a piece
         Piece pawn = new Pawn(true, 6, 0);
         ChessBoard b = quickSetUp(pawn);
@@ -168,7 +171,170 @@ public class TestChessBoard{
     }
 
     @Test
+    public void testMouseClickEventBlackNormal() throws Exception {
+        // Set up the board with a piece
+        Piece pawn = new Pawn(false, 6, 0);
+        ChessBoard b = quickSetUp(pawn);
+        b.whiteTurn = false;
+        // Get the tile where the pawn is located
+        ChessTile tile = b.getBoard().get(6).get(0);
 
+        // Get the tile where we want to move the pawn
+        ChessTile targetTile = b.getBoard().get(5).get(0);
+
+        // Create a CountDownLatch to wait for UI updates
+        CountDownLatch latch = new CountDownLatch(2);
+
+        // Fire the event on the tile to select the piece
+        Platform.runLater(() -> {
+            tile.fireEvent(new MouseEvent(
+                    MouseEvent.MOUSE_CLICKED,
+                    0, 0, 0, 0,
+                    MouseButton.PRIMARY,
+                    1,
+                    true, true, true, true,
+                    true, true, true, true,
+                    true, true, null
+            ));
+            latch.countDown();
+        });
+
+        // Fire the event on the target tile to move the piece
+        Platform.runLater(() -> {
+            targetTile.fireEvent(new MouseEvent(
+                    MouseEvent.MOUSE_CLICKED,
+                    0, 0, 0, 0,
+                    MouseButton.PRIMARY,
+                    1,
+                    true, true, true, true,
+                    true, true, true, true,
+                    true, true, null
+            ));
+            latch.countDown();
+        });
+
+        // Wait for the events to complete
+        latch.await();
+
+        //check if the pawn is now in the target tile
+        Assertions.assertNotNull(targetTile.getPiece());
+        Assertions.assertEquals(targetTile.getPiece(), pawn);
+    }
+
+    @Test
+    public void testMouseClickEventWhiteCheck() throws Exception{
+        // Set up the board with a piece
+        Piece pawn = new Pawn(true, 6, 0);
+        King king = new King(false,4,1);
+        ChessBoard b = quickSetUp(pawn,king);
+        b.whiteTurn = true;
+        //add black king to black pieces list
+        b.blackPieces.add(king);
+        // Get the tile where the pawn is located
+        ChessTile tile = b.getBoard().get(6).get(0);
+
+        // Get the tile where we want to move the pawn
+        ChessTile targetTile = b.getBoard().get(5).get(0);
+
+        // Create a CountDownLatch to wait for UI updates
+        CountDownLatch latch = new CountDownLatch(2);
+
+
+        // Redirect System.out to capture output
+        ByteArrayOutputStream outContent = new ByteArrayOutputStream();
+        PrintStream originalOut = System.out;
+        System.setOut(new PrintStream(outContent));
+
+        // Fire the event on the tile to select the piece
+        Platform.runLater(() -> {
+            tile.fireEvent(new MouseEvent(
+                    MouseEvent.MOUSE_CLICKED,
+                    0, 0, 0, 0,
+                    MouseButton.PRIMARY,
+                    1,
+                    true, true, true, true,
+                    true, true, true, true,
+                    true, true, null
+            ));
+            latch.countDown();
+        });
+
+        // Fire the event on the target tile to move the piece
+        Platform.runLater(() -> {
+            targetTile.fireEvent(new MouseEvent(
+                    MouseEvent.MOUSE_CLICKED,
+                    0, 0, 0, 0,
+                    MouseButton.PRIMARY,
+                    1,
+                    true, true, true, true,
+                    true, true, true, true,
+                    true, true, null
+            ));
+            latch.countDown();
+        });
+
+        // Wait for the events to complete
+        latch.await();
+
+        //test that checkStatus: 2 was printed to console as out stream at some point
+        Assertions.assertTrue(outContent.toString().contains("checkStatus: 2"));
+
+
+    }
+
+    @Test void testMouseClickEventBlackCheck() throws Exception {
+        // Set up the board with a piece
+        Piece pawn = new Pawn(false, 6, 0);
+        King king = new King(true, 4, 1);
+        ChessBoard b = quickSetUp(pawn, king);
+        b.whiteTurn = false;
+        //add black king to black pieces list
+        b.whitePieces.add(king);
+        // Get the tile where the pawn is located
+        ChessTile tile = b.getBoard().get(6).get(0);
+
+        // Get the tile where we want to move the pawn
+        ChessTile targetTile = b.getBoard().get(5).get(0);
+
+        // Create a CountDownLatch to wait for UI updates
+        CountDownLatch latch = new CountDownLatch(2);
+        // Redirect System.out to capture output
+        ByteArrayOutputStream outContent = new ByteArrayOutputStream();
+        PrintStream originalOut = System.out;
+        System.setOut(new PrintStream(outContent));
+        // Fire the event on the tile to select the piece
+        Platform.runLater(() -> {
+            tile.fireEvent(new MouseEvent(
+                    MouseEvent.MOUSE_CLICKED,
+                    0, 0, 0, 0,
+                    MouseButton.PRIMARY,
+                    1,
+                    true, true, true, true,
+                    true, true, true, true,
+                    true, true, null
+            ));
+            latch.countDown();
+        });
+        // Fire the event on the target tile to move the piece
+        Platform.runLater(() -> {
+            targetTile.fireEvent(new MouseEvent(
+                    MouseEvent.MOUSE_CLICKED,
+                    0, 0, 0, 0,
+                    MouseButton.PRIMARY,
+                    1,
+                    true, true, true, true,
+                    true, true, true, true,
+                    true, true, null
+            ));
+            latch.countDown();
+        });
+        // Wait for the events to complete
+        latch.await();
+        //test that checkStatus: 1 was printed to console as out stream at some point
+        Assertions.assertTrue(outContent.toString().contains("checkStatus: 1"));
+    }
+
+    @Test
     public void testMovePieceToOpen() throws Exception {
         // test move piece
         Piece pawn = new Pawn(true, 0, 0);
