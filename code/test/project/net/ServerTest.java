@@ -9,17 +9,12 @@ import project.data.authentication.LogInUser;
 import project.data.authentication.RegisterUser;
 import project.data.authentication.User;
 import project.data.matchmaking.MatchManager;
-import project.net.*;
-
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
-import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.ArrayList;
 import java.util.HashSet;
-import java.util.List;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 public class ServerTest {
