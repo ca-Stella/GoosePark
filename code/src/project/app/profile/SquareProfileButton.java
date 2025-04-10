@@ -35,6 +35,7 @@ public class SquareProfileButton extends AbstractController {
 
     @FXML
     private void onViewProfile() {
+        System.out.println("Clickity click clack");
         switchWindow(new ProfileController(getStage(), user));
     }
 

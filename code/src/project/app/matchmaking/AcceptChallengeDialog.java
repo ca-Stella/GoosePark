@@ -56,4 +56,8 @@ public class AcceptChallengeDialog extends AbstractDialog<Boolean> {
     private void onDeny() {
         closeAndReturn(Boolean.FALSE);
     }
+
+    public String getOpponentID() {
+        return opponent.getUserID();
+    }
 }

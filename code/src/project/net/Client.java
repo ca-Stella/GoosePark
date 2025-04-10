@@ -22,10 +22,10 @@ import project.data.matchmaking.MatchManager;
 public class Client {
     private static User user;
     private static Socket socket;
-    private static final ArrayList<Observer> observerList = new ArrayList<>();
+    static final ArrayList<Observer> observerList = new ArrayList<>();
     private static ObjectOutputStream oos;
     private static ObjectInputStream ois;
-    private static final SynchronousQueue<Object> responseQueue = new SynchronousQueue<>();
+    static final SynchronousQueue<Object> responseQueue = new SynchronousQueue<>();
 
 
     /**
@@ -378,5 +378,8 @@ public class Client {
 
     public static boolean createMatchRequest(ChallengeRequest challengeRequest){
         return Boolean.TRUE.equals(sendRequestToServer(challengeRequest, MessageType.MATCH_REQUEST));
+    }
+    public static boolean cancelMatchRequest(ChallengeRequest challengeRequest){
+        return Boolean.TRUE.equals(sendRequestToServer(challengeRequest, MessageType.CANCEL_CHALLENGE_REQUEST));
     }
 }

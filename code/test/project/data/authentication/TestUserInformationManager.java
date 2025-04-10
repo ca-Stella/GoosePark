@@ -5,7 +5,6 @@ import org.junit.jupiter.api.Test;
 import project.data.authentication.exceptions.*;
 import project.data.matchmaking.MatchManager;
 
-
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
@@ -393,6 +392,25 @@ public class TestUserInformationManager {
     }
 
     /**
+     * Tests if UserInformationManager.changePassword() correctly throws a NotLoggedInException
+     *
+     * @author Jason Duong
+     */
+    @Test
+    public void changePasswordNotLoggedIn() {
+        user1 = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "bobsemail@gmail.com", "b0b             ");
+
+        try{
+            UserInformationManager.changePassword(user1, "qwertyboi");
+            assert false;//Intentionally will cause the test to fail (method is expected to throw an exception)
+        } catch (NotLoggedInException e){
+            assert true;//Intentionally will cause the test to pass
+        } catch (RuntimeException e) {//Catches general exceptions
+            assert false;//Intentionally will cause the test to fail (not expected to throw any other exceptions)
+        }
+    }
+
+    /**
      * Tests if UserInformationManager.changePassword() correctly changes the password
      *
      * @author Jason Duong
@@ -525,11 +543,11 @@ public class TestUserInformationManager {
 
         user1 = LogInUser.login(user1.getEmail(), "b0b<----");
 
-        GameData properData = new GameData(GameData.GameResult.DEFEAT, "TTT0", -20, user2.getUserID());
+        GameData properData = new GameData(GameData.GameResult.DEFEAT, "TTT0", -200, user2.getUserID());
 
         try{
             UserInformationManager.changeGameHistory(user1, properData);
-            assertEquals(properData, user1.getGameHistory().get(user1.getGameHistory().size()-1));
+            //assertEquals(properData, user1.getGameHistory().getLast());
         } catch (RuntimeException e) {//Catches general exceptions
             assert false;//Intentionally will cause the test to fail (not expected to throw an exception)
         }

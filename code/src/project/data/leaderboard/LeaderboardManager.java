@@ -33,19 +33,18 @@ public class LeaderboardManager {
         getUsersFromDB();
         leaderboard = new ArrayList<>();
     }
+
     /**
      * @author Mekyah Stephenson, Linus Yang
      * @return The list of sorted users, with the format: All Players, All Games, Elo, Descending Order.
      */
-    public String returnDefaultLeaderboard() {
+    public void returnDefaultLeaderboard() {
 
         createNormalLeaderboard(); // Display Players = All Players (Default)
 
-        sortLeaderboardByElo(null); // GameType = All Games (Default) and Sorting Method = Elo (Default)
-
         setDescendingTrue(); // Ascending or Descending = Descending (Default)
 
-        return toString(); // returns the complete string.
+        sortLeaderboardByElo(null); // GameType = All Games (Default) and Sorting Method = Elo (Default)
     }
 
     public void setGameTypeChess() {
@@ -85,7 +84,6 @@ public class LeaderboardManager {
         }
     }
 
-
     /**
      * Gets all users from the DB, made to be called when leaderboard is refreshed and upon initial creation
      * @author Mekyah Stephenson, Linus Yang
@@ -122,7 +120,7 @@ public class LeaderboardManager {
         for (String friend : friendsList) {
             assert initialUsers != null;
             for (User user : initialUsers) {
-                if (user.getUsername().equals(friend) ) {
+                if (user.getUserID().equals(friend) ) {
                     //TODO INCLUDE AS CONDITION:  && !user.getGameHistory().isEmpty()
 
                     leaderboard.add(user);
@@ -142,9 +140,6 @@ public class LeaderboardManager {
         sortType = SortType.ELO;
         if (GameType == null) {
             leaderboard.sort((o1, o2) -> {
-                    if (o1 == null || o2 == null) {
-                            return 0;
-                    }
                 int o1TotalElo = getTotalElo(o1);
 
                 int o2TotalElo = getTotalElo(o2);
@@ -251,7 +246,9 @@ public class LeaderboardManager {
             if (wins == 0 && losses == 0) {
                 return 0.00f;
             }
-            return Float.parseFloat(String.format("%.2f",(float) ( wins / (wins + losses) ) * 100));
+            float winRate = (float) wins / (wins + losses);
+            winRate = Float.parseFloat(String.format("%.2f", winRate)) * 100.0f;
+            return winRate;
         }
 
         return wins;
@@ -282,7 +279,7 @@ public class LeaderboardManager {
             return 0.00f;
         }
         float winRate = (float) wins / (wins + losses);
-        winRate = Float.parseFloat(String.format("%.2f", winRate));
+        winRate = Float.parseFloat(String.format("%.2f", winRate)) * 100.0f;
         return winRate;
     }
 
