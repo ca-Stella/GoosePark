@@ -47,17 +47,11 @@ public class ProfileSearchController extends ListeningWindowController {
 	@FXML private Button logoutButton;
 	@FXML private Button profileButton;
 	private ArrayList<HBox> matchingUserResults;
-	ArrayList<User> users;
+	private ArrayList<User> users;
 
-
-	public ProfileSearchController(Stage stage, User user) {
-		super(stage, "profile-search.fxml");
-//		this.user = user;
-		matchingUserResults = new ArrayList<>();
-	}
 
 	public ProfileSearchController(Stage stage) {
-        super(stage, "profile-search.fxml");
+                super(stage, "profile-search.fxml");
 		matchingUserResults = new ArrayList<>();
 
 	}
@@ -81,7 +75,7 @@ public class ProfileSearchController extends ListeningWindowController {
 	 * At every key released, search the list from the database for matching usernames.
 	 * */
 	@FXML
-	void onSearched(KeyEvent event) {
+	private void onSearched(KeyEvent event) {
 		// regular expression matching code was adapted from:
 		// https://www.w3schools.com/java/java_regex.asp
 		matchingUserResults = new ArrayList<>();
@@ -113,11 +107,7 @@ public class ProfileSearchController extends ListeningWindowController {
 	 * Returns to main menu.
 	 * */
 	@FXML
-	void onBack(ActionEvent event) {
-		MainMenuController mainMenuController = new MainMenuController(getStage());
-		mainMenuController.start();
+	private void onBack(ActionEvent event) {
+		switchWindow(new MainMenuController(getStage()));
 	}
-
-
-
 }
