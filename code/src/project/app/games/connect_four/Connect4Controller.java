@@ -111,6 +111,7 @@ public class Connect4Controller extends AbstractGameController {
         game.getBoard().setGridPane(c4GridPane);
         game.getBoard().setBoardImgView(boardImgView);
         player_lbl.setText(Client.getUser().getUsername());
+        mybutt.setVisible(false);//testing UI
         generateGame();
     }
 

@@ -590,19 +590,6 @@ public class Connect4Board extends AbstractBoard {
                     ChipType ct = helper[row][col].getChip();
                     Boolean player = helper[row][col].getPlayer();
 
-                    //setChip --> its already set invisible so no need for this//TODO: modified this
-                    //board[end_row][col].setChip(ct,player);
-
-                    //make goal chips invisible//TODO: ENABLE THIS
-                    //board[end_row][col].getStackPane().getChildren().get(1).setVisible(false);
-
-
-
-                    //rmv old chips or origin of this chip
-                    //board[row][col].setChip(ChipType.NONE,null);
-                    //make origin chips visible//TODO: disabled this
-                    //board[row][col].getStackPane().getChildren().get(1).setVisible(true);
-
                     //do not animate chips which are already at the bottom
                     if(row < end_row) {
                         int finalEnd_row = end_row;
@@ -703,11 +690,7 @@ public class Connect4Board extends AbstractBoard {
         }
         //when you know start and end.
         else {
-            //remove chip from starting location//TODO: this is teh problem
-            //getTile(str_row,str_col).setChip(ChipType.NONE,null);
-            //ensure old location its visible even if null
-            //getTile(str_row,str_col).getStackPane().getChildren().get(1).setVisible(true);
-            //update Y starting position
+
             startX = Math.round(gridPane.getLayoutX()) + (long) tile_size * end_col;
             startY = Math.round(gridPane.getLayoutY()) + (long) tile_size * str_row;
         }
