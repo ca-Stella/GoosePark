@@ -15,14 +15,25 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 
 public class TestLogInUser {
+
+    User user1 = null;
+    User user2 = null;
+
     /**
-     * Clears the database after each unit test
+     * Removes the test users added after each unit test
      *
      * @author Jason Duong
      */
     @AfterEach
-    public void clearDatabase() {
-        assertTrue(Database.testingOnly_deleteAllUsersFromDB());
+    public void clearUser() {
+        if (user1 != null){//If user1 has been added to the DB
+            Database.deleteUserFromDB(user1.getUserID());//Deletes one of the newly added test users
+            user1 = null;
+        }
+        if (user2 != null){//If user2 has been added to the DB
+            Database.deleteUserFromDB(user2.getUserID());//Deletes one of the other newly added test users
+            user2 = null;
+        }
     }
 
     /**
@@ -32,13 +43,13 @@ public class TestLogInUser {
      */
     @Test
     public void loginMaxedLoginAttempts() {
-        User newUser = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13), System.currentTimeMillis() + "bobsemail@gmail.com", "b0b____");
+        user1 = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13), System.currentTimeMillis() + "bobsemail@gmail.com", "b0b____");
         RuntimeException exceptionThrown = null;
         int maxedNumberOfLoginAttempts = 5;
 
         for (int i = 0; i <= maxedNumberOfLoginAttempts; i++){//For loop that'll loop the expected number of times until the user should be locked out (6 times, 5 to lock the user, 1 more time to throw locked exception)
             try{
-                LogInUser.login(newUser.getEmail(), "notb0b");
+                LogInUser.login(user1.getEmail(), "notb0b");
             } catch (AccountLockedException e) {
                 exceptionThrown = e;
             } catch (RuntimeException e){
@@ -47,7 +58,7 @@ public class TestLogInUser {
         }
 
         if (exceptionThrown instanceof AccountLockedException){
-            assertTrue(newUser.getAccountLockedStatus());//Checks if the account is correctly locked
+            assertTrue(Database.readUserFromDBWithEmail(user1.getEmail()).getAccountLockedStatus());//Checks if the account is correctly locked
         } else{
             assert false;
         }
@@ -60,16 +71,16 @@ public class TestLogInUser {
      */
     @Test
     public void testCorrectLogin() {
-        User newUser = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13), System.currentTimeMillis() + "bobsemail@gmail.com", "b0b____");
+        user1 = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13), System.currentTimeMillis() + "bobsemail@gmail.com", "b0b____");
 
         try{
-            User loggedInUser = LogInUser.login(newUser.getEmail(), "b0b____");
+            User loggedInUser = LogInUser.login(user1.getEmail(), "b0b____");
 
             if (!loggedInUser.getLoginStatus()){//User is not logged in
                 assert false;//Intentionally will cause the test to fail (user must be logged in)
             }
 
-            assertTrue(loggedInUser.equals(newUser));//Asserts that these two objects are equal (should be)
+            assertTrue(loggedInUser.equals(user1));//Asserts that these two objects are equal (should be)
         } catch (RuntimeException e){
             assert false;//Intentionally will cause the test to fail (not expected to throw any exceptions)
         }
@@ -82,7 +93,7 @@ public class TestLogInUser {
      */
     @Test
     public void testInvalidEmailException() {
-        User newUser = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13), System.currentTimeMillis() + "bobsemail@gmail.com", "b0b____");
+        user1 = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13), System.currentTimeMillis() + "bobsemail@gmail.com", "b0b____");
 
         try {
             LogInUser.login("", "b0b____");
