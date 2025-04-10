@@ -176,6 +176,9 @@ public final class Server {
             case SEND_REVOKE_FRIEND_REQUEST:
                 Client.FriendRequest revokeRequest = (Client.FriendRequest) request.data;
                 return revokeFriendRequest(revokeRequest);
+            case CANCEL_CHALLENGE_REQUEST:
+                Client.ChallengeRequest cancelRequest = (Client.ChallengeRequest) request.data;
+                return cancelChallengeRequest(cancelRequest);
             default:
                 return false;
         }
