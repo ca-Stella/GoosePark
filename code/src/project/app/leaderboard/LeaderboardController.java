@@ -144,7 +144,7 @@ public class LeaderboardController extends ListeningWindowController {
 			} else if (connect4Button.isSelected()){
 				a = new SimpleObjectProperty<>( cellData.getValue().getElo(MatchManager.GameType.CONNECT4));
 			} else if (chessButton.isSelected()){
-				a = new SimpleObjectProperty<>( cellData.getValue().getElo(MatchManager.GameType.CONNECT4));
+				a = new SimpleObjectProperty<>( cellData.getValue().getElo(MatchManager.GameType.CHESS));
 			}
 			if (a != null) {
 				return a;
