@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import project.app.ChatController;
 import project.app.ListeningWindowController;
 import project.data.authentication.Database;
+import project.data.authentication.LogInUser;
 import project.data.authentication.RegisterUser;
 import project.data.authentication.User;
 import project.data.matchmaking.MatchManager;
@@ -39,10 +40,12 @@ public class ClientTest {
         if (user1 == null) {
             user1 = RegisterUser.registerAccount("Test123", "abc123@abc.ca", "123456!"); // i changed the user name to be of length greater than 6 because the code wont work
         }
+        LogInUser.login("abc123@abc.ca", "123456!");
         user2 = Database.readUserFromDBWithEmail("abc456@abc.ca");
         if (user2 == null) {
             user2 = RegisterUser.registerAccount("Test456", "abc456@abc.ca", "123456!");
         }
+        LogInUser.login("abc456@abc.ca", "123456!");
 
         user2Socket = new Socket("127.0.0.1", Server.getServerPort());
         user2oos = new ObjectOutputStream(user2Socket.getOutputStream());
