@@ -578,9 +578,47 @@ public class MatchTest {
             assertTrue(largeEloGain > smallEloGain);
         }
 
-
     }
 
+    @Nested
+    @DisplayName("Edge Case Tests")
+    class EdgeCaseTests {
 
+        @Test
+        @DisplayName("toString provides correct match details")
+        void toStringProvidesCorrectMatchDetails() throws Match.GameIDExistsException {
+            Match match = new Match(validGameID, validPlayers, 0);
+            String matchString = match.toString();
+
+            assertTrue(matchString.contains("Match ID: " + validGameID));
+            assertTrue(matchString.contains("Game Type: chess"));
+            assertTrue(matchString.contains("State: NOT_STARTED"));
+            assertTrue(matchString.contains("Players: 2"));
+            assertTrue(matchString.contains(testUser1.toString()));
+            assertTrue(matchString.contains(testUser2.toString()));
+            assertTrue(matchString.contains("(Starting Player)"));
+        }
+
+        @Test
+        @DisplayName("Invalid game type handling")
+        void invalidGameTypeHandling() {
+            try {
+                // Create a match with an unknown game ID prefix
+                Match match = new Match("XYZ123", validPlayers);
+
+                // Should identify as "unknown" game type
+                assertEquals("unknown", match.getGameType());
+
+                // Should throw exception trying to complete match as it can't convert unknown game type
+                match.setState(Match.State.IN_PROGRESS);
+                assertThrows(IllegalArgumentException.class, () -> {
+                    match.completeMatch(testUser1.getUserID());
+                });
+            } catch (Exception e) {
+                fail("Unexpected exception: " + e.getMessage());
+            }
+        }
+
+    }
 
 }
