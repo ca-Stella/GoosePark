@@ -194,23 +194,25 @@ public class Database {
                 User user = new User((String)resp.get("user_name"), (String)resp.get("email"), (String)resp.get("password"),
                         (String)userID);
 
-
                 user.setAccountLockedStatus((boolean)resp.get("locked_out"));
-                user.setElo(MatchManager.GameType.CHESS, Math.toIntExact((long)resp.get("CHE_elo")));
-                user.setElo(MatchManager.GameType.CONNECT4, Math.toIntExact((long)resp.get("CT4_elo")));
-                user.setElo(MatchManager.GameType.TIC_TAC_TOE, Math.toIntExact((long)resp.get("TTT_elo")));
+                user.setElo(MatchManager.GameType.CHESS, ((Long) resp.get("CHE_elo")).intValue());
+                user.setElo(MatchManager.GameType.CONNECT4, ((Long) resp.get("CT4_elo")).intValue());
+                user.setElo(MatchManager.GameType.TIC_TAC_TOE, ((Long) resp.get("TTT_elo")).intValue());
                 user.setLoginStatus((boolean)resp.get("isLoggedin"));
                 switch ((String)resp.get("currentAvatar")){
-                    case "GOOSE_TOKEN_BLUE"-> user.setProfileAvatar(ProfileAvatar.GOOSE_TOKEN_BLUE);
-                    case "GOOSE_KNIFE"-> user.setProfileAvatar(ProfileAvatar.GOOSE_KNIFE);
-                    case "GOOSE_GLASSES"-> user.setProfileAvatar(ProfileAvatar.GOOSE_GLASSES);
-                    case "BLUSHY"-> user.setProfileAvatar(ProfileAvatar.BLUSHY);
-                    case "BENT_NECK_GOOSE_BLUSH"-> user.setProfileAvatar(ProfileAvatar.BENT_NECK_GOOSE_BLUSH);
-                    case "BENT_NECK_GOOSE"-> user.setProfileAvatar(ProfileAvatar.BENT_NECK_GOOSE);
-                    default-> user.setProfileAvatar(ProfileAvatar.GOOSE_TOKEN_BLUE);
+                    case "GOOSE_KNIFE" -> user.setProfileAvatar(ProfileAvatar.GOOSE_KNIFE);
+                    case "GOOSE_GLASSES" -> user.setProfileAvatar(ProfileAvatar.GOOSE_GLASSES);
+                    case "BLUSHY" -> user.setProfileAvatar(ProfileAvatar.BLUSHY);
+                    case "BENT_NECK_GOOSE_BLUSH" -> user.setProfileAvatar(ProfileAvatar.BENT_NECK_GOOSE_BLUSH);
+                    case "BENT_NECK_GOOSE" -> user.setProfileAvatar(ProfileAvatar.BENT_NECK_GOOSE);
+                    case "ANGWY_GOOSE"-> user.setProfileAvatar(ProfileAvatar.ANGWY_GOOSE);
+                    case "GOTH_GOOSE"-> user.setProfileAvatar(ProfileAvatar.GOTH_GOOSE);
+                    case "MUSTACHE_GOOSE"-> user.setProfileAvatar(ProfileAvatar.MUSTACHE_GOOSE);
+                    case "SLEEPY_GOOSE"-> user.setProfileAvatar(ProfileAvatar.SLEEPY_GOOSE);
+                    case "SWIMMING_GOOSE"-> user.setProfileAvatar(ProfileAvatar.SWIMMING_GOOSE);
+                    default -> user.setProfileAvatar(ProfileAvatar.GOOSE_TOKEN_BLUE);
                 }
                 user.setNumberOfLoginAttempts(((Long) resp.get("numberOfLoginAttempts")).intValue());
-
 
                 ArrayList<String> historyList = (ArrayList<String>) resp.get("history");
                 for (String game : historyList) {
@@ -292,7 +294,7 @@ public class Database {
                 User user = new User((String)resp.get("user_name"), (String)resp.get("email"), (String)resp.get("password"),
                         (String)userID);
 
-                user.setNumberOfLoginAttempts(((Long) resp.get("numberOfLoginAttempts")).intValue());
+                user.setAccountLockedStatus((boolean)resp.get("locked_out"));
                 user.setElo(MatchManager.GameType.CHESS, ((Long) resp.get("CHE_elo")).intValue());
                 user.setElo(MatchManager.GameType.CONNECT4, ((Long) resp.get("CT4_elo")).intValue());
                 user.setElo(MatchManager.GameType.TIC_TAC_TOE, ((Long) resp.get("TTT_elo")).intValue());
@@ -303,6 +305,11 @@ public class Database {
                     case "BLUSHY" -> user.setProfileAvatar(ProfileAvatar.BLUSHY);
                     case "BENT_NECK_GOOSE_BLUSH" -> user.setProfileAvatar(ProfileAvatar.BENT_NECK_GOOSE_BLUSH);
                     case "BENT_NECK_GOOSE" -> user.setProfileAvatar(ProfileAvatar.BENT_NECK_GOOSE);
+                    case "ANGWY_GOOSE"-> user.setProfileAvatar(ProfileAvatar.ANGWY_GOOSE);
+                    case "GOTH_GOOSE"-> user.setProfileAvatar(ProfileAvatar.GOTH_GOOSE);
+                    case "MUSTACHE_GOOSE"-> user.setProfileAvatar(ProfileAvatar.MUSTACHE_GOOSE);
+                    case "SLEEPY_GOOSE"-> user.setProfileAvatar(ProfileAvatar.SLEEPY_GOOSE);
+                    case "SWIMMING_GOOSE"-> user.setProfileAvatar(ProfileAvatar.SWIMMING_GOOSE);
                     default -> user.setProfileAvatar(ProfileAvatar.GOOSE_TOKEN_BLUE);
                 }
                 user.setNumberOfLoginAttempts(((Long) resp.get("numberOfLoginAttempts")).intValue());
@@ -387,19 +394,23 @@ public class Database {
                 User user = new User((String)resp.get("user_name"), (String)resp.get("email"), (String)resp.get("password"),
                         (String)userID);
 
-                user.setNumberOfLoginAttempts(((Long) resp.get("numberOfLoginAttempts")).intValue());
+                user.setAccountLockedStatus((boolean)resp.get("locked_out"));
                 user.setElo(MatchManager.GameType.CHESS, ((Long) resp.get("CHE_elo")).intValue());
                 user.setElo(MatchManager.GameType.CONNECT4, ((Long) resp.get("CT4_elo")).intValue());
                 user.setElo(MatchManager.GameType.TIC_TAC_TOE, ((Long) resp.get("TTT_elo")).intValue());
                 user.setLoginStatus((boolean)resp.get("isLoggedin"));
                 switch ((String)resp.get("currentAvatar")){
-                    case "GOOSE_TOKEN_BLUE": user.setProfileAvatar(ProfileAvatar.GOOSE_TOKEN_BLUE);
-                    case "GOOSE_KNIFE": user.setProfileAvatar(ProfileAvatar.GOOSE_KNIFE);
-                    case "GOOSE_GLASSES": user.setProfileAvatar(ProfileAvatar.GOOSE_GLASSES);
-                    case "BLUSHY": user.setProfileAvatar(ProfileAvatar.BLUSHY);
-                    case "BENT_NECK_GOOSE_BLUSH": user.setProfileAvatar(ProfileAvatar.BENT_NECK_GOOSE_BLUSH);
-                    case "BENT_NECK_GOOSE": user.setProfileAvatar(ProfileAvatar.BENT_NECK_GOOSE);
-                    default: user.setProfileAvatar(ProfileAvatar.GOOSE_TOKEN_BLUE);
+                    case "GOOSE_KNIFE" -> user.setProfileAvatar(ProfileAvatar.GOOSE_KNIFE);
+                    case "GOOSE_GLASSES" -> user.setProfileAvatar(ProfileAvatar.GOOSE_GLASSES);
+                    case "BLUSHY" -> user.setProfileAvatar(ProfileAvatar.BLUSHY);
+                    case "BENT_NECK_GOOSE_BLUSH" -> user.setProfileAvatar(ProfileAvatar.BENT_NECK_GOOSE_BLUSH);
+                    case "BENT_NECK_GOOSE" -> user.setProfileAvatar(ProfileAvatar.BENT_NECK_GOOSE);
+                    case "ANGWY_GOOSE"-> user.setProfileAvatar(ProfileAvatar.ANGWY_GOOSE);
+                    case "GOTH_GOOSE"-> user.setProfileAvatar(ProfileAvatar.GOTH_GOOSE);
+                    case "MUSTACHE_GOOSE"-> user.setProfileAvatar(ProfileAvatar.MUSTACHE_GOOSE);
+                    case "SLEEPY_GOOSE"-> user.setProfileAvatar(ProfileAvatar.SLEEPY_GOOSE);
+                    case "SWIMMING_GOOSE"-> user.setProfileAvatar(ProfileAvatar.SWIMMING_GOOSE);
+                    default -> user.setProfileAvatar(ProfileAvatar.GOOSE_TOKEN_BLUE);
                 }
                 user.setNumberOfLoginAttempts(((Long) resp.get("numberOfLoginAttempts")).intValue());
 
@@ -410,12 +421,9 @@ public class Database {
                     GameData.GameResult gameResult = null;
 
                     switch (historySplit[1]) {
-                        case "W":
-                            gameResult = GameData.GameResult.WIN;
-                        case "L":
-                            gameResult = GameData.GameResult.DEFEAT;
-                        case "D":
-                            gameResult = GameData.GameResult.DRAW;
+                        case "W"-> gameResult = GameData.GameResult.WIN;
+                        case "L"-> gameResult = GameData.GameResult.DEFEAT;
+                        case "D" -> gameResult = GameData.GameResult.DRAW;
                     }
 
                     GameData gameData = new GameData(gameResult, historySplit[0], Integer.parseInt(historySplit[2]),
@@ -467,22 +475,25 @@ public class Database {
                 User user = new User((String)resp.get("user_name"), (String)resp.get("email"), (String)resp.get("password"),
                         userID);
 
-                user.setAccountLockedStatus((boolean)resp.get("locked_out"));
-                user.setElo(MatchManager.GameType.CHESS, Math.toIntExact((long)resp.get("CHE_elo")));
-                user.setElo(MatchManager.GameType.CONNECT4, Math.toIntExact((long)resp.get("CT4_elo")));
-                user.setElo(MatchManager.GameType.TIC_TAC_TOE, Math.toIntExact((long)resp.get("TTT_elo")));
-                user.setLoginStatus((boolean)resp.get("isLoggedin"));
 
+                user.setAccountLockedStatus((boolean)resp.get("locked_out"));
+                user.setElo(MatchManager.GameType.CHESS, ((Long) resp.get("CHE_elo")).intValue());
+                user.setElo(MatchManager.GameType.CONNECT4, ((Long) resp.get("CT4_elo")).intValue());
+                user.setElo(MatchManager.GameType.TIC_TAC_TOE, ((Long) resp.get("TTT_elo")).intValue());
+                user.setLoginStatus((boolean)resp.get("isLoggedin"));
                 switch ((String)resp.get("currentAvatar")){
-                    case "GOOSE_TOKEN_BLUE" -> user.setProfileAvatar(ProfileAvatar.GOOSE_TOKEN_BLUE);
                     case "GOOSE_KNIFE" -> user.setProfileAvatar(ProfileAvatar.GOOSE_KNIFE);
                     case "GOOSE_GLASSES" -> user.setProfileAvatar(ProfileAvatar.GOOSE_GLASSES);
                     case "BLUSHY" -> user.setProfileAvatar(ProfileAvatar.BLUSHY);
                     case "BENT_NECK_GOOSE_BLUSH" -> user.setProfileAvatar(ProfileAvatar.BENT_NECK_GOOSE_BLUSH);
                     case "BENT_NECK_GOOSE" -> user.setProfileAvatar(ProfileAvatar.BENT_NECK_GOOSE);
+                    case "ANGWY_GOOSE"-> user.setProfileAvatar(ProfileAvatar.ANGWY_GOOSE);
+                    case "GOTH_GOOSE"-> user.setProfileAvatar(ProfileAvatar.GOTH_GOOSE);
+                    case "MUSTACHE_GOOSE"-> user.setProfileAvatar(ProfileAvatar.MUSTACHE_GOOSE);
+                    case "SLEEPY_GOOSE"-> user.setProfileAvatar(ProfileAvatar.SLEEPY_GOOSE);
+                    case "SWIMMING_GOOSE"-> user.setProfileAvatar(ProfileAvatar.SWIMMING_GOOSE);
                     default -> user.setProfileAvatar(ProfileAvatar.GOOSE_TOKEN_BLUE);
                 }
-
                 user.setNumberOfLoginAttempts(((Long) resp.get("numberOfLoginAttempts")).intValue());
 
                 ArrayList<String> historyList = (ArrayList<String>) resp.get("history");
