@@ -1,7 +1,11 @@
-@font-face {
-    -fx-font-family: "Doctor Soos Bold";
-    src: url("assets/fonts/DoctorSoosBold.ttf");
-}
+/*@font-face {*/
+/*    -fx-font-family: "Doctor Soos Bold";*/
+/*    src: url("/assets/fonts/DoctorSoosBold.ttf");*/
+/*}*/
+
+/** {*/
+/*    -fx-font-family: "Doctor Soos Bold";*/
+/*}*/
 
 .root  {
    -fx-menu-button-color: rgba(209, 235, 235, 1);
