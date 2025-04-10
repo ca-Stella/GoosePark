@@ -26,10 +26,10 @@ public class ChessUser2 extends Application implements Observer {
     public void start(Stage stage) throws Exception {
         this.stage = stage;
         Client.addObserver(this);
-          User user2 = Database.readUserFromDBWithEmail("angrygoose1@gmail.com");
+          User user2 = Database.readUserFromDBWithEmail("chess-User1@gmail.com");
         if (user2 == null) {
             try {
-                user2 = RegisterUser.registerAccount("AngryGoose", "angrygoose1@gmail.com", "Passowrd123!");
+                user2 = RegisterUser.registerAccount("ChessUser1", "chess-User1@gmail.com", "Password!");
                 Database.updateUserInfoDB(user2);
             } catch (Exception e) {
                 System.out.println(e.getMessage());
