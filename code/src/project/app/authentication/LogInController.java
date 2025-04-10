@@ -5,6 +5,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 import project.app.AbstractController;
 import project.app.MainApplication;
@@ -91,31 +92,36 @@ public class LogInController extends AbstractController {
 		} else{
 			try{
 				user = LogInUser.login(enteredEmail, enteredPassword);//Attempts to log the user in
-
+				EmailVerificationSession session = new EmailVerificationSession();//Creates a new email verification session
 				//--Sends the user an email to verify their identity before allowing them access to the system--
 				//TODO by ath team: Add MFA code here
+				try {
+					session.sendEmailOTP(emailTextField.getText());
+				} catch (InvalidEmailException e) {
+					//resetStatusLabel.setText("Email does not exist in the database. Please try again.");
+					//resetStatusLabel.setTextFill(Color.RED);
+					return;
+				}
+
+				EnterOTPDialog dialog = new EnterOTPDialog(getStage(), emailTextField.getText(), session);
+				dialog.showAndWait().ifPresent(response -> {
+					if (response) {
+						MainMenuController mainMenuController = new MainMenuController(getStage());//Takes the user to the main menu after successfully logging in"
+						mainMenuController.start();//Starts the main menu
+
+					} else {
+						System.out.println("Code not correct please try again.");
+					}
+				});
+
 				//TODO note for ath team -> if user does not input OTP correctly, do "user.logOut()"
 				//TODO note for ath team -> if user inputs OTP correctly, then V
-				MainMenuController mainMenuController = new MainMenuController(getStage());//Takes the user to the main menu after successfully logging in"
 				//TODO note to any applicable team -> MainMenuController mainMenuController = new MainMenuController(getStage(), user);? Should the user object be passed for profile viewing later?
 				//TODO note to any applicable team -> where is "Client.setUser(user);"? Method does not exist in Client.java
-				mainMenuController.start();//Starts the main menu
 
 
 				//TODO exception for "email is null or empty" is not caught - set the label to show the message + test it out
-				//--GUI formatting--
-				captchaAnchorPane.setVisible(true);
-				FadeTransition fadeIn = new FadeTransition(
-						Duration.millis(100)
-				);
-				fadeIn.setNode(captchaAnchorPane);
 
-				fadeIn.setFromValue(0.0);
-				fadeIn.setToValue(1.0);
-				fadeIn.setCycleCount(1);
-				fadeIn.setAutoReverse(false);
-				fadeIn.play();
-				//------------------
 				//----------------------------------------------------------------------------------------------
 			} catch (InvalidEmailException e){//User entered an email that is not in the database
 				//--Changes GUI status text to tell the user that the entered email is invalid--
