@@ -11,6 +11,7 @@ package project.data.games.tictactoe;
  */
 
 import com.almasb.fxgl.core.collection.Array;
+import project.data.games.AbstractBoard;
 import project.data.games.IGameLogic;
 import project.data.games.WinState;
 
@@ -109,13 +110,6 @@ public class TicTacToeGameLogic implements IGameLogic {
      */
     public boolean isValidMove(Position pos, TicTacToeMiniBoard miniBoard){
         return miniBoard.isValidMove(pos);
-    }
-
-    /**
-     * Update timer, etc. that we might add
-     */
-    public void playTurn(){
-        //TODO EDIT COMMENT when decided what we are going to do
     }
 
 
