@@ -40,16 +40,6 @@ public class MatchTest {
         testUser1 = LogInUser.login("match_user10@gmail.com","123!password");
         testUser2 = LogInUser.login("match_user20@gmail.com","!p123assword");
 
-        // Set initial Elo ratings for test users
-        /*
-        UserInformationManager.changeElo(testUser1, 1200, MatchManager.GameType.CHESS);
-        UserInformationManager.changeElo(testUser2, 1400, MatchManager.GameType.CHESS);
-        UserInformationManager.changeElo(testUser1, 1000, MatchManager.GameType.TIC_TAC_TOE);
-        UserInformationManager.changeElo(testUser2, 1100, MatchManager.GameType.TIC_TAC_TOE);
-        UserInformationManager.changeElo(testUser1, 1300, MatchManager.GameType.CONNECT4);
-        UserInformationManager.changeElo(testUser2, 1250, MatchManager.GameType.CONNECT4);
-        */
-
         // Create valid player list
         validPlayers = new ArrayList<>(Arrays.asList(testUser1, testUser2));
 
@@ -468,9 +458,9 @@ public class MatchTest {
 
         @BeforeEach
         void setUp() throws Match.GameIDExistsException {
-            chessMatch = new Match("CHS123", validPlayers);
-            tttMatch = new Match("TTT456", validPlayers);
-            connect4Match = new Match("CT4789", validPlayers);
+            chessMatch = new Match("CHS111", validPlayers);
+            tttMatch = new Match("TTT222", validPlayers);
+            connect4Match = new Match("CT4333", validPlayers);
 
             // Set the matches to IN_PROGRESS
             try {
@@ -481,6 +471,49 @@ public class MatchTest {
                 fail("Exception should not be thrown in test setup");
             }
         }
+
+        @Test
+        @DisplayName("Elo calculation handles different game types correctly")
+        void eloCalculationHandlesDifferentGameTypesCorrectly() throws Match.InvalidStateException {
+            // Set initial Elo ratings for test users
+            UserInformationManager.changeElo(testUser1, 1200, MatchManager.GameType.CHESS);
+            UserInformationManager.changeElo(testUser2, 1400, MatchManager.GameType.CHESS);
+            UserInformationManager.changeElo(testUser1, 1000, MatchManager.GameType.TIC_TAC_TOE);
+            UserInformationManager.changeElo(testUser2, 1100, MatchManager.GameType.TIC_TAC_TOE);
+            UserInformationManager.changeElo(testUser1, 1300, MatchManager.GameType.CONNECT4);
+            UserInformationManager.changeElo(testUser2, 1250, MatchManager.GameType.CONNECT4);
+
+            // Get initial Elo ratings
+            int initialChessElo1 = testUser1.getElo(MatchManager.GameType.CHESS);
+            int initialChessElo2 = testUser2.getElo(MatchManager.GameType.CHESS);
+            int initialTttElo1 = testUser1.getElo(MatchManager.GameType.TIC_TAC_TOE);
+            int initialTttElo2 = testUser2.getElo(MatchManager.GameType.TIC_TAC_TOE);
+            int initialConnect4Elo1 = testUser1.getElo(MatchManager.GameType.CONNECT4);
+            int initialConnect4Elo2 = testUser2.getElo(MatchManager.GameType.CONNECT4);
+
+            // Complete chess match with player1 winning
+            chessMatch.completeMatch(testUser1.getUserID());
+
+            // Complete tic-tac-toe match with player2 winning
+            tttMatch.completeMatch(testUser2.getUserID());
+
+            // Complete connect4 match with a tie
+            connect4Match.completeMatch("nonexistent-id");
+
+            // Chess Elo should change but not affect other game types
+            assertTrue(testUser1.getElo(MatchManager.GameType.CHESS) > initialChessElo1);
+            assertTrue(testUser2.getElo(MatchManager.GameType.CHESS) < initialChessElo2);
+
+            // Tic-tac-toe Elo should change but not affect other game types
+            assertTrue(testUser1.getElo(MatchManager.GameType.TIC_TAC_TOE) < initialTttElo1);
+            assertTrue(testUser2.getElo(MatchManager.GameType.TIC_TAC_TOE) > initialTttElo2);
+
+            // Connect4 Elo changes depend on initial ratings for a tie
+            assertTrue(testUser1.getElo(MatchManager.GameType.CONNECT4) != initialConnect4Elo1);
+            assertTrue(testUser2.getElo(MatchManager.GameType.CONNECT4) != initialConnect4Elo2);
+        }
+
+
     }
 
 
