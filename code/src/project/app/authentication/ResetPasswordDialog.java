@@ -26,7 +26,7 @@ public class ResetPasswordDialog extends AbstractDialog<Boolean> {
 	}
 
 	@FXML
-	private void onSave() {
+	void onSave() {
 		if (password.getText().equals(confirmPassword.getText())) {
 			try {
 				UserInformationManager.changePassword(this.user, password.getText());
@@ -45,7 +45,7 @@ public class ResetPasswordDialog extends AbstractDialog<Boolean> {
 	}
 
 	@FXML
-	private void onCancel() {
+	void onCancel() {
 		close();
 	}
 }

@@ -44,7 +44,7 @@ public class SelectAvatarController extends AbstractDialog<ProfileAvatar> {
 
 
 	@FXML
-	private void onSave() {
+	void onSave() {
 		if (Client.getUser().getCurrentAvatar() == selectedAvatar) {
 			close();
 		} else {
@@ -53,7 +53,7 @@ public class SelectAvatarController extends AbstractDialog<ProfileAvatar> {
 	}
 
 	@FXML
-	private void onCancel() {
+	void onCancel() {
 		close();
 	}
 }

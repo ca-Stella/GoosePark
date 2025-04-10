@@ -48,12 +48,12 @@ public class AcceptChallengeDialog extends AbstractDialog<Boolean> {
     }
 
     @FXML
-    private void onAccept() {
+    void onAccept() {
         closeAndReturn(Boolean.TRUE);
     }
 
     @FXML
-    private void onDeny() {
+    void onDeny() {
         closeAndReturn(Boolean.FALSE);
     }
 

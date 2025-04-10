@@ -34,10 +34,11 @@ public class ProfileButton extends AbstractController {
 	}
 
 	@Deprecated
-	public void start() {}
+	public void start() {
+	}
 
 	@FXML
-	private void onViewProfile() {
+	void onViewProfile() {
 		switchWindow(new ProfileController(getStage(), user));
 	}
 

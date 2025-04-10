@@ -1,4 +1,5 @@
 package project.app.profile;
+
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
@@ -27,7 +28,6 @@ import java.util.Collections;
 import java.util.List;
 
 public class ProfileController extends ListeningWindowController {
-
 	@FXML private Button backButton;
 
 	@FXML private Label numLossesLabel;
@@ -109,10 +109,10 @@ public class ProfileController extends ListeningWindowController {
 			if (Client.getUser().getFriendsList().contains(user)) {
 				profilesButton.setText("Remove Friend");
 				profilesButton.setOnAction(event -> onRemoveFriend());
-			} else if(user.getFriendRequests().contains(Client.getUser())) {//If the client user already sent a friend request to the other user
+			} else if (user.getFriendRequests().contains(Client.getUser())) {//If the client user already sent a friend request to the other user
 				profilesButton.setText("Pending");
 				profilesButton.setDisable(true);//Prevents the button from registering any clicking
-			} else if(Client.getUser().getFriendRequests().contains(user)){//If the other user has sent the client user a friend request
+			} else if (Client.getUser().getFriendRequests().contains(user)) {//If the other user has sent the client user a friend request
 				profilesButton.setText("Accept Friend Request");
 				profilesButton.setOnAction(event -> onAddFriend());
 				rejectFriendRequestButton.setDisable(false);//Allows the button to register clicks
@@ -134,7 +134,7 @@ public class ProfileController extends ListeningWindowController {
 	}
 
 	@FXML
-	private void onEditProfile() {
+	void onEditProfile() {
 		EditProfileController dialog = new EditProfileController(getStage());
 		dialog.showAndWait().ifPresent(response -> {
 			if (response) {
@@ -145,7 +145,7 @@ public class ProfileController extends ListeningWindowController {
 	}
 
 	@FXML
-	private void onRejectFriendRequest() {
+	void onRejectFriendRequest() {
 		profilesButton.setText("Add Friend");
 		profilesButton.setOnAction(event -> onSendFriendRequest());
 		Client.removeFriendRequest(new Client.FriendRequest(Client.getUser().getUserID(), user.getUserID()));
@@ -156,7 +156,7 @@ public class ProfileController extends ListeningWindowController {
 	}
 
 	@FXML
-	private void onSendFriendRequest() {
+	void onSendFriendRequest() {
 		profilesButton.setText("Pending");
 		profilesButton.setDisable(true);//Prevents the button from registering any clicking
 		Client.sendFriendRequest(new Client.FriendRequest(Client.getUser().getUserID(), user.getUserID()));
@@ -165,7 +165,7 @@ public class ProfileController extends ListeningWindowController {
 	}
 
 	@FXML
-	private void onAddFriend() {
+	void onAddFriend() {
 		profilesButton.setText("Remove Friend");
 		profilesButton.setOnAction(event -> onRemoveFriend());
 		// TODO: Is the below line of code the proper way to add a friend via the server? If not change it
@@ -175,7 +175,7 @@ public class ProfileController extends ListeningWindowController {
 	}
 
 	@FXML
-	private void onRemoveFriend() {
+	void onRemoveFriend() {
 		profilesButton.setText("Add Friend");
 		profilesButton.setOnAction(event -> onSendFriendRequest());
 		FriendsListManager.deleteFriend(Client.getUser(), user);//The client user deletes the user from their friends list
@@ -183,7 +183,7 @@ public class ProfileController extends ListeningWindowController {
 	}
 
 	@FXML
-	private void onLogOut() {
+	void onLogOut() {
 
 		Client.logoutUser();
 		switchWindow(new LogInController(getStage()));

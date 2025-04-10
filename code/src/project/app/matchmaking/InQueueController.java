@@ -48,10 +48,10 @@ public class InQueueController extends ListeningWindowController {
 	protected void connect() throws IOException {
 		// Initialize queue timer
 		queueTimer = new Timeline(
-				new KeyFrame(Duration.seconds(1), e -> {
-					queueTimeSeconds++;
-					updateQueueTime(queueTimeSeconds);
-				})
+			new KeyFrame(Duration.seconds(1), e -> {
+				queueTimeSeconds++;
+				updateQueueTime(queueTimeSeconds);
+			})
 		);
 		queueTimer.setCycleCount(Animation.INDEFINITE);
 		Client.joinQueue(Client.getUser(), gameType);
@@ -78,7 +78,7 @@ public class InQueueController extends ListeningWindowController {
 	 * @return True if successfully left queue, false otherwise
 	 */
 	@FXML
-	private void onBack() {
+	void onBack() {
 		// Stop queue timer
 		queueTimer.stop();
 

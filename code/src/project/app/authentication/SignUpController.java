@@ -77,7 +77,7 @@ public class SignUpController extends AbstractController {
 	 * @author Nick Holt
 	 */
 	@FXML
-	private void onSignUp() {
+	void onSignUp() {
 		// Gathers user inputs from fields
 		String username = usernameTextField.getText();
 		String email = emailTextField.getText();
@@ -157,10 +157,11 @@ public class SignUpController extends AbstractController {
 
 
 	@FXML
-	private void onBack(){
+	void onBack() {
 		LogInController logInController = new LogInController(getStage());
 		logInController.start();
 	}
+
 	/**
 	 * Allows a logIn window to be displayed with a status message after registration
 	 *

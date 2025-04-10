@@ -19,7 +19,7 @@ import java.io.IOException;
 
 /**
  * GameOverController
- *
+ * <p>
  * This class is the controller GUI that appears after a game has concluded, allows the player to see the result of the
  * game as well as view the other players profile and potentially add them as a friend
  *
@@ -39,10 +39,11 @@ public class GameOverController extends ListeningWindowController {
 
 	/**
 	 * Displays the game result to the player as well as the elo that was gained or lost from the match.
+	 *
 	 * @param gameData the data from the game that was just completed
 	 */
 	public GameOverController(Stage stage, GameData gameData) {
-		super(stage,"game-over.fxml");
+		super(stage, "game-over.fxml");
 		this.gameData = gameData;
 	}
 
@@ -85,7 +86,7 @@ public class GameOverController extends ListeningWindowController {
 	 * Return the player to the game select menu
 	 */
 	@FXML
-	private void onPlayAgain() {
+	void onPlayAgain() {
 		switchWindow(new GameSelectMenuController(getStage()));
 	}
 
@@ -93,7 +94,7 @@ public class GameOverController extends ListeningWindowController {
 	 * Return the player to the main menu
 	 */
 	@FXML
-	private void onMainMenu() {
+	void onMainMenu() {
 		switchWindow(new MainMenuController(getStage()));
 	}
 }

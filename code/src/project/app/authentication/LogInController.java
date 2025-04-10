@@ -32,6 +32,7 @@ public class LogInController extends AbstractController {
 	private User user;//Holds the reference to the user's object (initialized after successful login or registration)
 
 	@FXML private Label loginStatusText;//Text that should sit somewhere on the GUI. Tells the user if their login information is incorrect
+
 	public LogInController(Stage stage) {
 		super(stage, "log-in-view.fxml");
 
@@ -89,18 +90,18 @@ public class LogInController extends AbstractController {
 	 * @author Jason Duong
 	 */
 	@FXML
-	private void onLogin() {
+	void onLogin() {
 		String enteredEmail = emailTextField.getText();//Grabs the user's entered email
 		String enteredPassword = passwordField.getText();//Grabs the user's entered password
 		//EmailVerificationSession session = new EmailVerificationSession();//Creates a new email verification session
 		//Client.sendEmail(enteredEmail, "Your OTP", "Your OTP is: " + session.getOTP());
 
-		if (!MainApplication.getConnection()){//If the user is not connected to the server
+		if (!MainApplication.getConnection()) {//If the user is not connected to the server
 			//--Changes GUI status text to tell the user that they're not connected to the server--
 			loginStatusText.setText("Cannot connect to server. Please reconnect and try again.");
 
-		} else{
-			try{
+		} else {
+			try {
 				user = LogInUser.login(enteredEmail, enteredPassword);//Attempts to log the user in
 				EmailVerificationSession session = new EmailVerificationSession();//Creates a new email verification session
 				//--Sends the user an email to verify their identity before allowing them access to the system--
@@ -133,21 +134,23 @@ public class LogInController extends AbstractController {
 				//TODO exception for "email is null or empty" is not caught - set the label to show the message + test it out
 
 				//----------------------------------------------------------------------------------------------
-			} catch (InvalidEmailException e){//User entered an email that is not in the database
+			} catch (InvalidEmailException e) {//User entered an email that is not in the database
 				//--Changes GUI status text to tell the user that the entered email is invalid--
 				loginStatusText.setText("Invalid email. Please try again.");
 				//------------------------------------------------------------------------------
-			} catch (PasswordDoesNotMatchException e){//User entered the incorrect password for the entered email
+			} catch (
+				PasswordDoesNotMatchException e) {//User entered the incorrect password for the entered email
 				//--Changes GUI status text to tell the user that the entered password is invalid--
 				int numberOfLoginAttempts = Database.readUserFromDBWithEmail(enteredEmail).getNumberOfLoginAttempts();//Gets the number of log in attempts
 				numberOfLoginAttempts = Database.readUserFromDBWithEmail(enteredEmail).getNumberOfLoginAttempts();//Needs to do this a second time in order to obtain the correct value (no idea why)
-				if (numberOfLoginAttempts == 5){//The user has made 5 incorrect log in attempts
+				if (numberOfLoginAttempts == 5) {//The user has made 5 incorrect log in attempts
 					loginStatusText.setText("Account has been locked. Press Forgot Password to unlock this account.");
-				} else{
-					loginStatusText.setText("Incorrect password. Remaining log in attempts: " + (5-numberOfLoginAttempts) + ".");
+				} else {
+					loginStatusText.setText("Incorrect password. Remaining log in attempts: " + (5 - numberOfLoginAttempts) + ".");
 				}
 				//---------------------------------------------------------------------------------
-			} catch (AccountLockedException e){//User entered the incorrect password too many times and is now locked
+			} catch (
+				AccountLockedException e) {//User entered the incorrect password too many times and is now locked
 				//--Changes GUI status text to tell the user that their account is locked--
 				loginStatusText.setText("Account has been locked. Press Forgot Password to unlock this account.");
 				//-------------------------------------------------------------------------
@@ -157,18 +160,17 @@ public class LogInController extends AbstractController {
 
 
 		/* TODO:
-		*
-		* do the captcha here? idk where the captcha is supposed to go guys
-		*
-		* once everything is validated get the user information from the database and set the client's
-		* user to the new user
-		* Client.setUser(user)
-		*/
+		 *
+		 * do the captcha here? idk where the captcha is supposed to go guys
+		 *
+		 * once everything is validated get the user information from the database and set the client's
+		 * user to the new user
+		 * Client.setUser(user)
+		 */
 		//TODO DELETE WHEN CAPTCHA ENABLED
 
 		//MainMenuController mainMenuController = new MainMenuController(getStage());
 		//mainMenuController.start();
-
 
 
 		//TODO ENABLE CAPTCHA LATER
@@ -233,7 +235,7 @@ public class LogInController extends AbstractController {
 	 * Send the user to another window to create an account
 	 */
 	@FXML
-	private void onSignUp() {
+	void onSignUp() {
 		SignUpController signUpController = new SignUpController(getStage());
 		signUpController.start();
 	}
@@ -255,7 +257,7 @@ public class LogInController extends AbstractController {
 	 * Send the user to another window to reset their password
 	 */
 	@FXML
-	private void onForgotPassword() {
+	void onForgotPassword() {
 		switchWindow(new ForgotPasswordController(getStage()));
 	}
 }

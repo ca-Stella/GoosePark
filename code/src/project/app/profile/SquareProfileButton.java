@@ -9,39 +9,38 @@ import project.app.AbstractController;
 import project.data.authentication.User;
 
 public class SquareProfileButton extends AbstractController {
-    @FXML private ImageView profileImageView;
-    @FXML private Button profileSquareButton;
-    private User user;
+	@FXML private ImageView profileImageView;
+	@FXML private Button profileSquareButton;
+	private User user;
 
-    public SquareProfileButton(Stage stage, User user) {
-        super(stage, "square-profile-button.fxml");
-        this.user = user;
+	public SquareProfileButton(Stage stage, User user) {
+		super(stage, "square-profile-button.fxml");
+		this.user = user;
+	}
+
+	@Override
+	protected void connect() {
+		if (user == null) {
+			profileSquareButton.setText("PROFILE");
+			return;
+		} else {
+			profileSquareButton.setText(user.getUsername());
+		}
+		if (user.getCurrentAvatar() != null) {
+			profileImageView.setImage(user.getCurrentAvatar().getImage());
+		}
+	profileSquareButton.setFont(Font.font("Doctor Soos Bold", 20));
     }
 
-    @Override
-    protected void connect() {
-        if (user == null) {
-            profileSquareButton.setText("PROFILE");
-            return;
-        } else {
-            profileSquareButton.setText(user.getUsername());
-        }
-        if (user.getCurrentAvatar() != null) {
-                profileImageView.setImage(user.getCurrentAvatar().getImage());
-        }
-        profileSquareButton.setFont(Font.font("Doctor Soos Bold", 20));
-    }
+	@Deprecated
+	public void start() {}
 
-    @Deprecated
-    public void start() {}
+	@FXML
+	private void onViewProfile() {
+		System.out.println("Clickity click clack");switchWindow(new ProfileController(getStage(), user));
+	}
 
-    @FXML
-    private void onViewProfile() {
-        System.out.println("Clickity click clack");
-        switchWindow(new ProfileController(getStage(), user));
-    }
-
-    public void disable() {
-        profileSquareButton.setDisable(true);
-    }
+	public void disable() {
+		profileSquareButton.setDisable(true);
+	}
 }

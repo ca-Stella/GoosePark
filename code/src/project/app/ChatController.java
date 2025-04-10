@@ -19,7 +19,7 @@ import java.util.List;
 
 /**
  * ChatController
- *
+ * <p>
  * This class is the controller for the chat GUI that allows two players to communicate to one another.
  *
  * @author Fred Dilger
@@ -30,7 +30,7 @@ public class ChatController extends ListeningWindowController {
 	private final ArrayList<ChatMessage> chatHistory = new ArrayList<>();
 	private final HashSet<String> chatUsers = new HashSet<>();
 
-	public ChatController(Stage stage, String ... chatUserIDs) {
+	public ChatController(Stage stage, String... chatUserIDs) {
 		super(stage, "chat.fxml");
 		this.chatUsers.addAll(List.of(chatUserIDs));
 	}
@@ -40,7 +40,7 @@ public class ChatController extends ListeningWindowController {
 	 * Also adds the message to the chatHistory.
 	 */
 	@FXML
-	private void onSendMessage() {
+	void onSendMessage() {
 		if (messageTextField.getText().trim().isEmpty()) {
 			return; // dont send empty messages
 		}
@@ -54,6 +54,7 @@ public class ChatController extends ListeningWindowController {
 
 	/**
 	 * Receives a message from the opponent through the server and adds it to the chatHistory.
+	 *
 	 * @param chat The message that the opponent sent.
 	 */
 	public void receiveMessage(ChatMessage chat) {

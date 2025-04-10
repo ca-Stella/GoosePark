@@ -128,13 +128,13 @@ public class ChallengeController extends ListeningWindowController implements Ob
         updateResultPane();
     }
 
-
     private void clearAllSelection() {
         for (HBox res : matchingUserResults) {
             res.getStyleClass().removeAll("selected-challenge-result");
             setSelected(null);
         }
     }
+
     @Override
     public void update(Message message) {
         super.update(message);
