@@ -68,6 +68,14 @@ class QueueManagerTest {
     }
 
     /**
+     * Recreates the QueueManager
+     */
+    @BeforeEach
+    void createQueue() {
+        queueManager = new QueueManager(MatchManager.GameType.CHESS);
+    }
+
+    /**
      * Ensures that having a player leave an empty queue yields
      * an exception.
      */
@@ -133,7 +141,7 @@ class QueueManagerTest {
         });
 
         // But this *should* be possible, if we increase our tolerance level...
-        assertFalse(queueManager.isMatchPossible(1024));
+        assertTrue(queueManager.isMatchPossible(1024));
 
         // Now matches should be possible (with our earlier tolerance level)!
         queueManager.joinQueue(p2);
