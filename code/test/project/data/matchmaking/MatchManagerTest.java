@@ -58,6 +58,17 @@ public class MatchManagerTest {
 
     /**
      * @author Hayden Dusyk
+     * Tests that the getActiveMatches method works corectly, when passed a GameType.
+     */
+    @Test
+    void getActiveMatchesTest2() throws Match.GameIDExistsException {
+        String gameID = testMatchManager.createMatch(CHESS, player1, player2);
+        assertTrue(testMatchManager.getActiveMatches(TIC_TAC_TOE).isEmpty());
+        assertNotNull(testMatchManager.getActiveMatches(CHESS).get(0));
+    }
+
+    /**
+     * @author Hayden Dusyk
      * Tests that the createMatch method works with a valid Input.
      */
     @Test
@@ -447,6 +458,8 @@ public class MatchManagerTest {
         String gameID1 = testMatchManager.createMatch(CONNECT4, player1, player2);
         assertEquals(testMatchManager.getConnect4GameCounter(), 4);
     }
+
+
 
 }
 
