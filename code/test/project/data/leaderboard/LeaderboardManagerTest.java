@@ -255,6 +255,16 @@ public class LeaderboardManagerTest {
     }
 
     /**
+     * @author Linus Yang
+     * Attempts to verify the win rate of a particular player when they have no game history.
+     */
+    @Test
+    public void calculateWinRate0Test() {
+        float actual = testLeaderboardManager.calculateWinRate(p4);
+        assertEquals(0, actual);
+    }
+
+    /**
      * @author Mekyah Stephenson
      * Attempts to verify the total elo that a user has across all games.
      */
