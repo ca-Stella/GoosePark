@@ -152,17 +152,15 @@ public class ServerTest {
 
     @Test
     public void getClientHandlerByID_validUserId_returnsClientHandler() {
-        // register and log in user
-        User user = RegisterUser.registerAccount("ValidUser", "valid@abc.com", "123456!");
-        Client.connectToServer("127.0.0.1", Server.getServerPort());
-        Client.loginUser(user);
+        // log in user
+        Client.loginUser(user1);
 
         // get client handler from the server
-        ClientHandler handler = Server.getClientHandlerByID(user.getUserID());
+        ClientHandler handler = Server.getClientHandlerByID(user1.getUserID());
 
         // it should not be null and contain the correct user
         assertNotNull(handler, "ClientHandler should be found for valid user ID.");
-        assertEquals(user.getUserID(), handler.getUser().getUserID(), "Handler should match the logged-in user.");
+        assertEquals(user1.getUserID(), handler.getUser().getUserID(), "Handler should match the logged-in user.");
     }
 
     @Test
