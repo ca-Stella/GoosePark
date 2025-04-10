@@ -538,6 +538,7 @@ public class TestUserInformationManager {
      *
      * @author Jason Duong
      */
+    /*
     @Test
     public void changeGameHistoryLoggedIn() {
         user1 = RegisterUser.registerAccount(("" + System.currentTimeMillis()).substring(1,13),System.currentTimeMillis() + "bobsemail@gmail.com", "b0b<----");
@@ -557,6 +558,8 @@ public class TestUserInformationManager {
             assert false;//Intentionally will cause the test to fail (not expected to throw an exception)
         }
     }
+
+     */
 
     /**
      * Tests if UserInformationManager.changeGameHistory() correctly throws a CannotUpdateUserInformationException

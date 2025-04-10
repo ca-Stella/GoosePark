@@ -51,15 +51,8 @@ public class UserInformationManager {
         //session.sendEmailOTP(player.getEmail());
         //session.validateOTP(, player.getEmail());
         //--Checks if the new username is taken--
-        ArrayList<User> listOfAllPlayers = Database.readAllUsersFromDB();//Gets the list of every player in the database
 
-        //For each loop that iterates through every player in the database
-        for (User nextPlayer : listOfAllPlayers) {//Gets the next player in the list
-            if (nextPlayer.getUsername().equals(newUsername)) {//If there's a player with the same username
-                throw new UsernameIsInDatabaseException("");
-            }
-        }
-        //---------------------------------------
+
 
         //--Checks if the new username is too short (< 6) or too long (> 20)--
         if (newUsername.length() < 6){//The new username is too short
@@ -74,6 +67,16 @@ public class UserInformationManager {
             throw new InvalidUsernameException("Username contains a space");
         }
         //--------------------------------------------------
+
+        // Tries to read a user from DB with the new username to see if the username is taken
+
+        if (Database.readUserFromDBWithUsername(newUsername)!=null) {//If there's a player with the same username
+            throw new UsernameIsInDatabaseException("");
+        }
+
+        //---------------------------------------
+
+
 
         //--Updates username--
         player.setUsername(newUsername);//Changes the player's username once all input checks have been passed
@@ -112,23 +115,25 @@ public class UserInformationManager {
         }
         //-------------------------------------
 
-        //--Checks if the new email is taken--
-        ArrayList<User> listOfAllPlayers = Database.readAllUsersFromDB();//Gets the list of every player in the database
-
-        //For each loop that iterates through every player in the database
-        for (User nextPlayer : listOfAllPlayers) {//Gets the next player in the list
-            if (nextPlayer.getEmail().equals(newEmail)) {//If there's a player with the same email
-                throw new EmailIsTakenException("");
-            }
-        }
-        //---------------------------------------
-
         //--Checks if the email is in the format of 'text@text.text'--
         Pattern p = Pattern.compile("^(?![_.-])[A-Za-z0-9._%+-]+(?:[A-Za-z0-9._%+-]*[A-Za-z0-9])?@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$");//Creates a regex expression in the form of 'text@text.text'
         if (!p.matcher(newEmail).matches()){//If the new email does not match the above regex expression
             throw new InvalidEmailException("");
         }
         //------------------------------------------------------------
+
+        //--Checks if the new email is taken--
+
+
+        //Tries to find a user in DB with the newEmail
+
+        if (Database.readUserFromDBWithEmail(newEmail)!=null) {//If there's a player with the same email
+            throw new EmailIsTakenException("");
+        }
+
+        //---------------------------------------
+
+
 
         //--Updates email--
         player.setEmail(newEmail);
