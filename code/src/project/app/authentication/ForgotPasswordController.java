@@ -38,7 +38,6 @@ public class ForgotPasswordController extends AbstractController {
 			return;
 		}
 
-		//TODO - if successful:
 		resetStatusLabel.setText("Email sent!");
 		resetStatusLabel.setTextFill(Color.GREEN);
 		EnterOTPDialog dialog = new EnterOTPDialog(getStage(), emailTextField.getText(), session);
