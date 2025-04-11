@@ -1,9 +1,8 @@
 package project.net;
 
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import project.app.ChatController;
-import project.app.ListeningWindowController;
 import project.data.authentication.Database;
 import project.data.authentication.LogInUser;
 import project.data.authentication.RegisterUser;
@@ -56,6 +55,14 @@ public class ClientTest {
         assertTrue(connected); // test connection
     }
 
+    ///  does this work or does this need to be deleted
+    @AfterAll
+    public static void cleanup() {
+        serverThread.interrupt();
+        Object response = Client.sendRequestToServer(user1, MessageType.LOGIN);
+        assertNull(response);
+    }
+
     @Test
     public void connectToServerAlreadyConnected() {
         assertFalse(Client.connectToServer("127.0.0.1", Server.getServerPort())); // attempt to connect when already connected
@@ -65,7 +72,7 @@ public class ClientTest {
     @Test
     public void sendValidRequestToServer() {
         Object response = Client.sendRequestToServer(user1, MessageType.LOGIN);
-        assertEquals(new Message(MessageType.LOGIN, user1), response); // Dipti double check this
+        assertEquals(Boolean.TRUE, response);
     }
 
     @Test

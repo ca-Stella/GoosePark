@@ -1,8 +1,10 @@
 package project.net;
 
 
+import com.google.cloud.Tuple;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import project.data.authentication.Database;
 import project.data.authentication.LogInUser;
@@ -29,6 +31,9 @@ public class ServerTest {
     public static void setup() throws IOException {
         serverThread = new Thread(() -> Server.main(new String[0]));
         serverThread.start();
+        while (!Client.connectToServer("127.0.0.1", Server.getServerPort())){
+
+        }
         user1 = Database.readUserFromDBWithEmail("abc123@abc.ca");
         if (user1 == null) {
             user1 = RegisterUser.registerAccount("Test123", "abc123@abc.ca", "123456!"); // i changed the user name to be of length greater than 6 because the code wont work
@@ -38,15 +43,17 @@ public class ServerTest {
         if (user2 == null) {
             user2 = RegisterUser.registerAccount("Test456", "abc456@abc.ca", "123456!");
         }
-        LogInUser.login("abc456@abc.ca", "123456!");
+
 
         user2Socket = new Socket("127.0.0.1", Server.getServerPort());
         user2oos = new ObjectOutputStream(user2Socket.getOutputStream());
         user2oos.flush();
         user2ois = new ObjectInputStream(user2Socket.getInputStream());
 
-        Client.connectToServer("127.0.0.1", Server.getServerPort());
+        user2oos.writeObject(new Message(MessageType.LOGIN, user2));
+
     }
+
 
     @AfterAll
     public static void cleanup(){
@@ -88,6 +95,15 @@ public class ServerTest {
         boolean result1 = Server.handleRequest(message1,user1.getUserID());
         assertEquals(true, result1);
 
+    }
+    @Test
+    public void testLeaveQueue_NotInQueue(){
+        ArrayList<Object> requestData = new ArrayList<>();
+        requestData.add(user1);
+        requestData.add(MatchManager.GameType.TIC_TAC_TOE); // add the game that we want to leave
+        Message message = new Message(MessageType.LEAVE_QUEUE,requestData);
+        boolean result = Server.handleRequest(message,user1.getUserID());
+        assertEquals(false, result);
     }
 
     @Test
@@ -204,6 +220,60 @@ public class ServerTest {
         Message message = new Message(MessageType.SEND_FRIEND_REQUEST, user2);
         boolean response = Server.handleRequest(message, user2.getUserID());
         assertTrue(response, "Handle request should return true when sent to online recipient.");
+    }
+    @Test
+    public void makeMatch_twoUsersTest() throws IOException, ClassNotFoundException {
+        Message obj2 = (Message) user2ois.readObject();
+        assertEquals(MessageType.ACKNOWLEDGEMENT, obj2.type);
+
+        Client.joinQueue(user1, MatchManager.GameType.TIC_TAC_TOE);
+
+        ArrayList<Object> requestData2 = new ArrayList<>();
+        requestData2.add(user2); // register user
+        requestData2.add(MatchManager.GameType.TIC_TAC_TOE); // add the game they want to join
+        Message userMsg2 = new Message(MessageType.JOIN_QUEUE, requestData2);
+        user2oos.writeObject(userMsg2);//put second user in the queue for same game
+
+        Message obj3 = (Message) user2ois.readObject();
+        assertEquals(MessageType.ACKNOWLEDGEMENT, obj3.type);
+
+        Message obj4 = (Message) user2ois.readObject();
+        assertEquals(MessageType.MATCH_CREATED, obj4.type);
+    }
+    @Test
+    public void requestMatchSuccessful() throws IOException, ClassNotFoundException {
+        Message ack = (Message) user2ois.readObject();
+        assertEquals(MessageType.ACKNOWLEDGEMENT, ack.type);
+
+        Client.ChallengeRequest challengeRequest = new Client.ChallengeRequest(user1.getUserID(), user2.getUserID(), MatchManager.GameType.TIC_TAC_TOE);
+        boolean result = Client.requestMatch(challengeRequest);
+        assertEquals(true, result);
+
+        Message obj2 = (Message) user2ois.readObject();
+        assertEquals(MessageType.MATCH_CREATED, obj2.type);
+    }
+    @Test
+    public void requestMatchUnsuccessful() throws IOException, ClassNotFoundException {
+        Message ack = (Message) user2ois.readObject();
+        assertEquals(MessageType.ACKNOWLEDGEMENT, ack.type);
+
+        Client.ChallengeRequest challengeRequest = new Client.ChallengeRequest(user1.getUserID(), user1.getUserID(), MatchManager.GameType.TIC_TAC_TOE);
+        boolean result = Client.requestMatch(challengeRequest);
+        assertEquals(false, result);
+
+    }
+    @Test
+    public void getOnlineUsersTest_NumberOfUsers(){
+        //based on the beforeall, there should be 2 users
+        ArrayList<User> listOfUsers = Server.getOnlineUsers();
+        assertEquals(2, listOfUsers.size());
+    }
+    @Test
+    public void getOnlineUsersTest_Users(){
+        //based on the beforeall, there should be 2 users
+        ArrayList<User> listOfUsers = Server.getOnlineUsers();
+        assertEquals(user1, listOfUsers.get(0));
+        assertEquals(user2, listOfUsers.get(1));
     }
 
 }
