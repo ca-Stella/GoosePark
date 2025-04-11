@@ -30,16 +30,13 @@ public class ChallengeSearchResult extends AbstractController {
         super(stage, "challenge-search-result.fxml");
         this.user = user;
         this.gameType = gameType;
-//        profileImageView.setImage(user.getCurrentAvatar().getImage());
-//        profileImageView.setImage(new Image("/../../../../resources/assets/images/avatars/bent_neck_goose.png"));
-//        profileImageView.setImage(ProfileAvatar.BENT_NECK_GOOSE.getFilename());
-
-
     }
 
     @Override
     protected void connect() {
         profileName.setText(user.getUsername());
+        profileImageView.setImage(user.getCurrentAvatar().getImage());
+
     }
 
     @FXML
