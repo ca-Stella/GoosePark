@@ -56,7 +56,7 @@ public class GameOverController extends ListeningWindowController {
 
 		try {
 			// Show elo by getting GameType from GameType.fromGameID(gameData.getGameID())
-			clientElo.setText(String.valueOf(gameData.getChangeInElo() + Client.getUser().getElo(MatchManager.GameType.fromGameID(gameData.getGameID()))));
+			clientElo.setText(String.valueOf(Database.readUserFromDBWithUID(Client.getUser().getUserID()).getElo(MatchManager.GameType.fromGameID(gameData.getGameID()))));
 			opponentElo.setText(String.valueOf(Database.readUserFromDBWithUID(gameData.getOpponentID()).getElo(MatchManager.GameType.fromGameID(gameData.getGameID()))));
 		} catch (Exception e) {
 			System.out.println(e);
