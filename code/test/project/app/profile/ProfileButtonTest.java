@@ -60,8 +60,8 @@ class ProfileButtonTest {
 		CountDownLatch latch = new CountDownLatch(1);
 
 		Platform.runLater(() -> {
-			nullButton.set(new SquareProfileButton(stage, null).load());
-			userButton.set(new SquareProfileButton(stage, user).load());
+			nullButton.set(new ProfileButton(stage, null).load());
+			userButton.set(new ProfileButton(stage, user).load());
 			latch.countDown();
 		});
 
@@ -103,7 +103,7 @@ class ProfileButtonTest {
 
 	@Test
 	void disable() throws InterruptedException {
-		SquareProfileButton controller = new SquareProfileButton(stage, null);
+		ProfileButton controller = new ProfileButton(stage, null);
 
 		CountDownLatch latch = new CountDownLatch(1);
 

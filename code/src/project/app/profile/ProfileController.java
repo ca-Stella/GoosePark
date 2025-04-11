@@ -186,7 +186,6 @@ public class ProfileController extends ListeningWindowController {
 
 	@FXML
 	void onLogOut() {
-
 		Client.logoutUser();
 		switchWindow(new LogInController(getStage()));
 	}
