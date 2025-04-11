@@ -47,9 +47,9 @@ class QueueManagerTest {
         }
 
         // Log in players
-        LogInUser.login("player1@gmail.com", "password!123");
-        LogInUser.login("player2@gmail.com", "password!123");
-        LogInUser.login("player3@gmail.com", "password!123");
+        p1 = LogInUser.login("player1@gmail.com", "password!123");
+        p2 = LogInUser.login("player2@gmail.com", "password!123");
+        p3 = LogInUser.login("player3@gmail.com", "password!123");
 
         // Set elos
         UserInformationManager.changeElo(p1, 1000, MatchManager.GameType.CHESS);
