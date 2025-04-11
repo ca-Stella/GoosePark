@@ -5,6 +5,7 @@ import javafx.stage.Stage;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.testfx.framework.junit5.ApplicationTest;
+import org.testfx.util.WaitForAsyncUtils;
 import project.net.Client;
 import project.net.Message;
 import project.net.MessageType;
@@ -20,7 +21,7 @@ class ChatControllerTest extends ApplicationTest {
 
 	@BeforeEach
 	void setUp() throws InterruptedException {
-		// Create a latch to wait for the Platform.runLater to finish
+		WaitForAsyncUtils.waitForFxEvents();
 		CountDownLatch latch = new CountDownLatch(1);
 
 		// Run the JavaFX setup on the JavaFX Application Thread

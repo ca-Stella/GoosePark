@@ -7,6 +7,7 @@ import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.testfx.util.WaitForAsyncUtils;
 import project.app.TestController;
 
 import java.io.IOException;
@@ -22,18 +23,16 @@ class ResetPasswordDialogTest {
 
 	@BeforeAll
 	static void createFiles() throws IOException, InterruptedException {
-		Platform.startup(() -> {});
 	}
 
 	@BeforeEach
 	void setUp() throws InterruptedException {
-		// Create a latch to wait for the Platform.runLater to finish
+		WaitForAsyncUtils.waitForFxEvents();
 		CountDownLatch latch = new CountDownLatch(1);
 
-		// Run the JavaFX setup on the JavaFX Application Thread
 		Platform.runLater(() -> {
 			stage = new Stage();
-			latch.countDown();  // Count down the latch when done
+			latch.countDown();
 		});
 
 		latch.await();

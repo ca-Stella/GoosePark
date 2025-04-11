@@ -4,6 +4,7 @@ import javafx.application.Platform;
 import javafx.stage.Stage;
 import org.junit.jupiter.api.*;
 import org.testfx.framework.junit5.ApplicationTest;
+import org.testfx.util.WaitForAsyncUtils;
 import project.app.TestController;
 import project.data.authentication.EmailVerificationSession;
 
@@ -18,7 +19,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class EnterOTPDialogTest extends ApplicationTest {
 	@BeforeAll
 	static void startThread() {
-		Platform.startup(() -> {});
+		WaitForAsyncUtils.waitForFxEvents();
 	}
 
 	@Test

@@ -6,6 +6,7 @@ import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.testfx.util.WaitForAsyncUtils;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -31,7 +32,6 @@ class AbstractDialogTest {
 
 	@BeforeAll
 	static void createFiles() throws IOException, InterruptedException {
-		Platform.startup(() -> {});
 		TestController.createFXML("test.fxml");
 	}
 
@@ -42,10 +42,9 @@ class AbstractDialogTest {
 
 	@BeforeEach
 	void setUp() throws InterruptedException {
-		// Create a latch to wait for the Platform.runLater to finish
+		WaitForAsyncUtils.waitForFxEvents();
 		CountDownLatch latch = new CountDownLatch(1);
 
-		// Run the JavaFX setup on the JavaFX Application Thread
 		Platform.runLater(() -> {
 			stage = new Stage();
 			controller = new TestController(stage, "test.fxml");

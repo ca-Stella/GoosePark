@@ -93,28 +93,7 @@ public class LeaderboardController extends ListeningWindowController {
 		// sort by elo
 		ldb.sortLeaderboardByElo(gameType);
 
-		// Ensure that at least one toggle button is selected at all times for the two toggle groups
-		// Code was adapted from:
-		// https://stackoverflow.com/questions/46835087/prevent-a-toggle-group-from-not-having-a-toggle-selected-java-fx
-//		gamesFilterGroup.selectedToggleProperty().addListener((obsVal, oldVal, newVal) -> {
-//			if (newVal == null)
-//				oldVal.setSelected(true);
-//		});
-//
-//		regionFilterGroup.selectedToggleProperty().addListener((obsVal, oldVal, newVal) -> {
-//			if (newVal == null)
-//				oldVal.setSelected(true);
-//		});
-//
-//
-//		sortFilterGroup.selectedToggleProperty().addListener((obsVal, oldVal, newVal) -> {
-//			if (newVal == null)
-//				oldVal.setSelected(true);
-//		});
-
-
 		// Set up tableview with cell value factory so that we have columns with correct values
-
 		// Default sorting
 		leaderboardTableView.getSortOrder().add(usernameCol);
 
@@ -236,13 +215,13 @@ public class LeaderboardController extends ListeningWindowController {
 
 
 	@FXML
-	void onFriendsPressed(ActionEvent event) {
+	void onFriendsPressed() {
 		ldb.createFriendsLeaderboard();
 		refreshTable();
 	}
 
 	@FXML
-	void onGlobalPressed(ActionEvent event) {
+	void onGlobalPressed() {
 		// Get all users
 		ldb.createNormalLeaderboard();
 		refreshTable();
@@ -250,20 +229,20 @@ public class LeaderboardController extends ListeningWindowController {
 
 
 	@FXML
-	void onAllGamesPressed(ActionEvent event) {
+	void onAllGamesPressed() {
 		gameType = null;
 		refreshTable();
 	}
 
 	@FXML
-	void onC4Pressed(ActionEvent event) {
+	void onC4Pressed() {
 		gameType = MatchManager.GameType.CONNECT4;
 		ldb.setGameTypeConnect4();
 		refreshTable();
 	}
 
 	@FXML
-	void onChessPressed(ActionEvent event) {
+	void onChessPressed() {
 		gameType = MatchManager.GameType.CHESS;
 		ldb.setGameTypeChess();
 		refreshTable();
@@ -271,28 +250,28 @@ public class LeaderboardController extends ListeningWindowController {
 
 
 	@FXML
-	void onTTTPressed(ActionEvent event) {
+	void onTTTPressed() {
 		gameType = MatchManager.GameType.TIC_TAC_TOE;
 		ldb.setGameTypeTicTacToe();
 		refreshTable();
 	}
 
 	@FXML
-	void onEloPressed(ActionEvent event) {
+	void onEloPressed() {
 		ldb.sortLeaderboardByElo(gameType);
 		refreshTable();
 
 	}
 
 	@FXML
-	void onWinPressed(ActionEvent event) {
+	void onWinPressed() {
 		ldb.sortLeaderboardByWins(gameType);
 		refreshTable();
 
 	}
 
 	@FXML
-	void onWinRatePressed(ActionEvent event) {
+	void onWinRatePressed() {
 		ldb.sortLeaderboardByWinRate(gameType);
 		refreshTable();
 

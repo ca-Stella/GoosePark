@@ -21,14 +21,10 @@ import project.data.authentication.User;
  * @author Stella Heo
  */
 public class ProfileSearchResult extends AbstractController {
-
 	@FXML private ImageView profileImageView;
 	@FXML private Label profileName;
-
 	@FXML private HBox resultHBox;
-
 	@FXML private Circle statusCircle;
-
 	@FXML private Label statusLabel;
 
 	private User user;
@@ -36,9 +32,6 @@ public class ProfileSearchResult extends AbstractController {
 	public ProfileSearchResult(Stage stage, User user) {
 		super(stage, "profile-search-result.fxml");
 		this.user = user;
-//        this.profileImageView.setImage(user.getCurrentAvatar().getImage());
-//        profileImageView.setImage(new Image("/../../../../resources/assets/images/avatars/bent_neck_goose.png"));
-//        profileImageView.setImage(ProfileAvatar.BENT_NECK_GOOSE.getFilename());
 	}
 
 	@Override
@@ -57,8 +50,7 @@ public class ProfileSearchResult extends AbstractController {
 		}
 	}
 	@FXML
-	void onClicked(MouseEvent event) {
-		// When clicked, open the users profile
+	void onClicked() {
 		switchWindow(new ProfileController(getStage(), user));
 	}
 

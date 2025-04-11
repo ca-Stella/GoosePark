@@ -5,6 +5,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.stage.Stage;
 import org.junit.jupiter.api.*;
+import org.testfx.util.WaitForAsyncUtils;
 import project.app.AbstractController;
 import project.data.authentication.Database;
 import project.data.authentication.LogInUser;
@@ -25,14 +26,12 @@ class ProfileButtonTest {
 
 	@BeforeAll
 	static void logInUsers() {
-		Platform.startup(() -> {
-			user = Database.readUserFromDBWithEmail("player1@example.com");
-			if (user == null) {
-				user = RegisterUser.registerAccount("player1", "player1@example.com", "password!123");
-			}
-			assertNotNull(user);
-			LogInUser.login("player1@example.com", "password!123");
-		});
+		user = Database.readUserFromDBWithEmail("player1@example.com");
+		if (user == null) {
+			user = RegisterUser.registerAccount("player1", "player1@example.com", "password!123");
+		}
+		assertNotNull(user);
+		LogInUser.login("player1@example.com", "password!123");
 	}
 
 	@AfterAll
@@ -42,6 +41,7 @@ class ProfileButtonTest {
 
 	@BeforeEach
 	void setUp() throws InterruptedException {
+		WaitForAsyncUtils.waitForFxEvents();
 		CountDownLatch latch = new CountDownLatch(1);
 
 		Platform.runLater(() -> {

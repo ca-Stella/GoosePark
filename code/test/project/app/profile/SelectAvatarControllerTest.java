@@ -4,6 +4,7 @@ import javafx.application.Platform;
 import javafx.stage.Stage;
 import org.junit.jupiter.api.*;
 import org.testfx.framework.junit5.ApplicationTest;
+import org.testfx.util.WaitForAsyncUtils;
 import project.app.ChatController;
 import project.app.TestController;
 import project.data.authentication.ProfileAvatar;
@@ -19,7 +20,6 @@ class SelectAvatarControllerTest extends ApplicationTest {
 
 	@BeforeAll
 	static void createFiles() throws IOException, InterruptedException {
-		Platform.startup(() -> {});
 		TestController.createFXML("test.fxml");
 	}
 
@@ -30,13 +30,12 @@ class SelectAvatarControllerTest extends ApplicationTest {
 
 	@BeforeEach
 	void setUp() throws InterruptedException {
-		// Create a latch to wait for the Platform.runLater to finish
+		WaitForAsyncUtils.waitForFxEvents();
 		CountDownLatch latch = new CountDownLatch(1);
 
-		// Run the JavaFX setup on the JavaFX Application Thread
 		Platform.runLater(() -> {
 			stage = new Stage();
-			latch.countDown();  // Count down the latch when done
+			latch.countDown();
 		});
 
 		latch.await();
@@ -49,7 +48,7 @@ class SelectAvatarControllerTest extends ApplicationTest {
 		Platform.runLater(() -> {
 			SelectAvatarController dialog = new SelectAvatarController(stage);
 			dialog.showAndWait();
-			latch.countDown();  // Count down the latch when done
+			latch.countDown();
 		});
 
 		assertFalse(latch.await(3, TimeUnit.SECONDS));

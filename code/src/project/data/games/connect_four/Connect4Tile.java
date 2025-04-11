@@ -134,7 +134,7 @@ public class Connect4Tile {
      */
     public int getRow() {
         return row;
-    }       //TODO should this be deleted
+    }
 
     /***
      *
@@ -142,7 +142,7 @@ public class Connect4Tile {
      */
     public int getCol() {
         return col;
-    }       //TODO should this be deleted as well
+    }
 
     /****
      *

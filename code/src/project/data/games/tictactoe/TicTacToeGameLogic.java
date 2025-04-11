@@ -25,7 +25,6 @@ import project.net.Observer;
 public class TicTacToeGameLogic implements IGameLogic {
 
     private final PieceType player;
-    private String rulesPath;
     private TicTacToeBoard board;
 
 

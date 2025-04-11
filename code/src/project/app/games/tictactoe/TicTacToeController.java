@@ -613,14 +613,16 @@ public class TicTacToeController extends AbstractGameController {
         // Show the text in an Alert of type information
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setContentText("""
-                Some text to describe tic-tac-toe mhm
-                TEXT
-                Some text to describe tic-tac-toe mhm
-                
-                For more information, please visit [link-to-README.md] or something
+                On your turn, place an X or O on any white square.
+                The location of your move decides where your opponent must play next.
+                  ie. Placing a piece in the center of any 3x3 grid will force your
+                      opponent to play their next move in the center.
+                If that 3x3 grid is full, your opponent can choose anywhere to play next.
+                When anyone gets a 3-in-a-row in a 3x3 grid, they must press the button under the game to switch its position with another one at random.
+                Get a 3-in-a-row of grids to win the game!
                 """);
-        alert.setHeaderText("\n9x9 Tic-Tac-Toe");
-        alert.setTitle("Information");
+        alert.setHeaderText("9x9 Tic-Tac-Toe");
+        alert.setTitle("How to play");
         alert.show();
     }
 
