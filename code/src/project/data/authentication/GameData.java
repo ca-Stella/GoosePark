@@ -1,5 +1,7 @@
 package project.data.authentication;
 
+import project.data.matchmaking.MatchManager;
+
 import java.io.Serializable;
 
 /**
@@ -57,5 +59,21 @@ public class GameData implements Serializable {
         this.gameID = gameID;
         this.changeInElo = changeInElo;
         this.opponentID = opponentID;
+    }
+
+    @Override
+    public String toString() {
+        String str = "";
+        if (gameID.startsWith("CHS")) {
+            str = "Chess ";
+        } else if (gameID.startsWith("TTT")) {
+            str = "Tic-tac-toe ";
+        } else if (gameID.startsWith("CT4")) {
+            str = "Connect-4 ";
+        } else {
+            str = "Unknown";
+        }
+        str += "against " + Database.readUserFromDBWithUID(opponentID).getUsername() + ": " + gameResult;
+    return str;
     }
 }

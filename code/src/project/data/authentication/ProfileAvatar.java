@@ -14,7 +14,12 @@ public enum ProfileAvatar implements Serializable {
     BLUSHY,
     GOOSE_GLASSES,
     GOOSE_KNIFE,
-    GOOSE_TOKEN_BLUE;
+    GOOSE_TOKEN_BLUE,
+    ANGWY_GOOSE,
+    GOTH_GOOSE,
+    MUSTACHE_GOOSE,
+    SLEEPY_GOOSE,
+    SWIMMING_GOOSE;
 
     private final String filename;
 

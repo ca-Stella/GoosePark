@@ -8,6 +8,7 @@ import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 import project.app.ListeningWindowController;
 import project.app.authentication.LogoutButton;
+import project.app.matchmaking.ChallengeController;
 import project.data.matchmaking.MatchManager;
 import project.app.MainMenuController;
 import project.app.authentication.LogInController;
@@ -29,13 +30,6 @@ import project.net.Client;
  */
 public class GameSelectMenuController extends ListeningWindowController {
 	@FXML private Pane profilePane;
-	@FXML private Button logOutButton;
-	@FXML private Button profileButton;
-	@FXML private Button challengePlayerButton;
-	@FXML private Button joinQueueButton;
-	@FXML private Button ticTacToeButton;
-	@FXML private Button chessButton;
-	@FXML private Button connect4Button;
 	@FXML private Label usernameLabel;
 	@FXML private ToggleGroup gameSelectGroup;
 	@FXML private ToggleGroup playOptionGroup;
@@ -43,19 +37,17 @@ public class GameSelectMenuController extends ListeningWindowController {
 	@FXML private Button logoutButton;
 	@FXML private Pane logoutPane;
 
-	private MatchManager.GameType selectedGame; // TODO: use GameType enum
+	private MatchManager.GameType selectedGame;
 
 	public GameSelectMenuController(Stage stage) {
 		super(stage, "game-select-menu.fxml");
-
-
 	}
 
 	@Override
 	protected void connect() {
-		profileButton = (Button) new ProfileButton(getStage(), Client.getUser()).load();
+		Button profileButton = (Button) new ProfileButton(getStage(), Client.getUser()).load();
 		profilePane.getChildren().add(profileButton);
-		logoutButton = (Button) new LogoutButton(getStage()).load();
+		Button logoutButton = (Button) new LogoutButton(getStage()).load();
 		logoutPane.getChildren().add(logoutButton);
 	}
 
@@ -63,12 +55,12 @@ public class GameSelectMenuController extends ListeningWindowController {
 	 * Logs the player out of the application and returns them to the login page.
 	 */
 	@FXML
-	protected void onLogOut() {
+	void onLogOut() {
 		switchWindow(new LogInController(getStage()));
 	}
 
 	@FXML
-	protected void onBack() {
+	void onBack() {
 		switchWindow(new MainMenuController(getStage()));
 	}
 
@@ -76,8 +68,10 @@ public class GameSelectMenuController extends ListeningWindowController {
 	 * Sends the player to the challenge player window to select a player to challenge
 	 */
 	@FXML
-	protected void onChallengePlayer() {
-		switchWindow(new ChallengePlayerController(getStage(), selectedGame));
+	void onChallengePlayer() {
+		if (selectedGame != null) {
+			switchWindow(new ChallengeController(getStage(), selectedGame));
+		}
 	}
 
 	/**
@@ -85,26 +79,24 @@ public class GameSelectMenuController extends ListeningWindowController {
 	 * and a request to join the queue
 	 */
 	@FXML
-	protected void onJoinQueue() {
-		if (selectedGame == null) {
-			return;
+	void onJoinQueue() {
+		if (selectedGame != null) {
+			switchWindow(new InQueueController(getStage(), selectedGame));
 		}
-//		Client.joinQueue(Client.getUser(), selectedGame);
-		switchWindow(new InQueueController(getStage(), selectedGame));
 	}
 
 	@FXML
-	protected void onSelectTicTacToe() {
+	void onSelectTicTacToe() {
 		selectedGame = MatchManager.GameType.TIC_TAC_TOE;
 	}
 
 	@FXML
-	protected void onSelectConnect4() {
+	void onSelectConnect4() {
 		selectedGame = MatchManager.GameType.CONNECT4;
 	}
 
 	@FXML
-	protected void onSelectChess() {
+	void onSelectChess() {
 		selectedGame = MatchManager.GameType.CHESS;
 	}
 }

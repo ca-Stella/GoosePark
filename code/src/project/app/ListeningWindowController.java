@@ -2,14 +2,15 @@ package project.app;
 
 import javafx.stage.Stage;
 import project.app.matchmaking.AcceptChallengeDialog;
+import project.app.matchmaking.ChallengeController;
 import project.app.matchmaking.ChallengePlayerController;
-import project.data.authentication.Database;
-import project.data.matchmaking.MatchManager;
 import project.net.Client;
 import project.net.Message;
 import project.net.MessageType;
 import project.net.Observer;
 
+import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Optional;
 
 /**
@@ -21,6 +22,8 @@ import java.util.Optional;
  * @author Fred Dilger
  */
 public abstract class ListeningWindowController extends AbstractController implements Observer {
+	private final ArrayList<AcceptChallengeDialog> challengeRequestDialogs = new ArrayList<>();
+
 	public ListeningWindowController(Stage stage, String fxmlPath) {
 		this(stage, fxmlPath, null);
 	}
@@ -58,13 +61,20 @@ public abstract class ListeningWindowController extends AbstractController imple
 				return;
 			}
 
-			AbstractDialog<Boolean> challengeRequestDialog = new AcceptChallengeDialog(getStage(),
+			AcceptChallengeDialog challengeRequest = new AcceptChallengeDialog(getStage(),
 					request.senderID(), request.gameType());
 
-			challengeRequestDialog.showAndWait().ifPresent(response -> {
+			challengeRequestDialogs.add(challengeRequest);
+
+			challengeRequest.showAndWait().ifPresent(response -> {
 				if (response) {
+					for (AcceptChallengeDialog fortnite : challengeRequestDialogs) {
+						fortnite.close();
+					}
+					challengeRequestDialogs.clear();
+
 					System.out.println("Challenge accepted");
-					ChallengePlayerController controller = new ChallengePlayerController(getStage(), request.gameType());
+					ChallengeController controller = new ChallengeController(getStage(), request.gameType());
 					switchWindow(controller);
 					controller.waitingForResponse();
 					Client.requestMatch(request);
@@ -72,6 +82,16 @@ public abstract class ListeningWindowController extends AbstractController imple
 					System.out.println("Challenge rejected");
 				}
 			});
+		} else if (message.type == MessageType.CANCEL_CHALLENGE_REQUEST){
+			Client.ChallengeRequest challengeRequest = (Client.ChallengeRequest) message.data;
+
+			for (AcceptChallengeDialog request : challengeRequestDialogs){
+				if (request.getOpponentID().equals(challengeRequest.senderID())){
+					request.close();
+					challengeRequestDialogs.remove(request);
+					break;
+				}
+			}
 		}
 	}
 }

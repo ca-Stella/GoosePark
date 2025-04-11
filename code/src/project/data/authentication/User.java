@@ -60,6 +60,7 @@ public class User implements Serializable {
      */
     public void logOut(){
         this.isLoggedin = false;
+        Database.updateUserInfoDB(this);//Updates the user's login status in the DB after they log out
     }
 
     //--------CLASS SETTERS-------
@@ -372,7 +373,7 @@ public class User implements Serializable {
     /**
      * Determines if the User object is equal to another User object
      *
-     * @param  otherUser The other User object that will be compared with this one
+     * @param  obj The other User object that will be compared with this one
      * @return True if both objects are equal (their userID are the same), false otherwise
      * @author Jason Duong
      */

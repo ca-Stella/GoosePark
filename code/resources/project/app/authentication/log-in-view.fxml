@@ -32,7 +32,7 @@
                                     </image>
                                  </ImageView>
                               </graphic></Button>
-                           <Label fx:id="gameName" prefHeight="208.0" prefWidth="475.0" text="GOOSE PARK">
+                           <Label fx:id="gameTitleName" prefHeight="208.0" prefWidth="475.0" text="GOOSE PARK">
                               <font>
                                  <Font name="Doctor Soos Bold" size="96.0" />
                               </font>
@@ -42,7 +42,7 @@
                            </Label>
                         </children>
                      </HBox>
-                     <VBox maxWidth="600.0" minHeight="192.0" minWidth="384.0" prefWidth="384.0" spacing="16.0">
+                     <VBox maxWidth="600.0" minHeight="192.0" minWidth="384.0" prefWidth="384.0" spacing="8.0">
                         <children>
                            <VBox alignment="TOP_CENTER" spacing="8.0">
                               <children>

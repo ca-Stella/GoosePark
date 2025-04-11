@@ -6,6 +6,7 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.stage.Stage;
 import project.app.AbstractDialog;
+import project.app.authentication.ForgotPasswordController;
 import project.data.authentication.ProfileAvatar;
 import project.data.authentication.User;
 import project.data.authentication.UserInformationManager;
@@ -37,7 +38,7 @@ public class EditProfileController extends AbstractDialog<Boolean> {
 	}
 
 	@FXML
-	private void onSelectAvatar() {
+	void onSelectAvatar() {
 		SelectAvatarController dialog = new SelectAvatarController(getStage());
 		dialog.showAndWait().ifPresent(this::setAvatarImage);
 	}
@@ -48,19 +49,20 @@ public class EditProfileController extends AbstractDialog<Boolean> {
 	}
 
 	@FXML
-	private void onResetPassword() {
-		// TODO: reset password
+	void onResetPassword() {
+		switchWindow(new ForgotPasswordController(getStage()));
+		close();
 	}
 
 	@FXML
-	private void onSave() {
+	void onSave() {
 		boolean fieldsModified = false;
 		try {
-			if (! user.getEmail().equals(emailField.getText())) {
+			if (!user.getEmail().equals(emailField.getText())) {
 				fieldsModified = true;
 				UserInformationManager.changeEmail(user, emailField.getText());
 			}
-			if (! user.getUsername().equals(usernameField.getText())) {
+			if (!user.getUsername().equals(usernameField.getText())) {
 				fieldsModified = true;
 				UserInformationManager.changeUsername(user, usernameField.getText());
 			}
@@ -77,7 +79,7 @@ public class EditProfileController extends AbstractDialog<Boolean> {
 	}
 
 	@FXML
-	private void onReset() {
+	void onReset() {
 		usernameField.setText(initUsername);
 		emailField.setText(initEmail);
 		avatarImage.setImage(initAvatar.getImage());
@@ -88,7 +90,7 @@ public class EditProfileController extends AbstractDialog<Boolean> {
 	}
 
 	@FXML
-	private void onCancel() {
+	void onCancel() {
 		close();
 	}
 }

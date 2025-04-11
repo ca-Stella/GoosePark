@@ -4,7 +4,6 @@
 <?import javafx.scene.Scene?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
@@ -68,7 +67,7 @@
                                                         </Button>
                                              <Button maxHeight="56.0" maxWidth="128.0" minHeight="56.0" minWidth="128.0" mnemonicParsing="false" onAction="#onCancel" prefHeight="56.0" prefWidth="128.0" styleClass="dialog-buttons" text="CANCEL">
                                                 <font>
-                                                   <Font name="Doctor Soos Bold" size="24.0" />
+                                                    <Font name="Doctor Soos Bold" size="20.0" />
                                                 </font>
                                              </Button>
                                           </children>
@@ -78,38 +77,6 @@
                                        <Insets />
                                     </StackPane.margin>
                                               </VBox>
-                                 <VBox fx:id="codeVBox" alignment="TOP_CENTER" layoutX="10.0" layoutY="10.0" maxHeight="204.0" prefHeight="204.0" prefWidth="583.0" spacing="32.0" visible="false">
-                                    <children>
-                                       <HBox alignment="CENTER_RIGHT" maxWidth="457.0" minWidth="384.0" prefHeight="48.0" prefWidth="457.0" spacing="20.0">
-                                          <children>
-                                             <Label styleClass="loginLabels" text="ENTER CODE">
-                                                <font>
-                                                   <Font name="Doctor Soos Bold" size="26.0" />
-                                                </font>
-                                             </Label>
-                                                              <PasswordField fx:id="codeField" maxHeight="56.0" maxWidth="256.0" minHeight="56.0" minWidth="256.0" prefHeight="56.0" prefWidth="256.0" promptText="password" styleClass="loginFields">
-                                                                  <font>
-                                                                      <Font name="Doctor Soos Bold" size="25.0" />
-                                                                  </font>
-                                                              </PasswordField>
-                                          </children>
-                                       </HBox>
-                                       <HBox alignment="CENTER" spacing="32.0">
-                                          <children>
-                                             <Button alignment="CENTER" maxHeight="56.0" maxWidth="320.0" minHeight="56.0" minWidth="180.0" mnemonicParsing="false" onAction="#onVerifyCode" prefHeight="56.0" prefWidth="294.0" styleClass="important-buttons" text="VERIFY CODE">
-                                                <font>
-                                                   <Font name="Doctor Soos Bold" size="24.0" />
-                                                </font>
-                                             </Button>
-                                             <Button maxHeight="56.0" maxWidth="128.0" minHeight="56.0" minWidth="128.0" mnemonicParsing="false" onAction="#onCancel" prefHeight="56.0" prefWidth="128.0" styleClass="dialog-buttons" text="CANCEL">
-                                                <font>
-                                                   <Font name="Doctor Soos Bold" size="24.0" />
-                                                </font>
-                                             </Button>
-                                          </children>
-                                       </HBox>
-                                    </children>
-                                 </VBox>
                               </children>
                            </StackPane>
                                 </children>

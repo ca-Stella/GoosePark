@@ -3,6 +3,7 @@ package project.app.profile;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.image.ImageView;
+import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import project.app.AbstractController;
 import project.data.authentication.User;
@@ -24,6 +25,7 @@ public class ProfileButton extends AbstractController {
 			return;
 		} else {
 			profileButton.setText(user.getUsername());
+			profileButton.setFont(Font.font("Doctor Soos Bold", 36));
 		}
 		profileButton.setText(user.getUsername());
 		if (user.getCurrentAvatar() != null) {
@@ -32,10 +34,11 @@ public class ProfileButton extends AbstractController {
 	}
 
 	@Deprecated
-	public void start() {}
+	public void start() {
+	}
 
 	@FXML
-	private void onViewProfile() {
+	void onViewProfile() {
 		switchWindow(new ProfileController(getStage(), user));
 	}
 

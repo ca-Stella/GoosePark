@@ -8,6 +8,7 @@ import javafx.scene.layout.FlowPane;
 import javafx.stage.Stage;
 import project.app.AbstractDialog;
 import project.data.authentication.ProfileAvatar;
+import project.data.authentication.User;
 import project.net.Client;
 
 public class SelectAvatarController extends AbstractDialog<ProfileAvatar> {
@@ -31,6 +32,7 @@ public class SelectAvatarController extends AbstractDialog<ProfileAvatar> {
 			imageView.setFitHeight(100);
 			imageView.setPreserveRatio(true);
 			toggleButton.setGraphic(imageView);
+			toggleButton.getStyleClass().add("avatarSelectButton");
 			toggleButton.setOnAction(e -> selectedAvatar = avatar);
 
 			// Add the ToggleButton to the ToggleGroup
@@ -43,7 +45,7 @@ public class SelectAvatarController extends AbstractDialog<ProfileAvatar> {
 
 
 	@FXML
-	private void onSave() {
+	void onSave() {
 		if (Client.getUser().getCurrentAvatar() == selectedAvatar) {
 			close();
 		} else {
@@ -52,7 +54,7 @@ public class SelectAvatarController extends AbstractDialog<ProfileAvatar> {
 	}
 
 	@FXML
-	private void onCancel() {
+	void onCancel() {
 		close();
 	}
 }
