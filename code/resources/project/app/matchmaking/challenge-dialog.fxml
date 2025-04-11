@@ -25,7 +25,7 @@
                      <children>
                         <Label fx:id="challengerName" alignment="CENTER" maxWidth="1.7976931348623157E308" text="(Name)" textAlignment="CENTER">
                            <font>
-                              <Font name="Doctor Soos Bold" size="20.0" />
+                              <Font name="Doctor Soos Bold" size="22.0" />
                            </font>
                            <VBox.margin>
                               <Insets />
@@ -33,7 +33,7 @@
                         </Label>
                         <Label alignment="CENTER" contentDisplay="RIGHT" maxWidth="1.7976931348623157E308" text="is Challenging you to" textAlignment="CENTER">
                            <font>
-                              <Font name="Doctor Soos Bold" size="20.0" />
+                              <Font name="Doctor Soos Bold" size="22.0" />
                            </font>
                            <VBox.margin>
                               <Insets />
@@ -41,18 +41,24 @@
                         </Label>
                         <Label fx:id="gameName" alignment="CENTER" contentDisplay="RIGHT" maxWidth="1.7976931348623157E308" text="(Game)" textAlignment="CENTER" textFill="#ec2f2f">
                            <font>
-                              <Font name="Doctor Soos Bold" size="20.0" />
+                              <Font name="Doctor Soos Bold" size="22.0" />
                            </font>
                         </Label>
                      </children>
                      <padding>
-                        <Insets bottom="2.0" top="2.0" />
+                        <Insets bottom="2.0" />
                      </padding>
                   </VBox>
-                  <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="8.0">
+                  <HBox alignment="CENTER" prefHeight="72.0" prefWidth="200.0" spacing="30.0">
                      <children>
-                        <Button minHeight="52.0" minWidth="52.0" mnemonicParsing="false" onAction="#onAccept" text="OK" />
-                        <Button minHeight="52.0" minWidth="52.0" mnemonicParsing="false" onAction="#onDeny" text="NO" />
+                        <Button alignment="CENTER" minHeight="48.0" minWidth="80.0" mnemonicParsing="false" onAction="#onAccept" prefWidth="80.0" styleClass="important-buttons" text="ACCEPT">
+                           <font>
+                              <Font name="Doctor Soos Bold" size="18.0" />
+                           </font></Button>
+                        <Button alignment="CENTER" minHeight="48.0" minWidth="80.0" mnemonicParsing="false" onAction="#onDeny" prefWidth="80.0" styleClass="dialog-buttons" text="REJECT">
+                           <font>
+                              <Font name="Doctor Soos Bold" size="18.0" />
+                           </font></Button>
                      </children>
                   </HBox>
                </children>

@@ -4,6 +4,8 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.stage.Stage;
 import project.app.AbstractController;
+import project.data.authentication.LogInUser;
+import project.net.Client;
 
 public class LogoutButton extends AbstractController {
     @FXML private Button logoutButton;
@@ -13,9 +15,7 @@ public class LogoutButton extends AbstractController {
     }
 
     @Override
-    protected void connect() {
-
-    }
+    protected void connect() {}
 
     @Deprecated
     public void start() {}
@@ -24,9 +24,9 @@ public class LogoutButton extends AbstractController {
      * Logs the player out of the application and returns them to the login page.
      */
     @FXML
-    private void onLogout() {
-        // TODO: log the player out
-        // TODO: set the player status to offline
+    void onLogout() {
+        Client.logoutUser();
+        Client.getUser().logOut();
 
         switchWindow(new LogInController(getStage()));
     }

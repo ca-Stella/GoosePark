@@ -21,12 +21,14 @@ public class AcceptChallengeDialog extends AbstractDialog<Boolean> {
     @FXML private Label gameName;
     private final MatchManager.GameType game;
     private final User opponent;
+    private final String opponentId;
 
 
     public AcceptChallengeDialog(Stage stage, String opponentID, MatchManager.GameType game) {
         super(stage, "challenge-dialog.fxml");
         this.game = game;
-        this.opponent = Database.readUserFromDBWithUID(opponentID);
+        this.opponentId = opponentID;
+        this.opponent = opponentID == null ? null : Database.readUserFromDBWithUID(opponentID);
     }
 
     @Override
@@ -48,12 +50,16 @@ public class AcceptChallengeDialog extends AbstractDialog<Boolean> {
     }
 
     @FXML
-    private void onAccept() {
+    void onAccept() {
         closeAndReturn(Boolean.TRUE);
     }
 
     @FXML
-    private void onDeny() {
+    void onDeny() {
         closeAndReturn(Boolean.FALSE);
+    }
+
+    public String getOpponentID() {
+        return opponentId;
     }
 }

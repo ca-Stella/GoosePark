@@ -30,7 +30,7 @@
                                     <Image url="@../../../assets/bent_neck_goose_cropped.png" />
                                  </image>
                               </ImageView>
-                              <Button mnemonicParsing="false" onAction="#onSelectAvatar" styleClass="important-buttons" text="SELECT AVATAR">
+                              <Button alignment="CENTER" minHeight="38.0" minWidth="162.0" mnemonicParsing="false" onAction="#onSelectAvatar" prefWidth="162.0" styleClass="important-buttons" text="SELECT AVATAR">
                                  <font>
                                     <Font name="Doctor Soos Bold" size="18.0" />
                                  </font></Button>
@@ -71,7 +71,7 @@
                                  <font>
                                     <Font name="Doctor Soos Bold" size="18.0" />
                                  </font></TextField>
-                              <Button contentDisplay="TOP" mnemonicParsing="false" onAction="#onResetPassword" prefHeight="26.0" prefWidth="270.0" styleClass="important-buttons" text="Reset Password" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.hgrow="ALWAYS" GridPane.rowIndex="4" GridPane.vgrow="NEVER">
+                              <Button alignment="CENTER" contentDisplay="TOP" minHeight="38.0" minWidth="200.0" mnemonicParsing="false" onAction="#onResetPassword" prefHeight="26.0" prefWidth="270.0" styleClass="important-buttons" text="Reset Password" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.hgrow="ALWAYS" GridPane.rowIndex="4" GridPane.vgrow="NEVER">
                                  <font>
                                     <Font name="Doctor Soos Bold" size="18.0" />
                                  </font></Button>
@@ -96,15 +96,15 @@
                   <Insets bottom="4.0" left="16.0" right="16.0" top="4.0" />
                </padding>
                <children>
-                  <Button alignment="CENTER_RIGHT" cancelButton="true" mnemonicParsing="false" onAction="#onCancel" styleClass="dialog-buttons" text="Cancel">
+                  <Button alignment="CENTER" cancelButton="true" minHeight="38.0" minWidth="70.0" mnemonicParsing="false" onAction="#onCancel" styleClass="dialog-buttons" text="Cancel" textAlignment="CENTER">
                      <font>
                         <Font name="Doctor Soos Bold" size="18.0" />
                      </font></Button>
-                  <Button alignment="CENTER_RIGHT" mnemonicParsing="false" onAction="#onReset" styleClass="dialog-buttons" text="Reset">
+                  <Button alignment="CENTER" minHeight="38.0" minWidth="70.0" mnemonicParsing="false" onAction="#onReset" styleClass="dialog-buttons" text="Reset" textAlignment="CENTER">
                      <font>
                         <Font name="Doctor Soos Bold" size="18.0" />
                      </font></Button>
-                  <Button alignment="CENTER_RIGHT" defaultButton="true" mnemonicParsing="false" onAction="#onSave" styleClass="dialog-buttons" text="Save">
+                  <Button alignment="CENTER" defaultButton="true" minHeight="38.0" minWidth="70.0" mnemonicParsing="false" onAction="#onSave" styleClass="important-buttons" text="Save" textAlignment="CENTER">
                      <font>
                         <Font name="Doctor Soos Bold" size="18.0" />
                      </font></Button>

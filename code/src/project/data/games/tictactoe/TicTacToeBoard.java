@@ -7,8 +7,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import project.data.games.tictactoe.PieceType;
-
 /**
  * TicTacToeMiniBoard
  *
@@ -97,13 +95,11 @@ public class TicTacToeBoard extends AbstractBoard {
         validMiniBoards.addAll(positions);
     }
 
-    // TODO if board at position is full, then let every board that is not full be valid
-    // TODO if board at position is not full, compute the valid position (ID) that the next player can play in
     /**
      * This method is used to get the list of all valid mini boards at any time.
      * @return returns an arraylist of positions of the mini boards which are not full.
      */
-    public ArrayList<Position> makeValidMini(){
+    public ArrayList<Position> GetAllEmptyMini(){
         ArrayList<Position> valid = new ArrayList<>();
         for (int i = 0; i < 9; i++) {
             Position pos = Position.indToPos(i);
@@ -128,37 +124,35 @@ public class TicTacToeBoard extends AbstractBoard {
 
 
     /**
-     * This method is used to check for the win in big board.
-     * @return the piece that won on the big board, null if no piece has won yet.
+     * This method is used to check for win for a specific pieceType.
+     * @param checking is the pieceType that we are checking for win.
+     * @return true if the given pieceType won, else returns false.
      */
-    public PieceType checkWin(){
+    public boolean checkWin(PieceType checking){
         //This for loop checks for all the rows and columns for win
         for (int i = 0; i < 3; i++) {
-            if (board.get(i).get(0).getWinner() == board.get(i).get(1).getWinner() && board.get(i).get(1).getWinner() == board.get(i).get(2).getWinner()) {
-                if (board.get(i).get(0).getWinner() != null) {
-                    return board.get(i).get(0).getWinner();
-                }
+            if (board.get(i).get(0).getWinner() == checking
+                    && board.get(i).get(1).getWinner() == checking
+                    && board.get(i).get(2).getWinner() == checking) {
+                return true;
             }
-            if (board.get(0).get(i).getWinner() == board.get(1).get(i).getWinner() && board.get(1).get(i).getWinner() == board.get(2).get(i).getWinner()) {
-                if (board.get(0).get(i).getWinner()!= null) {
-                    return board.get(0).get(i).getWinner();
-                }
+            if (board.get(0).get(i).getWinner() == checking
+                    && board.get(1).get(i).getWinner() == checking
+                    && board.get(2).get(i).getWinner() == checking) {
+                return true;
             }
         }
 
         //This checks win for the diagonals
-        if (board.get(0).get(0).getWinner() == board.get(1).get(1).getWinner() && board.get(1).get(1).getWinner() == board.get(2).get(2).getWinner()) {
-            if (board.get(1).get(1).getWinner() != null) {
-                return board.get(1).get(1).getWinner();
-            }
+        if (board.get(0).get(0).getWinner() == checking
+                && board.get(1).get(1).getWinner() == checking
+                && board.get(2).get(2).getWinner() == checking) {
+            return true;
         }
-        else if (board.get(2).get(0).getWinner() == board.get(1).get(1).getWinner() && board.get(1).get(1).getWinner() == board.get(0).get(2).getWinner()){
-            if (board.get(1).get(1).getWinner() != null) {
-                return board.get(1).get(1).getWinner();
-            }
-        }
+        return board.get(2).get(0).getWinner() == checking
+                && board.get(1).get(1).getWinner() == checking
+                && board.get(0).get(2).getWinner() == checking;
         //If there are no wins for both the pieceType, returns null
-        return null;
     }
 
 
@@ -187,6 +181,21 @@ public class TicTacToeBoard extends AbstractBoard {
             }
         }
         return null;
+    }
+
+    /**
+     * This method is used to check if the board is full or not.
+     * @return returns true if the board is full, else returns false.
+     */
+    protected boolean isFull(){
+        for (int i = 0; i < 3; i++) {                       //iterates through all the rows
+            for (int j = 0; j < 3; j++) {                   //iterates through all the columns
+                if (!board.get(i).get(j).getIsFull()){      //if the mini board at that position is not full
+                    return false;                           //returns false
+                }
+            }
+        }
+        return true;        //else returns true as all the boards are full
     }
 
     @Override

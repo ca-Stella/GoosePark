@@ -63,11 +63,16 @@
 
 /* Error messages */
 #message-red {
-    -fx-text-fill: red;
+    -fx-text-fill: #a41c1c;
+    -fx-font-family: "Doctor Soos Bold";
 }
 #message-green {
-    -fx-text-fill: green;
+    -fx-text-fill: #007a00;
+    -fx-font-family: "Doctor Soos Bold";
+
 }
 #message-purple {
-    -fx-text-fill: purple;
+    -fx-text-fill: #800080;
+    -fx-font-family: "Doctor Soos Bold";
+
 }
