@@ -253,9 +253,9 @@ public class Connect4Controller extends AbstractGameController {
     public void spinButtonPressed(){
         selectedChip = ChipType.NONE;
         int gravity =(int) (Math.random() * 4);
-        game.getBoard().setGravity(Direction.LEFT/*Direction.values()[gravity]*/);
+        game.getBoard().setGravity(Direction.values()[gravity]);
         game.getBoard().packLastMove(Action.GRAVITY_CHANGE,0,0);
-        game.getBoard().applyGravityRotation(Direction.LEFT/*Direction.values()[gravity]*/,()->chekEndGame(false));
+        game.getBoard().applyGravityRotation(Direction.values()[gravity],()->chekEndGame(false));
         //send packed move to server
         Client.sendMove(game.getBoard().packedMove());
         setUI(false);
