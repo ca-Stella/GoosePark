@@ -1,4 +1,4 @@
-package project.data.chess;
+package project.data.games.chess;
 
 
 import io.grpc.xds.shaded.io.envoyproxy.envoy.admin.v3.EcdsConfigDump;

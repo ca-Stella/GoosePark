@@ -1,4 +1,4 @@
-package project.data.chess;
+package project.data.games.chess;
 
 
 import javafx.application.Platform;
