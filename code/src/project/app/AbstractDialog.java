@@ -10,7 +10,7 @@ import javafx.stage.Stage;
 import java.io.IOException;
 import java.util.Optional;
 
-public class AbstractDialog<ReturnType> extends AbstractController {
+public abstract class AbstractDialog<ReturnType> extends AbstractController {
 	private final Stage dialogStage;
 	private ReturnType input = null;
 
@@ -20,9 +20,7 @@ public class AbstractDialog<ReturnType> extends AbstractController {
 	}
 
 	@Override
-	protected void connect() throws IOException {
-
-	}
+	protected void connect() throws IOException {}
 
 	public Optional<ReturnType> showAndWait() {
 		dialogStage.initModality(Modality.APPLICATION_MODAL);
