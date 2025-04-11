@@ -30,34 +30,18 @@ public class Connect4Board extends AbstractBoard {
     private final int ROWS = size;
     private final int COLS = size;
 
-    //TODO this is not being used so consider deleting
-    public Map<ChipType, Image> getPlayerChips() {
-        return playerChips;
-    }
 
     private final Map<ChipType,Image> playerChips = new HashMap<ChipType, Image>();
 
-    public Map<ChipType, Image> getOpponentChips() {
-        return opponentChips;
-    }
 
     private final Map<ChipType,Image> opponentChips = new HashMap<>();
 
-    //TODO this is not being used so consider deleting
-    public GridPane getGridPane() {
-        return gridPane;
-    }
 
     public void setGridPane(GridPane gridPane) {
         this.gridPane = gridPane;
     }
 
     private GridPane gridPane;
-
-    //TODO this is not being used so consider deleting
-    public ImageView getBoardImgView() {
-        return boardImgView;
-    }
 
     public void setBoardImgView(ImageView boardImgView) {
         this.boardImgView = boardImgView;
@@ -116,8 +100,6 @@ public class Connect4Board extends AbstractBoard {
         Image tile_img = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/project/app/games/connect_four/resources/tile_2.png")));
         //end img load
 
-//        this.gridPane = gp;
-//        this.boardImgView = iv;
         this.gravity_dir = Direction.DOWN;
         this.recent_action ="NONE";
         for (int i = 0; i < size ; i++) {
@@ -132,10 +114,7 @@ public class Connect4Board extends AbstractBoard {
 
 
     }
-    //TODO this is not being used so consider deleting
-    public ChipType getPlayer_chip() {
-        return player_chip;
-    }
+
 
     /***
      * Stores the coordinates of the on click event
@@ -146,6 +125,7 @@ public class Connect4Board extends AbstractBoard {
         this.clk_x = row;
         this.clk_y = col;
     }
+
 
     /***
      * transforms the connect4Board obj into a string
@@ -177,6 +157,7 @@ public class Connect4Board extends AbstractBoard {
         return sb.toString();
     }
 
+
     /**
      * This method returns the board with each tile being a boolean value from the player's perspective.
      * @return returns the board.
@@ -194,13 +175,14 @@ public class Connect4Board extends AbstractBoard {
                 else if (!tile.getPlayer()){
                     sb.append(" --FALSE- ");
                 }
-                else {sb.append(" --ERROR- ");}  //TODO this is not needed as .getPlayer() can only return null true false
+                else {sb.append(" --ERROR- ");}
             }
             sb.append("\n");
         }
 
         return sb.toString();
     }
+
 
     /**
      * This method returns the board but each tile is the visibility of the player.
@@ -220,6 +202,7 @@ public class Connect4Board extends AbstractBoard {
 
         return sb.toString();
     }
+
 
     /***
      * stores the latest move details. This is used to send the move to the server, and when we read from the server, we
@@ -247,6 +230,7 @@ public class Connect4Board extends AbstractBoard {
         System.out.println(recent_action);
     }
 
+
     /**
      * retrieves packedMove: which is the latest move done by player
      * @return latest move.
@@ -254,6 +238,7 @@ public class Connect4Board extends AbstractBoard {
     public String packedMove(){
         return this.recent_action;
     }
+
 
     /***
      * Interpretes different types of actions and triggers animations
@@ -295,6 +280,7 @@ public class Connect4Board extends AbstractBoard {
             }
         }
     }
+
 
     /***
      * Clumps all chips depending on gravity(UP, DOWN, RIGHT, LEFT).
@@ -376,10 +362,12 @@ public class Connect4Board extends AbstractBoard {
 
                         if(board[row][col].getChip() != ChipType.NONE &&board[row][col].getChip() != ChipType.GRAVITY){
                             //swap
-                            board[row][mrt].setChip(board[row][col].getChip(),board[row][col].getPlayer());
-                            board[row][col].setChip(ChipType.NONE,null);
+                            if (mrt != col) {
+                                board[row][mrt].setChip(board[row][col].getChip(),board[row][col].getPlayer());
+                                board[row][col].setChip(ChipType.NONE,null);
+                            }
+                            mrt--;
                         }
-                        mrt--;
                     }
 
                 }
@@ -407,6 +395,7 @@ public class Connect4Board extends AbstractBoard {
 
 
     }
+
 
     /***
      * after gravity is set it rotates the board so that the
@@ -454,11 +443,12 @@ public class Connect4Board extends AbstractBoard {
 
     }
 
+
     /***
      * This is a Back-End function which updates the chips of the board by an angle 90,180 or 270
      * @param angle
      */
-    private void rotateBoardClockwise(int angle) {
+    public void rotateBoardClockwise(int angle) {
 
             Connect4Tile[][] rotatedBoard = new Connect4Tile[size][size];
             // Initialize the rotated board with empty tiles
@@ -468,15 +458,11 @@ public class Connect4Board extends AbstractBoard {
                     rotatedBoard[row][col].setChip(ChipType.NONE, null); // Initialize with NONE
                 }
             }
-
-
-
             // Normalize the angle to be between 0 and 360
             angle = angle % 360;
             if (angle < 0) {
                 angle += 360;
             }
-
             // Determine the new positions based on the angle
             for (int row = 0; row < size; row++) {
                 for (int col = 0; col < size; col++) {
@@ -533,7 +519,6 @@ public class Connect4Board extends AbstractBoard {
 
                 }
             }
-
         //pull everything down end locations found!
         applyGravity(Direction.DOWN);
         //hide everything that will be animated
@@ -551,6 +536,7 @@ public class Connect4Board extends AbstractBoard {
     public String printBoard(){
         return this.toString() + "," + this.recent_action;
     }
+
 
     /**
      * Rotates the given ImageView by the specified angle with animation.
@@ -577,8 +563,9 @@ public class Connect4Board extends AbstractBoard {
         //start animation
         rotateTransition.play();
     }
-    private void animateGravityDown(Runnable function){
 
+
+    public void animateGravityDown(Runnable function){
         //Bottom up always
         for (int col = size-1; col >= 0; col--) {
             int found = 0;
@@ -617,18 +604,19 @@ public class Connect4Board extends AbstractBoard {
         function.run();
     }
 
+
     /***
      * Helper function to enable tiles, used in Gravity animations since tiles are invisible.
      * @param row
      * @param col
      */
-    private void enableVisibilityTile(int row, int col){
+    public void enableVisibilityTile(int row, int col){
         board[row][col].getStackPane().getChildren().get(1).setVisible(true);
     }
 
 
     /***
-     * variant that supports fcuntion call.
+     * variant that supports function call.
      * @param col
      * @param chipType
      * @param isPlayer
@@ -640,11 +628,7 @@ public class Connect4Board extends AbstractBoard {
         dropChipAnimation(-1,-1,row,col,chipType,isPlayer,false,isUnpack,function);
     }
 
-    //TODO this is not being used so consider deleting
-    public void dropChipAnimation(int col,ChipType chipType,Boolean isPlayer,boolean isUnpack){
-        int row = getDropRow(col);
-        dropChipAnimation(-1,-1,row,col,chipType,isPlayer,false,isUnpack,null);
-    }
+
     /***
      * drop chip animation for adding newchips to the board aka: animates from outside the board
      * @param end_row
@@ -655,16 +639,8 @@ public class Connect4Board extends AbstractBoard {
     public void dropChipAnimation(int end_row,int end_col, ChipType  chipType, Boolean isPlayer,Runnable function){
         dropChipAnimation(-1,-1,end_row,end_col,chipType,isPlayer,false,false,function);
     }
-    /***
-     * drop chip animation for adding newchips to the board aka: animates from outside the board
-     * @param end_row
-     * @param end_col
-     * @param chipType          //TODO this is not being used so consider deleting
-     * @param isPlayer
-     */
-    public void dropChipAnimation(int end_row,int end_col, ChipType  chipType, Boolean isPlayer){
-        dropChipAnimation(-1,-1,end_row,end_col,chipType,isPlayer,false,false,null);
-    }
+
+
     /***
      * Animate Chip from start to end location.
      * @param str_row   start row of chip.
@@ -675,7 +651,7 @@ public class Connect4Board extends AbstractBoard {
      * @param isPlayer  enables player resources, if false enables opponent resources.
      * @param isGravityAnimation used to disable pakcing of Actions.
      */
-    private void dropChipAnimation(int str_row,int str_col,int end_row,int end_col, ChipType  chipType, Boolean isPlayer,boolean isGravityAnimation, boolean isUnpack, Runnable onAnimationEnd) {
+    public void dropChipAnimation(int str_row, int str_col, int end_row, int end_col, ChipType chipType, Boolean isPlayer, boolean isGravityAnimation, boolean isUnpack, Runnable onAnimationEnd) {
         ImageView fallingChip;
         if(isPlayer == null){
             return;
@@ -813,6 +789,8 @@ public class Connect4Board extends AbstractBoard {
     public int getDropRow(int col) {
        return getDropRow(-1,col);
     }
+
+
     /**
      * Gets the row index where a chip can be dropped in the specified column.
      * Takes into account gravity chips. If a gravity chip exists in the column,
@@ -822,7 +800,6 @@ public class Connect4Board extends AbstractBoard {
      * @param col the column index to check
      * @return the row index where the chip can be placed, or -1 if the column is full
      */
-    //TODO: UPDATE UNDO CHANGES HERE
     public int getDropRow(int starting_row,int col) {
         int topmostGravity = -1;
 
@@ -835,7 +812,6 @@ public class Connect4Board extends AbstractBoard {
                 topmostGravity = row;
             }
         }
-
         // at least one grav chip in column
         if ((topmostGravity != -1 ) && (starting_row < topmostGravity)) {
             for (int above = topmostGravity - 1; above >= 0; above--) {
@@ -846,7 +822,6 @@ public class Connect4Board extends AbstractBoard {
             // nothing above the gravity chip is empty
             return -1;
         }
-
         // No gravity chips found — fall to lowest open spot
         for (int row = ROWS - 1; row >= 0; row--) {
             ChipType chip = board[row][col].getChip();
@@ -858,22 +833,22 @@ public class Connect4Board extends AbstractBoard {
         return -1;
     }
 
-    private int findHighestGravityChip(int col) {
-        int topmostGravity = -1;
 
-        //find the highest gravity chip in the column
-        for (int row = ROWS - 1; row >= 0; row--) {
-            ChipType chip = board[row][col].getChip();
-
-            if (chip == ChipType.GRAVITY) {
-                //get highest most grav chip
-                topmostGravity = row;
-            }
-        }
-        return topmostGravity;
-    }
-
-    public int getDropRowGravity(int starting_row,int col,boolean ignoreInvisible) {
+    /**
+     * Determines the row index where a chip should land when dropped in a column,
+     * considering gravity chip barriers and optionally ignoring tile visibility.
+     * If a gravity chip exists in the column and the chip is falling from above it,
+     * this method returns the first available row above the topmost gravity chip that is:
+     * - empty (ChipType.NONE or ChipType.HOLLOW), or invisible
+     * If no gravity chip is present or the chip is falling below the gravity chip,
+     * the method finds the lowest valid drop position in the column.
+     *
+     * @param starting_row      the row the chip is falling from (used to determine if it's above gravity chip)
+     * @param col               the column index to check
+     * @param ignoreInvisible   if true, considers invisible chips as available slots
+     * @return the row index to drop the chip into, or -1 if no valid row is available
+     */
+    public int getDropRowGravity(int starting_row, int col, boolean ignoreInvisible) {
         int topmostGravity = -1;
 
         //find the highest gravity chip in the column
@@ -986,12 +961,17 @@ public class Connect4Board extends AbstractBoard {
         this.gravity_dir = dir;
     }
 
+    public Direction getGravity(){
+        return this.gravity_dir;
+    }
+
     public int getBoardSize(){
         return this.size;
     }
     public Connect4Tile[][] getBoard(){
         return this.board;
     }
+
     public String getAction(){return this.recent_action;}
     /***
      * Helper function for setTile();
@@ -1020,7 +1000,6 @@ public class Connect4Board extends AbstractBoard {
      * (,,>ヮ<,,)!
      * ♡⸜(˶˃ ᵕ ˂˶)⸝♡
      */
-
 
     /**
      * Applies vertical gravity to a specific column, causing all non-empty,
@@ -1105,6 +1084,7 @@ public class Connect4Board extends AbstractBoard {
             }
         }
     }
+
 
     /**
      * Triggers a special effect when a special chip is placed.
