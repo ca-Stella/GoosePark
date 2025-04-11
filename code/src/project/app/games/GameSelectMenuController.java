@@ -30,13 +30,6 @@ import project.net.Client;
  */
 public class GameSelectMenuController extends ListeningWindowController {
 	@FXML private Pane profilePane;
-	@FXML private Button logOutButton;
-	@FXML private Button profileButton;
-	@FXML private Button challengePlayerButton;
-	@FXML private Button joinQueueButton;
-	@FXML private Button ticTacToeButton;
-	@FXML private Button chessButton;
-	@FXML private Button connect4Button;
 	@FXML private Label usernameLabel;
 	@FXML private ToggleGroup gameSelectGroup;
 	@FXML private ToggleGroup playOptionGroup;
@@ -52,9 +45,9 @@ public class GameSelectMenuController extends ListeningWindowController {
 
 	@Override
 	protected void connect() {
-		profileButton = (Button) new ProfileButton(getStage(), Client.getUser()).load();
+		Button profileButton = (Button) new ProfileButton(getStage(), Client.getUser()).load();
 		profilePane.getChildren().add(profileButton);
-		logoutButton = (Button) new LogoutButton(getStage()).load();
+		Button logoutButton = (Button) new LogoutButton(getStage()).load();
 		logoutPane.getChildren().add(logoutButton);
 	}
 
@@ -87,10 +80,9 @@ public class GameSelectMenuController extends ListeningWindowController {
 	 */
 	@FXML
 	void onJoinQueue() {
-		if (selectedGame == null) {
-			return;
+		if (selectedGame != null) {
+			switchWindow(new InQueueController(getStage(), selectedGame));
 		}
-		switchWindow(new InQueueController(getStage(), selectedGame));
 	}
 
 	@FXML
