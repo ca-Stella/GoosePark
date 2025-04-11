@@ -1,55 +1,251 @@
 package project.app.leaderboard;
 
+import javafx.application.Platform;
+import javafx.stage.Stage;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.testfx.framework.junit5.ApplicationTest;
+import org.testfx.util.WaitForAsyncUtils;
+import project.app.AbstractController;
+import project.app.MainMenuController;
+import project.app.games.GameOverController;
+import project.data.authentication.*;
+import project.net.Client;
+import project.net.Message;
+import project.net.MessageType;
+import project.net.Server;
+
+import java.io.File;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.net.ServerSocket;
+import java.net.Socket;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicReference;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 class LeaderboardControllerTest extends ApplicationTest {
+	LeaderboardController controller;
+	Stage stage;
+	public static Thread serverThread;
+	public static User user1;
 
-	@Test
-	void refreshTable() {
+	@AfterAll
+	static void tearDown() {
+		try {
+			Server.stopServer(); // cleanly stop server
+
+			// Connect dummy socket to unblock `accept()`
+			try (Socket dummy = new Socket("127.0.0.1", Server.getServerPort())) {
+				// just triggers `accept()` to exit
+			} catch (IOException ignored) {}
+
+			serverThread.join(3000);
+			System.out.println("Server shutdown complete.");
+		} catch (Exception e) {}
+	}
+
+	@BeforeEach
+	void setUp() throws InterruptedException {
+		WaitForAsyncUtils.waitForFxEvents();
+		CountDownLatch latch = new CountDownLatch(1);
+
+		Platform.runLater(() -> {
+			stage = new Stage();
+			controller = new LeaderboardController(stage);
+			controller.start();
+			latch.countDown();
+		});
+
+		latch.await();
 	}
 
 	@Test
-	void onFriendsPressed() {
+	void connect() throws InterruptedException {
+		CountDownLatch latch = new CountDownLatch(1);
+
+		AtomicReference<Object> node = new AtomicReference<>();
+
+		Platform.runLater(() -> {
+			node.set(new LeaderboardController(stage).load());
+			latch.countDown();
+		});
+
+		assertTrue(latch.await(5, TimeUnit.SECONDS));
+		assertNotNull(node);
 	}
 
 	@Test
-	void onGlobalPressed() {
+	void refreshTable() throws InterruptedException {
+		CountDownLatch latch = new CountDownLatch(1);
+
+		Platform.runLater(() -> {
+			controller.refreshTable();
+			latch.countDown();
+		});
+
+		assertTrue(latch.await(5, TimeUnit.SECONDS));
 	}
 
 	@Test
-	void onAllGamesPressed() {
+	void onFriendsPressed() throws InterruptedException {
+		// connect to server
+		serverThread = new Thread(() -> Server.main(new String[0]));
+		serverThread.start();
+		while (!Client.connectToServer("127.0.0.1", Server.getServerPort())){
+
+		}
+		user1 = Database.readUserFromDBWithEmail("abc123@abc.ca");
+		if (user1 == null) {
+			user1 = RegisterUser.registerAccount("Test123", "abc123@abc.ca", "123456!"); // i changed the user name to be of length greater than 6 because the code wont work
+		}
+		LogInUser.login("abc123@abc.ca", "123456!");
+
+		CountDownLatch latch = new CountDownLatch(1);
+
+		Platform.runLater(() -> {
+			controller.onFriendsPressed();
+			latch.countDown();
+		});
+
+		assertTrue(latch.await(5, TimeUnit.SECONDS));
 	}
 
 	@Test
-	void onC4Pressed() {
+	void onGlobalPressed() throws InterruptedException {
+		CountDownLatch latch = new CountDownLatch(1);
+
+		Platform.runLater(() -> {
+			controller.onGlobalPressed();
+			latch.countDown();
+		});
+
+		assertTrue(latch.await(5, TimeUnit.SECONDS));
 	}
 
 	@Test
-	void onChessPressed() {
+	void onAllGamesPressed() throws InterruptedException {
+		CountDownLatch latch = new CountDownLatch(1);
+
+		Platform.runLater(() -> {
+			controller.onAllGamesPressed();
+			latch.countDown();
+		});
+
+		assertTrue(latch.await(5, TimeUnit.SECONDS));
 	}
 
 	@Test
-	void onTTTPressed() {
+	void onC4Pressed() throws InterruptedException {
+		CountDownLatch latch = new CountDownLatch(1);
+
+		Platform.runLater(() -> {
+			controller.onC4Pressed();
+			latch.countDown();
+		});
+
+		assertTrue(latch.await(5, TimeUnit.SECONDS));
 	}
 
 	@Test
-	void onEloPressed() {
+	void onChessPressed() throws InterruptedException {
+		CountDownLatch latch = new CountDownLatch(1);
+
+		Platform.runLater(() -> {
+			controller.onChessPressed();
+			latch.countDown();
+		});
+
+		assertTrue(latch.await(5, TimeUnit.SECONDS));
 	}
 
 	@Test
-	void onWinPressed() {
+	void onTTTPressed() throws InterruptedException {
+		CountDownLatch latch = new CountDownLatch(1);
+
+		Platform.runLater(() -> {
+			controller.onTTTPressed();
+			latch.countDown();
+		});
+
+		assertTrue(latch.await(5, TimeUnit.SECONDS));
 	}
 
 	@Test
-	void onWinRatePressed() {
+	void onEloPressed() throws InterruptedException {
+		CountDownLatch latch = new CountDownLatch(1);
+
+		Platform.runLater(() -> {
+			controller.onEloPressed();
+			latch.countDown();
+		});
+
+		assertTrue(latch.await(5, TimeUnit.SECONDS));
 	}
 
 	@Test
-	void onSortPressed() {
+	void onWinPressed() throws InterruptedException {
+		CountDownLatch latch = new CountDownLatch(1);
+
+		Platform.runLater(() -> {
+			controller.onWinPressed();
+			latch.countDown();
+		});
+
+		assertTrue(latch.await(5, TimeUnit.SECONDS));
 	}
 
 	@Test
-	void onBackButton() {
+	void onWinRatePressed() throws InterruptedException {
+		CountDownLatch latch = new CountDownLatch(1);
+
+		Platform.runLater(() -> {
+			controller.onWinRatePressed();
+			latch.countDown();
+		});
+
+		assertTrue(latch.await(5, TimeUnit.SECONDS));
+	}
+
+	@Test
+	void onSortPressed() throws InterruptedException {
+		CountDownLatch latch = new CountDownLatch(1);
+
+		Platform.runLater(() -> {
+			controller.onSortPressed();
+			controller.onSortPressed();
+			latch.countDown();
+		});
+
+		assertTrue(latch.await(5, TimeUnit.SECONDS));
+	}
+
+	@Test
+	void onBackButton() throws InterruptedException {
+		AtomicReference<AbstractController> actualController = new AtomicReference<>();
+		assertNotNull(stage.getScene());
+		actualController.set((AbstractController) stage.getScene().getUserData());
+		assertInstanceOf(LeaderboardController.class, actualController.get());
+		assertEquals(controller, actualController.get());
+
+		CountDownLatch latch = new CountDownLatch(1);
+
+		Platform.runLater(() -> {
+			controller.onBackButton();
+			actualController.set((AbstractController) stage.getScene().getUserData());
+			latch.countDown();
+		});
+
+		// Wait up to 5 seconds for Platform.runLater to complete
+		assertTrue(latch.await(5, TimeUnit.SECONDS));
+
+		assertInstanceOf(MainMenuController.class, actualController.get());
+		assertNotEquals(controller, actualController.get());
 	}
 }
