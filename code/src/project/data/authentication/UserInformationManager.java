@@ -14,7 +14,6 @@ import java.util.regex.Pattern;
  */
 
 public class UserInformationManager {
-    static EmailVerificationSession session = new EmailVerificationSession();
     /**
      * Change a player's username
      *
