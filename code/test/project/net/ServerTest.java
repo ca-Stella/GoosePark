@@ -90,7 +90,7 @@ public class ServerTest {
 
         ArrayList<Object> requestData2 = new ArrayList<>();
         requestData2.add(user1); // register user
-        requestData2.add(MatchManager.GameType.TIC_TAC_TOE); // add the game they want to join
+        requestData2.add(MatchManager.GameType.TIC_TAC_TOE);
 
         Message message2 = new Message(MessageType.LEAVE_QUEUE, requestData2);
         Server.handleRequest(message2, user1.getUserID());
@@ -243,12 +243,8 @@ public class ServerTest {
         Message userMsg2 = new Message(MessageType.JOIN_QUEUE, requestData2);
         user2oos.writeObject(userMsg2);//put second user in the queue for same game
 
-        System.out.println("user2 sent join request");
-
         Message obj3 = (Message) user2ois.readObject();
         assertEquals(MessageType.ACKNOWLEDGEMENT, obj3.type);
-
-        System.out.println("read user2 ack");
 
         Message obj4 = (Message) user2ois.readObject();
         assertEquals(MessageType.MATCH_CREATED, obj4.type);
