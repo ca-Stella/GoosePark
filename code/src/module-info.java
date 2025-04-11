@@ -2,6 +2,7 @@ module project.app {
 	// Basic Java modules
 	requires java.desktop;
 	requires java.net.http;
+    requires javafx.media;
 
 	// JavaFX modules
 	requires javafx.controls;

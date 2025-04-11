@@ -42,7 +42,8 @@ public class ChallengeSearchResult extends AbstractController {
         profileName.setText(user.getUsername());
     }
 
-    @FXML void onClicked(MouseEvent event) {
+    @FXML
+    void onClicked(MouseEvent event) {
         if (resultHBox.getStyleClass().contains("selected-challenge-result")) {
             resultHBox.getStyleClass().removeAll("selected-challenge-result");
         } else {

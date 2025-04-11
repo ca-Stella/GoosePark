@@ -359,10 +359,10 @@ public class Client {
         return Boolean.TRUE.equals(sendRequestToServer(moveUpdate, MessageType.SEND_MOVE));
     }
 
-    public record ChatMessage(User sender, String message, HashSet<String> recipientIDs) implements Serializable{
+    public record ChatMessage(String senderID, String senderUsername, String message, HashSet<String> recipientIDs) implements Serializable{
         @Override
         public String toString() {
-            return String.format("%-16s > %s", sender.getUsername(), message);
+            return String.format("%-16s > %s\n", senderUsername, message);
         }
     }
 

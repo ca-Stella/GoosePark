@@ -21,6 +21,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.Pane;
+
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -28,7 +29,7 @@ import java.util.ArrayList;
 
 /**
  * ProfileSearchController
- *
+ * <p>
  * This class is the controller for the search that allows users to search for other player's profile.
  *
  * @author Stella Heo
@@ -47,17 +48,11 @@ public class ProfileSearchController extends ListeningWindowController {
 	@FXML private Button logoutButton;
 	@FXML private Button profileButton;
 	private ArrayList<HBox> matchingUserResults;
-	ArrayList<User> users;
+	private ArrayList<User> users;
 
-
-	public ProfileSearchController(Stage stage, User user) {
-		super(stage, "profile-search.fxml");
-//		this.user = user;
-		matchingUserResults = new ArrayList<>();
-	}
 
 	public ProfileSearchController(Stage stage) {
-        super(stage, "profile-search.fxml");
+		super(stage, "profile-search.fxml");
 		matchingUserResults = new ArrayList<>();
 
 	}
@@ -79,13 +74,13 @@ public class ProfileSearchController extends ListeningWindowController {
 
 	/**
 	 * At every key released, search the list from the database for matching usernames.
-	 * */
+	 */
 	@FXML
 	void onSearched(KeyEvent event) {
 		// regular expression matching code was adapted from:
 		// https://www.w3schools.com/java/java_regex.asp
 		matchingUserResults = new ArrayList<>();
-		Pattern pattern = Pattern.compile(".*("+searchProfileTextField.getText()+").*", Pattern.CASE_INSENSITIVE);
+		Pattern pattern = Pattern.compile(".*(" + searchProfileTextField.getText() + ").*", Pattern.CASE_INSENSITIVE);
 		for (User user : users) {
 			Matcher matcher = pattern.matcher(user.getUsername());
 			if (matcher.matches()) {
@@ -98,26 +93,22 @@ public class ProfileSearchController extends ListeningWindowController {
 		updateResultPane();
 	}
 
-/**
- * Updates the search result pane to have the search result HBox.
-* */
+	/**
+	 * Updates the search result pane to have the search result HBox.
+	 */
 	@FXML
-	private void updateResultPane() {
+	void updateResultPane() {
 		searchResultVBox.getChildren().clear();
-		for (HBox userResult : matchingUserResults ) {
+		for (HBox userResult : matchingUserResults) {
 			searchResultVBox.getChildren().add(userResult);
 		}
 	}
 
 	/**
 	 * Returns to main menu.
-	 * */
+	 */
 	@FXML
 	void onBack(ActionEvent event) {
-		MainMenuController mainMenuController = new MainMenuController(getStage());
-		mainMenuController.start();
+		switchWindow(new MainMenuController(getStage()));
 	}
-
-
-
 }

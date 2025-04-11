@@ -3,6 +3,7 @@ package project.app;
 import javafx.application.Application;
 import javafx.stage.Stage;
 import project.data.authentication.Database;
+import project.data.authentication.LogInUser;
 import project.data.authentication.RegisterUser;
 import project.data.authentication.User;
 import project.net.Client;

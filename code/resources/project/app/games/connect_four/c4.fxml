@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="528.0" prefWidth="400.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <ImageView fx:id="boardImgView" fitHeight="350.0" fitWidth="350.0" layoutX="25.0" layoutY="66.0" pickOnBounds="true" preserveRatio="true" AnchorPane.bottomAnchor="113.0" AnchorPane.leftAnchor="25.0" AnchorPane.rightAnchor="25.0" AnchorPane.topAnchor="65.0" />
+      <GridPane fx:id="c4GridPane" layoutX="25.0" layoutY="65.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="350.0" prefWidth="350.0" AnchorPane.bottomAnchor="113.0" AnchorPane.leftAnchor="25.0" AnchorPane.rightAnchor="25.0" AnchorPane.topAnchor="65.0">
+        <columnConstraints>
+          <ColumnConstraints hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="-Infinity" prefWidth="50.0" />
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="50.0" minWidth="50.0" prefWidth="50.0" />
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="50.0" minWidth="50.0" prefWidth="50.0" />
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="50.0" minWidth="50.0" prefWidth="50.0" />
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="50.0" minWidth="50.0" prefWidth="50.0" />
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="50.0" minWidth="50.0" prefWidth="50.0" />
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="50.0" minWidth="50.0" prefWidth="50.0" />
+        </columnConstraints>
+        <rowConstraints>
+          <RowConstraints maxHeight="50.0" minHeight="50.0" prefHeight="50.0" vgrow="SOMETIMES" />
+          <RowConstraints maxHeight="-Infinity" minHeight="-Infinity" prefHeight="50.0" vgrow="SOMETIMES" />
+          <RowConstraints maxHeight="-Infinity" minHeight="-Infinity" prefHeight="50.0" vgrow="SOMETIMES" />
+            <RowConstraints maxHeight="-Infinity" minHeight="-Infinity" prefHeight="50.0" vgrow="SOMETIMES" />
+            <RowConstraints maxHeight="-Infinity" minHeight="-Infinity" prefHeight="50.0" vgrow="SOMETIMES" />
+            <RowConstraints maxHeight="-Infinity" minHeight="-Infinity" prefHeight="50.0" vgrow="SOMETIMES" />
+            <RowConstraints maxHeight="-Infinity" minHeight="-Infinity" prefHeight="50.0" vgrow="SOMETIMES" />
+        </rowConstraints>
+         <opaqueInsets>
+            <Insets bottom="-1.0" left="-1.0" right="-1.0" top="-1.0" />
+         </opaqueInsets>
+      </GridPane>
+      <Pane layoutX="15.0" layoutY="65.0" prefHeight="350.0" prefWidth="10.0" style="-fx-background-color: #4667ff;" />
+      <Pane layoutX="15.0" layoutY="55.0" prefHeight="10.0" prefWidth="370.0" style="-fx-background-color: #4667ff;" />
+      <Pane fx:id="t1" layoutX="375.0" layoutY="65.0" prefHeight="350.0" prefWidth="10.0" style="-fx-background-color: #4667ff;" />
+      <Pane layoutX="15.0" layoutY="415.0" prefHeight="10.0" prefWidth="370.0" style="-fx-background-color: #4667ff;" />
+       <Button fx:id="defaultChipButton" layoutX="29.0" layoutY="440.0" mnemonicParsing="false" onAction="#defaultChipButtonPressed" prefHeight="39.0" prefWidth="64.0">
+         <graphic>
+            <ImageView fitHeight="57.0" fitWidth="49.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@GreenPlainC4Chip.png" />
+               </image>
+            </ImageView>
+         </graphic></Button>
+      <Label layoutX="55.0" layoutY="502.0" text="∞" textFill="#1b2eae">
+         <font>
+            <Font size="14.0" />
+         </font>
+      </Label>
+      <Button fx:id="gravityChipButton" layoutX="122.0" layoutY="440.0" mnemonicParsing="false" onAction="#gravityChipButtonPressed" prefHeight="39.0" prefWidth="64.0">
+         <graphic>
+            <ImageView fitHeight="57.0" fitWidth="49.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@GreenGravityC4Chip.png" />
+               </image>
+            </ImageView>
+         </graphic>
+      </Button>
+      <Button fx:id="bombChipButton" layoutX="215.0" layoutY="440.0" mnemonicParsing="false" onAction="#bombChipButtonPressed" prefHeight="39.0" prefWidth="64.0">
+         <graphic>
+            <ImageView fitHeight="57.0" fitWidth="49.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@GreenBombC4Chip.png" />
+               </image>
+            </ImageView>
+         </graphic>
+      </Button>
+      <Label fx:id="gravityChipCounter" layoutX="152.0" layoutY="500.0" text="1">
+         <font>
+            <Font name="Comic Sans MS" size="14.0" />
+         </font>
+      </Label>
+      <Label fx:id="bombChipCounter" layoutX="244.0" layoutY="500.0" text="2">
+         <font>
+            <Font name="Comic Sans MS" size="14.0" />
+         </font>
+      </Label>
+      <Button fx:id="spinButton" layoutX="308.0" layoutY="440.0" mnemonicParsing="false" onAction="#spinButtonPressed" prefHeight="39.0" prefWidth="36.0">
+         <graphic>
+            <ImageView fitHeight="57.0" fitWidth="49.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@GreenSpin.png" />
+               </image>
+            </ImageView>
+         </graphic>
+      </Button>
+      <Label layoutX="323.0" layoutY="500.0" text="SPIN">
+         <font>
+            <Font name="Comic Sans MS" size="14.0" />
+         </font>
+      </Label>
+      <Label fx:id="player_lbl" layoutX="21.0" layoutY="22.0" prefHeight="22.0" prefWidth="91.0" text="Label" />
+      <Button fx:id="mybutt" layoutX="333.0" layoutY="21.0" mnemonicParsing="false" onAction="#testing" text="Testing" />
+
+   </children>
+</AnchorPane>

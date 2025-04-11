@@ -33,7 +33,6 @@ import java.util.Observable;
 import java.util.stream.Collectors;
 
 public class LeaderboardController extends ListeningWindowController {
-
 	// up to the leaderboard team to fill out
 	@FXML private ToggleButton allGamesButton;
 	@FXML private Button backButton;
@@ -70,6 +69,7 @@ public class LeaderboardController extends ListeningWindowController {
 	private boolean sortDescending;
 
 	private MatchManager.GameType gameType;
+
 	public LeaderboardController(Stage stage) {
 		super(stage, "leaderboard.fxml");
 		this.ldb = new LeaderboardManager();
@@ -138,13 +138,13 @@ public class LeaderboardController extends ListeningWindowController {
 			SimpleObjectProperty<Integer> a = null;
 			// Set what to return based on game selected as filter
 			if (allGamesButton.isSelected()) {
-				a = new SimpleObjectProperty<>( ldb.getTotalElo(cellData.getValue()));
-			} else if (ticTacToeButton.isSelected()){
-				a = new SimpleObjectProperty<>( cellData.getValue().getElo(MatchManager.GameType.TIC_TAC_TOE));
-			} else if (connect4Button.isSelected()){
-				a = new SimpleObjectProperty<>( cellData.getValue().getElo(MatchManager.GameType.CONNECT4));
-			} else if (chessButton.isSelected()){
-				a = new SimpleObjectProperty<>( cellData.getValue().getElo(MatchManager.GameType.CHESS));
+				a = new SimpleObjectProperty<>(ldb.getTotalElo(cellData.getValue()));
+			} else if (ticTacToeButton.isSelected()) {
+				a = new SimpleObjectProperty<>(cellData.getValue().getElo(MatchManager.GameType.TIC_TAC_TOE));
+			} else if (connect4Button.isSelected()) {
+				a = new SimpleObjectProperty<>(cellData.getValue().getElo(MatchManager.GameType.CONNECT4));
+			} else if (chessButton.isSelected()) {
+				a = new SimpleObjectProperty<>(cellData.getValue().getElo(MatchManager.GameType.CHESS));
 			}
 			if (a != null) {
 				return a;
@@ -158,14 +158,15 @@ public class LeaderboardController extends ListeningWindowController {
 			SimpleObjectProperty<Float> a = null;
 			User user = cellData.getValue();
 			if (allGamesButton.isSelected()) {
-				a = new SimpleObjectProperty<>( ldb.calculateWinRate(user));
-			} else if (ticTacToeButton.isSelected()){
-				a = new SimpleObjectProperty<>(ldb.calculateGameHistory(user, MatchManager.GameType.TIC_TAC_TOE, true ));
-			} else if (connect4Button.isSelected()){
-				a = new SimpleObjectProperty<>( ldb.calculateGameHistory(user, MatchManager.GameType.CONNECT4, true ));
-			}else if (chessButton.isSelected()){
-				a = new SimpleObjectProperty<>( ldb.calculateGameHistory(user, MatchManager.GameType.CHESS, true ));
-			}if (a != null) {
+				a = new SimpleObjectProperty<>(ldb.calculateWinRate(user));
+			} else if (ticTacToeButton.isSelected()) {
+				a = new SimpleObjectProperty<>(ldb.calculateGameHistory(user, MatchManager.GameType.TIC_TAC_TOE, true));
+			} else if (connect4Button.isSelected()) {
+				a = new SimpleObjectProperty<>(ldb.calculateGameHistory(user, MatchManager.GameType.CONNECT4, true));
+			} else if (chessButton.isSelected()) {
+				a = new SimpleObjectProperty<>(ldb.calculateGameHistory(user, MatchManager.GameType.CHESS, true));
+			}
+			if (a != null) {
 				return a;
 			} else {
 				return new SimpleObjectProperty<Float>((float) 0.0);
@@ -178,13 +179,14 @@ public class LeaderboardController extends ListeningWindowController {
 			User user = cellData.getValue();
 			if (allGamesButton.isSelected()) {
 				a = new SimpleObjectProperty<>(user.getWinCount());
-			} else if (ticTacToeButton.isSelected()){
-				a = new SimpleObjectProperty<>( Math.round(ldb.calculateGameHistory(user, MatchManager.GameType.TIC_TAC_TOE, false )));
-			} else if (connect4Button.isSelected()){
-				a = new SimpleObjectProperty<>( Math.round(ldb.calculateGameHistory(user, MatchManager.GameType.CONNECT4, false )));
-			}else if (chessButton.isSelected()){
-				a = new SimpleObjectProperty<>( Math.round(ldb.calculateGameHistory(user, MatchManager.GameType.CHESS, false )));
-			}if (a != null) {
+			} else if (ticTacToeButton.isSelected()) {
+				a = new SimpleObjectProperty<>(Math.round(ldb.calculateGameHistory(user, MatchManager.GameType.TIC_TAC_TOE, false)));
+			} else if (connect4Button.isSelected()) {
+				a = new SimpleObjectProperty<>(Math.round(ldb.calculateGameHistory(user, MatchManager.GameType.CONNECT4, false)));
+			} else if (chessButton.isSelected()) {
+				a = new SimpleObjectProperty<>(Math.round(ldb.calculateGameHistory(user, MatchManager.GameType.CHESS, false)));
+			}
+			if (a != null) {
 				return a;
 			} else {
 				return new SimpleObjectProperty<Integer>(0);
@@ -196,10 +198,10 @@ public class LeaderboardController extends ListeningWindowController {
 	}
 
 	/**
-	* Refreshes the table view based on the toggle buttons chosen on the side.
-	*/
+	 * Refreshes the table view based on the toggle buttons chosen on the side.
+	 */
 	@FXML
-	protected void refreshTable() {
+	void refreshTable() {
 		// Sort the leaderboard
 		if (winButton.isSelected()) {
 			ldb.sortLeaderboardByWins(gameType);
@@ -296,8 +298,8 @@ public class LeaderboardController extends ListeningWindowController {
 
 	}
 
-        @FXML
-	private void onSortPressed() {
+	@FXML
+	void onSortPressed() {
 		if (this.sortDescending) {
 			this.sortDescending = false;
 			ldb.setAscendingTrue();
@@ -314,6 +316,6 @@ public class LeaderboardController extends ListeningWindowController {
 	@FXML
 	void onBackButton() {
 		// Load main menu controller
-	        switchWindow(new MainMenuController(getStage()));
+		switchWindow(new MainMenuController(getStage()));
 	}
 }

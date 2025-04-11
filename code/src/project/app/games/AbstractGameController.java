@@ -28,7 +28,7 @@ import java.net.URL;
 
 /**
  * AbstractGameController
- *
+ * <p>
  * This class is the controller for the GUI that is surrounding the game, including the chat box, forfeit option
  * and viewing your and the opponents profile.
  *
@@ -48,7 +48,7 @@ public abstract class AbstractGameController extends ListeningWindowController {
 	private URL gameResource;
 
 	/**
-	 * @param match The game match
+	 * @param match        The game match
 	 * @param gameFXMLPath the name of the FXML file for the game GUI
 	 */
 	public AbstractGameController(Stage stage, String gameFXMLPath, Match match) {
@@ -66,7 +66,6 @@ public abstract class AbstractGameController extends ListeningWindowController {
 	 */
 	@Override
 	protected void connect() throws IOException {
-
 		FXMLLoader gameLoader = new FXMLLoader(gameResource);
 		gameLoader.setController(this);
 		gamePane.getChildren().add(gameLoader.load());
@@ -104,24 +103,26 @@ public abstract class AbstractGameController extends ListeningWindowController {
 
 	/**
 	 * This method is called when the game has reached an end game condition.
+	 *
 	 * @param winner The user that has won the game, null if there is a tie.
 	 */
-	protected void endGame(User winner)  {
-		if (winner == null){
+	protected void endGame(User winner) {
+		if (winner == null) {
 			Client.endGame(match.getGameID(), null);
+			return;
 		}
 		Client.endGame(match.getGameID(), winner.getUserID());
 	}
 
 	@FXML
-	private void onForfeit() {
+	void onForfeit() {
 		endGame(opponent);
 	}
 
 	/**
 	 * Switches the game state to the opposite players turn.
 	 */
-    protected void switchTurn() {
+	protected void switchTurn() {
 		if (currentPlayer.equals(opponent)) {
 			currentPlayer = Client.getUser();
 		} else {

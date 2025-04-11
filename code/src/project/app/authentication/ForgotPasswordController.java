@@ -29,7 +29,7 @@ public class ForgotPasswordController extends AbstractController {
 	}
 
 	@FXML
-	private void onSendOTP() {
+	void onSendOTP() {
 		try {
 			session.sendEmailOTP(emailTextField.getText());
 		} catch (InvalidEmailException e) {
@@ -38,25 +38,24 @@ public class ForgotPasswordController extends AbstractController {
 			return;
 		}
 
-		//TODO - if successful:
-			resetStatusLabel.setText("Email sent!");
-			resetStatusLabel.setTextFill(Color.GREEN);
-			EnterOTPDialog dialog = new EnterOTPDialog(getStage(), emailTextField.getText(), session);
-			dialog.showAndWait().ifPresent(response -> {
-				if (response) {
-					new ResetPasswordDialog(getStage(), emailTextField.getText()).showAndWait().ifPresent(password -> {
-						resetStatusLabel.setText("Password reset successfully.");
-						resetStatusLabel.setTextFill(Color.GREEN);
-					});
-				} else {
-					System.out.println("Code not correct please try again.");
-				}
-			});
+		resetStatusLabel.setText("Email sent!");
+		resetStatusLabel.setTextFill(Color.GREEN);
+		EnterOTPDialog dialog = new EnterOTPDialog(getStage(), emailTextField.getText(), session);
+		dialog.showAndWait().ifPresent(response -> {
+			if (response) {
+				new ResetPasswordDialog(getStage(), emailTextField.getText()).showAndWait().ifPresent(password -> {
+					resetStatusLabel.setText("Password reset successfully.");
+					resetStatusLabel.setTextFill(Color.GREEN);
+				});
+			} else {
+				System.out.println("Code not correct please try again.");
+			}
+		});
 
 	}
 
 	@FXML
-	private void onCancel() {
+	void onCancel() {
 		switchWindow(new LogInController(getStage()));
 	}
 }

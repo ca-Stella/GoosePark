@@ -16,7 +16,7 @@ import project.net.Client;
 
 /**
  * MainMenuController
- *
+ * <p>
  * This class is the controller for the GUI appears after a user has logged in and allows the user to perform on of the
  * various features of this application.
  *
@@ -29,13 +29,11 @@ public class MainMenuController extends ListeningWindowController {
 	@FXML private Pane logoutPane;
 	@FXML private Button profileButton;
 	@FXML private Button viewLeaderboardButton;
-	// get the user from the Client
-	private User user;
+	private final User user;
 
 	public MainMenuController(Stage stage) {
 		super(stage, "main-menu.fxml");
 		this.user = Client.getUser();
-
 	}
 
 	@Override
@@ -50,7 +48,7 @@ public class MainMenuController extends ListeningWindowController {
 	 * Send the user to the game menu window
 	 */
 	@FXML
-	private void onPlayGame() {
+	void onPlayGame() {
 		switchWindow(new GameSelectMenuController(getStage()));
 	}
 
@@ -59,16 +57,15 @@ public class MainMenuController extends ListeningWindowController {
 	 * Send the user to the leaderboard window
 	 */
 	@FXML
-	private void onViewLeaderboard() {
+	void onViewLeaderboard() {
 		switchWindow(new LeaderboardController(getStage()));
 	}
-
 
 	/**
 	 * Send the user to the profile page
 	 */
 	@FXML
-	private void onSearchProfile() {
+	void onSearchProfile() {
 		switchWindow(new ProfileSearchController(getStage()));
 	}
 }

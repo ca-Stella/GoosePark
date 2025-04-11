@@ -79,7 +79,6 @@ public class Database {
             System.out.println("deleteUserFromDB " + e);
             return null;
         }
-
     }
 
     /**

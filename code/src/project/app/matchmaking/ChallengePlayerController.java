@@ -79,7 +79,7 @@ public class ChallengePlayerController extends ListeningWindowController impleme
 	}
 
 	@FXML
-	private void onChallengePlayer() {
+	void onChallengePlayer() {
 		updateTimer.cancel();
 		User selectedPlayer = playersListView.getSelectionModel().getSelectedItem();
 
@@ -104,7 +104,7 @@ public class ChallengePlayerController extends ListeningWindowController impleme
 			if (!match.getPlayers().contains(Client.getUser())) {
 				return;
 			}
-		// TODO: we should probably make sure that the match is the same type as the one they requested but that should be implied like tf
+			// TODO: we should probably make sure that the match is the same type as the one they requested but that should be implied like tf
 			AbstractController controller;
 			switch (gameType) {
 				case TIC_TAC_TOE -> controller = new TicTacToeController(getStage(), match);

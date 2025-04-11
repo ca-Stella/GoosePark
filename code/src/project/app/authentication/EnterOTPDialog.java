@@ -21,12 +21,12 @@ public class EnterOTPDialog extends AbstractDialog<Boolean> {
 	}
 
 	@FXML
-	private void onVerifyCode() {
+	void onVerifyCode() {
 		closeAndReturn(session.validateOTP(codeTextField.getText(), email));
 	}
 
 	@FXML
-	private void onCancel() {
+	void onCancel() {
 		close();
 	}
 }
