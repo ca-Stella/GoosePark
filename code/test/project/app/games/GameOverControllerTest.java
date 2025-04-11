@@ -97,7 +97,7 @@ class GameOverControllerTest extends ApplicationTest {
 	@Test
 	void connect() throws InterruptedException {
 		GameData dataWin = new GameData(GameData.GameResult.WIN, "CHSgameID1", 1, user2.getUserID());
-		GameData dataLose = new GameData(GameData.GameResult.DEFEAT, "CHSgameID1", -1, user2.getUserID());
+		GameData dataLose = new GameData(GameData.GameResult.DEFEAT, "XXXgameID1", -1, user2.getUserID());
 		CountDownLatch latch = new CountDownLatch(1);
 
 		AtomicReference<Object> win = new AtomicReference<>();
