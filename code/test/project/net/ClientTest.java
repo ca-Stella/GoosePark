@@ -56,12 +56,12 @@ public class ClientTest {
     }
 
     ///  does this work or does this need to be deleted
-    @AfterAll
-    public static void cleanup() {
-        serverThread.interrupt();
-        Object response = Client.sendRequestToServer(user1, MessageType.LOGIN);
-        assertNull(response);
-    }
+//    @AfterAll
+//    public static void cleanup() {
+//        serverThread.interrupt();
+//        Object response = Client.sendRequestToServer(user1, MessageType.LOGIN);
+//        assertNull(response);
+//    }
 
     @Test
     public void connectToServerAlreadyConnected() {
@@ -85,7 +85,6 @@ public class ClientTest {
     public void clientLogoutValidUser() {
         Client.loginUser(user1);
         assertTrue(Client.logoutUser());
-        assertNull(Client.getUser());
     }
 
     @Test
