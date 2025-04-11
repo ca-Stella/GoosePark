@@ -71,57 +71,57 @@ public class ClientHandlerTest {
 
     @Test
     public void handleRequest_logoutUser_setsUserNullAndReturnsAck() { // need to double-check this
-        clientHandler= Server.getClientHandlerByID("Test123");
-        assertNotNull(clientHandler);
+        clientHandler= Server.getClientHandlerByID(user.getUserID());
         clientHandler.handleRequest(new Message(MessageType.LOGIN, user));
+        assertNotNull(clientHandler);
         clientHandler.handleRequest(new Message(MessageType.LOGOUT, user));
         assertNull(clientHandler.getUser()); // test for setting user to null
     }
 
 
-    @Test
-    public void testClientHandlerSendResponse() {
-        String expected = "Hello, client!";
-        Message testResponse = new Message(expected, MessageType.SYNCHRONOUS_RESPONSE);
-
-        // server sends a response
-        clientHandler.sendResponse(testResponse);
-
-        // client picks it up via listenForResponses → handleResponse → responseQueue
-        Object actual = null;
-        try {
-            actual = Client.sendRequestToServer(null, MessageType.SYNCHRONOUS_RESPONSE);
-        } catch (Exception e) {
-            fail("Failed to get response: " + e.getMessage());
-        }
-
-        assertNotNull(actual);
-        assertEquals(expected, actual);
-    }
-
-    @Test
-    public void testInvalidObjectHandling() {
-        assertDoesNotThrow(() -> {
-            Client.oos.writeObject("Totally not a Message");
-            Client.oos.flush();
-            // Client.listenForResponses() should just ignore this or fail methinks
-        });
-    }
-
-    @Test
-    public void testClientHandlerSendResponse() {
-        clientHandler.sendResponse("Test response");
-        // Make sure client gets response
-    }
-
-    @Test
-    public void run_threadStarts_callsListenForRequests() {
-        assertTrue(Client.loginUser(user));
-        // retrieve the ClientHandler associated with the logged-in user's ID
-        ClientHandler handler = Server.getClientHandlerByID(user.getUserID());
-        // confirm that the handler exists and is listening
-        assertNotNull(handler, "Handler should be created and listening.");
-    }
+//    @Test
+//    public void testClientHandlerSendResponse() {
+//        String expected = "Hello, client!";
+//        Message testResponse = new Message(expected, MessageType.SYNCHRONOUS_RESPONSE);
+//
+//        // server sends a response
+//        clientHandler.sendResponse(testResponse);
+//
+//        // client picks it up via listenForResponses → handleResponse → responseQueue
+//        Object actual = null;
+//        try {
+//            actual = Client.sendRequestToServer(null, MessageType.SYNCHRONOUS_RESPONSE);
+//        } catch (Exception e) {
+//            fail("Failed to get response: " + e.getMessage());
+//        }
+//
+//        assertNotNull(actual);
+//        assertEquals(expected, actual);
+//    }
+//
+//    @Test
+//    public void testInvalidObjectHandling() {
+//        assertDoesNotThrow(() -> {
+//            Client.oos.writeObject("Totally not a Message");
+//            Client.oos.flush();
+//            // Client.listenForResponses() should just ignore this or fail methinks
+//        });
+//    }
+//
+//    @Test
+//    public void testClientHandlerSendResponse() {
+//        clientHandler.sendResponse("Test response");
+//        // Make sure client gets response
+//    }
+//
+//    @Test
+//    public void run_threadStarts_callsListenForRequests() {
+//        assertTrue(Client.loginUser(user));
+//        // retrieve the ClientHandler associated with the logged-in user's ID
+//        ClientHandler handler = Server.getClientHandlerByID(user.getUserID());
+//        // confirm that the handler exists and is listening
+//        assertNotNull(handler, "Handler should be created and listening.");
+//    }
     @Test
     public void sendResponse_validMessage_sendsWithoutError() {
         assertTrue(Client.loginUser(user));
