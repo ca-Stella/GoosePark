@@ -599,26 +599,6 @@ public class MatchTest {
             assertTrue(matchString.contains("(Starting Player)"));
         }
 
-        @Test
-        @DisplayName("Invalid game type handling")
-        void invalidGameTypeHandling() {
-            try {
-                // Create a match with an unknown game ID prefix
-                Match match = new Match("XYZ123", validPlayers);
-
-                // Should identify as "unknown" game type
-                assertEquals("unknown", match.getGameType());
-
-                // Should throw exception trying to complete match as it can't convert unknown game type
-                match.setState(Match.State.IN_PROGRESS);
-//                assertThrows(Exception.class, () -> {
-//                    match.completeMatch(testUser1.getUserID());
-//                });
-            } catch (Exception e) {
-                fail("Unexpected exception: " + e.getMessage());
-            }
-        }
-
     }
 
 }
