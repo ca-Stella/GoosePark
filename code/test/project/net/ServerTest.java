@@ -52,6 +52,13 @@ public class ServerTest {
 
         user2oos.writeObject(new Message(MessageType.LOGIN, user2));
 
+        try {
+            Message ack = (Message) user2ois.readObject();
+            assertEquals(MessageType.ACKNOWLEDGEMENT, ack.type);
+        } catch (ClassNotFoundException e) {
+            e.printStackTrace();
+        }
+
     }
 
 
@@ -80,6 +87,13 @@ public class ServerTest {
         boolean result = Server.handleRequest(message,user1.getUserID());
 
         assertTrue(result,"Joining queue should return true");
+
+        ArrayList<Object> requestData2 = new ArrayList<>();
+        requestData2.add(user1); // register user
+        requestData2.add(MatchManager.GameType.TIC_TAC_TOE); // add the game they want to join
+
+        Message message2 = new Message(MessageType.LEAVE_QUEUE, requestData2);
+        Server.handleRequest(message2, user1.getUserID());
     }
 
     @Test
@@ -110,7 +124,6 @@ public class ServerTest {
     public void testSendMove() throws Exception {
         // create and register sender and opponent
         Client.loginUser(user1);
-        Client.loginUser(user2);
         // login both users to associate them with ClientHandlers
 
         // simulate a match between sender and opponent
@@ -131,7 +144,6 @@ public class ServerTest {
     public void testSendChatMessage() throws Exception{
         // register sender and recipient
         Client.loginUser(user1);
-        Client.loginUser(user2);
 
         // manually simulate a match (needed if message needs to reach known opponent)
         Server.matchManager.createMatch(MatchManager.GameType.TIC_TAC_TOE, user1, user2);
@@ -223,9 +235,6 @@ public class ServerTest {
     }
     @Test
     public void makeMatch_twoUsersTest() throws IOException, ClassNotFoundException {
-        Message obj2 = (Message) user2ois.readObject();
-        assertEquals(MessageType.ACKNOWLEDGEMENT, obj2.type);
-
         Client.joinQueue(user1, MatchManager.GameType.TIC_TAC_TOE);
 
         ArrayList<Object> requestData2 = new ArrayList<>();
@@ -234,17 +243,18 @@ public class ServerTest {
         Message userMsg2 = new Message(MessageType.JOIN_QUEUE, requestData2);
         user2oos.writeObject(userMsg2);//put second user in the queue for same game
 
+        System.out.println("user2 sent join request");
+
         Message obj3 = (Message) user2ois.readObject();
         assertEquals(MessageType.ACKNOWLEDGEMENT, obj3.type);
+
+        System.out.println("read user2 ack");
 
         Message obj4 = (Message) user2ois.readObject();
         assertEquals(MessageType.MATCH_CREATED, obj4.type);
     }
     @Test
     public void requestMatchSuccessful() throws IOException, ClassNotFoundException {
-        Message ack = (Message) user2ois.readObject();
-        assertEquals(MessageType.ACKNOWLEDGEMENT, ack.type);
-
         Client.ChallengeRequest challengeRequest = new Client.ChallengeRequest(user1.getUserID(), user2.getUserID(), MatchManager.GameType.TIC_TAC_TOE);
         boolean result = Client.requestMatch(challengeRequest);
         assertEquals(true, result);
@@ -254,9 +264,6 @@ public class ServerTest {
     }
     @Test
     public void requestMatchUnsuccessful() throws IOException, ClassNotFoundException {
-        Message ack = (Message) user2ois.readObject();
-        assertEquals(MessageType.ACKNOWLEDGEMENT, ack.type);
-
         Client.ChallengeRequest challengeRequest = new Client.ChallengeRequest(user1.getUserID(), user1.getUserID(), MatchManager.GameType.TIC_TAC_TOE);
         boolean result = Client.requestMatch(challengeRequest);
         assertEquals(false, result);
