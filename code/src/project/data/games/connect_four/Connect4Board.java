@@ -300,7 +300,7 @@ public class Connect4Board extends AbstractBoard {
      * Clumps all chips depending on gravity(UP, DOWN, RIGHT, LEFT).
      * @param dir Gravity Direction
      */
-    public void applyGravity(Direction dir) {
+    private void applyGravity(Direction dir) {
 
 
         //Only Up/Down support gravity chip
@@ -416,7 +416,7 @@ public class Connect4Board extends AbstractBoard {
             //create snapshot
             SnapshotParameters param = new SnapshotParameters();
             //transparent background
-            param.setFill(Color.TRANSPARENT);
+            param.setFill(Color.TRANSPARENT);       //TODO controller test because it uses fxml stuff
             gridPane.setVisible(true);
             gridPane.layout();
             Platform.runLater(() -> {
@@ -458,7 +458,7 @@ public class Connect4Board extends AbstractBoard {
      * This is a Back-End function which updates the chips of the board by an angle 90,180 or 270
      * @param angle
      */
-    private void rotateBoardClockwise(int angle) {
+    public void rotateBoardClockwise(int angle) {
 
             Connect4Tile[][] rotatedBoard = new Connect4Tile[size][size];
             // Initialize the rotated board with empty tiles

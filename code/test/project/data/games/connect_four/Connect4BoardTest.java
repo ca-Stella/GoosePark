@@ -27,8 +27,7 @@ public class Connect4BoardTest {
         board.setGridPane(new GridPane());
         board.setBoardImgView(new ImageView());
 
-        //idk if this is gonnan affect other tests?
-        //i only saw it in one function
+
         board.setTesting(true);
     }
 
@@ -47,12 +46,9 @@ public class Connect4BoardTest {
         board.setTile(5,0, green, true);
         board.setTile(6,0, red, false);
 
-
-        //TODO the boards printed are the same and when you run with coverage
-        //TODO you can see that the line to rotate left is never being accessed.
         System.out.println(board);
 
-        board.applyGravityRotation(Direction.LEFT,null);
+        board.rotateBoardClockwise(270);
 
         System.out.println(board);
 
@@ -61,6 +57,51 @@ public class Connect4BoardTest {
         assertEquals(true,board.getTile(6,5).getPlayer());
         assertEquals(false,board.getTile(6,6).getPlayer());
 
+    }
+
+    @Test
+    void spinRight(){
+        board.setTile(3,0, green, true);
+        board.setTile(4,0, red, false);
+        board.setTile(5,0, green, true);
+        board.setTile(6,0, red, false);
+
+        board.rotateBoardClockwise(90);
+
+        assertFalse(board.getTile(6,0).getPlayer());
+        assertTrue(board.getTile(6,1).getPlayer());
+        assertFalse(board.getTile(6,2).getPlayer());
+        assertTrue(board.getTile(6,3).getPlayer());
+    }
+
+    @Test
+    void spinUp(){
+        board.setTile(6,0, green, true);
+        board.setTile(6,1, red, false);
+        board.setTile(6,2, green, true);
+        board.setTile(6,3, red, false);
+
+        board.rotateBoardClockwise(180);
+
+        assertFalse(board.getTile(6,3).getPlayer());
+        assertTrue(board.getTile(6,4).getPlayer());
+        assertFalse(board.getTile(6,5).getPlayer());
+        assertTrue(board.getTile(6,6).getPlayer());
+    }
+
+    @Test
+    void spinNo(){
+        board.setTile(3,0,green,true);
+        board.setTile(4,0,red,false);
+        board.setTile(5,0,green,true);
+        board.setTile(6,0,red,false);
+
+        board.rotateBoardClockwise(0);
+
+        assertTrue(board.getTile(3,0).getPlayer());
+        assertFalse(board.getTile(4,0).getPlayer());
+        assertTrue(board.getTile(5,0).getPlayer());
+        assertFalse(board.getTile(6,0).getPlayer());
     }
 
 
@@ -372,4 +413,41 @@ public class Connect4BoardTest {
         assertEquals(-1, row);
     }
 
+    @Test
+    void playerPerTile(){
+        board.setTile(0,0,ChipType.GREEN,true);
+        board.setTile(0,1, ChipType.RED, false);
+
+        String string = " --TRUE--  --FALSE-  --NULL--  --NULL--  --NULL--  --NULL--  --NULL-- \n" +
+                " --NULL--  --NULL--  --NULL--  --NULL--  --NULL--  --NULL--  --NULL-- \n" +
+                " --NULL--  --NULL--  --NULL--  --NULL--  --NULL--  --NULL--  --NULL-- \n" +
+                " --NULL--  --NULL--  --NULL--  --NULL--  --NULL--  --NULL--  --NULL-- \n" +
+                " --NULL--  --NULL--  --NULL--  --NULL--  --NULL--  --NULL--  --NULL-- \n" +
+                " --NULL--  --NULL--  --NULL--  --NULL--  --NULL--  --NULL--  --NULL-- \n" +
+                " --NULL--  --NULL--  --NULL--  --NULL--  --NULL--  --NULL--  --NULL-- \n";
+
+        assertEquals(string, board.playerPerTile());
+    }
+
+    @Test
+    void visibilityPerTile(){
+        board.setTile(3,3,ChipType.GRAVITY, true);
+        board.setTile(4,4, ChipType.BOMB, false);
+
+        String string = " --TRUE--  --TRUE--  --TRUE--  --TRUE--  --TRUE--  --TRUE--  --TRUE-- \n" +
+                " --TRUE--  --TRUE--  --TRUE--  --TRUE--  --TRUE--  --TRUE--  --TRUE-- \n" +
+                " --TRUE--  --TRUE--  --TRUE--  --TRUE--  --TRUE--  --TRUE--  --TRUE-- \n" +
+                " --TRUE--  --TRUE--  --TRUE--  --TRUE--  --TRUE--  --TRUE--  --TRUE-- \n" +
+                " --TRUE--  --TRUE--  --TRUE--  --TRUE--  --TRUE--  --TRUE--  --TRUE-- \n" +
+                " --TRUE--  --TRUE--  --TRUE--  --TRUE--  --TRUE--  --TRUE--  --TRUE-- \n" +
+                " --TRUE--  --TRUE--  --TRUE--  --TRUE--  --TRUE--  --TRUE--  --TRUE-- \n";
+
+        assertEquals(string, board.visibilityPerTile());
+    }
+
+    @Test
+    void packMove(){
+        Action a = Action.DEFAULT;
+
+    }
 }
