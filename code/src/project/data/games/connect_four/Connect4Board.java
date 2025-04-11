@@ -565,7 +565,7 @@ public class Connect4Board extends AbstractBoard {
     }
 
 
-    private void animateGravityDown(Runnable function){
+    public void animateGravityDown(Runnable function){
         //Bottom up always
         for (int col = size-1; col >= 0; col--) {
             int found = 0;
@@ -804,6 +804,7 @@ public class Connect4Board extends AbstractBoard {
     public int getDropRow(int col) {
        return getDropRow(-1,col);
     }
+
     /**
      * Gets the row index where a chip can be dropped in the specified column.
      * Takes into account gravity chips. If a gravity chip exists in the column,
@@ -813,7 +814,6 @@ public class Connect4Board extends AbstractBoard {
      * @param col the column index to check
      * @return the row index where the chip can be placed, or -1 if the column is full
      */
-    //TODO: UPDATE UNDO CHANGES HERE
     public int getDropRow(int starting_row,int col) {
         int topmostGravity = -1;
 

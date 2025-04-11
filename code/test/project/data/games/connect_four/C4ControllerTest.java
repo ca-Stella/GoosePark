@@ -26,6 +26,8 @@ import static org.junit.jupiter.api.Assertions.*;
  *
  * Note: These tests rely on JavaFX components and animations, and use Platform.runLater()
  * along with synchronization (e.g., CountDownLatch) to handle asynchronous operations reliably.
+ *
+ * Made with the assistance of ChatGPT to help test javaFX
  */
 
 
@@ -148,9 +150,5 @@ public class C4ControllerTest {
         // Tile should now be bottom-right
         assertEquals(ChipType.GREEN, board.getTile(6, 6).getChip());
     }
-
-
-
-
 
 }

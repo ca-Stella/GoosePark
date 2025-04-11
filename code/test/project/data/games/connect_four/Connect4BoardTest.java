@@ -3,7 +3,8 @@ import javafx.application.Platform;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import org.junit.jupiter.api.*;
-
+import javafx.scene.layout.GridPane;
+import javafx.scene.image.ImageView;
 import java.util.Arrays;
 
 import static org.junit.jupiter.api.Assertions.*;
