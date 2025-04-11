@@ -39,10 +39,6 @@ public class ServerTest {
             user1 = RegisterUser.registerAccount("Test123", "abc123@abc.ca", "123456!"); // i changed the user name to be of length greater than 6 because the code wont work
         }
         LogInUser.login("abc123@abc.ca", "123456!");
-        System.out.println("AAAAAAHHHHHHHH");
-        for (User u : Server.getOnlineUsers()) {
-            System.out.println(u.getEmail());
-        }
         user2 = Database.readUserFromDBWithEmail("abc456@abc.ca");
         if (user2 == null) {
             user2 = RegisterUser.registerAccount("Test456", "abc456@abc.ca", "123456!");
@@ -227,12 +223,8 @@ public class ServerTest {
     }
     @Test
     public void makeMatch_twoUsersTest() throws IOException, ClassNotFoundException {
-        //LogInUser.login("abc123@abc.ca", "123456!");
-        for (User u : Server.getOnlineUsers()) {
-            System.out.println(u.getEmail());
-        }
         Message obj2 = (Message) user2ois.readObject();
-        System.out.println(obj2.type);
+        assertEquals(MessageType.ACKNOWLEDGEMENT, obj2.type);
 
         Client.joinQueue(user1, MatchManager.GameType.TIC_TAC_TOE);
 
@@ -247,6 +239,41 @@ public class ServerTest {
 
         Message obj4 = (Message) user2ois.readObject();
         assertEquals(MessageType.MATCH_CREATED, obj4.type);
+    }
+    @Test
+    public void requestMatchSuccessful() throws IOException, ClassNotFoundException {
+        Message ack = (Message) user2ois.readObject();
+        assertEquals(MessageType.ACKNOWLEDGEMENT, ack.type);
+
+        Client.ChallengeRequest challengeRequest = new Client.ChallengeRequest(user1.getUserID(), user2.getUserID(), MatchManager.GameType.TIC_TAC_TOE);
+        boolean result = Client.requestMatch(challengeRequest);
+        assertEquals(true, result);
+
+        Message obj2 = (Message) user2ois.readObject();
+        assertEquals(MessageType.MATCH_CREATED, obj2.type);
+    }
+    @Test
+    public void requestMatchUnsuccessful() throws IOException, ClassNotFoundException {
+        Message ack = (Message) user2ois.readObject();
+        assertEquals(MessageType.ACKNOWLEDGEMENT, ack.type);
+
+        Client.ChallengeRequest challengeRequest = new Client.ChallengeRequest(user1.getUserID(), user1.getUserID(), MatchManager.GameType.TIC_TAC_TOE);
+        boolean result = Client.requestMatch(challengeRequest);
+        assertEquals(false, result);
+
+    }
+    @Test
+    public void getOnlineUsersTest_NumberOfUsers(){
+        //based on the beforeall, there should be 2 users
+        ArrayList<User> listOfUsers = Server.getOnlineUsers();
+        assertEquals(2, listOfUsers.size());
+    }
+    @Test
+    public void getOnlineUsersTest_Users(){
+        //based on the beforeall, there should be 2 users
+        ArrayList<User> listOfUsers = Server.getOnlineUsers();
+        assertEquals(user1, listOfUsers.get(0));
+        assertEquals(user2, listOfUsers.get(1));
     }
 
 }
