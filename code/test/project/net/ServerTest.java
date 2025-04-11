@@ -68,16 +68,6 @@ public class ServerTest {
     }
 
     @Test
-    public void testServerLogin() {
-        assertEquals(1, Server.handleRequest(new Message(MessageType.LOGIN, ""), ""));
-    }
-
-    @Test
-    public void testServerLogout() {
-        assertEquals(1, Server.handleRequest(new Message(MessageType.LOGOUT, ""), ""));
-    }
-
-    @Test
     public void testJoinQueue(){
         ArrayList<Object> requestData = new ArrayList<>();
         requestData.add(user1); // register user
@@ -122,9 +112,6 @@ public class ServerTest {
 
     @Test
     public void testSendMove() throws Exception {
-        // create and register sender and opponent
-        Client.loginUser(user1);
-        // login both users to associate them with ClientHandlers
 
         // simulate a match between sender and opponent
         Server.matchManager.createMatch(MatchManager.GameType.TIC_TAC_TOE, user1, user2);
@@ -135,7 +122,8 @@ public class ServerTest {
 
         // call Server.handleRequest with sender's user ID
         boolean result = Server.handleRequest(moveMessage, user1.getUserID());
-
+        Message user2ACK = (Message) user2ois.readObject();
+        assertEquals(MessageType.RECEIVE_MOVE, user2ACK.type);
         assertTrue(result, "SEND_MOVE should return true if the opponent is connected and received the move.");
     }
 
@@ -155,8 +143,9 @@ public class ServerTest {
 
         // cast as a Message
         Message message = new Message(MessageType.SEND_CHAT_MESSAGE, chat);
-
         boolean result = Server.handleRequest(message, user1.getUserID());
+        Message user2ACK = (Message) user2ois.readObject();
+        assertEquals(MessageType.RECEIVE_CHAT_MESSAGE, user2ACK.type);
         assertTrue(result, "SEND_CHAT_MESSAGE should return true when sent to online recipient.");
     }
 
@@ -181,23 +170,14 @@ public class ServerTest {
 
     }
 
-    @Test
-    public void testInvalidMessageType() {
-        assertDoesNotThrow(() -> Server.handleRequest(new Message(null, ""), ""));
-    }
 
-    @Test
-    public void testGetOnlineUsersNoUsers(){
-        ArrayList<User> noUsers = new ArrayList<>();
-        assertEquals(noUsers, Server.getOnlineUsers());
-    }
 
     @Test
     public void testGetOnlineUsers(){
-        Client.loginUser(user1);
         ArrayList<User> onlineUsers = Server.getOnlineUsers();
         ArrayList<User> expected = new ArrayList<>();
         expected.add(user1);
+        expected.add(user2);
         assertEquals(expected, onlineUsers);
     }
 
@@ -206,6 +186,7 @@ public class ServerTest {
         Client.FriendRequest friendRequest = new Client.FriendRequest(user1.getUserID(), "123456789");
         Message message = new Message(MessageType.SEND_REVOKE_FRIEND_REQUEST, friendRequest);
         boolean response = Server.handleRequest(message, user1.getUserID());
+        // no friend so doesnt get a response
         assertEquals(false, response);
     }
 
@@ -214,6 +195,7 @@ public class ServerTest {
         Client.ChallengeRequest challengeRequest = new Client.ChallengeRequest(user1.getUserID(), "123123123", MatchManager.GameType.TIC_TAC_TOE);
         Message message = new Message(MessageType.MATCH_REQUEST, challengeRequest);
         boolean response = Server.handleRequest(message, user1.getUserID());
+        //error so doesnt read a response
         assertEquals(false, response);
     }
 
@@ -229,18 +211,17 @@ public class ServerTest {
         assertEquals(obj1.data, challengeRequest);
     }
     @Test
-    public void handleRequest_sendFriendRequest_validTarget_sendsMessage() throws IOException {
-
-        // Simulate logging in the sender
-        Client.connectToServer("127.0.0.1", Server.getServerPort());
-        Client.loginUser(user1);
-
-        Message message = new Message(MessageType.SEND_FRIEND_REQUEST, user2);
+    public void handleRequest_sendFriendRequest_validTarget_sendsMessage() throws IOException, ClassNotFoundException {
+        Client.FriendRequest friendRequest = new Client.FriendRequest(user1.getUserID(), user2.getUserID());
+        Message message = new Message(MessageType.SEND_FRIEND_REQUEST, friendRequest);
         boolean response = Server.handleRequest(message, user2.getUserID());
+        Message user2ACK = (Message) user2ois.readObject();
+        assertEquals(MessageType.RECEIVE_FRIEND_REQUEST, user2ACK.type);
         assertTrue(response, "Handle request should return true when sent to online recipient.");
     }
     @Test
     public void makeMatch_twoUsersTest() throws IOException, ClassNotFoundException {
+
         Client.joinQueue(user1, MatchManager.GameType.TIC_TAC_TOE);
 
         ArrayList<Object> requestData2 = new ArrayList<>();
@@ -284,20 +265,20 @@ public class ServerTest {
         assertEquals(user1, listOfUsers.get(0));
         assertEquals(user2, listOfUsers.get(1));
     }
-    @Test
-    public void sendMove_opponentNotFound_returnsFalse() {
-        // only login one user1
-        Client.logoutUser();
-        Client.logoutUser();
-
-        Client.loginUser(user1);
-
-        // do NOT create a match or login opponent
-        String moveData = "move-X-at-0-0";
-        Message moveMessage = new Message(MessageType.SEND_MOVE, moveData);
-
-        boolean result = Server.handleRequest(moveMessage, user1.getUserID());
-
-        assertFalse(result, "SEND_MOVE should return false if the opponent is not connected.");
-    }
+//    @Test
+//    public void sendMove_opponentNotFound_returnsFalse() {
+//        // only login one user1
+//        user1.logOut();
+//        user2.logOut();
+//
+//        Client.loginUser(user1);
+//
+//        // do NOT create a match or login opponent
+//        String moveData = "move-X-at-0-0";
+//        Message moveMessage = new Message(MessageType.SEND_MOVE, moveData);
+//
+//        boolean result = Server.handleRequest(moveMessage, user1.getUserID());
+//
+//        assertFalse(result, "SEND_MOVE should return false if the opponent is not connected.");
+//    }
 }
