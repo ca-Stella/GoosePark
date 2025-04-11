@@ -102,14 +102,16 @@ public class ProfileController extends ListeningWindowController {
 		rejectFriendRequestButton.setVisible(false);//Prevents this button from being seen
 
 		// Setup profile button
-		if (user.equals(Client.getUser())) {
+		if (Client.getUser() == null) {
+			profilesButton.setText("Unknown origin");
+		} else if (user.equals(Client.getUser())) {
 			profilesButton.setText("Edit Profile");
 			profilesButton.setOnAction(event -> onEditProfile());
 		} else {
 			if (Client.getUser().getFriendsList().contains(user)) {
 				profilesButton.setText("Remove Friend");
 				profilesButton.setOnAction(event -> onRemoveFriend());
-			} else if (user.getFriendRequests().contains(Client.getUser())) {//If the client user already sent a friend request to the other user
+			} else if (user.getFriendRequests().contains(Client.getUser().getUserID())) {//If the client user already sent a friend request to the other user
 				profilesButton.setText("Pending");
 				profilesButton.setDisable(true);//Prevents the button from registering any clicking
 			} else if (Client.getUser().getFriendRequests().contains(user)) {//If the other user has sent the client user a friend request

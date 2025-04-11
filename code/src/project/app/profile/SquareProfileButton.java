@@ -23,21 +23,20 @@ public class SquareProfileButton extends AbstractController {
 		if (user == null) {
 			profileSquareButton.setText("PROFILE");
 			return;
-		} else {
-			profileSquareButton.setText(user.getUsername());
 		}
 		if (user.getCurrentAvatar() != null) {
 			profileImageView.setImage(user.getCurrentAvatar().getImage());
 		}
-	profileSquareButton.setFont(Font.font("Doctor Soos Bold", 20));
-    }
+		profileSquareButton.setText(user.getUsername());
+		profileSquareButton.setFont(Font.font("Doctor Soos Bold", 20));
+        }
 
 	@Deprecated
 	public void start() {}
 
 	@FXML
-	private void onViewProfile() {
-		System.out.println("Clickity click clack");switchWindow(new ProfileController(getStage(), user));
+	void onViewProfile() {
+		switchWindow(new ProfileController(getStage(), user));
 	}
 
 	public void disable() {
