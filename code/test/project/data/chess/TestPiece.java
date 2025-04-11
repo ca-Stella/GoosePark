@@ -1,30 +1,44 @@
-package project.data.games.chess;
+package project.data.chess;
 
 
+import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.Pane;
 import javafx.scene.layout.RowConstraints;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import project.data.games.chess.*;
+import project.data.matchmaking.Match;
 
 import java.util.ArrayList;
 import java.util.Vector;
+import java.util.concurrent.CountDownLatch;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 public class TestPiece {
     @FXML
+    Pane gamePane;
     GridPane grid;
     ChessBoard board;
     ChessGameLogic logic;
+    Match match;
+    GridPane topGrid;
+    GridPane bottomGrid;
+    Button gamblePawn;
+    Label counter;
+
 
     public ChessBoard quickSetUp(Piece... pieces) throws Exception {
         grid = create8x8GridPane();
-        ChessBoard b = new ChessBoard(grid, true);
+        topGrid = create8x8GridPane();
+        bottomGrid = create8x8GridPane();
+//        gamblePawn = new Button();
+//        counter = new Label();
+        ChessBoard b = new ChessBoard(grid, true, null, null, null, null, null);
         for (Piece piece : pieces) {
             b.getBoard().get(piece.getX()).get(piece.getY()).setPiece(piece);
         }
@@ -49,9 +63,23 @@ public class TestPiece {
         return grid;
     }
 
+//    @BeforeAll
+//    public static void initJFX() throws InterruptedException {
+//        // Only run Platform.startup once.
+//        if (Platform.isFxApplicationThread()) {
+//            return; // JavaFX is already initialized
+//        }
+//        final CountDownLatch latch = new CountDownLatch(1);
+//        Platform.startup(() -> {
+//            // no-op
+//            latch.countDown();
+//        });
+//        latch.await();
+//    }
+
     @BeforeEach
     public void setUp() throws Exception {
-        logic = new ChessGameLogic(board);
+        logic = new ChessGameLogic(board, 0.0);
 
     }
 
@@ -82,14 +110,13 @@ public class TestPiece {
         Assertions.assertFalse(canMove2spaces);
 
         // test pawn that has moved, should only have 1 space
-        pawn2 = new Pawn(true, 1, 3);
-        board = quickSetUp(pawn, pawn2);
-        board.movePiece(5, 3, pawn);
-        board.movePiece(5, 3, pawn2);
+        pawn = new Pawn(true, 6, 3);
+        board = quickSetUp(pawn);
+        pawn.setHasMoved(true);
         validMoves = pawn.showValidMoves(board, pawn, logic);
         Assertions.assertEquals(1, validMoves.size());
-        canMove1space = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 4 && chessTile.getYtile() == 3);
-        canMove2spaces = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 3 && chessTile.getYtile() == 3);
+        canMove1space = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 5 && chessTile.getYtile() == 3);
+        canMove2spaces = validMoves.stream().anyMatch(chessTile -> chessTile.getXtile() == 4 && chessTile.getYtile() == 3);
         Assertions.assertTrue(canMove1space);
         Assertions.assertFalse(canMove2spaces);
 
@@ -567,6 +594,23 @@ public class TestPiece {
     public void blackKingInStalemate() {
 
     }
+
+    @Test
+    public void testGetFalseEnPassant() throws Exception {
+        Pawn pawn = new Pawn(true, 6, 3);
+        board = quickSetUp(pawn);
+        assertFalse(pawn.getEnPassant());
+    }
+
+    @Test
+    public void testGetTrueEnPassant() throws Exception {
+        Pawn pawn = new Pawn(true, 6, 3);
+        board = quickSetUp(pawn);
+        pawn.setEnPassant(true);
+        assertTrue(pawn.getEnPassant());
+    }
+
+
 
 }
 

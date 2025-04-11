@@ -1,4 +1,4 @@
-package project.data.games.chess;
+package project.data.chess;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;

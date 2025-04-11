@@ -1,24 +1,49 @@
-package project.data.games.chess;
+package project.data.chess;
 
 
+import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.RowConstraints;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.*;
 import project.data.games.chess.*;
+import project.data.matchmaking.Match;
+
+import java.util.concurrent.CountDownLatch;
 
 public class TestChessTile {
 
     @FXML
     GridPane grid;
+    Match match;
+    GridPane topGrid;
+    GridPane bottomGrid;
+    Button gamblePawn;
+    Label counter;
 
+//    @BeforeAll
+//    public static void initJFX() throws InterruptedException {
+//        // Only run Platform.startup once.
+//        if (Platform.isFxApplicationThread()) {
+//            return; // JavaFX is already initialized
+//        }
+//        final CountDownLatch latch = new CountDownLatch(1);
+//        Platform.startup(() -> {
+//            // no-op
+//            latch.countDown();
+//        });
+//        latch.await();
+//    }
     public ChessBoard quickSetUp(Piece ... pieces) throws Exception {
         grid = create8x8GridPane();
-        ChessBoard b = new ChessBoard(grid, true);
+        topGrid = create8x8GridPane();
+        bottomGrid = create8x8GridPane();
+        gamblePawn = new Button("Gamble Pawn");
+        counter = new Label();
+        ChessBoard b = new ChessBoard(grid, true, topGrid, bottomGrid, gamblePawn, counter, match);
         for (Piece piece : pieces) {
             b.getBoard().get(piece.getX()).get(piece.getY()).setPiece(piece);
         }
@@ -126,4 +151,6 @@ public class TestChessTile {
         //check if the piece is incorrect
         Assertions.assertNotEquals(new Pawn(true, 2, 2), tile.getPiece());
     }
+
+
 }

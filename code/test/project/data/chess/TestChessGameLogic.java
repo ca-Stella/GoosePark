@@ -1,14 +1,19 @@
-package project.data.games.chess;
+package project.data.chess;
 
 
+import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.RowConstraints;
 import org.junit.jupiter.api.*;
 import project.data.games.chess.*;
+import project.data.matchmaking.Match;
 
 import java.util.concurrent.Callable;
+import java.util.concurrent.CountDownLatch;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -17,10 +22,20 @@ public class TestChessGameLogic {
     GridPane grid;
     ChessGameLogic chessGameLogic;
     ChessBoard board;
+    Match match;
+    GridPane topGrid;
+    GridPane bottomGrid;
+    Button gamblePawn;
+    Label counter;
+
 
     public ChessBoard quickSetUp(Piece... pieces) throws Exception {
         grid = create8x8GridPane();
-        ChessBoard b = new ChessBoard(grid, true);
+        topGrid = create8x8GridPane();
+        bottomGrid = create8x8GridPane();
+        gamblePawn = new Button("Gamble Pawn");
+        counter = new Label();
+        ChessBoard b = new ChessBoard(grid, true, topGrid, bottomGrid, gamblePawn, counter, match);
         for (Piece piece : pieces) {
             b.getBoard().get(piece.getX()).get(piece.getY()).setPiece(piece);
             //add piece to white or black pieces list
@@ -52,14 +67,31 @@ public class TestChessGameLogic {
     @BeforeEach
     public void setUp() throws Exception {
         grid = create8x8GridPane();
-        new ChessBoard(grid, true);
-        chessGameLogic = new ChessGameLogic(board);
+        topGrid = create8x8GridPane();
+        bottomGrid = create8x8GridPane();
+        gamblePawn = new Button("Gamble Pawn");
+        counter = new Label();
+        new ChessBoard(grid, true, topGrid, bottomGrid, gamblePawn, counter, match);
+        chessGameLogic = new ChessGameLogic(board, 0.0);
     }
     @AfterEach
     public void tearDown() throws Exception {
-
-
     }
+
+//    @BeforeAll
+//    public static void initJFX() throws InterruptedException {
+//        // Only run Platform.startup once.
+//        //check if toolkit is already initialized
+//        if (Platform.isFxApplicationThread()) {
+//            return; // JavaFX is already initialized
+//        }
+//        final CountDownLatch latch = new CountDownLatch(1);
+//        Platform.startup(() -> {
+//            // no-op
+//            latch.countDown();
+//        });
+//        latch.await();
+//    }
 
     @Test
     public void checkForCheckWhiteKing() throws Exception {
@@ -69,7 +101,7 @@ public class TestChessGameLogic {
 
         //check that if king moves into check, checkForCheck returns 1
         ChessBoard b = quickSetUp(king, pawn);
-        Assertions.assertEquals(1, chessGameLogic.checkForCheck(b, king, 6, 6));
+        Assertions.assertEquals(1, chessGameLogic.checkForCheck(b, king, 6, 6, false));
     }
     @Test
     public void checkForCheckBlackKing() throws Exception {
@@ -82,7 +114,7 @@ public class TestChessGameLogic {
 
         b.flipBoard();
 
-        Assertions.assertEquals(2, chessGameLogic.checkForCheck(b, king, 3, 1));
+        Assertions.assertEquals(2, chessGameLogic.checkForCheck(b, king, 3, 1, false));
 
     }
 
@@ -98,10 +130,10 @@ public class TestChessGameLogic {
 
     @Test
     public void checkForBlackKingCheckmate() throws Exception {
-        King king = new King(true, 0, 0);
-        Pawn pawn = new Pawn(false, 2, 2);
-        Queen queen = new Queen(false, 7, 4);
-        Queen queen2 = new Queen(false, 4, 7);
+        King king = new King(false, 7, 7);
+        Pawn pawn = new Pawn(true, 5, 5);
+        Queen queen = new Queen(true, 7, 4);
+        Queen queen2 = new Queen(true, 4, 7);
         board = quickSetUp(king, pawn, queen2, queen);
         assertTrue(chessGameLogic.checkForCheckmate(board, board.blackPieces, false));
     }
@@ -196,4 +228,7 @@ public class TestChessGameLogic {
         // test capture is on a piece of the same color
         Assertions.assertFalse(chessGameLogic.checkForCapture(3, 3, pawn, b));
     }
+
+
+
 }

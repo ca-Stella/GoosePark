@@ -60,9 +60,6 @@ public class ChessTile extends StackPane {
      *
      * @param pieceType the piece type marker
      */
-    public void setPieceType(String pieceType) {
-        pieceText.setText(pieceType);
-    }
 
     private Piece piece; // the piece on the tile
 
