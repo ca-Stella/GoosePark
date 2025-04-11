@@ -1,25 +1,22 @@
 package project.net;
 
 
+import com.google.cloud.Tuple;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import project.data.authentication.Database;
 import project.data.authentication.LogInUser;
 import project.data.authentication.RegisterUser;
 import project.data.authentication.User;
 import project.data.matchmaking.MatchManager;
-import project.net.*;
-
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
-import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.ArrayList;
 import java.util.HashSet;
-import java.util.List;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 public class ServerTest {
@@ -34,24 +31,33 @@ public class ServerTest {
     public static void setup() throws IOException {
         serverThread = new Thread(() -> Server.main(new String[0]));
         serverThread.start();
+        while (!Client.connectToServer("127.0.0.1", Server.getServerPort())){
+
+        }
         user1 = Database.readUserFromDBWithEmail("abc123@abc.ca");
         if (user1 == null) {
             user1 = RegisterUser.registerAccount("Test123", "abc123@abc.ca", "123456!"); // i changed the user name to be of length greater than 6 because the code wont work
         }
         LogInUser.login("abc123@abc.ca", "123456!");
+        System.out.println("AAAAAAHHHHHHHH");
+        for (User u : Server.getOnlineUsers()) {
+            System.out.println(u.getEmail());
+        }
         user2 = Database.readUserFromDBWithEmail("abc456@abc.ca");
         if (user2 == null) {
             user2 = RegisterUser.registerAccount("Test456", "abc456@abc.ca", "123456!");
         }
-        LogInUser.login("abc456@abc.ca", "123456!");
+
 
         user2Socket = new Socket("127.0.0.1", Server.getServerPort());
         user2oos = new ObjectOutputStream(user2Socket.getOutputStream());
         user2oos.flush();
         user2ois = new ObjectInputStream(user2Socket.getInputStream());
 
-        Client.connectToServer("127.0.0.1", Server.getServerPort());
+        user2oos.writeObject(new Message(MessageType.LOGIN, user2));
+
     }
+
 
     @AfterAll
     public static void cleanup(){
@@ -94,29 +100,32 @@ public class ServerTest {
         assertEquals(true, result1);
 
     }
+    @Test
+    public void testLeaveQueue_NotInQueue(){
+        ArrayList<Object> requestData = new ArrayList<>();
+        requestData.add(user1);
+        requestData.add(MatchManager.GameType.TIC_TAC_TOE); // add the game that we want to leave
+        Message message = new Message(MessageType.LEAVE_QUEUE,requestData);
+        boolean result = Server.handleRequest(message,user1.getUserID());
+        assertEquals(false, result);
+    }
 
     @Test
     public void testSendMove() throws Exception {
         // create and register sender and opponent
-        User sender = RegisterUser.registerAccount("Sender", "sender@abc.com", "123456!");
-        User opponent = RegisterUser.registerAccount("Opponent", "opponent@abc.com", "123456!");
-
+        Client.loginUser(user1);
+        Client.loginUser(user2);
         // login both users to associate them with ClientHandlers
-        Client.connectToServer("127.0.0.1", Server.getServerPort());
-        Client.loginUser(sender);
-
-        Client.connectToServer("127.0.0.1", Server.getServerPort());
-        Client.loginUser(opponent);
 
         // simulate a match between sender and opponent
-        Server.matchManager.createMatch(MatchManager.GameType.TIC_TAC_TOE, sender, opponent);
+        Server.matchManager.createMatch(MatchManager.GameType.TIC_TAC_TOE, user1, user2);
 
         // create a move message
         String moveData = "move-X-at-0-0";
         Message moveMessage = new Message(MessageType.SEND_MOVE, moveData);
 
         // call Server.handleRequest with sender's user ID
-        boolean result = Server.handleRequest(moveMessage, sender.getUserID());
+        boolean result = Server.handleRequest(moveMessage, user1.getUserID());
 
         assertTrue(result, "SEND_MOVE should return true if the opponent is connected and received the move.");
     }
@@ -125,44 +134,35 @@ public class ServerTest {
     @Test
     public void testSendChatMessage() throws Exception{
         // register sender and recipient
-        User sender = RegisterUser.registerAccount("Sender", "sender@abc.com", "123456!");
-        User recipient = RegisterUser.registerAccount("Recipient", "recipient@abc.com", "123456!");
-
-        // add both to the server by logging them in
-        Client.connectToServer("127.0.0.1", Server.getServerPort());
-        Client.loginUser(sender);
-
-        Client.connectToServer("127.0.0.1", Server.getServerPort());
-        Client.loginUser(recipient);
+        Client.loginUser(user1);
+        Client.loginUser(user2);
 
         // manually simulate a match (needed if message needs to reach known opponent)
-        Server.matchManager.createMatch(MatchManager.GameType.TIC_TAC_TOE, sender, recipient);
+        Server.matchManager.createMatch(MatchManager.GameType.TIC_TAC_TOE, user1, user2);
 
         // build a valid chat message
         HashSet<String> recipientIDs = new HashSet<>();
-        recipientIDs.add(recipient.getUserID());
-        Client.ChatMessage chat = new Client.ChatMessage(sender, "Hey there!", recipientIDs);
+        recipientIDs.add(user2.getUserID());
+        Client.ChatMessage chat = new Client.ChatMessage(user1, "hey dawg!", recipientIDs);
 
         // cast as a Message
         Message message = new Message(MessageType.SEND_CHAT_MESSAGE, chat);
 
-        boolean result = Server.handleRequest(message, sender.getUserID());
+        boolean result = Server.handleRequest(message, user1.getUserID());
         assertTrue(result, "SEND_CHAT_MESSAGE should return true when sent to online recipient.");
     }
 
     @Test
     public void getClientHandlerByID_validUserId_returnsClientHandler() {
-        // register and log in user
-        User user = RegisterUser.registerAccount("ValidUser", "valid@abc.com", "123456!");
-        Client.connectToServer("127.0.0.1", Server.getServerPort());
-        Client.loginUser(user);
+        // log in user
+        Client.loginUser(user1);
 
         // get client handler from the server
-        ClientHandler handler = Server.getClientHandlerByID(user.getUserID());
+        ClientHandler handler = Server.getClientHandlerByID(user1.getUserID());
 
         // it should not be null and contain the correct user
         assertNotNull(handler, "ClientHandler should be found for valid user ID.");
-        assertEquals(user.getUserID(), handler.getUser().getUserID(), "Handler should match the logged-in user.");
+        assertEquals(user1.getUserID(), handler.getUser().getUserID(), "Handler should match the logged-in user.");
     }
 
     @Test
@@ -257,6 +257,29 @@ public class ServerTest {
 
         Message responseMessage = (Message) responseObj;
 
+    }
+    @Test
+    public void makeMatch_twoUsersTest() throws IOException, ClassNotFoundException {
+        //LogInUser.login("abc123@abc.ca", "123456!");
+        for (User u : Server.getOnlineUsers()) {
+            System.out.println(u.getEmail());
+        }
+        Message obj2 = (Message) user2ois.readObject();
+        System.out.println(obj2.type);
+
+        Client.joinQueue(user1, MatchManager.GameType.TIC_TAC_TOE);
+
+        ArrayList<Object> requestData2 = new ArrayList<>();
+        requestData2.add(user2); // register user
+        requestData2.add(MatchManager.GameType.TIC_TAC_TOE); // add the game they want to join
+        Message userMsg2 = new Message(MessageType.JOIN_QUEUE, requestData2);
+        user2oos.writeObject(userMsg2);//put second user in the queue for same game
+
+        Message obj3 = (Message) user2ois.readObject();
+        assertEquals(MessageType.ACKNOWLEDGEMENT, obj3.type);
+
+        Message obj4 = (Message) user2ois.readObject();
+        assertEquals(MessageType.MATCH_CREATED, obj4.type);
     }
 
 }
