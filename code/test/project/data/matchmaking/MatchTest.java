@@ -145,6 +145,32 @@ public class MatchTest {
             assertTrue(exception.getMessage().contains("Starting player index must be either 0 or 1"));
         }
 
+        @Test
+        @DisplayName("Constructor with empty gameID")
+        void constructorWithEmptyGameID() {
+            try {
+                Match match = new Match("", validPlayers);
+                assertNotNull(match);
+                assertEquals("", match.getGameID());
+                assertEquals("unknown", match.getGameType());
+            } catch (Match.GameIDExistsException e) {
+                fail("Exception should not be thrown for empty gameID");
+            }
+        }
+
+        @Test
+        @DisplayName("Constructor with whitespace gameID")
+        void constructorWithWhitespaceGameID() {
+            try {
+                Match match = new Match("   ", validPlayers);
+                assertNotNull(match);
+                assertEquals("   ", match.getGameID());
+                assertEquals("unknown", match.getGameType());
+            } catch (Match.GameIDExistsException e) {
+                fail("Exception should not be thrown for whitespace gameID");
+            }
+        }
+
     }
 
     @Nested
