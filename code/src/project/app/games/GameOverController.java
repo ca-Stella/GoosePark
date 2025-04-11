@@ -69,16 +69,17 @@ public class GameOverController extends ListeningWindowController {
 
 		if (gameData.getGameResult() == GameData.GameResult.WIN) {
 			// You won!
-			opponentImageView.setVisible(true);
-			clientImageView.setVisible(false);
-			opponentChange.setTextFill(Color.GREEN);
-			clientChange.setTextFill(Color.MAROON);
-		} else if (gameData.getGameResult()  == GameData.GameResult.DEFEAT) {
-			// You lost!
 			opponentImageView.setVisible(false);
 			clientImageView.setVisible(true);
 			clientChange.setTextFill(Color.GREEN);
 			opponentChange.setTextFill(Color.MAROON);
+
+		} else if (gameData.getGameResult()  == GameData.GameResult.DEFEAT) {
+			// You lost!
+			opponentImageView.setVisible(true);
+			clientImageView.setVisible(false);
+			opponentChange.setTextFill(Color.GREEN);
+			clientChange.setTextFill(Color.MAROON);
 		}
 	}
 
