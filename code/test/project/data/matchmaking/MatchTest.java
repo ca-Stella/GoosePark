@@ -300,6 +300,16 @@ public class MatchTest {
         }
 
         @Test
+        @DisplayName("setState returns the new state")
+        void setStateReturnsNewState() throws Match.InvalidStateException {
+            Match.State newState = match.setState(Match.State.IN_PROGRESS);
+            assertEquals(Match.State.IN_PROGRESS, newState);
+
+            newState = match.setState(Match.State.COMPLETE);
+            assertEquals(Match.State.COMPLETE, newState);
+        }
+
+        @Test
         @DisplayName("setState throws exception when state is null")
         void setStateThrowsExceptionWhenStateIsNull() {
             Exception exception = assertThrows(NullPointerException.class, () -> {
@@ -333,6 +343,39 @@ public class MatchTest {
             assertTrue(exception.getMessage().contains("Cannot change state once match is complete"));
         }
 
+        @Test
+        @DisplayName("setState to the same state")
+        void setStateToSameState() throws Match.InvalidStateException {
+            // Setting to the same state should be allowed for NOT_STARTED and IN_PROGRESS
+            match.setState(Match.State.NOT_STARTED);
+            assertEquals(Match.State.NOT_STARTED, match.getState());
+
+            match.setState(Match.State.IN_PROGRESS);
+            assertEquals(Match.State.IN_PROGRESS, match.getState());
+            match.setState(Match.State.IN_PROGRESS);
+            assertEquals(Match.State.IN_PROGRESS, match.getState());
+
+            match.setState(Match.State.COMPLETE);
+            assertEquals(Match.State.COMPLETE, match.getState());
+
+            // Cannot set state once COMPLETE, even to COMPLETE
+            Exception exception = assertThrows(Match.InvalidStateException.class, () -> {
+                match.setState(Match.State.COMPLETE);
+            });
+
+            assertTrue(exception.getMessage().contains("Cannot change state once match is complete"));
+        }
+
+        @Test
+        @DisplayName("setState from IN_PROGRESS back to NOT_STARTED")
+        void setStateFromInProgressToNotStarted() throws Match.InvalidStateException {
+            match.setState(Match.State.IN_PROGRESS);
+            assertEquals(Match.State.IN_PROGRESS, match.getState());
+
+            // The Match class doesn't explicitly forbid this transition, so it should work
+            match.setState(Match.State.NOT_STARTED);
+            assertEquals(Match.State.NOT_STARTED, match.getState());
+        }
     }
 
     @Nested
@@ -350,6 +393,57 @@ public class MatchTest {
         @DisplayName("isValid returns true for valid match")
         void isValidReturnsTrueForValidMatch() {
             assertTrue(match.isValid());
+        }
+
+        @Test
+        @DisplayName("isValid with different player counts")
+        void isValidWithDifferentPlayerCounts() throws Exception {
+            // Create match with reflection to bypass constructor checks
+            java.lang.reflect.Constructor<Match> constructor = Match.class.getDeclaredConstructor();
+            constructor.setAccessible(true);
+            Match testMatch = constructor.newInstance();
+
+            // Set gameID through reflection
+            java.lang.reflect.Field gameIDField = Match.class.getDeclaredField("gameID");
+            gameIDField.setAccessible(true);
+            gameIDField.set(testMatch, "TEST123");
+
+            // Set players through reflection
+            java.lang.reflect.Field playersField = Match.class.getDeclaredField("players");
+            playersField.setAccessible(true);
+
+            // Test with 0 players
+            ArrayList<User> noPlayers = new ArrayList<>();
+            playersField.set(testMatch, noPlayers);
+            assertFalse(testMatch.isValid());
+
+            // Test with 1 player
+            ArrayList<User> onePlayer = new ArrayList<>();
+            onePlayer.add(testUser1);
+            playersField.set(testMatch, onePlayer);
+            assertFalse(testMatch.isValid());
+
+            // Test with 2 players
+            ArrayList<User> twoPlayers = new ArrayList<>();
+            twoPlayers.add(testUser1);
+            twoPlayers.add(testUser2);
+            playersField.set(testMatch, twoPlayers);
+            assertTrue(testMatch.isValid());
+
+            // Test with 3 players
+            User testUser3 = null;
+            testUser3 = Database.readUserFromDBWithEmail("match_user30@gmail.com");
+            if (testUser3 == null) {
+                testUser3 = RegisterUser.registerAccount("match_user_3", "match_user30@gmail.com", "!p123assword");
+            }
+            testUser3 = LogInUser.login("match_user20@gmail.com","!p123assword");
+            ArrayList<User> threePlayers = new ArrayList<>();
+            threePlayers.add(testUser1);
+            threePlayers.add(testUser2);
+            threePlayers.add(testUser3);
+            playersField.set(testMatch, threePlayers);
+            assertFalse(testMatch.isValid());
+            testUser3.logOut();
         }
 
         @Test
