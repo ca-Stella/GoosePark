@@ -4,6 +4,8 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.VBox;
+import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import project.data.authentication.User;
 import project.net.Client;
@@ -25,7 +27,7 @@ import java.util.List;
  * @author Fred Dilger
  */
 public class ChatController extends ListeningWindowController {
-	@FXML private TextArea chatTextArea;
+	@FXML private VBox chatVBox;
 	@FXML private TextField messageTextField;
 	private final ArrayList<ChatMessage> chatHistory = new ArrayList<>();
 	private final HashSet<String> chatUsers = new HashSet<>();
@@ -44,7 +46,7 @@ public class ChatController extends ListeningWindowController {
 		if (messageTextField.getText().trim().isEmpty()) {
 			return; // dont send empty messages
 		}
-		ChatMessage chat = new ChatMessage(Client.getUser(), messageTextField.getText().trim(), chatUsers);
+		ChatMessage chat = new ChatMessage(Client.getUser().getUserID(), Client.getUser().getUsername(), messageTextField.getText().trim(), chatUsers);
 		messageTextField.clear();
 
 		receiveMessage(chat);
@@ -57,23 +59,16 @@ public class ChatController extends ListeningWindowController {
 	 *
 	 * @param chat The message that the opponent sent.
 	 */
-	public void receiveMessage(ChatMessage chat) {
+	private void receiveMessage(ChatMessage chat) {
 		chatHistory.add(chat);
-		showNewMessage(chat);
-	}
-
-	/**
-	 * Updates the chatTextArea to match the chatHistory
-	 */
-	private void showNewMessage(ChatMessage chat) {
-		chatTextArea.appendText(chat.toString());
+		chatVBox.getChildren().add(new Text(chat.toString()));
 	}
 
 	@Override
 	public void update(Message message) {
 		if (message.type == MessageType.RECEIVE_CHAT_MESSAGE) {
 			ChatMessage chatMessage = (ChatMessage) message.data;
-			if (!chatUsers.contains(chatMessage.sender().getUserID())) {
+			if (!chatUsers.contains(chatMessage.senderID())) {
 				return;
 			}
 			receiveMessage(chatMessage);
@@ -81,7 +76,9 @@ public class ChatController extends ListeningWindowController {
 	}
 
 	@Override
-	protected void connect() throws IOException {
+	protected void connect() throws IOException {}
 
+	public ArrayList<ChatMessage> getChatHistory() {
+		return (ArrayList<ChatMessage>) chatHistory.clone();
 	}
 }
