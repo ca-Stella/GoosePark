@@ -59,7 +59,7 @@ public abstract class AbstractController {
 		if (node != null) {
 			node.getStylesheets().add("global-style.css");
 //			Font.loadFont(getClass().getResourceAsStream("/assets/fonts/DoctorSoosBold.ttf"), 16);
-
+			node.setUserData(this);
 			stage.setScene(node);
 			stage.show();
 		}

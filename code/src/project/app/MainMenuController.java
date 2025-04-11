@@ -29,13 +29,11 @@ public class MainMenuController extends ListeningWindowController {
 	@FXML private Pane logoutPane;
 	@FXML private Button profileButton;
 	@FXML private Button viewLeaderboardButton;
-	// get the user from the Client
-	private User user;
+	private final User user;
 
 	public MainMenuController(Stage stage) {
 		super(stage, "main-menu.fxml");
 		this.user = Client.getUser();
-
 	}
 
 	@Override
@@ -62,7 +60,6 @@ public class MainMenuController extends ListeningWindowController {
 	void onViewLeaderboard() {
 		switchWindow(new LeaderboardController(getStage()));
 	}
-
 
 	/**
 	 * Send the user to the profile page
