@@ -14,4 +14,6 @@ public interface IGameLogic {
      */
     WinState getGameEndState();
 
+
+
 }
