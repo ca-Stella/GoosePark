@@ -18,11 +18,6 @@ public class Connect4BoardTest {
 
     @BeforeEach
     public void setUp(){
-        try {
-            Platform.startup(() -> {});
-        } catch (IllegalStateException e) {
-            // already initialized, ignore
-        }
         this.board = new Connect4Board();
         board.setGridPane(new GridPane());
         board.setBoardImgView(new ImageView());

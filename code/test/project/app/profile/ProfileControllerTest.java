@@ -6,6 +6,7 @@ import javafx.scene.control.Button;
 import javafx.stage.Stage;
 import org.junit.jupiter.api.*;
 import org.testfx.framework.junit5.ApplicationTest;
+import org.testfx.util.WaitForAsyncUtils;
 import project.app.AbstractController;
 import project.app.MainMenuController;
 import project.app.authentication.LogInController;
@@ -29,16 +30,14 @@ class ProfileControllerTest extends ApplicationTest {
 
 	@BeforeAll
 	static void logInUsers() {
-		Platform.startup(() -> {
-			user1 = Database.readUserFromDBWithEmail("player1@example.com");
-			user2 = Database.readUserFromDBWithEmail("player2@example.com");
-			if (user1 == null) {
-				user1 = RegisterUser.registerAccount("player1", "player1@example.com", "password!123");
-				user2 = RegisterUser.registerAccount("player2", "player2@example.com", "password!123");
-			}
-			assertNotNull(user1);
-			LogInUser.login("player1@example.com", "password!123");
-		});
+		user1 = Database.readUserFromDBWithEmail("player1@example.com");
+		user2 = Database.readUserFromDBWithEmail("player2@example.com");
+		if (user1 == null) {
+			user1 = RegisterUser.registerAccount("player1", "player1@example.com", "password!123");
+			user2 = RegisterUser.registerAccount("player2", "player2@example.com", "password!123");
+		}
+		assertNotNull(user1);
+		LogInUser.login("player1@example.com", "password!123");
 	}
 
 	@AfterAll
@@ -48,6 +47,7 @@ class ProfileControllerTest extends ApplicationTest {
 
 	@BeforeEach
 	void setUp() throws InterruptedException {
+		WaitForAsyncUtils.waitForFxEvents();
 		CountDownLatch latch = new CountDownLatch(1);
 
 		Platform.runLater(() -> {

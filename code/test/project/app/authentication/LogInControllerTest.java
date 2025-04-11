@@ -4,6 +4,7 @@ import javafx.application.Platform;
 import javafx.stage.Stage;
 import org.junit.jupiter.api.*;
 import org.testfx.framework.junit5.ApplicationTest;
+import org.testfx.util.WaitForAsyncUtils;
 import project.app.AbstractController;
 import project.data.authentication.Database;
 import project.data.authentication.LogInUser;
@@ -13,6 +14,7 @@ import project.net.Client;
 import project.net.Server;
 
 import java.io.IOException;
+import java.net.Socket;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
@@ -28,6 +30,7 @@ class LogInControllerTest extends ApplicationTest {
 
 	@BeforeEach
 	void setUp() throws InterruptedException {
+		WaitForAsyncUtils.waitForFxEvents();
 		CountDownLatch latch = new CountDownLatch(1);
 
 		Platform.runLater(() -> {
@@ -38,6 +41,21 @@ class LogInControllerTest extends ApplicationTest {
 		});
 
 		latch.await();
+	}
+
+	@AfterAll
+	static void tearDown() {
+		try {
+			Server.stopServer(); // cleanly stop server
+
+			// Connect dummy socket to unblock `accept()`
+			try (Socket dummy = new Socket("127.0.0.1", Server.getServerPort())) {
+				// just triggers `accept()` to exit
+			} catch (IOException ignored) {}
+
+			serverThread.join(3000);
+			System.out.println("Server shutdown complete.");
+		} catch (Exception e) {}
 	}
 
 	@Test

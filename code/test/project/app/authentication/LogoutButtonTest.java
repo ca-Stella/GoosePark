@@ -8,22 +8,18 @@ import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.testfx.framework.junit5.ApplicationTest;
+import org.testfx.util.WaitForAsyncUtils;
 import project.app.AbstractController;
-import project.app.profile.ProfileButton;
-import project.app.profile.ProfileController;
 import project.data.authentication.Database;
 import project.data.authentication.LogInUser;
 import project.data.authentication.RegisterUser;
 import project.data.authentication.User;
 import project.net.Client;
-import project.net.Message;
-import project.net.MessageType;
 import project.net.Server;
 
+import java.io.File;
 import java.io.IOException;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
-import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
@@ -31,18 +27,30 @@ import java.util.concurrent.atomic.AtomicReference;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class LogoutButtonTest {
+class LogoutButtonTest extends ApplicationTest {
 	LogoutButton controller;
 	Stage stage;
 	public static Thread serverThread;
 	public static User user1;
 
 	@BeforeAll
-	static void logInUsers() throws IOException {
+	static void logInUsers() throws IOException, InterruptedException {
 		serverThread = new Thread(() -> Server.main(new String[0]));
+		serverThread.setDaemon(true);
 		serverThread.start();
-		while (!Client.connectToServer("127.0.0.1", Server.getServerPort())){
 
+		// Wait for port file to be created
+		File portFile = new File("target/port");
+		int maxTries = 50;
+		while (!portFile.exists() && maxTries-- > 0) {
+			Thread.sleep(100); // wait up to 5 seconds total
+		}
+		assertTrue(portFile.exists(), "Server port file was not created in time.");
+
+		// Now safely attempt client connection
+		maxTries = 50;
+		while (!Client.connectToServer("127.0.0.1", Server.getServerPort()) && maxTries-- > 0) {
+			Thread.sleep(100); // wait between retries
 		}
 		user1 = Database.readUserFromDBWithEmail("abc123@abc.ca");
 		if (user1 == null) {
@@ -50,18 +58,27 @@ class LogoutButtonTest {
 		}
 		LogInUser.login("abc123@abc.ca", "123456!");
 
-		Platform.startup(() -> {});
 	}
 
 	@AfterAll
-	static void logOutUsers() {
+	static void logOutUsers() throws InterruptedException {
 		try {
 			user1.logOut();
 		} catch (Exception e) {}
+		Server.stopServer(); // cleanly stop server
+
+		// Connect dummy socket to unblock `accept()`
+		try (Socket dummy = new Socket("127.0.0.1", Server.getServerPort())) {
+			// just triggers `accept()` to exit
+		} catch (IOException ignored) {}
+
+		serverThread.join(3000);
+		System.out.println("Server shutdown complete.");
 	}
 
 	@BeforeEach
 	void setUp() throws InterruptedException {
+		WaitForAsyncUtils.waitForFxEvents();
 		CountDownLatch latch = new CountDownLatch(1);
 
 		Platform.runLater(() -> {
@@ -83,7 +100,7 @@ class LogoutButtonTest {
 			latch.countDown();
 		});
 
-		latch.await();
+		assertTrue(latch.await(5, TimeUnit.SECONDS));
 
 		assertInstanceOf(Button.class, button.get());
 	}

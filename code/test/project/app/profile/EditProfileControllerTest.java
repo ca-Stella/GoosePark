@@ -4,6 +4,7 @@ import javafx.application.Platform;
 import javafx.stage.Stage;
 import org.junit.jupiter.api.*;
 import org.testfx.framework.junit5.ApplicationTest;
+import org.testfx.util.WaitForAsyncUtils;
 import project.app.TestController;
 
 import java.io.IOException;
@@ -11,17 +12,18 @@ import java.util.concurrent.CountDownLatch;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+
 class EditProfileControllerTest extends ApplicationTest {
 	Stage stage;
 
 	@BeforeAll
 	static void createFiles() throws IOException, InterruptedException {
-		Platform.startup(() -> {});
 		TestController.createFXML("test.fxml");
 	}
 
 	@AfterAll
 	static void cleanupFiles() throws IOException {
+		WaitForAsyncUtils.waitForFxEvents();
 		TestController.deleteFXML("test.fxml");
 	}
 

@@ -2,9 +2,12 @@ package project.app.games;
 
 import javafx.application.Platform;
 import javafx.stage.Stage;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.testfx.framework.junit5.ApplicationTest;
+import org.testfx.util.WaitForAsyncUtils;
 import project.app.AbstractController;
 import project.app.MainMenuController;
 import project.app.authentication.LogInController;
@@ -23,6 +26,7 @@ class GameSelectMenuControllerTest extends ApplicationTest {
 
 	@BeforeEach
 	void setUp() throws InterruptedException {
+		WaitForAsyncUtils.waitForFxEvents();
 		CountDownLatch latch = new CountDownLatch(1);
 
 		Platform.runLater(() -> {

@@ -5,6 +5,7 @@ import javafx.stage.Stage;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.testfx.framework.junit5.ApplicationTest;
+import org.testfx.util.WaitForAsyncUtils;
 import project.app.AbstractController;
 import project.app.MainMenuController;
 import project.app.profile.ProfileController;
@@ -21,6 +22,7 @@ class ForgotPasswordControllerTest extends ApplicationTest {
 	
 	@BeforeEach
 	void setUp() throws InterruptedException {
+		WaitForAsyncUtils.waitForFxEvents();
 		CountDownLatch latch = new CountDownLatch(1);
 
 		Platform.runLater(() -> {

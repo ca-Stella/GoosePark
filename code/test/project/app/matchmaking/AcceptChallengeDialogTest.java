@@ -3,6 +3,7 @@ package project.app.matchmaking;
 import javafx.application.Platform;
 import javafx.stage.Stage;
 import org.junit.jupiter.api.*;
+import org.testfx.util.WaitForAsyncUtils;
 import project.data.authentication.Database;
 import project.data.authentication.LogInUser;
 import project.data.authentication.RegisterUser;
@@ -23,14 +24,12 @@ class AcceptChallengeDialogTest {
 
 	@BeforeAll
 	static void logInUsers() {
-		Platform.startup(() -> {
-			user1 = Database.readUserFromDBWithEmail("player1@example.com");
-			if (user1 == null) {
-				user1 = RegisterUser.registerAccount("player1", "player1@example.com", "password!123");
-			}
-			assertNotNull(user1);
-			LogInUser.login("player1@example.com", "password!123");
-		});
+		user1 = Database.readUserFromDBWithEmail("player1@example.com");
+		if (user1 == null) {
+			user1 = RegisterUser.registerAccount("player1", "player1@example.com", "password!123");
+		}
+		assertNotNull(user1);
+		LogInUser.login("player1@example.com", "password!123");
 	}
 
 	@AfterAll
@@ -40,13 +39,12 @@ class AcceptChallengeDialogTest {
 
 	@BeforeEach
 	void setUp() throws InterruptedException {
-		// Create a latch to wait for the Platform.runLater to finish
+		WaitForAsyncUtils.waitForFxEvents();
 		CountDownLatch latch = new CountDownLatch(1);
 
-		// Run the JavaFX setup on the JavaFX Application Thread
 		Platform.runLater(() -> {
 			stage = new Stage();
-			latch.countDown();  // Count down the latch when done
+			latch.countDown();
 		});
 
 		latch.await();

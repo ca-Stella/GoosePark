@@ -9,6 +9,7 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.testfx.framework.junit5.ApplicationTest;
+import org.testfx.util.WaitForAsyncUtils;
 import project.app.games.AbstractGameController;
 import project.data.matchmaking.Match;
 
@@ -16,8 +17,10 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
+import java.sql.Time;
 import java.util.List;
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -42,10 +45,9 @@ class AbstractControllerTest extends ApplicationTest {
 
 	@BeforeEach
 	void setUp() throws InterruptedException {
-		// Create a latch to wait for the Platform.runLater to finish
+		WaitForAsyncUtils.waitForFxEvents();
 		CountDownLatch latch = new CountDownLatch(1);
 
-		// Run the JavaFX setup on the JavaFX Application Thread
 		Platform.runLater(() -> {
 			stage = new Stage();
 			controller = new TestController(stage, "test.fxml");
@@ -57,7 +59,7 @@ class AbstractControllerTest extends ApplicationTest {
 	}
 
 	@Test
-	void start() {
+	void start() throws InterruptedException {
 		CountDownLatch latch = new CountDownLatch(1);
 
 		Platform.runLater(() -> {
@@ -68,11 +70,13 @@ class AbstractControllerTest extends ApplicationTest {
 			latch.countDown();  // Count down the latch when done
 		});
 
-		AtomicReference<AbstractController> actualController = new AtomicReference<>();
+		assertTrue(latch.await(5, TimeUnit.SECONDS));
+
+		AbstractController actualController;
 		assertNotNull(stage.getScene());
-		actualController.set((AbstractController) stage.getScene().getUserData());
-		assertInstanceOf(TestController.class, actualController.get());
-		assertEquals(controller, actualController.get());
+		actualController = (AbstractController) stage.getScene().getUserData();
+		assertInstanceOf(TestController.class, actualController);
+		assertEquals(controller, actualController);
 		assertTrue(stage.isShowing());
 
 	}

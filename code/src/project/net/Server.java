@@ -26,6 +26,16 @@ public final class Server {
         }
     }
 
+    public static void stopServer() {
+        try {
+            if (serverSocket != null && !serverSocket.isClosed()) {
+                serverSocket.close();
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
     private static void setServerPort() throws IOException {
 
         serverSocket = new ServerSocket(0);
@@ -35,6 +45,7 @@ public final class Server {
         // Write port number to a file
         try (FileWriter writer = new FileWriter(PORT_FILE)) {
             writer.write(Integer.toString(PORT));
+            writer.flush();
             System.out.println("Server running on port " + PORT);
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -84,7 +95,7 @@ public final class Server {
         } catch (IOException e) {
             System.out.println(e);
         }
-
+        System.out.println("Server closed.");
     }
 
     /**
