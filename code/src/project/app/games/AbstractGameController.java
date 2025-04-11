@@ -66,7 +66,6 @@ public abstract class AbstractGameController extends ListeningWindowController {
 	 */
 	@Override
 	protected void connect() throws IOException {
-
 		FXMLLoader gameLoader = new FXMLLoader(gameResource);
 		gameLoader.setController(this);
 		gamePane.getChildren().add(gameLoader.load());
@@ -110,6 +109,7 @@ public abstract class AbstractGameController extends ListeningWindowController {
 	protected void endGame(User winner) {
 		if (winner == null) {
 			Client.endGame(match.getGameID(), null);
+			return;
 		}
 		Client.endGame(match.getGameID(), winner.getUserID());
 	}

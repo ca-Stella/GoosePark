@@ -22,7 +22,7 @@ import java.util.Optional;
  * @author Fred Dilger
  */
 public abstract class ListeningWindowController extends AbstractController implements Observer {
-	private ArrayList<AbstractDialog<Boolean>> challengeRequestDialogs = new ArrayList<>();
+	private final ArrayList<AcceptChallengeDialog> challengeRequestDialogs = new ArrayList<>();
 
 	public ListeningWindowController(Stage stage, String fxmlPath) {
 		this(stage, fxmlPath, null);
@@ -61,14 +61,14 @@ public abstract class ListeningWindowController extends AbstractController imple
 				return;
 			}
 
-			AbstractDialog<Boolean> challengeRequest = new AcceptChallengeDialog(getStage(),
+			AcceptChallengeDialog challengeRequest = new AcceptChallengeDialog(getStage(),
 					request.senderID(), request.gameType());
 
 			challengeRequestDialogs.add(challengeRequest);
 
 			challengeRequest.showAndWait().ifPresent(response -> {
 				if (response) {
-					for (AbstractDialog<Boolean> fortnite : challengeRequestDialogs) {
+					for (AcceptChallengeDialog fortnite : challengeRequestDialogs) {
 						fortnite.close();
 					}
 					challengeRequestDialogs.clear();
@@ -85,16 +85,12 @@ public abstract class ListeningWindowController extends AbstractController imple
 		} else if (message.type == MessageType.CANCEL_CHALLENGE_REQUEST){
 			Client.ChallengeRequest challengeRequest = (Client.ChallengeRequest) message.data;
 
-			AbstractDialog<Boolean> requestToRemove = null;
-
-			for (AbstractDialog<Boolean> request : challengeRequestDialogs){
-				if (((AcceptChallengeDialog) request).getOpponentID().equals(challengeRequest.senderID())){
+			for (AcceptChallengeDialog request : challengeRequestDialogs){
+				if (request.getOpponentID().equals(challengeRequest.senderID())){
 					request.close();
-					requestToRemove = request;
+					challengeRequestDialogs.remove(request);
+					break;
 				}
-			}
-			if (requestToRemove != null){
-				challengeRequestDialogs.remove(requestToRemove);
 			}
 		}
 	}
