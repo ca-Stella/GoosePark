@@ -337,7 +337,7 @@ public final class Server {
      * @param winnerID the userID of the winner of the match, null if there is a tie
      * @return true if the match was ended successfully, false otherwise
      */
-    static boolean endGame(String gameID, String winnerID) {
+    private static boolean endGame(String gameID, String winnerID) {
         synchronized (matchManager) {
             Match match = matchManager.getMatch(gameID);
             try {

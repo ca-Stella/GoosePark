@@ -86,6 +86,7 @@ public class ChallengePlayerController extends ListeningWindowController impleme
 		if (selectedPlayer == null) {
 			return;
 		}
+
 		Client.challengePlayer(new Client.ChallengeRequest(
 			Client.getUser().getUserID(),
 			selectedPlayer.getUserID(),
