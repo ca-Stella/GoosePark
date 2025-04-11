@@ -20,42 +20,24 @@ import java.util.concurrent.atomic.AtomicReference;
 import static org.junit.jupiter.api.Assertions.*;
 
 class AbstractDialogTest {
-	static String fileContents =
-		"""
-		<?xml version="1.0" encoding="UTF-8"?>
-		<?import javafx.scene.layout.*?>
-		<AnchorPane xmlns="http://javafx.com/javafx"/>
-		""";
-
 	AbstractController controller;
 	Stage stage;
 
 	static class TestDialog extends AbstractDialog<Integer> {
-
 		public TestDialog(Stage stage, String fxmlPath) {
 			super(stage, fxmlPath);
-		}
-
-		void one() {
-			closeAndReturn(1);
-		}
-
-		void none() {
-			close();
 		}
 	}
 
 	@BeforeAll
 	static void createFiles() throws IOException, InterruptedException {
 		Platform.startup(() -> {});
-		Files.write(Path.of("target/classes/project/app/test.fxml"), List.of(fileContents),
-			StandardOpenOption.CREATE,
-			StandardOpenOption.TRUNCATE_EXISTING);
+		TestController.createFXML("test.fxml");
 	}
 
 	@AfterAll
 	static void cleanupFiles() throws IOException {
-		Files.delete(Path.of("target/classes/project/app/test.fxml"));
+		TestController.deleteFXML("test.fxml");
 	}
 
 	@BeforeEach
@@ -66,7 +48,7 @@ class AbstractDialogTest {
 		// Run the JavaFX setup on the JavaFX Application Thread
 		Platform.runLater(() -> {
 			stage = new Stage();
-			controller = new AbstractControllerTest.TestController(stage, "test.fxml");
+			controller = new TestController(stage, "test.fxml");
 			controller.start();
 			latch.countDown();  // Count down the latch when done
 		});

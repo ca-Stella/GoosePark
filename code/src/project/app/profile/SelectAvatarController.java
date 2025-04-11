@@ -8,6 +8,7 @@ import javafx.scene.layout.FlowPane;
 import javafx.stage.Stage;
 import project.app.AbstractDialog;
 import project.data.authentication.ProfileAvatar;
+import project.data.authentication.User;
 import project.net.Client;
 
 public class SelectAvatarController extends AbstractDialog<ProfileAvatar> {

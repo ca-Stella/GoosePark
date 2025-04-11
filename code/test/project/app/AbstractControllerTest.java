@@ -23,47 +23,21 @@ import java.util.concurrent.atomic.AtomicReference;
 import static org.junit.jupiter.api.Assertions.*;
 
 class AbstractControllerTest extends ApplicationTest {
-	static String fileContents =
-"""
-<?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.scene.layout.*?>
-<AnchorPane xmlns="http://javafx.com/javafx"/>
-""";
-
 	AbstractController controller;
 	Stage stage;
 
-	static class TestController extends AbstractController {
-		public TestController(Stage stage, String fxmlPath) {
-			super(stage, fxmlPath);
-		}
-
-		public TestController(Stage stage, String fxmlPath, Class<? extends AbstractController> controllerClass) {
-			super(stage, fxmlPath, controllerClass);
-		}
-
-		@Override
-		protected void connect() throws IOException {}
-	}
-
 	@BeforeAll
 	static void createFiles() throws IOException {
-		Files.write(Path.of("target/classes/project/app/test.fxml"), List.of(fileContents),
-			StandardOpenOption.CREATE,
-			StandardOpenOption.TRUNCATE_EXISTING);
-		Files.write(Path.of("target/classes/project/app/games/far-test.fxml"), List.of(fileContents),
-			StandardOpenOption.CREATE,
-			StandardOpenOption.TRUNCATE_EXISTING);
-		Files.write(Path.of("target/classes/project/app/broken-test.fxml"), List.of(fileContents+"SOME BAD STUFF"),
-			StandardOpenOption.CREATE,
-			StandardOpenOption.TRUNCATE_EXISTING);
+		TestController.createFXML("test.fxml");
+		TestController.createFXML("games/far-test.fxml");
+		TestController.createFXML("broken-test.fxml", "SOME BAD STUFF");
 	}
 
 	@AfterAll
 	static void cleanupFiles() throws IOException {
-		Files.delete(Path.of("target/classes/project/app/test.fxml"));
-		Files.delete(Path.of("target/classes/project/app/games/far-test.fxml"));
-		Files.delete(Path.of("target/classes/project/app/broken-test.fxml"));
+		TestController.deleteFXML("test.fxml");
+		TestController.deleteFXML("games/far-test.fxml");
+		TestController.deleteFXML("broken-test.fxml");
 	}
 
 	@BeforeEach
@@ -140,7 +114,7 @@ class AbstractControllerTest extends ApplicationTest {
 
 		Platform.runLater(() -> {
 			assertDoesNotThrow(() -> controller.createErrAlert(
-				new RuntimeException("Testing Error"),
+				new RuntimeException("Error for Testing"),
 				"This is a test."));
 			latch.countDown();  // Count down the latch when done
 		});
