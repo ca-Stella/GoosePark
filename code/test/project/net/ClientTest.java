@@ -10,6 +10,7 @@ import project.data.authentication.User;
 import project.data.authentication.exceptions.InvalidEmailException;
 import project.data.matchmaking.MatchManager;
 
+import java.io.File;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
@@ -33,11 +34,24 @@ public class ClientTest {
     private static ServerSocket serverSocketTest;
 
     @BeforeAll
-    public static void setup() throws IOException {
+    public static void setup() throws IOException, InterruptedException {
+        // Start the server
         serverThread = new Thread(() -> Server.main(new String[0]));
+        serverThread.setDaemon(true);
         serverThread.start();
-        while (!Client.connectToServer("127.0.0.1", Server.getServerPort())){
 
+        // Wait for port file to be created
+        File portFile = new File("target/port");
+        int maxTries = 50;
+        while (!portFile.exists() && maxTries-- > 0) {
+            Thread.sleep(100); // wait up to 5 seconds total
+        }
+        assertTrue(portFile.exists(), "Server port file was not created in time.");
+
+        // Now safely attempt client connection
+        maxTries = 50;
+        while (!Client.connectToServer("127.0.0.1", Server.getServerPort()) && maxTries-- > 0) {
+            Thread.sleep(100); // wait between retries
         }
         user1 = Database.readUserFromDBWithEmail("abc123@abc.ca");
         if (user1 == null) {
@@ -66,12 +80,20 @@ public class ClientTest {
     }
 
     ///  does this work or does this need to be deleted
-//    @AfterAll
-//    public static void cleanup() {
-//        serverThread.interrupt();
-//        Object response = Client.sendRequestToServer(user1, MessageType.LOGIN);
-//        assertNull(response);
-//    }
+    @AfterAll
+    static void tearDown() {
+        try {
+            Server.stopServer(); // cleanly stop server
+
+            // Connect dummy socket to unblock `accept()`
+            try (Socket dummy = new Socket("127.0.0.1", Server.getServerPort())) {
+                // just triggers `accept()` to exit
+            } catch (IOException ignored) {}
+
+            serverThread.join(3000);
+            System.out.println("Server shutdown complete.");
+        } catch (Exception e) {}
+    }
 
     @Test
     public void connectToServerAlreadyConnected() {
@@ -207,7 +229,7 @@ public class ClientTest {
         HashSet<String> recipients = new HashSet<>();
         recipients.add(user2.getUserID());
 
-        Client.ChatMessage chat = new Client.ChatMessage(user1, "hey dawg!", recipients);
+        Client.ChatMessage chat = new Client.ChatMessage(user1.getUserID(), user1.getUsername(), "hey dawg!", recipients);
 
         // send message
         boolean result = Client.sendChatMessage(chat);

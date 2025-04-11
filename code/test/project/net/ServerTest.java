@@ -11,6 +11,8 @@ import project.data.authentication.LogInUser;
 import project.data.authentication.RegisterUser;
 import project.data.authentication.User;
 import project.data.matchmaking.MatchManager;
+
+import java.io.File;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
@@ -28,11 +30,24 @@ public class ServerTest {
     public static ObjectOutputStream user2oos;
 
     @BeforeAll
-    public static void setup() throws IOException {
+    public static void setup() throws IOException, InterruptedException {
+        // Start the server
         serverThread = new Thread(() -> Server.main(new String[0]));
+        serverThread.setDaemon(true);
         serverThread.start();
-        while (!Client.connectToServer("127.0.0.1", Server.getServerPort())){
 
+        // Wait for port file to be created
+        File portFile = new File("target/port");
+        int maxTries = 50;
+        while (!portFile.exists() && maxTries-- > 0) {
+            Thread.sleep(100); // wait up to 5 seconds total
+        }
+        assertTrue(portFile.exists(), "Server port file was not created in time.");
+
+        // Now safely attempt client connection
+        maxTries = 50;
+        while (!Client.connectToServer("127.0.0.1", Server.getServerPort()) && maxTries-- > 0) {
+            Thread.sleep(100); // wait between retries
         }
         user1 = Database.readUserFromDBWithEmail("abc123@abc.ca");
         if (user1 == null) {
@@ -63,8 +78,18 @@ public class ServerTest {
 
 
     @AfterAll
-    public static void cleanup(){
-        serverThread.interrupt();
+    static void tearDown() {
+        try {
+            Server.stopServer(); // cleanly stop server
+
+            // Connect dummy socket to unblock `accept()`
+            try (Socket dummy = new Socket("127.0.0.1", Server.getServerPort())) {
+                // just triggers `accept()` to exit
+            } catch (IOException ignored) {}
+
+            serverThread.join(3000);
+            System.out.println("Server shutdown complete.");
+        } catch (Exception e) {}
     }
 
     @Test
@@ -139,7 +164,7 @@ public class ServerTest {
         // build a valid chat message
         HashSet<String> recipientIDs = new HashSet<>();
         recipientIDs.add(user2.getUserID());
-        Client.ChatMessage chat = new Client.ChatMessage(user1, "hey dawg!", recipientIDs);
+        Client.ChatMessage chat = new Client.ChatMessage(user1.getUserID(), user1.getUsername(), "hey dawg!", recipientIDs);
 
         // cast as a Message
         Message message = new Message(MessageType.SEND_CHAT_MESSAGE, chat);

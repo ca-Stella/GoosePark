@@ -6,8 +6,12 @@ import project.data.authentication.Database;
 import project.data.authentication.LogInUser;
 import project.data.authentication.RegisterUser;
 import project.data.authentication.User;
+
+import java.io.File;
+import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.net.Socket;
 import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -18,11 +22,24 @@ public class ClientHandlerTest {
     public static ClientHandler clientHandler;
 
     @BeforeAll
-    public static void setup() {
+    public static void setup() throws InterruptedException {
+        // Start the server
         serverThread = new Thread(() -> Server.main(new String[0]));
+        serverThread.setDaemon(true);
         serverThread.start();
-        while (!Client.connectToServer("127.0.0.1", Server.getServerPort())){
 
+        // Wait for port file to be created
+        File portFile = new File("target/port");
+        int maxTries = 50;
+        while (!portFile.exists() && maxTries-- > 0) {
+            Thread.sleep(100); // wait up to 5 seconds total
+        }
+        assertTrue(portFile.exists(), "Server port file was not created in time.");
+
+        // Now safely attempt client connection
+        maxTries = 50;
+        while (!Client.connectToServer("127.0.0.1", Server.getServerPort()) && maxTries-- > 0) {
+            Thread.sleep(100); // wait between retries
         }
         user = Database.readUserFromDBWithEmail("abc123@abc.ca");
         if (user == null) {
@@ -42,8 +59,18 @@ public class ClientHandlerTest {
     }
 
     @AfterAll
-    public static void cleanup() {
-        serverThread.interrupt();
+    static void tearDown() {
+        try {
+            Server.stopServer(); // cleanly stop server
+
+            // Connect dummy socket to unblock `accept()`
+            try (Socket dummy = new Socket("127.0.0.1", Server.getServerPort())) {
+                // just triggers `accept()` to exit
+            } catch (IOException ignored) {}
+
+            serverThread.join(3000);
+            System.out.println("Server shutdown complete.");
+        } catch (Exception e) {}
     }
 
     @Test
