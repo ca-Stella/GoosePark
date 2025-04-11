@@ -37,6 +37,7 @@ public class Connect4Board extends AbstractBoard {
 
     private final Map<ChipType,Image> playerChips = new HashMap<ChipType, Image>();
 
+    //TODO this is not being used so consider deleting
     public Map<ChipType, Image> getOpponentChips() {
         return opponentChips;
     }
@@ -264,8 +265,8 @@ public class Connect4Board extends AbstractBoard {
         //move conditions
         String[] move_con = move.split(",");
         Action a = Action.valueOf(move_con[0]);
-        //possible parameters
-        Direction g;
+        //possible parameters                       //TODO this would be a controller test because it doesn't return
+        Direction g;                                //TODO anything and it just runs an animation which I can't test
         int x;
         int y;
 
@@ -300,7 +301,7 @@ public class Connect4Board extends AbstractBoard {
      * Clumps all chips depending on gravity(UP, DOWN, RIGHT, LEFT).
      * @param dir Gravity Direction
      */
-    private void applyGravity(Direction dir) {
+    public void applyGravity(Direction dir) {
 
 
         //Only Up/Down support gravity chip
@@ -376,10 +377,12 @@ public class Connect4Board extends AbstractBoard {
 
                         if(board[row][col].getChip() != ChipType.NONE &&board[row][col].getChip() != ChipType.GRAVITY){
                             //swap
-                            board[row][mrt].setChip(board[row][col].getChip(),board[row][col].getPlayer());
-                            board[row][col].setChip(ChipType.NONE,null);
+                            if (mrt != col) {
+                                board[row][mrt].setChip(board[row][col].getChip(),board[row][col].getPlayer());
+                                board[row][col].setChip(ChipType.NONE,null);
+                            }
+                            mrt--;
                         }
-                        mrt--;
                     }
 
                 }
@@ -564,7 +567,7 @@ public class Connect4Board extends AbstractBoard {
         RotateTransition rotateTransition = new RotateTransition(Duration.seconds(1), imageView);
         rotateTransition.setByAngle(angle);
         rotateTransition.setCycleCount(1);
-        rotateTransition.setAutoReverse(false);
+        rotateTransition.setAutoReverse(false);         //TODO controller test
         rotateTransition.setOnFinished(e -> {
 
             gridPane.setVisible(true);
@@ -577,12 +580,13 @@ public class Connect4Board extends AbstractBoard {
         //start animation
         rotateTransition.play();
     }
-    private void animateGravityDown(Runnable function){
 
+
+    private void animateGravityDown(Runnable function){
         //Bottom up always
         for (int col = size-1; col >= 0; col--) {
             int found = 0;
-            for (int row = size-1; row >=0; row--) {
+            for (int row = size-1; row >=0; row--) {            //TODO controller test
 
                 if(helper[row][col].getChip() != ChipType.NONE && helper[row][col].getChip() != ChipType.GRAVITY){
                     //check if it can actually move
@@ -623,18 +627,19 @@ public class Connect4Board extends AbstractBoard {
      * @param col
      */
     private void enableVisibilityTile(int row, int col){
-        board[row][col].getStackPane().getChildren().get(1).setVisible(true);
+        board[row][col].getStackPane().getChildren().get(1).setVisible(true);   //TODO controller test
     }
 
 
     /***
-     * variant that supports fcuntion call.
+     * variant that supports function call.
      * @param col
      * @param chipType
      * @param isPlayer
      * @param isUnpack
      * @param function
      */
+    //TODO controller test
     public void dropChipAnimation(int col,ChipType chipType,Boolean isPlayer,boolean isUnpack, Runnable function){
         int row = getDropRow(col);
         dropChipAnimation(-1,-1,row,col,chipType,isPlayer,false,isUnpack,function);
@@ -652,6 +657,7 @@ public class Connect4Board extends AbstractBoard {
      * @param chipType
      * @param isPlayer
      */
+    //TODO controller test another drop chip animation?
     public void dropChipAnimation(int end_row,int end_col, ChipType  chipType, Boolean isPlayer,Runnable function){
         dropChipAnimation(-1,-1,end_row,end_col,chipType,isPlayer,false,false,function);
     }
@@ -675,6 +681,7 @@ public class Connect4Board extends AbstractBoard {
      * @param isPlayer  enables player resources, if false enables opponent resources.
      * @param isGravityAnimation used to disable pakcing of Actions.
      */
+    //TODO controller test another another drop chip animation?
     private void dropChipAnimation(int str_row,int str_col,int end_row,int end_col, ChipType  chipType, Boolean isPlayer,boolean isGravityAnimation, boolean isUnpack, Runnable onAnimationEnd) {
         ImageView fallingChip;
         if(isPlayer == null){
@@ -858,21 +865,7 @@ public class Connect4Board extends AbstractBoard {
         return -1;
     }
 
-    private int findHighestGravityChip(int col) {
-        int topmostGravity = -1;
-
-        //find the highest gravity chip in the column
-        for (int row = ROWS - 1; row >= 0; row--) {
-            ChipType chip = board[row][col].getChip();
-
-            if (chip == ChipType.GRAVITY) {
-                //get highest most grav chip
-                topmostGravity = row;
-            }
-        }
-        return topmostGravity;
-    }
-
+    //TODO test cases for this but I have no idea how this runs
     public int getDropRowGravity(int starting_row,int col,boolean ignoreInvisible) {
         int topmostGravity = -1;
 
@@ -882,7 +875,7 @@ public class Connect4Board extends AbstractBoard {
 
             if (chip == ChipType.GRAVITY) {
                 //get highest most grav chip
-                topmostGravity = row;
+                topmostGravity = row;               //TODO should this not break the loop? just a question
             }
         }
 
@@ -984,6 +977,10 @@ public class Connect4Board extends AbstractBoard {
 
     public void setGravity(Direction dir){
         this.gravity_dir = dir;
+    }
+
+    public Direction getGravity(){
+        return this.gravity_dir;
     }
 
     public int getBoardSize(){
