@@ -23,7 +23,7 @@
             <Image url="@../../../assets/dotdotdot.gif" />
          </image>
       </ImageView>
-      <ImageView fitHeight="285.0" fitWidth="1135.0" layoutY="263.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fitHeight="213.0" fitWidth="928.0" layoutY="263.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../../../assets/walkie.gif" />
          </image>
