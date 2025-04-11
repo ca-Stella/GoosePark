@@ -27,13 +27,8 @@ import project.net.MessageType;
 import java.io.IOException;
 
 public class InQueueController extends ListeningWindowController {
-	@FXML
-	private Button backButton;
 
 	private final MatchManager.GameType gameType;
-	private Timeline queueTimer;
-	private int queueTimeSeconds = 0;
-	private int estimatedWaitTime = 0;
 
 	public InQueueController(Stage stage, GameType gameType) {
 		super(stage, "queue-wait-screen.fxml");
@@ -46,30 +41,7 @@ public class InQueueController extends ListeningWindowController {
 	 */
 	@Override
 	protected void connect() throws IOException {
-		// Initialize queue timer
-		queueTimer = new Timeline(
-			new KeyFrame(Duration.seconds(1), e -> {
-				queueTimeSeconds++;
-				updateQueueTime(queueTimeSeconds);
-			})
-		);
-		queueTimer.setCycleCount(Animation.INDEFINITE);
 		Client.joinQueue(Client.getUser(), gameType);
-	}
-
-	/**
-	 * Updates the displayed queue time
-	 *
-	 * @param seconds Time spent in queue in seconds
-	 */
-	public void updateQueueTime(int seconds) {
-		int minutes = seconds / 60;
-		int remainingSeconds = seconds % 60;
-
-		// Update progress bar if we have an estimated wait time
-		if (estimatedWaitTime > 0) {
-			double progress = Math.min(1.0, (double) seconds / estimatedWaitTime);
-		}
 	}
 
 	/**
@@ -79,9 +51,6 @@ public class InQueueController extends ListeningWindowController {
 	 */
 	@FXML
 	void onBack() {
-		// Stop queue timer
-		queueTimer.stop();
-
 		// Update UI
 		Client.leaveQueue(Client.getUser(), gameType);
 		switchWindow(new GameSelectMenuController(getStage()));
@@ -95,7 +64,6 @@ public class InQueueController extends ListeningWindowController {
 			if (!match.getPlayers().contains(Client.getUser())) {
 				return;
 			}
-			queueTimer.stop();
 			Client.leaveQueue(Client.getUser(), gameType);
 
 			AbstractController controller;
@@ -110,21 +78,5 @@ public class InQueueController extends ListeningWindowController {
 			}
 			switchWindow(controller);
 		}
-	}
-
-	/**
-	 * Shows estimated wait time based on current queue conditions
-	 *
-	 * @param gameType Type of game queue
-	 * @param userElo  User's Elo rating for the selected game
-	 * @return Estimated wait time in seconds
-	 */
-	public int showEstimatedWaitTime(MatchManager.GameType gameType, int userElo) {
-		// Mock calculation for estimated wait time
-		// TODO: Replace with actual estimate from MatchManager
-		int estimatedWait = 60 + (Math.abs(userElo - 1500) / 10);
-
-		// code here...
-		return estimatedWait;
 	}
 }
