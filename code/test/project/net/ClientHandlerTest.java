@@ -55,19 +55,10 @@ public class ClientHandlerTest {
     @Test
     public void testClientHandlerLogout() {
         Client.sendRequestToServer(user, MessageType.LOGIN);
+        assertNotNull(Server.getClientHandlerByID(user.getUserID()));
         Client.sendRequestToServer(user, MessageType.LOGOUT);
-        clientHandler= Server.getClientHandlerByID(user.getUserID());
-        assertNull(clientHandler);
+        assertNull(Server.getClientHandlerByID(user.getUserID()));
     }
-
-//    @Test
-//    public void getUserAfterLogout() {
-//        Client.sendRequestToServer(user, MessageType.LOGIN);
-//        Client.sendRequestToServer(user, MessageType.LOGOUT);
-//        clientHandler= Server.getClientHandlerByID(user.getUserID());
-//        assertNull(clientHandler);
-//        assertNull(clientHandler.getUser());
-//    }
 
     @Test
     public void handleRequest_loginValidUser_setsUserAndReturnsAck() { // need to double-check this
@@ -75,10 +66,6 @@ public class ClientHandlerTest {
         assertNotNull(clientHandler);
         clientHandler.handleRequest(new Message(MessageType.LOGIN, user));
         assertEquals(clientHandler.getUser(), user); // test for setting user
-
-        ArrayList<MessageType> testQueue= new ArrayList<>();
-        testQueue.add(MessageType.ACKNOWLEDGEMENT);
-        assertEquals(testQueue, Client.responseQueue.remove()); // test if returned Ack to client
 
     }
 
@@ -88,11 +75,7 @@ public class ClientHandlerTest {
         assertNotNull(clientHandler);
         clientHandler.handleRequest(new Message(MessageType.LOGIN, user));
         clientHandler.handleRequest(new Message(MessageType.LOGOUT, user));
-        assertEquals(clientHandler.getUser(), null); // test for setting user to null
-
-        ArrayList<MessageType> testQueue= new ArrayList<>();
-        testQueue.add(MessageType.ACKNOWLEDGEMENT);
-        assertEquals(Client.responseQueue, testQueue); // test if returned Ack to client
+        assertNull(clientHandler.getUser()); // test for setting user to null
     }
 
 

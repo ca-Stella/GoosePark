@@ -115,6 +115,7 @@ public class ClientTest {
         Client.addObserver(observer);
         Client.addObserver(observer); // second observer should not add to observerList
         ArrayList<Observer> obsList = new ArrayList<>();
+        obsList.add(observer);
         assertEquals(Client.observerList, obsList);
     }
 
