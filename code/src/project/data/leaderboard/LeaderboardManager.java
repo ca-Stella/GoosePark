@@ -99,13 +99,12 @@ public class LeaderboardManager {
     public void createNormalLeaderboard() {
         leaderboard.clear();
 
-        //TODO delete and UNCOMMENT AFTER
-        leaderboard.addAll(initialUsers);
-//        for (User u : initialUsers) {
-//            if (!u.getGameHistory().isEmpty()) {
-//                leaderboard.add(u);
-//            }
-//        }
+        //leaderboard.addAll(initialUsers);
+        for (User u : initialUsers) {
+            if (!u.getGameHistory().isEmpty()) {
+                leaderboard.add(u);
+            }
+        }
     }
     /**
      * Creates the leaderboard for the user and their friends.
@@ -120,9 +119,7 @@ public class LeaderboardManager {
         for (String friend : friendsList) {
             assert initialUsers != null;
             for (User user : initialUsers) {
-                if (user.getUserID().equals(friend) ) {
-                    //TODO INCLUDE AS CONDITION:  && !user.getGameHistory().isEmpty()
-
+                if (user.getUserID().equals(friend) && !user.getGameHistory().isEmpty()) {
                     leaderboard.add(user);
                 }
             }
