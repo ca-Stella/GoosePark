@@ -190,7 +190,7 @@ public class TicTacToeBoard extends AbstractBoard {
     protected boolean isFull(){
         for (int i = 0; i < 3; i++) {                       //iterates through all the rows
             for (int j = 0; j < 3; j++) {                   //iterates through all the columns
-                if (!board.get(i).get(j).getIsFull()){      //if the mini board at that position is not full
+                if (!board.get(i).get(j).getIsFull() || board.get(i).get(j).getWinner() != null){      //if the mini board at that position is not full
                     return false;                           //returns false
                 }
             }
