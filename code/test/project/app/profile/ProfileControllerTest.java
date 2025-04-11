@@ -34,7 +34,7 @@ class ProfileControllerTest extends ApplicationTest {
 			user2 = Database.readUserFromDBWithEmail("player2@example.com");
 			if (user1 == null) {
 				user1 = RegisterUser.registerAccount("player1", "player1@example.com", "password!123");
-				user1 = RegisterUser.registerAccount("player2", "player2@example.com", "password!123");
+				user2 = RegisterUser.registerAccount("player2", "player2@example.com", "password!123");
 			}
 			assertNotNull(user1);
 			LogInUser.login("player1@example.com", "password!123");

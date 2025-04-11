@@ -1,20 +1,42 @@
 package project.app.profile;
 
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import javafx.application.Platform;
+import javafx.stage.Stage;
+import org.junit.jupiter.api.*;
 import org.testfx.framework.junit5.ApplicationTest;
+import project.app.TestController;
+
+import java.io.IOException;
+import java.util.concurrent.CountDownLatch;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class EditProfileControllerTest extends ApplicationTest {
+	Stage stage;
 
-	@BeforeEach
-	void setUp() {
+	@BeforeAll
+	static void createFiles() throws IOException, InterruptedException {
+		Platform.startup(() -> {});
+		TestController.createFXML("test.fxml");
 	}
 
-	@AfterEach
-	void tearDown() {
+	@AfterAll
+	static void cleanupFiles() throws IOException {
+		TestController.deleteFXML("test.fxml");
+	}
+
+	@BeforeEach
+	void setUp() throws InterruptedException {
+		// Create a latch to wait for the Platform.runLater to finish
+		CountDownLatch latch = new CountDownLatch(1);
+
+		// Run the JavaFX setup on the JavaFX Application Thread
+		Platform.runLater(() -> {
+			stage = new Stage();
+			latch.countDown();  // Count down the latch when done
+		});
+
+		latch.await();
 	}
 
 	@Test
