@@ -10,6 +10,7 @@ import project.data.authentication.Database;
 import project.data.authentication.LogInUser;
 import project.data.authentication.RegisterUser;
 import project.data.authentication.User;
+import project.data.matchmaking.Match;
 import project.data.matchmaking.MatchManager;
 import java.io.IOException;
 import java.io.ObjectInputStream;
@@ -258,6 +259,8 @@ public class ServerTest {
         Message responseMessage = (Message) responseObj;
 
     }
+
+
     @Test
     public void makeMatch_twoUsersTest() throws IOException, ClassNotFoundException {
         //LogInUser.login("abc123@abc.ca", "123456!");
