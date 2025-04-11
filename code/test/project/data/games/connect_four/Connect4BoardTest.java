@@ -631,4 +631,85 @@ public class Connect4BoardTest {
     }
 
 
+    @Test
+    void getDropRowGravity_AboveGravityChip_ReturnsAboveIt() {
+        board.setTile(4, 2, grav, true);
+        board.setTile(3, 2, none, null);
+        int row = board.getDropRowGravity(2, 2, false);
+        assertEquals(3, row);
+    }
+
+
+    @Test
+    void getDropRowGravity_NoSpace_ReturnsNegativeOne() {
+        for (int i = 0; i < 7; i++) {
+            board.setTile(i, 2, green, true);
+        }
+        int row = board.getDropRowGravity(3, 2, false);
+        assertEquals(-1, row);
+    }
+
+    @Test
+    void unpackMove_GravityChipMovePlacesChip() {
+        board.unpackMove("GRAVITY_CHIP,2,5", () -> {});
+        assertEquals(grav, board.getTile(2, 5).getChip());
+    }
+
+    @Test
+    void unpackMove_GravityChangeSetsDirection() {
+        board.unpackMove("GRAVITY_CHANGE,LEFT", () -> {});
+        assertEquals(Direction.LEFT, board.getGravity());
+    }
+
+    @Test
+    void unpackMove_InvalidColumnFull_NoPlacement() {
+        for (int i = 0; i < 7; i++) {
+            board.setTile(i, 4, green, true);
+        }
+
+        board.unpackMove("DEFAULT,4", () -> {});
+        assertNotEquals(red, board.getTile(0, 4).getChip());
+    }
+
+    @Test
+    void storeOnClickCoordinates_StoresCorrectValues() {
+        board.storeOnClickCoordinates(2, 6);
+        assertEquals(2, board.getClk_row());
+        assertEquals(6, board.getClk_col());
+    }
+
+    @Test
+    void unpackMove_GravityChip_AddsGravityChipToSpecificTile() {
+        String move = "GRAVITY_CHIP,4,1";
+        board.unpackMove(move, () -> {});
+        assertEquals(grav, board.getTile(4, 1).getChip());
+    }
+
+    @Test
+    void unpackMove_GravityChange_UpdatesDirectionToLeft() {
+        String move = "GRAVITY_CHANGE,LEFT";
+        board.unpackMove(move, () -> {});
+        assertEquals(Direction.LEFT, board.getGravity());
+    }
+
+    @Test
+    void unpackMove_None_DoesNothing() {
+        board.setTile(6, 3, green, true);
+        String move = "NONE";
+        board.unpackMove(move, () -> {});
+        assertEquals(green, board.getTile(6, 3).getChip());
+        assertEquals(Direction.DOWN, board.getGravity());
+    }
+
+    @Test
+    void triggerSpecialChip_triggersSelfBomb() {
+        board.setTile(5, 3, bomb, true);
+        board.setTile(4, 3, green, true);
+
+        board.triggerSpecialChip(5, 3, bomb, true);
+
+        assertEquals(none, board.getTile(4, 3).getChip());
+    }
+
+
 }

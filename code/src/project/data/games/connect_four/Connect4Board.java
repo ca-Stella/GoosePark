@@ -30,35 +30,18 @@ public class Connect4Board extends AbstractBoard {
     private final int ROWS = size;
     private final int COLS = size;
 
-    //TODO this is not being used so consider deleting
-    public Map<ChipType, Image> getPlayerChips() {
-        return playerChips;
-    }
 
     private final Map<ChipType,Image> playerChips = new HashMap<ChipType, Image>();
 
-    //TODO this is not being used so consider deleting
-    public Map<ChipType, Image> getOpponentChips() {
-        return opponentChips;
-    }
 
     private final Map<ChipType,Image> opponentChips = new HashMap<>();
 
-    //TODO this is not being used so consider deleting
-    public GridPane getGridPane() {
-        return gridPane;
-    }
 
     public void setGridPane(GridPane gridPane) {
         this.gridPane = gridPane;
     }
 
     private GridPane gridPane;
-
-    //TODO this is not being used so consider deleting
-    public ImageView getBoardImgView() {
-        return boardImgView;
-    }
 
     public void setBoardImgView(ImageView boardImgView) {
         this.boardImgView = boardImgView;
@@ -134,9 +117,9 @@ public class Connect4Board extends AbstractBoard {
 
     }
     //TODO this is not being used so consider deleting
-    public ChipType getPlayer_chip() {
-        return player_chip;
-    }
+//    public ChipType getPlayer_chip() {
+//        return player_chip;
+//    }
 
     /***
      * Stores the coordinates of the on click event
@@ -626,7 +609,7 @@ public class Connect4Board extends AbstractBoard {
      * @param row
      * @param col
      */
-    private void enableVisibilityTile(int row, int col){
+    public void enableVisibilityTile(int row, int col){
         board[row][col].getStackPane().getChildren().get(1).setVisible(true);   //TODO controller test
     }
 
@@ -646,10 +629,10 @@ public class Connect4Board extends AbstractBoard {
     }
 
     //TODO this is not being used so consider deleting
-    public void dropChipAnimation(int col,ChipType chipType,Boolean isPlayer,boolean isUnpack){
-        int row = getDropRow(col);
-        dropChipAnimation(-1,-1,row,col,chipType,isPlayer,false,isUnpack,null);
-    }
+//    public void dropChipAnimation(int col,ChipType chipType,Boolean isPlayer,boolean isUnpack){
+//        int row = getDropRow(col);
+//        dropChipAnimation(-1,-1,row,col,chipType,isPlayer,false,isUnpack,null);
+//    }
     /***
      * drop chip animation for adding newchips to the board aka: animates from outside the board
      * @param end_row
@@ -665,12 +648,13 @@ public class Connect4Board extends AbstractBoard {
      * drop chip animation for adding newchips to the board aka: animates from outside the board
      * @param end_row
      * @param end_col
-     * @param chipType          //TODO this is not being used so consider deleting
+     * @param chipType
      * @param isPlayer
      */
-    public void dropChipAnimation(int end_row,int end_col, ChipType  chipType, Boolean isPlayer){
-        dropChipAnimation(-1,-1,end_row,end_col,chipType,isPlayer,false,false,null);
-    }
+        //TODO this is not being used so consider deleting
+//    public void dropChipAnimation(int end_row,int end_col, ChipType  chipType, Boolean isPlayer){
+//        dropChipAnimation(-1,-1,end_row,end_col,chipType,isPlayer,false,false,null);
+//    }
     /***
      * Animate Chip from start to end location.
      * @param str_row   start row of chip.
@@ -682,7 +666,7 @@ public class Connect4Board extends AbstractBoard {
      * @param isGravityAnimation used to disable pakcing of Actions.
      */
     //TODO controller test another another drop chip animation?
-    private void dropChipAnimation(int str_row,int str_col,int end_row,int end_col, ChipType  chipType, Boolean isPlayer,boolean isGravityAnimation, boolean isUnpack, Runnable onAnimationEnd) {
+    public void dropChipAnimation(int str_row, int str_col, int end_row, int end_col, ChipType chipType, Boolean isPlayer, boolean isGravityAnimation, boolean isUnpack, Runnable onAnimationEnd) {
         ImageView fallingChip;
         if(isPlayer == null){
             return;
@@ -865,7 +849,6 @@ public class Connect4Board extends AbstractBoard {
         return -1;
     }
 
-    //TODO test cases for this but I have no idea how this runs
     public int getDropRowGravity(int starting_row,int col,boolean ignoreInvisible) {
         int topmostGravity = -1;
 

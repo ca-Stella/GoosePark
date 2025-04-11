@@ -20,7 +20,6 @@ public enum ChipType {
     }
 
     //Helper method to check if its a regular/player chip
-    //TODO: once we decide on final colour remove extra ones
     public boolean isRegular(){
         return (this == RED) || (this == GREEN);
     }
