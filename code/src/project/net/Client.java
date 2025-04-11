@@ -23,7 +23,7 @@ public class Client {
     private static User user;
     private static Socket socket;
     static final ArrayList<Observer> observerList = new ArrayList<>();
-    private static ObjectOutputStream oos;
+    static ObjectOutputStream oos;
     private static ObjectInputStream ois;
     static final SynchronousQueue<Object> responseQueue = new SynchronousQueue<>();
 
