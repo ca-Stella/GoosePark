@@ -215,15 +215,48 @@ public class ServerTest {
         assertTrue(Client.challengePlayer(challengeRequest));
     }
     @Test
-    public void handleRequest_sendFriendRequest_validTarget_sendsMessage() throws IOException {
-
-        // Simulate logging in the sender
+    public void handleRequest_sendFriendRequest_validTarget_sendsMessage() throws IOException, ClassNotFoundException {
+        // Step 1: Log in both users
         Client.connectToServer("127.0.0.1", Server.getServerPort());
         Client.loginUser(user1);
+        Client.connectToServer("127.0.0.1", Server.getServerPort());
+        Client.loginUser(user2);
 
-        Message message = new Message(MessageType.SEND_FRIEND_REQUEST, user2);
-        boolean response = Server.handleRequest(message, user2.getUserID());
-        assertTrue(response, "Handle request should return true when sent to online recipient.");
+
+        Message message = new Message(MessageType.SEND_FRIEND_REQUEST, new Client.FriendRequest(user1.getUserID(), user2.getUserID() ));
+        boolean response = Server.handleRequest(message, user1.getUserID());
+
+
+        assertTrue(response, "Handle request should return true when the target user is online.");
+
+
+        System.out.println("about to receive");
+        Object received = user2ois.readObject();
+        System.out.println("received sdhfjeksdf");
+        assertTrue(received instanceof Message, "user2 should receive a Message object.");
+
+        Message receivedMessage = (Message) received;
+        assertEquals(MessageType.SEND_FRIEND_REQUEST, receivedMessage.type, "user2 should receive a SEND_FRIEND_REQUEST message.");
+        assertEquals(user1, receivedMessage.data, "The data should contain user1 (the sender of the friend request).");
+    }
+
+
+    @Test
+    public void handleRequest_endGame_validGameAndWinner_notifiesPlayers() throws IOException, ClassNotFoundException {
+        String gameID = "test-game-id";
+        String winnerID = user1.getUserID();
+        ArrayList<Object> endGameData = new ArrayList<>();
+        endGameData.add(gameID);
+        endGameData.add(winnerID);
+
+        Message message = new Message(MessageType.END_GAME, endGameData);
+        user2oos.flush();
+
+        Object responseObj = user2ois.readObject();
+        assertTrue(responseObj instanceof Message);
+
+        Message responseMessage = (Message) responseObj;
+
     }
 
 }
