@@ -69,14 +69,14 @@ public class ProfileSearchController extends ListeningWindowController {
 		logoutPane.getChildren().add(logoutButton);
 
 		// Initialize profile search list to have all users
-		onSearched(null);
+		onSearched();
 	}
 
 	/**
 	 * At every key released, search the list from the database for matching usernames.
 	 */
 	@FXML
-	void onSearched(KeyEvent event) {
+	void onSearched() {
 		// regular expression matching code was adapted from:
 		// https://www.w3schools.com/java/java_regex.asp
 		matchingUserResults = new ArrayList<>();
@@ -108,7 +108,7 @@ public class ProfileSearchController extends ListeningWindowController {
 	 * Returns to main menu.
 	 */
 	@FXML
-	void onBack(ActionEvent event) {
+	void onBack() {
 		switchWindow(new MainMenuController(getStage()));
 	}
 }
