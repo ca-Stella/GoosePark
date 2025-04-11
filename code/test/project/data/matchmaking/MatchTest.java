@@ -479,6 +479,36 @@ public class MatchTest {
         }
 
         @Test
+        @DisplayName("startMatch returns false for invalid match")
+        void startMatchReturnsFalseForInvalidMatch() throws Exception {
+            // Create match with reflection to bypass constructor checks
+            java.lang.reflect.Constructor<Match> constructor = Match.class.getDeclaredConstructor();
+            constructor.setAccessible(true);
+            Match testMatch = constructor.newInstance();
+
+            // Set gameID through reflection
+            java.lang.reflect.Field gameIDField = Match.class.getDeclaredField("gameID");
+            gameIDField.setAccessible(true);
+            gameIDField.set(testMatch, "TEST123");
+
+            // Set players through reflection with only 1 player
+            java.lang.reflect.Field playersField = Match.class.getDeclaredField("players");
+            playersField.setAccessible(true);
+            ArrayList<User> onePlayer = new ArrayList<>();
+            onePlayer.add(testUser1);
+            playersField.set(testMatch, onePlayer);
+
+            // Set state through reflection
+            java.lang.reflect.Field stateField = Match.class.getDeclaredField("state");
+            stateField.setAccessible(true);
+            stateField.set(testMatch, Match.State.NOT_STARTED);
+
+            // Try to start the match
+            assertFalse(testMatch.startMatch());
+            assertEquals(Match.State.NOT_STARTED, testMatch.getState());
+        }
+
+        @Test
         @DisplayName("completeMatch changes state to COMPLETE")
         void completeMatchChangesStateToComplete() throws Match.InvalidStateException {
             match.setState(Match.State.IN_PROGRESS);
@@ -521,10 +551,6 @@ public class MatchTest {
             int initialElo1 = testUser1.getElo(gameType);
             int initialElo2 = testUser2.getElo(gameType);
 
-            // Initial game history should be empty
-            // assertTrue(testUser1.getGameHistory().isEmpty());
-            // assertTrue(testUser2.getGameHistory().isEmpty());
-
             // Start and complete match with player1 winning
             match.setState(Match.State.IN_PROGRESS);
             GameData[] gameDatas = match.completeMatch(testUser1.getUserID());
@@ -532,10 +558,6 @@ public class MatchTest {
             // Verify returned GameData
             assertNotNull(gameDatas);
             assertEquals(2, gameDatas.length);
-
-            // Game history should now contain one entry
-            // assertEquals(1, testUser1.getGameHistory().size());
-            // assertEquals(1, testUser2.getGameHistory().size());
 
             // We can use the returned GameData array from completeMatch
             GameData player1GameData = gameDatas[0];
@@ -564,6 +586,94 @@ public class MatchTest {
             // New Elo ratings should reflect the changes
             assertEquals(initialElo1 + player1EloChange, testUser1.getElo(gameType));
             assertEquals(initialElo2 + player2EloChange, testUser2.getElo(gameType));
+        }
+
+        @Test
+        @DisplayName("completeMatch handles tie correctly")
+        void completeMatchHandlesTieCorrectly() throws Match.InvalidStateException {
+            // Get initial Elo ratings
+            int initialElo1 = testUser1.getElo(MatchManager.GameType.CHESS);
+            int initialElo2 = testUser2.getElo(MatchManager.GameType.CHESS);
+
+            // Start and complete match with a tie (non-existent winner ID)
+            match.setState(Match.State.IN_PROGRESS);
+            match.completeMatch("nonexistent-id");
+
+            // Get the game data
+            GameData player1GameData = testUser1.getGameHistory().get(0);
+            GameData player2GameData = testUser2.getGameHistory().get(0);
+
+            // Check game results for a tie
+            assertEquals(GameData.GameResult.DRAW, player1GameData.getGameResult());
+            assertEquals(GameData.GameResult.DRAW, player2GameData.getGameResult());
+
+            // Check Elo changes for a tie
+            int player1EloChange = player1GameData.getChangeInElo();
+            int player2EloChange = player2GameData.getChangeInElo();
+
+            // Elo changes in a tie depend on initial ratings
+            // Higher rated player generally loses points, lower rated player gains points
+            if (initialElo1 > initialElo2) {
+                assertTrue(player1EloChange <= 0);
+                assertTrue(player2EloChange >= 0);
+            } else if (initialElo1 < initialElo2) {
+                assertTrue(player1EloChange >= 0);
+                assertTrue(player2EloChange <= 0);
+            }
+
+            // New Elo ratings should reflect the changes
+            assertEquals(initialElo1 + player1EloChange, testUser1.getElo(MatchManager.GameType.CHESS));
+            assertEquals(initialElo2 + player2EloChange, testUser2.getElo(MatchManager.GameType.CHESS));
+        }
+
+        @Test
+        @DisplayName("completeMatch with winner ID not in match")
+        void completeMatchWithWinnerIDNotInMatch() throws Match.InvalidStateException {
+            // Get initial Elo ratings
+            int initialElo1 = testUser1.getElo(MatchManager.GameType.CHESS);
+            int initialElo2 = testUser2.getElo(MatchManager.GameType.CHESS);
+
+            // Start and complete match with a winner ID that's not in the match
+            User testUser3 = null;
+            testUser3 = Database.readUserFromDBWithEmail("match_user30@gmail.com");
+            if (testUser3 == null) {
+                testUser3 = RegisterUser.registerAccount("match_user_3", "match_user30@gmail.com", "!p123assword");
+            }
+            testUser3 = LogInUser.login("match_user20@gmail.com","!p123assword");
+            match.setState(Match.State.IN_PROGRESS);
+            match.completeMatch(testUser3.getUserID());
+
+            // Get the game data
+            GameData player1GameData = testUser1.getGameHistory().get(0);
+            GameData player2GameData = testUser2.getGameHistory().get(0);
+
+            // Check game results - should be a draw since winner is not in match
+            assertEquals(GameData.GameResult.DRAW, player1GameData.getGameResult());
+            assertEquals(GameData.GameResult.DRAW, player2GameData.getGameResult());
+            testUser3.logOut();
+        }
+
+        @DisplayName("completeMatch handles null winner ID")
+        void completeMatchHandlesNullWinnerID() throws Match.InvalidStateException {
+            // Get initial Elo ratings
+            int initialElo1 = testUser1.getElo(MatchManager.GameType.CHESS);
+            int initialElo2 = testUser2.getElo(MatchManager.GameType.CHESS);
+
+            // Start and complete match with null winner ID
+            match.setState(Match.State.IN_PROGRESS);
+            match.completeMatch(null);
+
+            // Game history should now contain one entry
+            assertEquals(1, testUser1.getGameHistory().size());
+            assertEquals(1, testUser2.getGameHistory().size());
+
+            // Get the game data
+            GameData player1GameData = testUser1.getGameHistory().get(0);
+            GameData player2GameData = testUser2.getGameHistory().get(0);
+
+            // Check game results - should be a draw
+            assertEquals(GameData.GameResult.DRAW, player1GameData.getGameResult());
+            assertEquals(GameData.GameResult.DRAW, player2GameData.getGameResult());
         }
 
     }
