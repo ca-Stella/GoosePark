@@ -278,5 +278,20 @@ public class ServerTest {
         assertEquals(user1, listOfUsers.get(0));
         assertEquals(user2, listOfUsers.get(1));
     }
+    @Test
+    public void sendMove_opponentNotFound_returnsFalse() {
+        // only login one user1
+        Client.logoutUser();
+        Client.logoutUser();
 
+        Client.loginUser(user1);
+
+        // do NOT create a match or login opponent
+        String moveData = "move-X-at-0-0";
+        Message moveMessage = new Message(MessageType.SEND_MOVE, moveData);
+
+        boolean result = Server.handleRequest(moveMessage, user1.getUserID());
+
+        assertFalse(result, "SEND_MOVE should return false if the opponent is not connected.");
+    }
 }
