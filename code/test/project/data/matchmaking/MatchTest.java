@@ -395,6 +395,7 @@ public class MatchTest {
             assertTrue(match.isValid());
         }
 
+        // Buggy test since it uses a DeclaredConstructor
         /*
         @Test
         @DisplayName("isValid with different player counts")
@@ -480,6 +481,7 @@ public class MatchTest {
             assertTrue(exception.getMessage().contains("Match has already been started or completed"));
         }
 
+        // Buggy test since it uses a DeclaredConstructor
         /*
         @Test
         @DisplayName("startMatch returns false for invalid match")
