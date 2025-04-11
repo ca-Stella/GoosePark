@@ -218,9 +218,15 @@ public class ServerTest {
     }
 
     @Test
-    public void testHandleRequest_ChallengePlayer_ValidTarget() {
-        Client.ChallengeRequest challengeRequest = new Client.ChallengeRequest(user1.getUserID(), user1.getUserID(), MatchManager.GameType.TIC_TAC_TOE);
-        assertTrue(Client.challengePlayer(challengeRequest));
+    public void testHandleRequest_ChallengePlayer_ValidTarget_SendsChallenge() throws IOException, ClassNotFoundException {
+        Client.ChallengeRequest challengeRequest = new Client.ChallengeRequest(user1.getUserID(), user2.getUserID(), MatchManager.GameType.TIC_TAC_TOE);
+        Server.handleRequest(new Message(MessageType.CHALLENGE_PLAYER, challengeRequest), user1.getUserID());
+
+        // Read response send to user2
+        Message obj1 = (Message) user2ois.readObject();
+
+        assertEquals(obj1.type, MessageType.CHALLENGE_PLAYER);
+        assertEquals(obj1.data, challengeRequest);
     }
     @Test
     public void handleRequest_sendFriendRequest_validTarget_sendsMessage() throws IOException {
