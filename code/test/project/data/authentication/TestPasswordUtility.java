@@ -1,8 +1,19 @@
 package project.data.authentication;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
+
+/**
+ * Contains tests designed to check if methods in PasswordUtility perform as expected
+ *
+ * @author Nick Holt
+ */
 public class TestPasswordUtility {
 
+    /**
+     * Tests that hashedPassword method returns a hashed password that is not null and does not equal the original password
+     *
+     * @author Nick Holt
+     */
     @Test
     void testHashPassword() {
         String password = "PeanutButt3r";
@@ -11,9 +22,24 @@ public class TestPasswordUtility {
 
         assertNotNull(hashedPassword, "The hashed password should not be null.");
         assertNotEquals(password, hashedPassword, "The hashed password should not be the same as the input password.");
-        assertTrue(hashedPassword.startsWith("$2a$"), "The hashed password should start with $2a$ (BCrypt format).");
+    }
+    /**
+     * Tests that hashedPassword method returns a hashed password that follows BCrypt format
+     *
+     * @author Nick Holt
+     */
+    @Test
+    void testBCryptFormat(){
+        String password = "PeanutButt3r";
+        String hashedPassword = PasswordUtility.hashPassword(password);
+        assertTrue(hashedPassword.startsWith("$2a$"));
     }
 
+    /**
+     * Tests that verifyPassword method returns true when matching password and hash is input
+     *
+     * @author Nick Holt
+     */
     @Test
     void testVerifyPasswordCorrect() {
 
@@ -21,9 +47,14 @@ public class TestPasswordUtility {
         String hashedPassword = PasswordUtility.hashPassword(password);
 
 
-        assertTrue(PasswordUtility.verifyPassword(password, hashedPassword), "The password should be verified successfully.");
+        assertTrue(PasswordUtility.verifyPassword(password, hashedPassword));
     }
 
+    /**
+     * Tests that verifyPassword method returns false when a non-matching password and hash is input
+     *
+     * @author Nick Holt
+     */
     @Test
     void testVerifyPasswordIncorrect() {
 
@@ -31,9 +62,14 @@ public class TestPasswordUtility {
         String wrongPassword = "wrongPassword123";
         String hashedPassword = PasswordUtility.hashPassword(password);
 
-        assertFalse(PasswordUtility.verifyPassword(wrongPassword, hashedPassword), "The password should not be verified if the input password is incorrect.");
+        assertFalse(PasswordUtility.verifyPassword(wrongPassword, hashedPassword));
     }
 
+    /**
+     * Tests that the hashing method correctly implements salting (two identical passwords result in different stored has)
+     *
+     * @author Nick Holt
+     */
     @Test
     void testSalting() {
 
@@ -42,6 +78,6 @@ public class TestPasswordUtility {
         String hashedPassword = PasswordUtility.hashPassword(password);
         String hashedPassword2 = PasswordUtility.hashPassword(password2);
 
-        assertNotEquals(hashedPassword, hashedPassword2, "Two of the same passwords should not generate the same hashed password");
+        assertNotEquals(hashedPassword, hashedPassword2);
     }
 }

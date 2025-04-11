@@ -190,46 +190,6 @@ public class LogInController extends AbstractController {
 		*/
 	}
 
-	/*
-	//TODO ENABLE CAPTCHA LATER
-	@FXML
-	void onCaptchaChange(KeyEvent event) {
-
-		if (captchaTextField.getText().equals("captcha")) {
-			captchaCheckBox.setSelected(true);
-			PauseTransition pause = new PauseTransition(Duration.millis(500));
-
-
-
-			FadeTransition fadeCheck = new FadeTransition(
-					Duration.millis(500)
-			);
-			fadeCheck.setNode(captchaCheckBox);
-
-			fadeCheck.setFromValue(0.0);
-			fadeCheck.setToValue(1.0);
-			fadeCheck.setCycleCount(1);
-			fadeCheck.setAutoReverse(false);
-			fadeCheck.setOnFinished(e -> {
-				pause.play();
-
-			});
-			pause.setOnFinished(e -> {
-
-				MainMenuController mainMenuController = new MainMenuController(getStage());
-				mainMenuController.start();
-			});
-
-
-			fadeCheck.play();
-
-
-		}
-	}
-
-
-	 */
-
 
 	/**
 	 * Send the user to another window to create an account

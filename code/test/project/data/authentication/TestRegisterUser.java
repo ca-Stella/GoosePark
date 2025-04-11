@@ -9,7 +9,7 @@ import java.util.Objects;
 /**
  * Contains tests designed to check if methods in RegisterUser perform as expected
  *
- * @author Jason Duong
+ * @author Jason Duong, Nick Holt
  */
 
 public class TestRegisterUser {

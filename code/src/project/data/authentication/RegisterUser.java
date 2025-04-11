@@ -11,7 +11,7 @@ import java.util.UUID;
  *
  * Handles requests to create an account
  *
- * @author
+ * @ Nick Holt
  */
 
 public class RegisterUser {
