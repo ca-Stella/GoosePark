@@ -8,6 +8,7 @@ import project.data.authentication.LogInUser;
 import project.data.authentication.RegisterUser;
 import project.data.authentication.User;
 import project.data.authentication.exceptions.InvalidEmailException;
+import project.data.matchmaking.Match;
 import project.data.matchmaking.MatchManager;
 
 import java.io.File;
@@ -236,4 +237,64 @@ public class ClientTest {
 
         assertTrue(result, "Chat message should be successfully sent to recipient");
     }
+
+    @Test
+    public void endGame_validGameAndWinner_returnsTrue() throws Match.GameIDExistsException, Match.InvalidStateException, Match.GameIDExistsException {
+        // Arrange: Create a dummy match with 2 users
+        String winnerID = user1.getUserID();
+
+        ArrayList<User> players = new ArrayList<>();
+        players.add(user1);
+        players.add(user2);
+
+        // Add the match to the matchManager
+
+        System.out.println("yes daddy");
+        String match = Server.matchManager.createMatch(MatchManager.GameType.TIC_TAC_TOE, user1, user2);
+        System.out.println("yes daddy");
+
+        Server.matchManager.getMatch(match).startMatch();
+
+        boolean result = Server.endGame(match, winnerID); // requires endGame to be package-private
+
+        // Assert: Should return true when successful
+        assertTrue(result, "endGame should return true for a valid match and winner.");
+    }
+    @Test
+    public void sendFriendRequest_validRequest_returnsTrue() {
+        Client.loginUser(user1);
+        Client.loginUser(user2);
+
+        Client.FriendRequest friendRequest = new Client.FriendRequest(user1.getUserID(), user2.getUserID());
+        boolean result = Client.sendFriendRequest(friendRequest);
+
+        assertTrue(result, "sendFriendRequest should return true for a valid friend request.");
+    }
+    @Test
+    public void challengePlayer_validChallenge_returnsTrue(){
+        Client.loginUser(user1);
+        Client.loginUser(user2);
+
+        Client.ChallengeRequest challengeRequest = new Client.ChallengeRequest(user1.getUserID(), user2.getUserID(), MatchManager.GameType.TIC_TAC_TOE);
+
+
+        boolean result = Client.challengePlayer(challengeRequest);
+
+
+        assertTrue(result, "challengePlayer should return true for a valid challenge request.");
+    }
+    @Test
+    public void getOnlineUsers_serverResponds_returnsUserList() {
+        Client.loginUser(user1);
+
+        ArrayList<User> onlineUsers = Client.getOnlineUsers();
+
+        assertNotNull(onlineUsers, "Online users list should not be null.");
+        assertTrue(onlineUsers.contains(user1), "Online users list should contain user1.");
+    }
+    @Test
+    public void handleRequest_otherMessageTypes_callsServerHandleRequest(){
+
+    }
+
 }
