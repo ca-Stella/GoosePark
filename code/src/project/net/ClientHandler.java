@@ -7,7 +7,6 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.net.Socket;
 import java.util.ArrayList;
-import java.util.List;
 
 /// A class to handle individual client connections to the server.
 /// The server should create a new ClientHandler for each client
@@ -104,9 +103,6 @@ public class ClientHandler implements Runnable {
      * @param request the request to handle
      */
     void handleRequest(Message request) {
-        // TODO:
-        //  implement synchronous responses that confirm success/failure of requests
-        //  using return value from Server.handleRequest()
         switch (request.type) {
             case LOGIN:
                 if (request.data instanceof User userToLogin) {

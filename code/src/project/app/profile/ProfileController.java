@@ -2,7 +2,6 @@ package project.app.profile;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
-import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.image.ImageView;
@@ -18,7 +17,6 @@ import project.data.authentication.Database;
 import project.data.authentication.FriendsListManager;
 import project.data.authentication.GameData;
 import project.data.authentication.User;
-import project.data.matchmaking.Match;
 import project.data.matchmaking.MatchManager;
 import project.net.Client;
 
@@ -154,7 +152,6 @@ public class ProfileController extends ListeningWindowController {
 		FriendsListManager.rejectFriendRequest(Client.getUser(), user);//The client user rejects user's friend request
 		rejectFriendRequestButton.setDisable(true);//Prevents this button from registering clicks
 		rejectFriendRequestButton.setVisible(false);//Prevents this button from being seen
-		// TODO: refresh view if needed (idk I leave this here in case you guys have to refresh the view somehow)
 	}
 
 	@FXML
@@ -163,17 +160,14 @@ public class ProfileController extends ListeningWindowController {
 		profilesButton.setDisable(true);//Prevents the button from registering any clicking
 		Client.sendFriendRequest(new Client.FriendRequest(Client.getUser().getUserID(), user.getUserID()));
 		FriendsListManager.sendFriendRequest(user, Client.getUser());//The client user sends a friend request to user
-		// TODO: refresh view if needed (idk I leave this here in case you guys have to refresh the view somehow)
 	}
 
 	@FXML
 	void onAddFriend() {
 		profilesButton.setText("Remove Friend");
 		profilesButton.setOnAction(event -> onRemoveFriend());
-		// TODO: Is the below line of code the proper way to add a friend via the server? If not change it
 		Client.sendFriendRequest(new Client.FriendRequest(Client.getUser().getUserID(), user.getUserID()));
 		FriendsListManager.acceptFriendRequest(Client.getUser(), user);//The client user accepts the friend request sent by user
-		// TODO: refresh view if needed (idk I leave this here in case you guys have to refresh the view somehow)
 	}
 
 	@FXML
@@ -181,7 +175,6 @@ public class ProfileController extends ListeningWindowController {
 		profilesButton.setText("Add Friend");
 		profilesButton.setOnAction(event -> onSendFriendRequest());
 		FriendsListManager.deleteFriend(Client.getUser(), user);//The client user deletes the user from their friends list
-		// TODO: refresh view
 	}
 
 	@FXML

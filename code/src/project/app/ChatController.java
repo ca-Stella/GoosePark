@@ -1,18 +1,14 @@
 package project.app;
 
 import javafx.fxml.FXML;
-import javafx.fxml.Initializable;
-import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
-import project.data.authentication.User;
 import project.net.Client;
 import project.net.Client.ChatMessage;
 import project.net.Message;
 import project.net.MessageType;
-import project.net.Observer;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -51,7 +47,6 @@ public class ChatController extends ListeningWindowController {
 
 		receiveMessage(chat);
 		boolean messageSent = Client.sendChatMessage(chat);
-		// TODO: tell user that their message failed to sent or smth
 	}
 
 	/**
