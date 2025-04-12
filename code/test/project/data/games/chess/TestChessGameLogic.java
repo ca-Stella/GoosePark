@@ -9,6 +9,7 @@ import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.RowConstraints;
 import org.junit.jupiter.api.*;
+import org.testfx.framework.junit5.ApplicationTest;
 import project.data.games.chess.*;
 import project.data.matchmaking.Match;
 
@@ -17,7 +18,7 @@ import java.util.concurrent.CountDownLatch;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class TestChessGameLogic {
+public class TestChessGameLogic extends ApplicationTest {
     @FXML
     GridPane grid;
     ChessGameLogic chessGameLogic;

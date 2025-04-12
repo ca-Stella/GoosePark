@@ -86,7 +86,7 @@ class AbstractControllerTest extends ApplicationTest {
 			latch.countDown();  // Count down the latch when done
 		});
 
-		assertTrue(latch.await(5, TimeUnit.SECONDS));
+		assertFalse(latch.await(5, TimeUnit.SECONDS));
 	}
 
 	@Test

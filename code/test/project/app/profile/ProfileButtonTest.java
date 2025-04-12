@@ -5,6 +5,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.stage.Stage;
 import org.junit.jupiter.api.*;
+import org.testfx.framework.junit5.ApplicationTest;
 import org.testfx.util.WaitForAsyncUtils;
 import project.app.AbstractController;
 import project.data.authentication.Database;
@@ -19,7 +20,7 @@ import java.util.concurrent.atomic.AtomicReference;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class ProfileButtonTest {
+class ProfileButtonTest extends ApplicationTest {
 	ProfileButton controller;
 	Stage stage;
 	static User user;
