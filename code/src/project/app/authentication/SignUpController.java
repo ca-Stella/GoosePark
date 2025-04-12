@@ -1,21 +1,17 @@
 package project.app.authentication;
 
-import javafx.animation.FadeTransition;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
-import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
-import javafx.util.Duration;
 import project.app.AbstractController;
 import project.app.MainApplication;
 import project.data.authentication.*;
 import project.data.authentication.exceptions.*;
-import javafx.embed.swing.SwingFXUtils;
 
 import java.util.Optional;
 
@@ -87,7 +83,6 @@ public class SignUpController extends AbstractController {
 		if (!MainApplication.getConnection()) {//If the user is not connected to the server
 			//--Changes GUI status text to tell the user that they're not connected to the server--
 			statusRegister.setText("Cannot connect to server. Please reconnect and try again.");
-			//TODO by GUI team: modify loginRegister as needed here (font type, font size, font color, etc)
 
 			//-------------------------------------------------------------------------------------
 		} else if(password.equals(passwordField2.getText())) {
@@ -141,7 +136,6 @@ public class SignUpController extends AbstractController {
 
 
 
-			//TODO Is this needed? v
 			if (statusRegister.isVisible()) {
 				return;
 			}

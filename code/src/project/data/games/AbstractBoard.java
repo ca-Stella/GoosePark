@@ -12,9 +12,6 @@ public abstract class AbstractBoard {
     protected int BOARD_SIZE;
     private GridPane grid;
 
-    //TODO is this it for AbstractBoard? I added getters and setters because the attributes are private.
-    // but there should be more to it.
-
     public int getBOARD_SIZE() {
         return BOARD_SIZE;
     }

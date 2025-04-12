@@ -1,6 +1,5 @@
 package project.app.matchmaking;
 
-import javafx.application.Platform;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -14,22 +13,17 @@ import project.app.games.chess.ChessController;
 import project.app.games.connect_four.Connect4Controller;
 import project.app.games.tictactoe.TicTacToeController;
 import project.app.profile.ProfileButton;
-import project.data.authentication.Database;
 import project.data.authentication.User;
 import project.data.matchmaking.Match;
 import project.data.matchmaking.MatchManager;
 import project.net.Client;
-import javafx.event.ActionEvent;
 import javafx.scene.control.TextField;
-import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.Pane;
 import project.net.Message;
 import project.net.MessageType;
 import javafx.scene.input.MouseEvent;
 import project.net.Observer;
 
-import java.util.Timer;
-import java.util.TimerTask;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -191,7 +185,6 @@ public class ChallengeController extends ListeningWindowController implements Ob
 
 	@FXML
 	void onReturnToChallenge(){
-		//TODO Cancel challenge request across server
 		mainVBox.setVisible(true);
 		waitingPane.setVisible(false);
 		// Cancel Challenge
