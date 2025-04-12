@@ -299,4 +299,10 @@ class TicTacToeMiniBoardTest {
         assertEquals(board, topMini.toString());
     }
 
+    @Test
+    void testSetEndGameState1(){
+        topMini.setEndState(WinState.NONE);
+        assertEquals(topMini.getEndState(), WinState.NONE);
+    }
+
 }

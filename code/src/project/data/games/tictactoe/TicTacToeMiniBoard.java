@@ -27,7 +27,8 @@ public class TicTacToeMiniBoard extends AbstractBoard {
     public TicTacToeMiniBoard() {
         // Initialize fields
         this.winner = null;
-        this.winstate = WinState.NONE;
+        this.setEndState(WinState.NONE);
+
         this.isFull = false;
 
         // Create a 2d array of TicTacToeTiles
@@ -117,7 +118,7 @@ public class TicTacToeMiniBoard extends AbstractBoard {
             this.setIsFull();
 
         // Finds winner
-        if (this.winstate == WinState.NONE) {
+        if (this.getEndState() == WinState.NONE) {
 
             // Checks if O has won
             if (this.checkPieceWon(PieceType.O)) {
@@ -132,12 +133,11 @@ public class TicTacToeMiniBoard extends AbstractBoard {
 
         // Set winState
         if (this.winner != null) {
-            this.winstate = WinState.WIN;
+            this.setEndState(WinState.WIN);
         }
-        //TODO WIN LOSS
 
         else if (this.isFull){
-            this.winstate = WinState.TIE;
+            this.setEndState(WinState.TIE);
         }
     }
 
