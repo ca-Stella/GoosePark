@@ -7,9 +7,7 @@ Welcome to **Goose Park**! Goose Park is an Online Multiplayer Board Game Platfo
 
 Keep reading to find out how to run the project and the general project structure!
 
-## Games
-
-## Game Objective
+## Objective & Games
 Our OmG platform currently supports three games: Tic-tac-toe, Connect 4, and Chess. This platform is designed to bring players together, so they can enjoy gaming with one another.
 
 ### Tic-tac-toe
