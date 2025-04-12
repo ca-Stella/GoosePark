@@ -3,6 +3,8 @@
 ## Running the Program
 The O.M.G. platform utilizes a fully functional server that exists locally on the player's device. As such, the server must run alongside the main application.
 
+This program requires Java Development Kit version 17 to run (JDK 17). Please ensure that the correct version of JDK is installed before attempting to run the program.
+
 To run the program:
 - Navigate to `code/src/project/net/Server.java`. Run `Server.java`.
 - Navigate to `code/src/project/app/MainApplication.java`. Run `MainApplication.java` and do not close `Server.java`.
@@ -21,11 +23,15 @@ We at Goose Park hope you enjoy your time using the O.M.G. platform!
 The O.M.G. platform currently supports three games: Tic-tac-toe, Connect 4, and Chess. This platform is designed to bring players together, so they can enjoy gaming with one another.
 
 ### Tic-tac-toe
-Two players take turns marking a 3x3 board with their respective symbol: "x" for one player and "o" for the other.
+Two players take turns marking a 3x3 board which are the normal tic-tac-toe boards.
+
+Making a move on a board in the 9x9 board takes you to the tic-tac-toe board at that position.
+
+Win on one board swaps the board with a random board.
 
 The player who marks a horizontal, vertical, or diagonal line with their respective symbol wins!
 
-The game may end in a tie if all 9 spaces have been marked and no player has met the win condition.
+The game may end in a tie if all 9 boards have been marked and no player has met the win condition.
 
 ### Connect 4
 Two players take turns dropping their piece from the top of the board. The pieces fall vertically down until it reaches its lowest available space in its column.
@@ -47,7 +53,7 @@ At the highest level, the project is split into two directories: `code` (where t
 ### The Code Project Structure
 ![](documentation/read-me-image1.png)
 
-This consists of four directories: `src`, `test`, `resources`, and `captcha`.
+This consists of three directories: `src`, `test` and`resources`.
 
 - `src` contains all non-test-related Java files. These files have been placed into additional directories for organizational purposes.
   - `src/project/app` contains code files specifically used to display, and allow the player to interact with, the GUI.
@@ -57,7 +63,6 @@ This consists of four directories: `src`, `test`, `resources`, and `captcha`.
 - `resources` contains all files used to style the GUI. These files have been placed into additional directories for organizational purposes.
   - `resources/assets` contains non-fxml files. These files range from images (avatars, icons, etc.), to font formatting.
   - `resources/project/app` contains all fxml files used in creating the GUIs players see. These files are divided further for organizational purposes.
-- `captcha` contains all used captcha assets.
 
 ### The Documentation Project Structure 
 ![](documentation/read-me-image2.png)
@@ -67,6 +72,19 @@ This consists of five directories: `contracts`, `gui_design`, `planning_document
 - `contracts` contains files that outline expected behaviors all group members must adhere to.
 - `gui_design` contains preliminary GUI-related designs made in the planning iteration of the project.
 - `planning_documents` contains planning files relating to team organization.
-- `structure_diagrams` contains the class structure diagrams made in the planning iteration of the project.
+- `structure_diagrams` contains the class structure diagrams made in both the planning iteration and the final iteration of the project (where changes made are highlighted). These files are divided further into structure diagrams specific to the sub-teams that made them.
 - `use_case_decriptions` contains the use case descriptions made in the planning iteration of the project.
 
+## External Libraries
+The following external libraries are used in O.M.G. platform:
+
+- `Firebase Admin SDK 9.2.0` is used to interact with the Firestore database and manage stored users.
+- `Google Cloud 2.20.0` is used to access Google Cloud libraries.
+- `Google Cloud Firestore 3.14.0` is used to directly access the Firestore database.
+- `Google Authentication Library Credentials 1.19.0` and `Google Authentication Library OAuth2 1.19.0` are authentication services used for interacting with Google's services.
+- `JavaFX 21` - specifically `JavaFX Controls 21`, `JavaFX FXML 21`, `JavaFX Media 21`, and `JavaFX Graphics 21` - are all libraries used for building the platform's GUI applications.
+- `FXGL 17.3` is used alongside JavaFX to incorporate physics and provide additional scene management with the platform's GUI applications.
+- `Maven` is used to manage, build, and run the program.
+- `jBCrypt 0.4` is used to hash player passwords using the bcrypt algorithm. 
+- `Angus Mail 2.0.3` and `Jakarta Mail API 2.1.3` are used to implement the platform's email service.
+- `JUnit Jupiter API 5.10.2` and `JUnit Jupiter Engine 5.10.2` are used to write unit tests that ensure this platform is robust and error-free.
