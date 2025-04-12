@@ -204,9 +204,8 @@ public class MatchManager {
      * @param player1 one of the player in the new match
      * @param player2 one of the player in the new match
      * @return the gameID of the newly created match
-     * @throws Match.GameIDExistsException if the game ID already exists
      */
-    public String createMatch(GameType gameType, User player1, User player2) throws Match.GameIDExistsException {
+    public String createMatch(GameType gameType, User player1, User player2) {
         if ((gameType != null) && (player1 != null) && (player2 != null) && (!player1.equals(player2))) {
             // Generate a unique game ID based on the game type
             String gameID = generateGameID(gameType);

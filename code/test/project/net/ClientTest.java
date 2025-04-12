@@ -238,7 +238,7 @@ public class ClientTest {
     }
 
     @Test
-    public void endGame_validGameAndWinner_returnsTrue() throws Match.GameIDExistsException, Match.InvalidStateException, Match.GameIDExistsException {
+    public void endGame_validGameAndWinner_returnsTrue() throws Match.InvalidStateException {
         String match = Server.matchManager.createMatch(MatchManager.GameType.TIC_TAC_TOE, user1, user2);
         Server.matchManager.getMatch(match).startMatch();
         ArrayList info = new ArrayList<>();

@@ -31,15 +31,6 @@ public class Match implements Serializable {
     }
 
     /**
-     * Exception thrown when attempting to create a match with a gameID that already exists
-     */
-    public static class GameIDExistsException extends Exception {
-        public GameIDExistsException(String message) {
-            super(message);
-        }
-    }
-
-    /**
      * Exception thrown when attempting an invalid state transition
      */
     public static class InvalidStateException extends Exception {
@@ -65,11 +56,10 @@ public class Match implements Serializable {
      *
      * @param gameID the unique identifier for this match
      * @param players the list of users participating in this match
-     * @throws GameIDExistsException if the game ID already exists in the system
      * @throws NullPointerException if gameID or players is null
      * @throws IllegalArgumentException if the number of players is not exactly 2
      */
-    public Match(String gameID, ArrayList<User> players) throws GameIDExistsException, NullPointerException, IllegalArgumentException {
+    public Match(String gameID, ArrayList<User> players) throws IllegalArgumentException {
         this(gameID, players, new Random().nextInt(2));
     }
 
@@ -92,11 +82,10 @@ public class Match implements Serializable {
      * @param gameID the unique identifier for this match
      * @param players the list of users participating in this match
      * @param startingPlayerIndex the index of the starting player (0 or 1)
-     * @throws GameIDExistsException if the game ID already exists in the system
      * @throws NullPointerException if gameID or players is null
      * @throws IllegalArgumentException if the number of players is not exactly 2 or if startingPlayerIndex is invalid
      */
-    public Match(String gameID, ArrayList<User> players, int startingPlayerIndex) throws GameIDExistsException, NullPointerException, IllegalArgumentException {
+    public Match(String gameID, ArrayList<User> players, int startingPlayerIndex) throws NullPointerException, IllegalArgumentException {
         if (gameID == null) {
             throw new NullPointerException("Game ID cannot be null");
         }

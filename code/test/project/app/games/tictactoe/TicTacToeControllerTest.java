@@ -77,11 +77,7 @@ class TicTacToeControllerTest extends ApplicationTest {
 
         // Valid game ID
         gameId = "TTT123";
-        try {
-            match = new Match(gameId, players);
-        } catch (Match.GameIDExistsException e) {
-            throw new RuntimeException(e);
-        }
+        match = new Match(gameId, players);
         // Run the JavaFX setup on the JavaFX Application Thread
         Platform.runLater(() -> {
             stage = new Stage();
