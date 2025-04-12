@@ -209,6 +209,7 @@ public class ClientTest {
         boolean response = Client.leaveQueue(user1, MatchManager.GameType.TIC_TAC_TOE);
         assertEquals(false, response);
     }
+
     @Test
     public void leaveQueueSuccessful(){
         boolean join = Client.joinQueue(user1, MatchManager.GameType.TIC_TAC_TOE);
