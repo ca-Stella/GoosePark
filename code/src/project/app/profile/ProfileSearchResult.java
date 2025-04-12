@@ -38,6 +38,7 @@ public class ProfileSearchResult extends AbstractController {
 	protected void connect() {
 		// Display name
 		profileName.setText(user.getUsername());
+		profileImageView.setImage(user.getCurrentAvatar().getImage());
 
 		// Show login status
 		if (user.getLoginStatus()) {

@@ -19,9 +19,9 @@ import project.net.Client;
 public class ChallengeSearchResult extends AbstractController {
 
     @FXML private ImageView profileImageView;
-    @FXML private Label profileName;
+    @FXML protected Label profileName;
 
-    @FXML private HBox resultHBox;
+    @FXML protected HBox resultHBox;
 
     private User user;
     private MatchManager.GameType gameType;

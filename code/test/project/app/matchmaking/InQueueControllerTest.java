@@ -24,6 +24,8 @@ import project.net.Message;
 import project.net.MessageType;
 import project.net.Server;
 
+import java.io.IOException;
+import java.net.Socket;
 import java.util.ArrayList;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
@@ -80,6 +82,23 @@ class InQueueControllerTest extends ApplicationTest {
 
 		latch.await();
 		matchManager = new MatchManager();
+	}
+
+	@AfterAll
+	static void tearDown() {
+		try {
+			Server.stopServer(); // cleanly stop server
+
+			// Connect dummy socket to unblock `accept()`
+			try (Socket dummy = new Socket("127.0.0.1", Server.getServerPort())) {
+				// just triggers `accept()` to exit
+			} catch (IOException ignored) {}
+
+			serverThread.join(3000);
+			System.out.println("Server shutdown complete.");
+		} catch (Exception e) {}
+		user1.logOut();
+		user2.logOut();
 	}
 
 	@Test
