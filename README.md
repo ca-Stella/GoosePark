@@ -1,4 +1,18 @@
 # SENG300 W25 Project (Group P-19)
+##  GOOSE PARK
+
+# SENG300 W25 Project (Group P- 19)
+
+## GOOSE PARK
+![main menu](code/resources/assets/readme/title.png)
+
+Welcome to **Goose Park**! Goose Park is an Online Multiplayer Board Game Platform (OmG). Join us with your friends and play engaging and fun games with one another!
+
+
+
+## Games
+![main menu](code/resources/assets/readme/title.png)
+
 
 ## Building the Project
 
