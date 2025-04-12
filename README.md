@@ -1,5 +1,49 @@
 # SENG300 W25 Project (Group P-19)
 
+## ABOUT GOOSE PARK
+![main menu](code/resources/assets/readme/title.png)
+
+Welcome to **Goose Park**! Goose Park is an Online Multiplayer Board Game Platform (OmG). Join us with your friends and play engaging and fun games with one another! Chat while playing with other geese, who you can either challenge or meet in the park by joining the queue. Compare your stats with other geese using the leaderboard, and personalize your avatar and your profile!
+
+Keep reading to find out how to run the project and the general project structure!
+
+## Objective & Games
+Our OmG platform currently supports three games: Tic-tac-toe, Connect 4, and Chess. This platform is designed to bring players together, so they can enjoy gaming with one another.
+
+### Tic-tac-toe
+![ttt](code/resources/assets/readme/tictactoe.png)
+
+Made up of nine tic-tac-toe boards in a 3 x 3 grid, take turns placing pieces onto the smaller tic-tac-toe boards.
+
+Make a move on a board in the 9x9 board to make the opponent play on the tic-tac-toe board at that position.
+
+Win on one board to swap the board with a random board, and the player who marks a horizontal, vertical, or diagonal line with their respective symbol wins!
+
+The game may end in a tie if all 9 boards have been marked and no player has met the win condition.
+
+### Connect 4
+![c4](code/resources/assets/readme/c4.png)
+
+
+Take turns dropping pieces from the top of the board, and have the pieces fall vertically down until it reaches its lowest available space in its column.
+
+Play Connect-4 with a twist, where you can play special turns, like placing a bomb piece or a gravity piece or choose the spin option to rotate the board!
+
+The first player to form a horizontal, vertical, or diagonal line with four of their own pieces wins!
+
+The game may end in a tie if the board is completely full and no player has met the win condition.
+
+### Chess
+![ttt](code/resources/assets/readme/chess.png)
+
+Like the classic game of chess, take turns moving your respective pieces on a board. Each player has 16 pieces, 1 king, 1 queen, 2 rooks, 2 bishops, 2 knights, and 8 pawns, with each type of piece possessing its own pattern of movement. An enemy piece can be captured (removed from the game) by moving one's own piece onto the space that it occupies.
+
+As well, keep playing for a chance to gamble a pawn for a chance to promote! The player to checkmate the enemy king - preventing it from escaping capture - wins!
+
+The game may end in a tie if no player is able to checkmate the other.
+
+
+
 ## Building the Project
 
 - First, clone this repo to your device.
@@ -26,33 +70,6 @@ Perform the same steps above and the platform will be connected to the server.
 
 We at Goose Park hope you enjoy your time using the O.M.G. platform!
 
-## Game Objective
-The O.M.G. platform currently supports three games: Tic-tac-toe, Connect 4, and Chess. This platform is designed to bring players together, so they can enjoy gaming with one another.
-
-### Tic-tac-toe
-Two players take turns marking a 3x3 board which are the normal tic-tac-toe boards.
-
-Making a move on a board in the 9x9 board takes you to the tic-tac-toe board at that position.
-
-Win on one board swaps the board with a random board.
-
-The player who marks a horizontal, vertical, or diagonal line with their respective symbol wins!
-
-The game may end in a tie if all 9 boards have been marked and no player has met the win condition.
-
-### Connect 4
-Two players take turns dropping their piece from the top of the board. The pieces fall vertically down until it reaches its lowest available space in its column.
-
-The first player to form a horizontal, vertical, or diagonal line with four of their own pieces wins!
-
-The game may end in a tie if the board is completely full and no player has met the win condition.
-
-### Chess
-Two players take turns moving their respective pieces on a board. Each player has 16 pieces, 1 king, 1 queen, 2 rooks, 2 bishops, 2 knights, and 8 pawns, with each type of piece possessing its own pattern of movement. An enemy piece can be captured (removed from the game) by moving one's own piece onto the space that it occupies.
-
-The player to checkmate the enemy king - preventing it from escaping capture - wins!
-
-The game may end in a tie if no player is able to checkmate the other.
 
 ## Project Structure Overview
 At the highest level, the project is split into two directories: `code` (where the code that allows this platform to function live in) and `documentation` (where project-related files, that are not Java code, live in)
