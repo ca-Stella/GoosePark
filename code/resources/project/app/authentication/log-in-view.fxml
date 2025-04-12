@@ -32,14 +32,29 @@
                                     </image>
                                  </ImageView>
                               </graphic></Button>
-                           <Label fx:id="gameTitleName" prefHeight="208.0" prefWidth="475.0" text="GOOSE PARK">
-                              <font>
-                                 <Font name="Doctor Soos Bold" size="96.0" />
-                              </font>
+                           <VBox>
                               <HBox.margin>
                                  <Insets />
                               </HBox.margin>
-                           </Label>
+                              <children>
+                                 <Label fx:id="gameTitleName" prefHeight="208.0" prefWidth="475.0" text="GOOSE PARK">
+                                    <font>
+                                       <Font name="Doctor Soos Bold" size="96.0" />
+                                    </font>
+                                    <VBox.margin>
+                                       <Insets bottom="-16.0" top="-16.0" />
+                                    </VBox.margin>
+                                 </Label>
+                                 <Label alignment="BOTTOM_RIGHT" minWidth="475.0" text="an OmG platform">
+                                    <font>
+                                       <Font name="Doctor Soos Bold" size="24.0" />
+                                    </font>
+                                    <VBox.margin>
+                                       <Insets top="-48.0" />
+                                    </VBox.margin>
+                                 </Label>
+                              </children>
+                           </VBox>
                         </children>
                      </HBox>
                      <VBox maxWidth="600.0" minHeight="192.0" minWidth="384.0" prefWidth="384.0" spacing="8.0">
