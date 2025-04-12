@@ -17,14 +17,23 @@ import java.lang.reflect.Array;
 import java.util.*;
 import java.util.concurrent.ExecutionException;
 
+/**
+ * Database
+ *
+ * Contains all the methods to access the Database
+ *
+ * @author Maria Valdes
+ */
+
 public class Database {
+
 
     private static final String DB_NAME = "users";
 
     private static Firestore db = null;
 
     private static Firestore initDB() {
-        // Use a service account
+        // Initializes the database
         try {
             if (FirebaseApp.getApps().isEmpty()) {  // Check if no FirebaseApp exists
                 File file = new File("code/resources/project/app/testing-seng300-firebase-adminsdk-fbsvc-9c97a9a1d7.json");
@@ -56,6 +65,7 @@ public class Database {
     protected static String generateUserID() {
         db = initDB();
 
+        // creates a new user entry with a unique ID
         DocumentReference addedDocRef = db.collection(DB_NAME).document();
 
         return addedDocRef.getId();
@@ -71,6 +81,7 @@ public class Database {
         try {
             db = initDB();
 
+            // gets the user and deletes it
             ApiFuture<WriteResult> writeResult = db.collection(DB_NAME).document(userID).delete();
             System.out.println("Document deleted at: " + writeResult.get().getUpdateTime());
 
@@ -82,38 +93,11 @@ public class Database {
     }
 
     /**
-     * USE ONLY FOR TESTING PURPOSES. Deletes all Users in the DB.
-     *
-     * @return Boolean, returns true if all users have been deleted successfully
-     * */
-    protected static boolean testingOnly_deleteAllUsersFromDB() {
-        try {
-            db = initDB();
-
-            // asynchronously retrieve all documents
-            ApiFuture<QuerySnapshot> future = db.collection(DB_NAME).get();
-
-            // gets all documents in collection
-            List<QueryDocumentSnapshot> documents = future.get().getDocuments();
-
-            // adds all users in DB to a list to return
-            for (QueryDocumentSnapshot document : documents) {
-                deleteUserFromDB(document.getId());
-            }
-
-            return true;
-        } catch (Exception e) {
-            System.out.println("testingOnly_deleteAllUsersFromDB " + e);
-            return false;
-        }
-    }
-
-    /**
-     * This method adds a new user to the database. Autheniaction's methods first have to make a user then
+     * This method adds a new user to the database. Authentication's methods first have to make a user then
      * call this method for it to be added to the database. It takes in the new user that was created as
      * a parameter. Returns a boolean value, false if adding the user was unsuccessful.
      *
-     * @param user The new user created by the authenication team's code
+     * @param user The new user created by the authentication team's code
      * @return Boolean value that signifies whether adding the user was successful
      * */
     protected static boolean addUserToDB(User user) {
@@ -181,7 +165,10 @@ public class Database {
     public static User readUserFromDBWithUID(String userID) {
         try {
             db = initDB();
+
+            // getting the reference of the user with userID
             DocumentReference docRef = db.collection(DB_NAME).document(userID);
+
             // asynchronously retrieve the document
             ApiFuture<DocumentSnapshot> future = docRef.get();
 
@@ -215,15 +202,16 @@ public class Database {
 
                 ArrayList<String> historyList = (ArrayList<String>) resp.get("history");
                 for (String game : historyList) {
+
+                    // splits the strings of game history
                     String[] historySplit = game.split("\\|");
 
-                    GameData.GameResult gameResult = null;
-
-                    switch (historySplit[1]) {
-                        case "W"-> gameResult = GameData.GameResult.WIN;
-                        case "L"-> gameResult = GameData.GameResult.DEFEAT;
-                        case "D"-> gameResult = GameData.GameResult.DRAW;
-                    }
+                    GameData.GameResult gameResult = switch (historySplit[1]) {
+                        case "W" -> GameData.GameResult.WIN;
+                        case "L" -> GameData.GameResult.DEFEAT;
+                        case "D" -> GameData.GameResult.DRAW;
+                        default -> null;
+                    };
 
                     GameData gameData = new GameData(gameResult, historySplit[0], Integer.parseInt(historySplit[2]),
                             historySplit[3]);
@@ -270,6 +258,7 @@ public class Database {
                 return null;
             }
 
+            // getting the reference of the user with that email
             ApiFuture<QuerySnapshot> future = db.collection(DB_NAME)
                     .whereEqualTo("email", email)
                     .get();
@@ -290,6 +279,7 @@ public class Database {
             if (document.exists()) {
                 Map<String, Object> resp = document.getData();
 
+                // creating user object to be returned
                 User user = new User((String)resp.get("user_name"), (String)resp.get("email"), (String)resp.get("password"),
                         (String)userID);
 
@@ -315,6 +305,8 @@ public class Database {
 
                 ArrayList<String> historyList = (ArrayList<String>) resp.get("history");
                 for (String game : historyList) {
+
+                    // splits the strings of game history
                     String[] historySplit = game.split("\\|");
 
                     GameData.GameResult gameResult = switch (historySplit[1]) {
@@ -354,11 +346,11 @@ public class Database {
     }
 
     /**
-     * Looks up user in the database. Takes in the email as param. The method then makes a request to the DB using the
+     * Looks up user in the database. Takes in the username as param. The method then makes a request to the DB using the
      * username and then the DB returns the rest of the attributes that the user should have. With the information from
      * the DB a new user object is made and returned.
      *
-     * @param username The email of the user to read from the DB
+     * @param username The username of the user to read from the DB
      * @return A new user object with new information from the DB
      * */
     public static User readUserFromDBWithUsername(String username) {
@@ -370,6 +362,7 @@ public class Database {
                 return null;
             }
 
+            // getting the reference of the user with that username
             ApiFuture<QuerySnapshot> future = db.collection(DB_NAME)
                     .whereEqualTo("user_name", username)
                     .get();
@@ -390,6 +383,7 @@ public class Database {
             if (document.exists()) {
                 Map<String, Object> resp = document.getData();
 
+                // creating user object to be returned
                 User user = new User((String)resp.get("user_name"), (String)resp.get("email"), (String)resp.get("password"),
                         (String)userID);
 
@@ -415,15 +409,16 @@ public class Database {
 
                 ArrayList<String> historyList = (ArrayList<String>) resp.get("history");
                 for (String game : historyList) {
-                    String[] historySplit = game.split("|");
 
-                    GameData.GameResult gameResult = null;
+                    // splits the strings of game history
+                    String[] historySplit = game.split("\\|");
 
-                    switch (historySplit[1]) {
-                        case "W"-> gameResult = GameData.GameResult.WIN;
-                        case "L"-> gameResult = GameData.GameResult.DEFEAT;
-                        case "D" -> gameResult = GameData.GameResult.DRAW;
-                    }
+                    GameData.GameResult gameResult = switch (historySplit[1]) {
+                        case "W" -> GameData.GameResult.WIN;
+                        case "L" -> GameData.GameResult.DEFEAT;
+                        case "D" -> GameData.GameResult.DRAW;
+                        default -> null;
+                    };
 
                     GameData gameData = new GameData(gameResult, historySplit[0], Integer.parseInt(historySplit[2]),
                             historySplit[3]);
@@ -464,7 +459,10 @@ public class Database {
             db = initDB();
             ArrayList<User> listToReturn = new ArrayList<>();
 
+            // gets the reference to the db
             ApiFuture<QuerySnapshot> future = db.collection(DB_NAME).get();
+
+            // gets all users in the db
             List<QueryDocumentSnapshot> documents = future.get().getDocuments();
 
             for (QueryDocumentSnapshot doc : documents) {
