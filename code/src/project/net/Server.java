@@ -69,6 +69,9 @@ public final class Server {
 
         try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
             String portString = reader.readLine();
+            while (portString==null){
+                portString = reader.readLine();
+            }
             return Integer.parseInt(portString.trim());
         } catch (IOException | NumberFormatException e) {
             e.printStackTrace();

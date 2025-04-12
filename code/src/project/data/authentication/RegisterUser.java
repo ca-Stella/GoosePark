@@ -53,6 +53,10 @@ public class RegisterUser {
         if (password.length()<6){
             throw new InvalidPasswordException("Password must be 6 or more characters long.");
         }
+        // Checks if is username contains too many characters (more than 12), and throws an exception if so
+        if (password.length()>20){
+            throw new InvalidPasswordException("Password must be 20 or fewer characters long.");
+        }
         // Checks if is username contains anything other than alphanumeric characters, and throws an exception if not
         if (password.matches("[A-Za-z0-9]+")){
             throw new InvalidPasswordException("Password must contain a special character.");
