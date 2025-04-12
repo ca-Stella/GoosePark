@@ -72,7 +72,7 @@ This consists of five directories: `contracts`, `gui_design`, `planning_document
 - `contracts` contains files that outline expected behaviors all group members must adhere to.
 - `gui_design` contains preliminary GUI-related designs made in the planning iteration of the project.
 - `planning_documents` contains planning files relating to team organization.
-- `structure_diagrams` contains the class structure diagrams made in both the planning iteration and the final iteration of the project (where changes made are highlighted). These files are divided further into structure diagrams specific to the sub-teams that made them.
+- `structure_diagrams` contains the class structure diagrams. These files are divided further into structure diagrams specific to the sub-teams that made them.
 - `use_case_decriptions` contains the use case descriptions made in the planning iteration of the project.
 
 ## External Libraries
