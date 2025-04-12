@@ -1,7 +1,6 @@
 package project.app;
 
 import javafx.application.Platform;
-import javafx.scene.Node;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import org.junit.jupiter.api.AfterAll;
@@ -11,14 +10,8 @@ import org.junit.jupiter.api.Test;
 import org.testfx.framework.junit5.ApplicationTest;
 import org.testfx.util.WaitForAsyncUtils;
 import project.app.games.AbstractGameController;
-import project.data.matchmaking.Match;
 
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.StandardOpenOption;
-import java.sql.Time;
-import java.util.List;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
@@ -82,7 +75,7 @@ class AbstractControllerTest extends ApplicationTest {
 	}
 
 	@Test
-	void load() {
+	void load() throws InterruptedException {
 		assertInstanceOf(AnchorPane.class, controller.load());
 
 		CountDownLatch latch = new CountDownLatch(1);
@@ -92,10 +85,12 @@ class AbstractControllerTest extends ApplicationTest {
 			assertNull(new TestController(stage, "broken-test.fxml").load());
 			latch.countDown();  // Count down the latch when done
 		});
+
+		assertTrue(latch.await(5, TimeUnit.SECONDS));
 	}
 
 	@Test
-	void switchWindow() {
+	void switchWindow() throws InterruptedException {
 		AtomicReference<AbstractController> actualController = new AtomicReference<>();
 		actualController.set((AbstractController) stage.getScene().getUserData());
 
@@ -104,16 +99,17 @@ class AbstractControllerTest extends ApplicationTest {
 		// Run the JavaFX setup on the JavaFX Application Thread
 		Platform.runLater(() -> {
 			controller.switchWindow(new TestController(stage, "test.fxml"));
-
 			actualController.set((AbstractController) stage.getScene().getUserData());
-			assertInstanceOf(TestController.class, actualController.get());
-			assertNotEquals(controller, actualController.get());
 			latch.countDown();  // Count down the latch when done
 		});
+
+		assertTrue(latch.await(5, TimeUnit.SECONDS));
+		assertInstanceOf(TestController.class, actualController.get());
+		assertNotEquals(controller, actualController.get());
 	}
 
 	@Test
-	void createErrAlert() {
+	void createErrAlert() throws InterruptedException {
 		CountDownLatch latch = new CountDownLatch(1);
 
 		Platform.runLater(() -> {
@@ -122,6 +118,7 @@ class AbstractControllerTest extends ApplicationTest {
 				"This is a test."));
 			latch.countDown();  // Count down the latch when done
 		});
+		assertFalse(latch.await(1, TimeUnit.SECONDS));
 	}
 
 	@Test

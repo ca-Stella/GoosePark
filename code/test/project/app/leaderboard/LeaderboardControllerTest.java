@@ -97,9 +97,21 @@ class LeaderboardControllerTest extends ApplicationTest {
 	void onFriendsPressed() throws InterruptedException {
 		// connect to server
 		serverThread = new Thread(() -> Server.main(new String[0]));
+		serverThread.setDaemon(true);
 		serverThread.start();
-		while (!Client.connectToServer("127.0.0.1", Server.getServerPort())){
 
+		// Wait for port file to be created
+		File portFile = new File("target/port");
+		int maxTries = 50;
+		while (!portFile.exists() && maxTries-- > 0) {
+			Thread.sleep(100); // wait up to 5 seconds total
+		}
+		assertTrue(portFile.exists(), "Server port file was not created in time.");
+
+		// Now safely attempt client connection
+		maxTries = 50;
+		while (!Client.connectToServer("127.0.0.1", Server.getServerPort()) && maxTries-- > 0) {
+			Thread.sleep(100); // wait between retries
 		}
 		user1 = Database.readUserFromDBWithEmail("abc123@abc.ca");
 		if (user1 == null) {

@@ -68,7 +68,6 @@ class GameOverControllerTest extends ApplicationTest {
 		}
 		LogInUser.login("abc123@abc.ca", "123456!");
 		user2 = Database.readUserFromDBWithEmail("abc456@abc.ca");
-		LogInUser.login("abc123@abc.ca", "123456!");
 		if (user2 == null) {
 			user2 = RegisterUser.registerAccount("Test456", "abc456@abc.ca", "123456!");
 		}

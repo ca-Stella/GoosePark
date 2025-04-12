@@ -18,7 +18,7 @@ import project.data.authentication.LogInUser;
 import static org.junit.jupiter.api.Assertions.*;
 
 
-class ProfileSearchResultTest extends ApplicationTest {
+class ChallengeSearchResultTest extends ApplicationTest {
 	ChallengeSearchResult controller;
 	Stage stage;
 
