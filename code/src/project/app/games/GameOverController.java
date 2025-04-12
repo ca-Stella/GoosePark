@@ -32,7 +32,7 @@ public class GameOverController extends ListeningWindowController {
 	@FXML private Label clientElo;
 	@FXML private Label opponentChange;
 	@FXML private Label opponentElo;
-	@FXML private Label gameResultLabel;
+	@FXML public Label gameResultLabel;
 	@FXML private ImageView opponentImageView;
 	@FXML private ImageView clientImageView;
 	private final GameData gameData;

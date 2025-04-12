@@ -28,8 +28,9 @@ public class SelectAvatarController extends AbstractDialog<ProfileAvatar> {
 			toggleButton.setMinSize(100, 100);
 
 			ImageView imageView = new ImageView(avatar.getImage());
-			imageView.setFitWidth(100);  // Set size if needed
-			imageView.setFitHeight(100);
+			imageView.setFitWidth(70);  // Set size if needed
+			imageView.setFitHeight(70);
+			imageView.getStyleClass().add("avatarSelectImage");
 			imageView.setPreserveRatio(true);
 			toggleButton.setGraphic(imageView);
 			toggleButton.getStyleClass().add("avatarSelectButton");

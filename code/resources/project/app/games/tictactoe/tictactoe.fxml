@@ -59,7 +59,7 @@
                   <VBox prefHeight="64.0" prefWidth="400.0">
                      <children>
                         <AnchorPane prefHeight="16.0" prefWidth="400.0" />
-                        <Button fx:id="swapButton" disable="true" mnemonicParsing="false" onMouseClicked="#onSwapClicked" prefHeight="32.0" prefWidth="320.0" text="Swap board won with ...">
+                        <Button fx:id="swapButton" disable="true" mnemonicParsing="false" onMouseClicked="#onSwapClicked" prefHeight="32.0" prefWidth="320.0" text="Swap board with ...">
                            <VBox.margin>
                               <Insets left="40.0" right="40.0" />
                            </VBox.margin>

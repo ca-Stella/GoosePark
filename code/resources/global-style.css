@@ -281,4 +281,11 @@
 .avatarSelectButton:selected {
     -fx-border-color: #ef7e7e;
     -fx-border-width: 3px;
+    -fx-border-radius: 50;
 }
+
+/*.avatarSelectImage {*/
+/*    -fx-border-color: #ef7e7e;*/
+/*    -fx-border-width: 10px;*/
+/*    -fx-border-radius: 50;*/
+/*}*/

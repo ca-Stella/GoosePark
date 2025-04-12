@@ -20,7 +20,7 @@
 }
 
 .invalid {
-    -fx-background-color: rgb(210, 210, 210);
+    -fx-background-color: rgb(224, 198, 198);
 }
 
 .swapping{
@@ -28,7 +28,7 @@
 }
 
 .oppturn {
-    -fx-background-color: rgb(255, 224, 224);
+    -fx-background-color: rgb(210, 210, 210);
 }
 
 .mini-grid {

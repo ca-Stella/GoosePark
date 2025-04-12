@@ -193,6 +193,14 @@ public class TicTacToeMiniBoard extends AbstractBoard {
     }
 
     /**
+     * Sets the winning status of the MiniBoard for testing
+     * @param endState The WinState of the mini board. Win/Lose/Tie/None
+     */
+    public void setEndState(WinState endState) {
+        this.winstate = endState;
+    }
+
+    /**
      * This method is used to get the winner of that mini board.
      * @return the user that won the current mini board, or null.
      */

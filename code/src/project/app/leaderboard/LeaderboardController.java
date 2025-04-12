@@ -34,18 +34,18 @@ import java.util.stream.Collectors;
 
 public class LeaderboardController extends ListeningWindowController {
 	// up to the leaderboard team to fill out
-	@FXML private ToggleButton allGamesButton;
+	@FXML protected ToggleButton allGamesButton;
 	@FXML private Button backButton;
-	@FXML private ToggleButton chessButton;
-	@FXML private ToggleButton connect4Button;
-	@FXML private ToggleButton friendsButton;
-	@FXML private ToggleButton globalButton;
-	@FXML private ToggleGroup gamesFilterGroup;
-	@FXML private ToggleGroup regionFilterGroup;
-	@FXML private Pane profilePane;
-	@FXML private Button logoutButton;
-	@FXML private Pane logoutPane;
-	@FXML private Button profileButton;
+	@FXML protected ToggleButton chessButton;
+	@FXML protected ToggleButton connect4Button;
+	@FXML protected ToggleButton friendsButton;
+	@FXML protected ToggleButton globalButton;
+	@FXML protected ToggleGroup gamesFilterGroup;
+	@FXML protected ToggleGroup regionFilterGroup;
+	@FXML protected Pane profilePane;
+	@FXML protected Button logoutButton;
+	@FXML protected Pane logoutPane;
+	@FXML protected Button profileButton;
 	@FXML private ImageView profileImageView;
 
 	@FXML private Label profileLabel;
@@ -56,7 +56,7 @@ public class LeaderboardController extends ListeningWindowController {
 	@FXML private TableColumn<User, Integer> eloCol;
 	@FXML private TableColumn<User, Float> winRateCol;
 	@FXML private TableColumn<User, Integer> gamesWoncol;
-	@FXML private TableView leaderboardTableView;
+	@FXML protected TableView leaderboardTableView;
 	@FXML private ToggleGroup sortFilterGroup;
 
 	@FXML private ToggleButton eloButton;
@@ -64,8 +64,8 @@ public class LeaderboardController extends ListeningWindowController {
 	@FXML private ToggleButton winButton;
 	@FXML private Button sortOrderButton;
 
-	private LeaderboardManager ldb;
-	private ArrayList<User> leaderboard;
+	protected LeaderboardManager ldb;
+	protected ArrayList<User> leaderboard;
 	private boolean sortDescending;
 
 	private MatchManager.GameType gameType;
@@ -97,11 +97,11 @@ public class LeaderboardController extends ListeningWindowController {
 		// Default sorting
 		leaderboardTableView.getSortOrder().add(usernameCol);
 
-//		 Add rankCol
+		// Add rankCol
 		rankCol.setCellValueFactory(cellData -> {
 			SimpleObjectProperty<Integer> a = null;
 			if (sortDescending) {
-// Set what to return based on game selected as filter
+				// Set what to return based on game selected as filter
 				a = new SimpleObjectProperty<>(leaderboardTableView.getItems().indexOf(cellData.getValue()) + 1);
 			} else {
 				a = new SimpleObjectProperty<>(leaderboard.size() - leaderboardTableView.getItems().indexOf(cellData.getValue()) - 1);
