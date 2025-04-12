@@ -59,7 +59,12 @@ public abstract class ListeningWindowController extends AbstractController imple
 			if (!request.targetID().equals(Client.getUser().getUserID())) {
 				return;
 			}
-
+			// If someone is already sending a request, they shouldn't be able to send another.
+			for (AcceptChallengeDialog existingRequest : challengeRequestDialogs) {
+				if (existingRequest.getOpponentID().equals(request.senderID())){
+					return;
+				}
+			}
 			AcceptChallengeDialog challengeRequest = new AcceptChallengeDialog(getStage(),
 					request.senderID(), request.gameType());
 
