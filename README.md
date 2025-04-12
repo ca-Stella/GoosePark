@@ -1,5 +1,10 @@
 # SENG300 W25 Project (Group P-19)
 
+## Building the Project
+
+- First, clone this repo to your device.
+- Then, in IntelliJ, make a new project from existing sources, select the repository, and use Maven as the build system.
+
 ## Running the Program
 The O.M.G. platform utilizes a fully functional server that exists locally on the player's device. As such, the server must run alongside the main application.
 
@@ -8,6 +13,8 @@ This program requires Java Development Kit version 17 to run (JDK 17). Please en
 To run the program:
 - Navigate to `code/src/project/net/Server.java`. Run `Server.java`.
 - Navigate to `code/src/project/app/MainApplication.java`. Run `MainApplication.java` and do not close `Server.java`.
+
+To run two instances of the game locally, make sure you edit the Run Configuration for `MainApplication.java`, navigate to Build and run and select Allow multiple instances under the Modify options dropdown.
 
 The platform has successfully connected to the server when clicking the "Login" button causes an invalid email message to return to the screen
 
@@ -88,3 +95,4 @@ The following external libraries are used in O.M.G. platform:
 - `jBCrypt 0.4` is used to hash player passwords using the bcrypt algorithm. 
 - `Angus Mail 2.0.3` and `Jakarta Mail API 2.1.3` are used to implement the platform's email service.
 - `JUnit Jupiter API 5.10.2` and `JUnit Jupiter Engine 5.10.2` are used to write unit tests that ensure this platform is robust and error-free.
+- `TestFX` is used for testing JavaFX controllers.
