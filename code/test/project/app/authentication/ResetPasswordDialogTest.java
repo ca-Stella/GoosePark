@@ -22,10 +22,6 @@ import static org.junit.jupiter.api.Assertions.*;
 class ResetPasswordDialogTest extends ApplicationTest {
 	Stage stage;
 
-	@BeforeAll
-	static void createFiles() throws IOException, InterruptedException {
-	}
-
 	@BeforeEach
 	void setUp() throws InterruptedException {
 		WaitForAsyncUtils.waitForFxEvents();
