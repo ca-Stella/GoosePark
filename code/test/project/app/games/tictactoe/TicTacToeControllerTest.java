@@ -483,52 +483,6 @@ class TicTacToeControllerTest extends ApplicationTest {
         assertNotEquals(controller, goController.get());
         assertEquals("DRAW", ((GameOverController) goController.get()).gameResultLabel.getText());
     }
-    @Test
-    void updateGameTestTie() throws InterruptedException, Match.InvalidStateException {
-        CountDownLatch latch = new CountDownLatch(1);
-        AtomicReference<AbstractController> goController = new AtomicReference<>();
-
-        Platform.runLater(() -> {
-            assertNotNull(stage.getScene());
-            controller.initialize();
-            controller.beginGame();
-
-            PieceType myP = null;
-            PieceType opP = null;
-            if (controller.isPlayersTurn()) {
-                myP = PieceType.O;
-                opP = PieceType.X;
-                try {
-                    controller.getMatch().completeMatch("");
-                } catch (Match.InvalidStateException e) {
-
-                }
-
-            } else {
-                myP = PieceType.X;
-                opP = PieceType.O;
-                controller.moveInfo = new TicTacToeMoveInfo(Position.TOPLEFT, Position.TOPLEFT, PieceType.X, Position.TOPLEFT, Position.TOPLEFT);
-                controller.playTurnFromMoveInfo();
-            }
-            try {
-                controller.getMatch().completeMatch("");
-            } catch (Match.InvalidStateException e) {
-
-            }
-
-            goController.set((AbstractController) stage.getScene().getUserData());
-
-            // Tie
-            assertNull(controller.winner);
-            // adapted from Fred's help/code (go = game over)
-            assertInstanceOf(TicTacToeController.class, goController.get());
-        });
-        latch.await(10, TimeUnit.SECONDS);
-
-
-        assertNotEquals(controller, goController.get());
-        assertEquals("DRAW", ((GameOverController) goController.get()).gameResultLabel.getText());
-    }
 
     @Test
     void updateFromNetTie() throws InterruptedException {
