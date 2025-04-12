@@ -320,6 +320,7 @@ public class Client {
      */
     public static ArrayList<User> getOnlineUsers(){
         ArrayList<User> response = (ArrayList<User>) sendRequestToServer(false, MessageType.GET_ONLINE_USERS);
+        System.out.println(response);
         if(response != null){
             return response;
         }
