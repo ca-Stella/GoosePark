@@ -261,12 +261,10 @@ public class TicTacToeController extends AbstractGameController {
         }
     }
 
-
     /**
      * Plays a turn based on TicTacToeMoveInfo
      *
      */
-
     protected void playTurnFromMoveInfo() {
         // Get information from move
         Position miniId = moveInfo.getBoardIndex();
@@ -312,9 +310,7 @@ public class TicTacToeController extends AbstractGameController {
         // Update the game
         updateGame();
         switchTurn();
-
     }
-
 
     /**
      * Disables a mini board.
@@ -354,7 +350,6 @@ public class TicTacToeController extends AbstractGameController {
         }
     }
 
-
     /**
      * Starts to swap the mini grids. Gets the random position to swap, and swaps the mini boards in TicTacToeBoard.
      * Then updates text in the swap button to specify a board.
@@ -383,7 +378,6 @@ public class TicTacToeController extends AbstractGameController {
         swapButton.setDisable(false);
     }
 
-
     /**
      * Swaps two GridPanes and swaps mini boards in GameLogic as well.
      *
@@ -392,7 +386,6 @@ public class TicTacToeController extends AbstractGameController {
      * postcondition: Swaps two grid panes to line up with the swap in the board.
      *
      */
-
     @FXML
     protected void onSwapClicked() {
         // Actually swap
@@ -600,4 +593,3 @@ public class TicTacToeController extends AbstractGameController {
         errorLabel.setId("message-" + color);
     }
 }
-

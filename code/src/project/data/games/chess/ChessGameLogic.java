@@ -15,9 +15,8 @@ import java.util.Optional;
  * The ChessGameLogic class represents the game logic for a chess game.
  * It implements the IGameLogic interface and provides the implementation for the game logic.
  *
- * @Author
- * Eric Moore
- * Tysen Meroniuk
+ * @author Eric Moore
+ * @author Tysen Meroniuk
  */
 public class ChessGameLogic {
     ChessBoard board;

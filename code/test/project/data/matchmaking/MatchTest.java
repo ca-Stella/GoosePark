@@ -59,7 +59,7 @@ public class MatchTest {
 
         @Test
         @DisplayName("Constructor creates a valid match with two players")
-        void constructorCreatesValidMatch() throws Match.GameIDExistsException {
+        void constructorCreatesValidMatch()  {
             Match match = new Match(validGameID, validPlayers);
 
             assertNotNull(match);
@@ -72,7 +72,7 @@ public class MatchTest {
 
         @Test
         @DisplayName("Constructor with specific starting player index")
-        void constructorWithSpecificStartingPlayer() throws Match.GameIDExistsException {
+        void constructorWithSpecificStartingPlayer() {
             Match match = new Match(validGameID, validPlayers, 1);
 
             assertEquals(1, match.getStartingPlayerIndex());
@@ -148,27 +148,19 @@ public class MatchTest {
         @Test
         @DisplayName("Constructor with empty gameID")
         void constructorWithEmptyGameID() {
-            try {
-                Match match = new Match("", validPlayers);
-                assertNotNull(match);
-                assertEquals("", match.getGameID());
-                assertEquals("unknown", match.getGameType());
-            } catch (Match.GameIDExistsException e) {
-                fail("Exception should not be thrown for empty gameID");
-            }
+            Match match = new Match("", validPlayers);
+            assertNotNull(match);
+            assertEquals("", match.getGameID());
+            assertEquals("unknown", match.getGameType());
         }
 
         @Test
         @DisplayName("Constructor with whitespace gameID")
         void constructorWithWhitespaceGameID() {
-            try {
-                Match match = new Match("   ", validPlayers);
-                assertNotNull(match);
-                assertEquals("   ", match.getGameID());
-                assertEquals("unknown", match.getGameType());
-            } catch (Match.GameIDExistsException e) {
-                fail("Exception should not be thrown for whitespace gameID");
-            }
+            Match match = new Match("   ", validPlayers);
+            assertNotNull(match);
+            assertEquals("   ", match.getGameID());
+            assertEquals("unknown", match.getGameType());
         }
 
     }
@@ -180,7 +172,7 @@ public class MatchTest {
         private Match match;
 
         @BeforeEach
-        void setUp() throws Match.GameIDExistsException {
+        void setUp() {
             match = new Match(validGameID, validPlayers, 0);
         }
 
@@ -198,14 +190,10 @@ public class MatchTest {
             Match connect4Match = null;
             Match unknownMatch = null;
 
-            try {
-                chessMatch = new Match("CHS123", validPlayers);
-                tttMatch = new Match("TTT456", validPlayers);
-                connect4Match = new Match("CT4789", validPlayers);
-                unknownMatch = new Match("XYZ123", validPlayers);
-            } catch (Match.GameIDExistsException e) {
-                fail("Exception should not be thrown in test setup");
-            }
+            chessMatch = new Match("CHS123", validPlayers);
+            tttMatch = new Match("TTT456", validPlayers);
+            connect4Match = new Match("CT4789", validPlayers);
+            unknownMatch = new Match("XYZ123", validPlayers);
 
             assertEquals("chess", chessMatch.getGameType());
             assertEquals("tictactoe", tttMatch.getGameType());
@@ -248,12 +236,8 @@ public class MatchTest {
             // Match was created with starting player index 0
             assertEquals(testUser1, match.getStartingPlayer());
 
-            try {
-                Match matchWithPlayer2Starting = new Match(validGameID + "2", validPlayers, 1);
-                assertEquals(testUser2, matchWithPlayer2Starting.getStartingPlayer());
-            } catch (Match.GameIDExistsException e) {
-                fail("Exception should not be thrown in test setup");
-            }
+            Match matchWithPlayer2Starting = new Match(validGameID + "2", validPlayers, 1);
+            assertEquals(testUser2, matchWithPlayer2Starting.getStartingPlayer());
         }
 
         @Test
@@ -261,12 +245,8 @@ public class MatchTest {
         void getStartingPlayerIndexReturnsCorrectIndex() {
             assertEquals(0, match.getStartingPlayerIndex());
 
-            try {
-                Match matchWithPlayer2Starting = new Match(validGameID + "2", validPlayers, 1);
-                assertEquals(1, matchWithPlayer2Starting.getStartingPlayerIndex());
-            } catch (Match.GameIDExistsException e) {
-                fail("Exception should not be thrown in test setup");
-            }
+            Match matchWithPlayer2Starting = new Match(validGameID + "2", validPlayers, 1);
+            assertEquals(1, matchWithPlayer2Starting.getStartingPlayerIndex());
         }
 
         @Test
@@ -283,7 +263,7 @@ public class MatchTest {
         private Match match;
 
         @BeforeEach
-        void setUp() throws Match.GameIDExistsException {
+        void setUp() {
             match = new Match(validGameID, validPlayers);
         }
 
@@ -385,7 +365,7 @@ public class MatchTest {
         private Match match;
 
         @BeforeEach
-        void setUp() throws Match.GameIDExistsException {
+        void setUp() {
             match = new Match(validGameID, validPlayers);
         }
 
@@ -689,7 +669,7 @@ public class MatchTest {
         private Match connect4Match;
 
         @BeforeEach
-        void setUp() throws Match.GameIDExistsException {
+        void setUp() {
             chessMatch = new Match("CHS111", validPlayers);
             tttMatch = new Match("TTT222", validPlayers);
             connect4Match = new Match("CT4333", validPlayers);
@@ -747,7 +727,7 @@ public class MatchTest {
 
         @Test
         @DisplayName("Elo changes are larger when rating difference is smaller")
-        void eloChangesAreLargerWhenRatingDifferenceIsSmaller() throws Match.InvalidStateException, Match.GameIDExistsException {
+        void eloChangesAreLargerWhenRatingDifferenceIsSmaller() throws Match.InvalidStateException {
             // Set up two scenarios:
             // Scenario 1: Small rating difference
             // Create test users
@@ -818,7 +798,7 @@ public class MatchTest {
 
         @Test
         @DisplayName("toString provides correct match details")
-        void toStringProvidesCorrectMatchDetails() throws Match.GameIDExistsException {
+        void toStringProvidesCorrectMatchDetails() {
             Match match = new Match(validGameID, validPlayers, 0);
             String matchString = match.toString();
 

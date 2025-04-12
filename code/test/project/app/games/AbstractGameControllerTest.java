@@ -120,7 +120,7 @@ class AbstractGameControllerTest extends ApplicationTest {
 	}
 
 	@BeforeEach
-	void setUp() throws InterruptedException, Match.GameIDExistsException {
+	void setUp() throws InterruptedException {
 		WaitForAsyncUtils.waitForFxEvents();
 		match = new Match("not null", new ArrayList<>(List.of(user1, user2)), 0);
 		CountDownLatch latch = new CountDownLatch(1);

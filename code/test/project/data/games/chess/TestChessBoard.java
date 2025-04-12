@@ -19,6 +19,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 import java.util.ArrayList;
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -132,7 +133,7 @@ public class TestChessBoard{
         ChessTile targetTile = b.getBoard().get(5).get(0);
 
         // Create a CountDownLatch to wait for UI updates
-        CountDownLatch latch = new CountDownLatch(2);
+        CountDownLatch latch1 = new CountDownLatch(1);
 
         // Fire the event on the tile to select the piece
         Platform.runLater(() -> {
@@ -145,9 +146,11 @@ public class TestChessBoard{
                     true, true, true, true,
                     true, true, null
             ));
-            latch.countDown();
+            latch1.countDown();
         });
+        assertTrue(latch1.await(5, TimeUnit.SECONDS));
 
+        CountDownLatch latch2 = new CountDownLatch(1);
         // Fire the event on the target tile to move the piece
         Platform.runLater(() -> {
             targetTile.fireEvent(new MouseEvent(
@@ -159,11 +162,11 @@ public class TestChessBoard{
                     true, true, true, true,
                     true, true, null
             ));
-            latch.countDown();
+            latch2.countDown();
         });
 
         // Wait for the events to complete
-        latch.await();
+        assertTrue(latch1.await(5, TimeUnit.SECONDS));
 
         //check if the pawn is now in the target tile
         Assertions.assertNotNull(targetTile.getPiece());
@@ -495,7 +498,4 @@ public class TestChessBoard{
         chessGameLogic = new ChessGameLogic(b, 1.0);
         b.gamblePawn(pawn);
     }
-
-
-
 }

@@ -125,7 +125,7 @@ class ChallengeControllerTest extends ApplicationTest {
 	}
 
 	@Test
-	void update() throws Match.GameIDExistsException, InterruptedException {
+	void update() throws InterruptedException {
 		ArrayList<User> users = new ArrayList<>();
 		users.add(user1);
 		users.add(user2);

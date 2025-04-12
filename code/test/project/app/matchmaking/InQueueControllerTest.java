@@ -107,7 +107,7 @@ class InQueueControllerTest extends ApplicationTest {
 	}
 
 	@Test
-	void updateChess() throws InterruptedException, Match.GameIDExistsException {
+	void updateChess() throws InterruptedException {
 		AtomicReference<AbstractController> actualController = new AtomicReference<>();
 		assertNotNull(stage.getScene());
 		actualController.set((AbstractController) stage.getScene().getUserData());
@@ -128,7 +128,7 @@ class InQueueControllerTest extends ApplicationTest {
 	}
 
 	@Test
-	void updateC4() throws InterruptedException, Match.GameIDExistsException {
+	void updateC4() throws InterruptedException {
 		AtomicReference<AbstractController> actualController = new AtomicReference<>();
 		assertNotNull(stage.getScene());
 		actualController.set((AbstractController) stage.getScene().getUserData());
@@ -149,7 +149,7 @@ class InQueueControllerTest extends ApplicationTest {
 	}
 
 	@Test
-	void updateTTT() throws InterruptedException, Match.GameIDExistsException {
+	void updateTTT() throws InterruptedException {
 		AtomicReference<AbstractController> actualController = new AtomicReference<>();
 		assertNotNull(stage.getScene());
 		actualController.set((AbstractController) stage.getScene().getUserData());
