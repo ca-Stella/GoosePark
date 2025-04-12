@@ -80,6 +80,7 @@ public class ClientTest {
         }
     }
 
+
     ///  does this work or does this need to be deleted
     @AfterAll
     static void tearDown() {
@@ -95,6 +96,7 @@ public class ClientTest {
             System.out.println("Server shutdown complete.");
         } catch (Exception e) {}
     }
+
 
     @Test
     public void connectToServerAlreadyConnected() {
@@ -240,25 +242,15 @@ public class ClientTest {
 
     @Test
     public void endGame_validGameAndWinner_returnsTrue() throws Match.GameIDExistsException, Match.InvalidStateException, Match.GameIDExistsException {
-        // Arrange: Create a dummy match with 2 users
-        String winnerID = user1.getUserID();
-
-        ArrayList<User> players = new ArrayList<>();
-        players.add(user1);
-        players.add(user2);
-
-        // Add the match to the matchManager
-
-        System.out.println("yes daddy");
         String match = Server.matchManager.createMatch(MatchManager.GameType.TIC_TAC_TOE, user1, user2);
-        System.out.println("yes daddy");
-
         Server.matchManager.getMatch(match).startMatch();
+        ArrayList info = new ArrayList<>();
+        info.add(match);
+        info.add(user2.getUserID());
+        Message msg = new Message(MessageType.END_GAME, info);
+        boolean result = Server.handleRequest(msg, user1.getUserID()); // requires endGame to be package-private
+        assertTrue(result);
 
-        boolean result = Server.endGame(match, winnerID); // requires endGame to be package-private
-
-        // Assert: Should return true when successful
-        assertTrue(result, "endGame should return true for a valid match and winner.");
     }
     @Test
     public void sendFriendRequest_validRequest_returnsTrue() {
@@ -285,16 +277,10 @@ public class ClientTest {
     }
     @Test
     public void getOnlineUsers_serverResponds_returnsUserList() {
-        Client.loginUser(user1);
-
         ArrayList<User> onlineUsers = Client.getOnlineUsers();
 
         assertNotNull(onlineUsers, "Online users list should not be null.");
         assertTrue(onlineUsers.contains(user1), "Online users list should contain user1.");
-    }
-    @Test
-    public void handleRequest_otherMessageTypes_callsServerHandleRequest(){
-
     }
 
 }

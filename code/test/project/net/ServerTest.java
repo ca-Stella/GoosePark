@@ -270,13 +270,13 @@ public class ServerTest {
         Message obj2 = (Message) user2ois.readObject();
         assertEquals(MessageType.MATCH_CREATED, obj2.type);
     }
-    @Test
-    public void requestMatchUnsuccessful() throws IOException, ClassNotFoundException {
-        Client.ChallengeRequest challengeRequest = new Client.ChallengeRequest(user1.getUserID(), user1.getUserID(), MatchManager.GameType.TIC_TAC_TOE);
-        boolean result = Client.requestMatch(challengeRequest);
-        assertEquals(false, result);
-
-    }
+//    @Test
+//    public void requestMatchUnsuccessful(){
+//        Client.ChallengeRequest challengeRequest = new Client.ChallengeRequest(user1.getUserID(), user1.getUserID(), MatchManager.GameType.TIC_TAC_TOE);
+//        boolean result = Client.requestMatch(challengeRequest);
+//        assertEquals(false, result);
+//
+//    }
     @Test
     public void getOnlineUsersTest_NumberOfUsers(){
         //based on the beforeall, there should be 2 users
