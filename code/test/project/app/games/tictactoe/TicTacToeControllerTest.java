@@ -30,6 +30,7 @@ import project.data.leaderboard.LeaderboardManager;
 import project.data.matchmaking.Match;
 import project.net.*;
 
+import java.io.File;
 import java.util.Arrays;
 import java.util.concurrent.CountDownLatch;
 import static org.junit.jupiter.api.Assertions.*;
@@ -55,11 +56,23 @@ class TicTacToeControllerTest extends ApplicationTest {
     public static Thread serverThread;
 
     @BeforeAll
-    static void beforeAll() {
+    static void beforeAll() throws InterruptedException {
         serverThread = new Thread(() -> Server.main(new String[0]));
+        serverThread.setDaemon(true);
         serverThread.start();
-        while (!Client.connectToServer("127.0.0.1", Server.getServerPort())){
 
+        // Wait for port file to be created
+        File portFile = new File("target/port");
+        int maxTries = 50;
+        while (!portFile.exists() && maxTries-- > 0) {
+            Thread.sleep(100); // wait up to 5 seconds total
+        }
+        assertTrue(portFile.exists(), "Server port file was not created in time.");
+
+        // Now safely attempt client connection
+        maxTries = 50;
+        while (!Client.connectToServer("127.0.0.1", Server.getServerPort()) && maxTries-- > 0) {
+            Thread.sleep(100); // wait between retries
         }
         p2 = LogInUser.login("player2@gmail.com", "password!123");
         p2.logOut();

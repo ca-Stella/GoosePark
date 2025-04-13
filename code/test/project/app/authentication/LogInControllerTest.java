@@ -13,6 +13,7 @@ import project.data.authentication.User;
 import project.net.Client;
 import project.net.Server;
 
+import java.io.File;
 import java.io.IOException;
 import java.net.Socket;
 import java.util.concurrent.CountDownLatch;
@@ -92,7 +93,7 @@ class LogInControllerTest extends ApplicationTest {
 	}
 
 	@Test
-	void onLogin() {
+	void onLogin() throws InterruptedException {
 		// try logging in without connecting to server
 		Platform.runLater(() -> {
 			assertDoesNotThrow(controller::onLogin);
@@ -100,9 +101,21 @@ class LogInControllerTest extends ApplicationTest {
 
 		// connect to server
 		serverThread = new Thread(() -> Server.main(new String[0]));
+		serverThread.setDaemon(true);
 		serverThread.start();
-		while (!Client.connectToServer("127.0.0.1", Server.getServerPort())){
 
+		// Wait for port file to be created
+		File portFile = new File("target/port");
+		int maxTries = 50;
+		while (!portFile.exists() && maxTries-- > 0) {
+			Thread.sleep(100); // wait up to 5 seconds total
+		}
+		assertTrue(portFile.exists(), "Server port file was not created in time.");
+
+		// Now safely attempt client connection
+		maxTries = 50;
+		while (!Client.connectToServer("127.0.0.1", Server.getServerPort()) && maxTries-- > 0) {
+			Thread.sleep(100); // wait between retries
 		}
 		user1 = Database.readUserFromDBWithEmail("locked123@abc.ca");
 		if (user1 == null) {
