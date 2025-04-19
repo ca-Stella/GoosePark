@@ -4,7 +4,6 @@ import javafx.fxml.FXML;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 import project.net.Client;
-import project.net.Server;
 
 public class ConnectDialog extends AbstractDialog<Boolean> {
 	@FXML private TextField ipTextField;
@@ -20,6 +19,10 @@ public class ConnectDialog extends AbstractDialog<Boolean> {
 	protected void connect() {
 		ipDecorator = new ErrorDecorator(ipTextField);
 		portDecorator = new ErrorDecorator(portTextField);
+		if (Client.getServerAddress() != null) {
+			ipTextField.setText(Client.getServerAddress().ip());
+			portTextField.setText(Integer.toString(Client.getServerAddress().port()));
+		}
 	}
 
 	@FXML

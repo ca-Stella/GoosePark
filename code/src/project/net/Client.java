@@ -27,6 +27,7 @@ public class Client {
     private static ObjectInputStream ois;
     static final SynchronousQueue<Object> responseQueue = new SynchronousQueue<>();
     private static boolean connectedToServer = false;
+    private static ServerAddress serverAddress;
 
 
     /**
@@ -37,7 +38,8 @@ public class Client {
      * @return true if the client connects successfully, false otherwise
      */
     public static boolean connectToServer(String ip, int port){
-        if (socket == null) {
+        ServerAddress address = new ServerAddress(ip, port);
+        if (socket == null || socket.isClosed()) {
             try {
                 socket = new Socket(ip, port);   // Initialize the socket
                 oos = new ObjectOutputStream(socket.getOutputStream());
@@ -46,6 +48,7 @@ public class Client {
                 listenForResponses();
                 System.out.println("Connected to server");
                 connectedToServer = true;
+                serverAddress = address;
                 return true;
             } catch (IOException e) {
                 System.out.println("Unable to connect to server. Ensure the server has been started and try again.");
@@ -389,5 +392,9 @@ public class Client {
 
     public static boolean isConnectedToServer() {
         return connectedToServer;
+    }
+
+    public static ServerAddress getServerAddress() {
+        return serverAddress;
     }
 }
