@@ -3,6 +3,7 @@ package project.app.authentication;
 import javafx.animation.Interpolator;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.paint.Color;
@@ -18,6 +19,8 @@ import project.data.authentication.exceptions.*;
 import javafx.animation.RotateTransition;
 import project.net.Client;
 
+import java.util.Objects;
+
 public class LogInController extends AbstractController {
 	@FXML private TextField emailTextField;//Text field where the user will enter their email for login
 	@FXML private PasswordField passwordField;//Text field where the user will enter their password for login
@@ -26,17 +29,19 @@ public class LogInController extends AbstractController {
 	@FXML private AnchorPane captchaAnchorPane;
 
 	@FXML private ImageView captchaImageView;
+	@FXML private ImageView connectionImageView;
 	@FXML private CheckBox captchaCheckBox;
 	@FXML private Button logoButton;
 
 	@FXML private TextField captchaTextField;
 	private String pendingStatus;
+	Image connectedIcon;
+	Image disconnectedIcon;
 
 	@FXML private Label loginStatusText;//Text that should sit somewhere on the GUI. Tells the user if their login information is incorrect
 
 	public LogInController(Stage stage) {
 		super(stage, "log-in-view.fxml");
-
 	}
 
 	@Override
@@ -55,6 +60,12 @@ public class LogInController extends AbstractController {
 		} else {
 			loginStatusText.setText(" "); // set to empty if no pending status
 		}
+
+		connectedIcon = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/assets/images/link.png")));
+		disconnectedIcon = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/assets/images/broken_link.png")));
+		if (Client.isConnectedToServer()) {
+			connectionImageView.setImage(connectedIcon);
+		}
 	}
 
 	/**
@@ -69,14 +80,7 @@ public class LogInController extends AbstractController {
 
 		if (!Client.isConnectedToServer()) {//If the user is not connected to the server
 			//--Changes GUI status text to tell the user that they're not connected to the server--
-			ConnectDialog dialog = new ConnectDialog(getStage());
-			dialog.showAndWait().ifPresent(connected -> {
-				if (connected) {
-					loginStatusText.setText("");
-				} else {
-					loginStatusText.setText("Cannot connect to server.\nPlease verify port number and IP address and try again.");
-				}
-			});
+			onSelectServer();
 			return;
 		}
 
@@ -147,5 +151,19 @@ public class LogInController extends AbstractController {
 	@FXML
 	void onForgotPassword() {
 		switchWindow(new ForgotPasswordController(getStage()));
+	}
+
+	@FXML
+	void onSelectServer() {
+		ConnectDialog dialog = new ConnectDialog(getStage());
+		dialog.showAndWait().ifPresent(connected -> {
+			if (connected) {
+				connectionImageView.setImage(connectedIcon);
+				loginStatusText.setText("");
+			} else {
+				connectionImageView.setImage(disconnectedIcon);
+				loginStatusText.setText("Cannot connect to server.\nPlease verify port number and IP address and try again.");
+			}
+		});
 	}
 }

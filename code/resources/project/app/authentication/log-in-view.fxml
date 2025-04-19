@@ -37,7 +37,7 @@
                                  <Insets />
                               </HBox.margin>
                               <children>
-                                 <Label fx:id="gameTitleName" prefHeight="208.0" prefWidth="475.0" text="GOOSE PARK">
+                                 <Label fx:id="gameTitleName" prefHeight="208.0" text="GOOSE PARK">
                                     <font>
                                        <Font name="Doctor Soos Bold" size="96.0" />
                                     </font>
@@ -98,7 +98,7 @@
                                              <Insets left="80.0" />
                                           </HBox.margin>
                                        </VBox>
-                                       <Button fx:id="loginButton" maxHeight="32.0" maxWidth="64.0" minHeight="50.0" minWidth="96.0" mnemonicParsing="false" onAction="#onLogin" prefHeight="32.0" prefWidth="64.0" styleClass="playOptionButtons" text="LOGIN">
+                                       <Button fx:id="loginButton" defaultButton="true" maxHeight="32.0" maxWidth="64.0" minHeight="50.0" minWidth="96.0" mnemonicParsing="false" onAction="#onLogin" prefHeight="32.0" prefWidth="64.0" styleClass="playOptionButtons" text="LOGIN">
                                           <font>
                                              <Font name="Doctor Soos Bold" size="24.0" />
                                           </font>
@@ -172,5 +172,18 @@
                </AnchorPane>
             </children>
          </StackPane>
-      </children></AnchorPane>
+         <HBox AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <children>
+               <Label text="server status: " />
+               <ImageView fx:id="connectionImageView" fitHeight="20.0" fitWidth="20.0" onMouseClicked="#onSelectServer" pickOnBounds="true" preserveRatio="true">
+                  <image>
+                     <Image url="@../../../assets/images/broken_link.png" />
+                  </image>
+               </ImageView>
+            </children>
+         </HBox>
+      </children>
+      <padding>
+         <Insets bottom="4.0" left="4.0" right="4.0" top="4.0" />
+      </padding></AnchorPane>
 </Scene>
