@@ -26,6 +26,7 @@ public class Client {
     static ObjectOutputStream oos;
     private static ObjectInputStream ois;
     static final SynchronousQueue<Object> responseQueue = new SynchronousQueue<>();
+    private static boolean connectedToServer = false;
 
 
     /**
@@ -44,6 +45,7 @@ public class Client {
                 ois = new ObjectInputStream(socket.getInputStream());
                 listenForResponses();
                 System.out.println("Connected to server");
+                connectedToServer = true;
                 return true;
             } catch (IOException e) {
                 System.out.println("Unable to connect to server. Ensure the server has been started and try again.");
@@ -60,6 +62,7 @@ public class Client {
             try {
                 socket.close();
                 System.out.println("Disconnected from server");
+                connectedToServer = false;
                 break;
             } catch (IOException ignored) {}
         }
@@ -382,5 +385,9 @@ public class Client {
     }
     public static boolean cancelMatchRequest(ChallengeRequest challengeRequest){
         return Boolean.TRUE.equals(sendRequestToServer(challengeRequest, MessageType.CANCEL_CHALLENGE_REQUEST));
+    }
+
+    public static boolean isConnectedToServer() {
+        return connectedToServer;
     }
 }

@@ -12,6 +12,7 @@ import project.app.AbstractController;
 import project.app.MainApplication;
 import project.data.authentication.*;
 import project.data.authentication.exceptions.*;
+import project.net.Client;
 
 import java.util.Optional;
 
@@ -80,7 +81,7 @@ public class SignUpController extends AbstractController {
 		String password = passwordField1.getText();
 
 
-		if (!MainApplication.getConnection()) {//If the user is not connected to the server
+		if (!Client.isConnectedToServer()) {//If the user is not connected to the server
 			//--Changes GUI status text to tell the user that they're not connected to the server--
 			statusRegister.setText("Cannot connect to server. Please reconnect and try again.");
 

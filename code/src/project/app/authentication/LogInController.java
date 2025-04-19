@@ -8,6 +8,7 @@ import javafx.scene.layout.AnchorPane;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 import project.app.AbstractController;
+import project.app.ConnectDialog;
 import project.app.MainApplication;
 import project.app.MainMenuController;
 import javafx.animation.FadeTransition;
@@ -15,6 +16,7 @@ import javafx.util.Duration;
 import project.data.authentication.*;
 import project.data.authentication.exceptions.*;
 import javafx.animation.RotateTransition;
+import project.net.Client;
 
 public class LogInController extends AbstractController {
 	@FXML private TextField emailTextField;//Text field where the user will enter their email for login
@@ -65,9 +67,16 @@ public class LogInController extends AbstractController {
 		String enteredEmail = emailTextField.getText();//Grabs the user's entered email
 		String enteredPassword = passwordField.getText();//Grabs the user's entered password
 
-		if (!MainApplication.getConnection()) {//If the user is not connected to the server
+		if (!Client.isConnectedToServer()) {//If the user is not connected to the server
 			//--Changes GUI status text to tell the user that they're not connected to the server--
-			loginStatusText.setText("Cannot connect to server. Please reconnect and try again.");
+			ConnectDialog dialog = new ConnectDialog(getStage());
+			dialog.showAndWait().ifPresent(connected -> {
+				if (connected) {
+					loginStatusText.setText("");
+				} else {
+					loginStatusText.setText("Cannot connect to server.\nPlease verify port number and IP address and try again.");
+				}
+			});
 			return;
 		}
 
