@@ -8,8 +8,8 @@ import project.net.Client;
 public class ConnectDialog extends AbstractDialog<Boolean> {
 	@FXML private TextField ipTextField;
 	@FXML private TextField portTextField;
-	ErrorDecorator ipDecorator;
-	ErrorDecorator portDecorator;
+	StatusDecorator ipDecorator;
+	StatusDecorator portDecorator;
 
 	public ConnectDialog(Stage stage) {
 		super(stage, "connect-dialog.fxml");
@@ -17,8 +17,8 @@ public class ConnectDialog extends AbstractDialog<Boolean> {
 
 	@Override
 	protected void connect() {
-		ipDecorator = new ErrorDecorator(ipTextField);
-		portDecorator = new ErrorDecorator(portTextField);
+		ipDecorator = new StatusDecorator(ipTextField);
+		portDecorator = new StatusDecorator(portTextField);
 		if (Client.getServerAddress() != null) {
 			ipTextField.setText(Client.getServerAddress().ip());
 			portTextField.setText(Integer.toString(Client.getServerAddress().port()));
@@ -52,7 +52,7 @@ public class ConnectDialog extends AbstractDialog<Boolean> {
 				ipDecorator.showError("Invalid IP address: " + ip);
 			}
 		} else {
-			ipDecorator.hideError();
+			ipDecorator.hide();
 		}
 		if (!port.matches("[0-9]+")) {
 			invalidPort = true;
@@ -60,7 +60,7 @@ public class ConnectDialog extends AbstractDialog<Boolean> {
 				portDecorator.showError("Invalid port number: " + port);
 			}
 		} else {
-			portDecorator.hideError();
+			portDecorator.hide();
 		}
 		if (invalidPort || invalidIP) {
 			return;

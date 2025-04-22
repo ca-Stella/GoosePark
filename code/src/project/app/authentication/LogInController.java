@@ -6,13 +6,8 @@ import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
-import javafx.scene.paint.Color;
 import javafx.stage.Stage;
-import project.app.AbstractController;
-import project.app.ConnectDialog;
-import project.app.MainApplication;
-import project.app.MainMenuController;
-import javafx.animation.FadeTransition;
+import project.app.*;
 import javafx.util.Duration;
 import project.data.authentication.*;
 import project.data.authentication.exceptions.*;
@@ -38,7 +33,9 @@ public class LogInController extends AbstractController {
 	Image connectedIcon;
 	Image disconnectedIcon;
 
-	@FXML private Label loginStatusText;//Text that should sit somewhere on the GUI. Tells the user if their login information is incorrect
+	StatusDecorator emailDecorator;
+	StatusDecorator passwordDecorator;
+	StatusDecorator loginDecorator;
 
 	public LogInController(Stage stage) {
 		super(stage, "log-in-view.fxml");
@@ -54,11 +51,7 @@ public class LogInController extends AbstractController {
 		rt.play();
 
 		if (pendingStatus != null && !pendingStatus.isBlank()) { // If there is a pending status
-			loginStatusText.setText(pendingStatus); // Set the loginStatusText to the pending status
-			loginStatusText.setVisible(true);
-			pendingStatus = null; // clear it after use
-		} else {
-			loginStatusText.setText(" "); // set to empty if no pending status
+			loginDecorator.showWarning(pendingStatus);
 		}
 
 		connectedIcon = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/assets/images/link.png")));
@@ -66,6 +59,10 @@ public class LogInController extends AbstractController {
 		if (Client.isConnectedToServer()) {
 			connectionImageView.setImage(connectedIcon);
 		}
+
+		emailDecorator = new StatusDecorator(emailTextField);
+		passwordDecorator = new StatusDecorator(passwordField);
+		loginDecorator = new StatusDecorator(loginButton);
 	}
 
 	/**
@@ -93,36 +90,34 @@ public class LogInController extends AbstractController {
 			EnterOTPDialog dialog = new EnterOTPDialog(getStage(), emailTextField.getText(), session);
 			dialog.showAndWait().ifPresent(response -> {
 				if (response) {
-					MainMenuController mainMenuController = new MainMenuController(getStage());//Takes the user to the main menu after successfully logging in"
-					mainMenuController.start();//Starts the main menu
-
+					switchWindow(new MainMenuController(getStage()));
 				} else {
-					System.out.println("Code not correct please try again.");
+					loginDecorator.showError("Incorrect MFA code. Please try again.");
 				}
 			});
 
 			//----------------------------------------------------------------------------------------------
 		} catch (InvalidEmailException e) {//User entered an email that is not in the database
 			//--Changes GUI status text to tell the user that the entered email is invalid--
-			loginStatusText.setText("Invalid email. Please try again.");
+			emailDecorator.showError("Invalid email. Please try again.");
+			passwordDecorator.hide();
 			//------------------------------------------------------------------------------
 		} catch (PasswordDoesNotMatchException e) {//User entered the incorrect password for the entered email
 			//--Changes GUI status text to tell the user that the entered password is invalid--
-			int numberOfLoginAttempts = Database.readUserFromDBWithEmail(enteredEmail).getNumberOfLoginAttempts();//Gets the number of log in attempts
-			numberOfLoginAttempts = Database.readUserFromDBWithEmail(enteredEmail).getNumberOfLoginAttempts();//Needs to do this a second time in order to obtain the correct value (no idea why)
+			int numberOfLoginAttempts = Database.readUserFromDBWithEmail(enteredEmail).getNumberOfLoginAttempts();//Needs to do this a second time in order to obtain the correct value (no idea why)
 			if (numberOfLoginAttempts == 5) {//The user has made 5 incorrect log in attempts
-				loginStatusText.setText("Account has been locked. Press Forgot Password to unlock this account.");
+				emailDecorator.showError("Account has been locked. Press Forgot Password to unlock this account.");
 			} else {
-				loginStatusText.setText("Incorrect password. Remaining log in attempts: " + (5 - numberOfLoginAttempts) + ".");
+				passwordDecorator.showError("Invalid password. Remaining log in attempts: " + (5 - numberOfLoginAttempts) + ".");
+				emailDecorator.hide();
 			}
 			//---------------------------------------------------------------------------------
 		} catch (AccountLockedException e) {//User entered the incorrect password too many times and is now locked
 			//--Changes GUI status text to tell the user that their account is locked--
-			loginStatusText.setText("Account has been locked. Press Forgot Password to unlock this account.");
+			emailDecorator.showError("Account has been locked. Press Forgot Password to unlock this account.");
 			//-------------------------------------------------------------------------
 		}
 	}
-
 
 	/**
 	 * Send the user to another window to create an account
@@ -131,19 +126,6 @@ public class LogInController extends AbstractController {
 	void onSignUp() {
 		switchWindow(new SignUpController(getStage()));
 	}
-	/**
-	 * processes status message from registration
-	 * @author Nick Holt
-	 */
-	public void registerStatus(String msg) {
-		if (loginStatusText != null) { // if the loginStatusText is loaded
-			loginStatusText.setText(msg); // set the text to the appropriate message
-			loginStatusText.setVisible(true);
-		} else { // if the loginStatusText is not loaded
-			pendingStatus = msg; // save the message as a variable
-		}
-	}
-
 
 	/**
 	 * Send the user to another window to reset their password
@@ -159,10 +141,9 @@ public class LogInController extends AbstractController {
 		dialog.showAndWait().ifPresent(connected -> {
 			if (connected) {
 				connectionImageView.setImage(connectedIcon);
-				loginStatusText.setText("");
 			} else {
 				connectionImageView.setImage(disconnectedIcon);
-				loginStatusText.setText("Cannot connect to server.\nPlease verify port number and IP address and try again.");
+				loginDecorator.showError("Cannot connect to server.");
 			}
 		});
 	}

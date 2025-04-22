@@ -75,24 +75,6 @@ class LogInControllerTest extends ApplicationTest {
 	}
 
 	@Test
-	void registerStatus() throws InterruptedException {
-		CountDownLatch latch = new CountDownLatch(1);
-
-		Platform.runLater(() -> {
-			LogInController registerBefore = new LogInController(stage);
-			registerBefore.registerStatus("status message");
-			registerBefore.load();
-
-			LogInController registerAfter = new LogInController(stage);
-			registerAfter.load();
-			registerAfter.registerStatus("status message");
-			latch.countDown();
-		});
-
-		assertTrue(latch.await(5, TimeUnit.SECONDS));
-	}
-
-	@Test
 	void onLogin() throws InterruptedException {
 		// try logging in without connecting to server
 		Platform.runLater(() -> {

@@ -5,15 +5,19 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import project.app.AbstractController;
-import project.app.MainApplication;
+import project.app.ConnectDialog;
+import project.app.MainMenuController;
+import project.app.StatusDecorator;
 import project.data.authentication.*;
 import project.data.authentication.exceptions.*;
 import project.net.Client;
 
+import java.util.Objects;
 import java.util.Optional;
 
 
@@ -49,11 +53,17 @@ public class SignUpController extends AbstractController {
 	private AnchorPane captchaAnchorPane;
 	@FXML
 	private ImageView captchaView;
+	@FXML private ImageView connectionImageView;
+	private StatusDecorator usernameDecorator;
+	private StatusDecorator password2Decorator;
+	private StatusDecorator emailDecorator;
+	private StatusDecorator signUpDecorator;
+	private StatusDecorator connectionDecorator;
+
+	Image connectedIcon;
+	Image disconnectedIcon;
 
 
-	public PasswordField getPasswordField1() {
-		return passwordField1;
-	}
 
 	public SignUpController(Stage stage) {
 		super(stage, "sign-up-view.fxml");
@@ -61,11 +71,17 @@ public class SignUpController extends AbstractController {
 
 	@Override
 	protected void connect() {
-		passwordField1.setOnAction(event ->
-				statusRegister.setVisible(!passwordField1.getText().equals(passwordField2.getText())));
-	}
+		usernameDecorator = new StatusDecorator(usernameTextField);
+		password2Decorator = new StatusDecorator(passwordField2);
+		emailDecorator = new StatusDecorator(emailTextField);
+		signUpDecorator = new StatusDecorator(signUpButton);
 
-	private User user;
+		connectedIcon = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/assets/images/link.png")));
+		disconnectedIcon = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/assets/images/broken_link.png")));
+		if (Client.isConnectedToServer()) {
+			connectionImageView.setImage(connectedIcon);
+		}
+	}
 
 	private Boolean captchaComplete = false;
 	/**
@@ -83,73 +99,43 @@ public class SignUpController extends AbstractController {
 
 		if (!Client.isConnectedToServer()) {//If the user is not connected to the server
 			//--Changes GUI status text to tell the user that they're not connected to the server--
-			statusRegister.setText("Cannot connect to server. Please reconnect and try again.");
-
+			signUpDecorator.showWarning("Not connected to server. Please connect and try again.");
 			//-------------------------------------------------------------------------------------
-		} else if(password.equals(passwordField2.getText())) {
+		} else if (!password.equals(passwordField2.getText())) {
+			password2Decorator.showError("Passwords do not match.");
+		} else {
 			if (!captchaComplete) { // Checks if the CAPTCHA has been complete once for this instance of registration
 
 				//If not, creates a new CAPTCHA dialog and wait
 				CaptchaDialog captchaDialog = new CaptchaDialog(getStage());
-				Optional<Boolean> passed = captchaDialog.showAndWait(); // waits for dialog return
-				if (passed.isPresent()) { // Checks if the optional boolean is present
-					if (passed.get()) { // Checks if passed is true (the CAPTCHA was successfully guessed
-						captchaComplete = true; // Set captchaComplete boolean to true
+				captchaDialog.showAndWait().ifPresentOrElse(result -> {
+					if (result) {
+						captchaComplete = true;
 					} else {
-						// If CAPTCHA is incorrectly guessed 3 times, account registration is aborted and user sent to
-						// sign in menu. A status message is displayed at sign in menu with the failure.
-						loginWithStatus("Captcha failed. Account registration aborted.");
+						signUpDecorator.showError("Captcha failed. Please try again.");
 					}
-				}
+				}, () -> signUpDecorator.showWarning("Captcha not complete."));
 			}
 			if (captchaComplete) { // If the CAPTCHA has been complete try to register the user
 				try {
-					statusRegister.setText("Loading..."); // Set text to loading (in case of slow database calls)
-					statusRegister.setVisible(true);
+					signUpDecorator.showWarning("Loading...");
 
-					user = RegisterUser.registerAccount(username, email, password); // Try to register user
+					User user = RegisterUser.registerAccount(username, email, password); // Try to register user
 					// If registration successful, send to Log in screen with success message
-					loginWithStatus("Account successfully created.");
-
+					LogInUser.login(username, email);
+					switchWindow(new MainMenuController(getStage()));
 				} catch (InvalidEmailException e) { // If the email is not formatted correctly
-					statusRegister.setText("Email not recognized. Please try again."); // display proper error
-					statusRegister.setVisible(true);
+					emailDecorator.showError("Invalid email address.");
 				} catch (EmailIsTakenException e) { // If the email is already in the DB
-					// display error message to user
-					statusRegister.setText("This email is already associated with an account. Try logging in.");
-					statusRegister.setVisible(true);
+					emailDecorator.showError("Email is already in use.");
 				} catch (UsernameIsInDatabaseException e) { // If the username is taken (in DB)
-					// display error message to user
-					statusRegister.setText("This username is taken.");
-					statusRegister.setVisible(true);
+					usernameDecorator.showError("Username is already in use.");
 				} catch (InvalidUsernameException | InvalidPasswordException e) {
-					// Check if the username is invalid or password is invalid, and display the error, along with a
-					// specific message
-					statusRegister.setText(e.getMessage());
-					statusRegister.setVisible(true);
+					signUpDecorator.showError("Invalid username or password.");
 				}
 			}
-		}else{
-			statusRegister.setText("Passwords do not match!");
-			statusRegister.setVisible(true);
 		}
-
-
-
-
-			if (statusRegister.isVisible()) {
-				return;
-			}
-
-
-			// send the user back to the login screen
-			// we could also send them straight to the main menu but would have to set the client user at this point
-
-
 	}
-
-
-
 
 	@FXML
 	void onBack() {
@@ -157,15 +143,17 @@ public class SignUpController extends AbstractController {
 		logInController.start();
 	}
 
-	/**
-	 * Allows a logIn window to be displayed with a status message after registration
-	 *
-	 * @author Nick Holt
-	 */
-	private void loginWithStatus(String statusMessage) {
-		LogInController logInController = new LogInController(getStage()); // Creates a new logInController instance
-		logInController.registerStatus(statusMessage); // Sets the registrationStatus to appropriate status text
-		logInController.start(); // Start controller
+	@FXML
+	void onSelectServer() {
+		ConnectDialog dialog = new ConnectDialog(getStage());
+		dialog.showAndWait().ifPresent(connected -> {
+			if (connected) {
+				connectionImageView.setImage(connectedIcon);
+			} else {
+				connectionImageView.setImage(disconnectedIcon);
+				signUpDecorator.showError("Cannot connect to server. Please try again.");
+			}
+		});
 	}
 }
 

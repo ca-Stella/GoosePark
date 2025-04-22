@@ -107,14 +107,6 @@
                                  </HBox>
                               </children>
                            </VBox>
-                           <Label fx:id="loginStatusText" alignment="CENTER" prefWidth="600.0" styleClass="loginLabels" text="status" textFill="RED">
-                              <font>
-                                 <Font name="Doctor Soos Bold" size="20.0" />
-                              </font>
-                              <VBox.margin>
-                                 <Insets top="-8.0" />
-                              </VBox.margin>
-                           </Label>
                            <HBox alignment="CENTER" maxWidth="384.0" minWidth="384.0" prefWidth="384.0" spacing="24.0">
                               <children>
                                  <Button maxHeight="40.0" maxWidth="180.0" minHeight="48.0" minWidth="180.0" mnemonicParsing="false" onAction="#onSignUp" prefHeight="40.0" prefWidth="180.0" styleClass="important-buttons" text="SIGN UP">

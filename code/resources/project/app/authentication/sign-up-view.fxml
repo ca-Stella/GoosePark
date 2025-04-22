@@ -150,5 +150,15 @@
                         </Button>
             </children>
          </VBox>
+         <HBox AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+           <children>
+              <Label text="server status: " />
+              <ImageView fx:id="connectionImageView" fitHeight="20.0" fitWidth="20.0" onMouseClicked="#onSelectServer" pickOnBounds="true" preserveRatio="true">
+                 <image>
+                    <Image url="@../../../assets/images/broken_link.png" />
+                 </image>
+              </ImageView>
+           </children>
+         </HBox>
         </children></AnchorPane>
 </Scene>
